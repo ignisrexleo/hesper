@@ -99,7 +99,7 @@ function Session({ contexts, mod, country, scenarioRun, onDone, onLeave, onResul
       <div className="hs-eyebrow">{c.title}</div>
       <div className="hs-dots">{c.steps.map((_, j) => <i key={j} className={j <= item.i! ? 'on' : ''} />)}</div>
       <div className="hs-p">Step {item.i! + 1} of {total}</div>
-      {art && <img className="hs-art hs-lesson-art" alt={art.alt} src={art.src} />} 
+      {art && <img className="hs-art hs-lesson-art" alt={art.alt} src={art.src} />}
       <div className="hs-step">{practiceText(c.steps[item.i!], country)}</div>
       <button className="hs-btn pri" onClick={next}>{item.i! + 1 < total ? 'Next step' : 'Continue to decision'}</button>
       {leave}
