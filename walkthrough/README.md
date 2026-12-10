@@ -4,7 +4,7 @@ This directory holds the source of the hosted Hesper walkthrough. It is separate
 
 ## Last published revision
 
-- Generation: 61
+- Generation: 62
 - Testing link: https://files.instinct.com/uqa5vr8vyzt2-hesper-first-aid-training-rebuilt
 
 When a new walkthrough revision ships, update this source snapshot, the generation above, and any corresponding native source changes in the same GitHub update. Verify the published revision and the pushed `main` commit before marking the change shipped.

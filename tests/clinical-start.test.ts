@@ -20,3 +20,19 @@ test('art stays matched to revised recovery and choking step text',()=>{
     assert.ok(map.includes(`[${opener.n},'${opener.steps[0]}'`),id);
   }
 });
+
+test('the shuffled quiz stems supply their own actor and action context',()=>{
+  for(const [id,n,k,lead] of [
+    ['cpr-adult',1,'tap','an adult who has collapsed'],
+    ['cpr-child',4,'tap','A child is unresponsive'],
+    ['choking-baby',7,'tap','A choking baby'],
+    ['seizures',14,'x','A person’s seizure stops'],
+    ['allergy',17,'sc','for anaphylaxis'],
+  ] as const) assert.ok(CLINICAL_DRAFT[id]?.find(c=>c.n===n)?.[k]?.q.includes(lead),`${id}/${k}`);
+});
+
+test('generic emergency-service prose stays capitalized at the start of a sentence',()=>{
+  assert.equal(practiceText('999 has been called.',''),'Emergency services have been called.');
+  assert.equal(practiceText('Stay with the person. 999 is on the line.',''),'Stay with the person. Emergency services are on the line.');
+  assert.equal(practiceText('Call 999 now.',''),'Call emergency services now.');
+});

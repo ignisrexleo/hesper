@@ -200,7 +200,7 @@ export function App() {
   const [inviteState,setInviteState,inviteStorage] = useLocalState(REVIEW_INVITE_KEY, EMPTY_INVITE);
   const [inviteOpen,setInviteOpen] = useState(false);
   const inviteVisit = React.useRef(false);
-  const trainHero = React.useRef<HTMLButtonElement>(null);
+  const rapidEntry = React.useRef<HTMLButtonElement>(null);
   const [,refreshReviewClock] = useState(0);
   React.useEffect(()=>{ const refresh=()=>refreshReviewClock(v=>v+1); const t=window.setInterval(refresh,30_000); window.addEventListener('focus',refresh); return ()=>{window.clearInterval(t);window.removeEventListener('focus',refresh);}; },[]);
   const [setupDone, setSetupDone] = useLocalState('hs.setup.v1', false);
@@ -282,7 +282,7 @@ export function App() {
     if (result.state!==current) setInviteState(result.state);
     if (result.show) setInviteOpen(true);
   },[inviteHome,reviewDueNow,inviteReady,completedForReview.length,inviteState]);
-  const dismissInvite = () => { setInviteOpen(false); trainHero.current?.focus({preventScroll:true}); };
+  const dismissInvite = () => { setInviteOpen(false); rapidEntry.current?.focus({preventScroll:true}); };
 
   const finishTour = () => {
     if (!tourDone) setTourDone(true);
@@ -313,10 +313,10 @@ export function App() {
     <button className="hs-btn" onClick={() => setActive(null)}>Back</button></div>;
   else if (tab === 'train') body = <div className="hs-body" key="train">
     <div className="hs-score" data-tour-target="score"><b>{Math.round(100 * done / total)}%</b>questions completed<b>{streak}</b>day streak</div>
-    {duePrompts.length>0 ? <button className="hs-row hs-rapid-entry" onClick={()=>setReviewRun({prompts:duePrompts,sample:false})}><span className="t"><strong>Due review</strong><small>{duePrompts.length} {duePrompts.length===1?'question':'questions'} to recall</small></span><span className="p" aria-hidden="true">›</span></button> : inviteOpen && completedForReview.length >= 3 ? <section className="hs-row hs-review-invite" aria-label="Optional sample review"><div className="hs-review-invite-copy"><strong>Try a sample review</strong><small>Two questions from modules you've finished. No change to your progress.</small></div><div className="hs-review-invite-actions"><button type="button" className="hs-btn" onClick={()=>{setInviteOpen(false);setReviewRun({prompts:samplePrompts(),sample:true});}}>Try it</button><button type="button" className="hs-link" onClick={dismissInvite}>Not now</button></div></section> : null}
-    <button ref={trainHero} className="hs-hero" data-tour-target="next" onClick={() => openModule(upNext)}><div className="hs-eyebrow">{Object.values(prog).some(v => v) ? 'Up next' : 'Up first'} · Stage {stageOf(upNext.id)} of 4</div><h2>{upNext.title}</h2>{(!isDraft(upNext, country) || SHOW_REVIEW_CHROME) && <p>{isDraft(upNext, country) ? "UK training preview" : upNext.blurb}</p>}</button>
+    <button className="hs-hero" data-tour-target="next" onClick={() => openModule(upNext)}><div className="hs-eyebrow">{Object.values(prog).some(v => v) ? 'Up next' : 'Up first'} · Stage {stageOf(upNext.id)} of 4</div><h2>{upNext.title}</h2>{(!isDraft(upNext, country) || SHOW_REVIEW_CHROME) && <p>{isDraft(upNext, country) ? "UK training preview" : upNext.blurb}</p>}</button>
     <button className="hs-row hs-rapid-entry" data-tour-target="scenarios" onClick={() => setScenarioRuns(true)}><span className="t"><strong>Scenario runs</strong><small>Four situations around a theme</small></span><span className="p" aria-hidden="true">›</span></button>
-    <button className="hs-row hs-rapid-entry" data-tour-target="quiz" onClick={() => setRapid(true)}><span className="t"><strong>Rapid-fire quiz</strong><small>Ten random questions across first aid</small></span><span className="p" aria-hidden="true">›</span></button>
+    <button ref={rapidEntry} className="hs-row hs-rapid-entry" data-tour-target="quiz" onClick={() => setRapid(true)}><span className="t"><strong>Rapid-fire quiz</strong><small>Ten random questions across first aid</small></span><span className="p" aria-hidden="true">›</span></button>
+    {duePrompts.length>0 ? <button className="hs-row hs-rapid-entry" onClick={()=>setReviewRun({prompts:duePrompts,sample:false})}><span className="t"><strong>Due review</strong><small>{duePrompts.length} {duePrompts.length===1?'question':'questions'} to recall</small></span><span className="p" aria-hidden="true">›</span></button> : inviteOpen && completedForReview.length >= 3 ? <section className="hs-row hs-review-invite" aria-label="Optional sample review"><div className="hs-review-invite-copy"><strong>Try a sample review</strong><small>Two questions from modules you've finished. No change to your progress.</small></div><div className="hs-review-invite-actions"><button type="button" className="hs-btn" onClick={()=>{setInviteOpen(false);setReviewRun({prompts:samplePrompts(),sample:true});}}>Try it</button><button type="button" className="hs-link" onClick={dismissInvite}>Not now</button></div></section> : null}
     {['Foundations', 'Common emergencies', 'Injuries and environment'].map(g => <div key={g}><div className="hs-eyebrow">{g}</div>
       {MODULES.map((m, i) => ({ m, i })).filter(x => x.m.group === g).map(({ m, i }) => <button key={m.id} className="hs-row" data-tour-target={i === 0 ? 'lessons' : undefined} onClick={() => openModule(m)}><span className="n">{i + 1}</span><span className="t">{m.title}</span><span className="p">{pct(m, country, prog) + '%'}</span></button>)}</div>)}
     <button className="hs-row" data-tour-target="add" style={{ borderStyle: 'dashed', color: 'var(--mut)' }} onClick={() => setAdding(true)}><span className="n">+</span><span className="t">Add training</span></button>

@@ -12,7 +12,7 @@ export function practiceText(text: string, country: string): string {
     .replace(/\b999 call\b/g, 'emergency call')
     .replace(/\b999\b/g, 'emergency services')
     .replace(/(^|[.!?] )the emergency call/g, '$1The emergency call')
-    .replace(/(^|[.!?] )emergency services are/g, '$1Emergency services are')
+    .replace(/(^|[.!?]\s+)emergency services\b/g, '$1Emergency services')
     .replace(/\burgent NHS advice\b/g, 'urgent medical advice');
 }
 
