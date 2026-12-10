@@ -1,3 +1,4 @@
+import { feedbackArt } from './question-art';
 import {contextCard} from './context-catalog';
 import type {TrainingContexts} from './training-context';
 import { AnswerFeedback } from './AnswerFeedback';
@@ -43,7 +44,7 @@ export function ScenarioRuns({ onExposure,contexts,onLeave, country }: { onExpos
     <div className="hs-step" style={{ fontSize: 19, margin: '4px 0 12px' }}>{q.q}</div>
     {q.o.map((o, i) => <button key={i} className={'hs-btn' + (picked === null ? '' : i === q.a ? ' ok' : i === picked ? ' bad' : '')} aria-disabled={picked !== null}
       onClick={() => { if (picked === null) { onExposure(current.moduleId,current.card,'sc'); setPicked(i); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}
-    {picked !== null && <><AnswerFeedback correct={picked===q.a} reason={q.why} topic={current.topic} />
+    {picked !== null && <><AnswerFeedback correct={picked===q.a} reason={q.why} art={feedbackArt(current.q)} topic={current.topic} />
       <button className="hs-btn pri" onClick={() => { setPicked(null); setIndex(index + 1); }}>{index + 1 === total ? 'See score' : 'Next situation'}</button></>}
     <button className="hs-link hs-exit" onClick={onLeave}>Leave run</button>
   </div>;

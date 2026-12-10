@@ -1,9 +1,10 @@
+import type { QuestionArt } from './question-art-registry';
 import React, { useState } from 'react';
 import type { Q } from './cards';
 import { AnswerFeedback } from './AnswerFeedback';
 import { rotateQuestion } from './session-plan';
 import type { ReviewChoice } from './retention';
-export type ReviewPrompt = ReviewChoice & { topic: string; q: Q };
+export type ReviewPrompt = ReviewChoice & { topic: string; q: Q; art?: QuestionArt };
 export function ReviewSession({ prompts, sample, onAnswer, onExit, cue }: { prompts: ReviewPrompt[]; sample: boolean; onAnswer: (key:string, correct:boolean)=>void; onExit:()=>void; cue?:(value:'correct'|'incorrect'|'continue')=>void }) {
   const [index,setIndex] = useState(0);
   const [picked,setPicked] = useState<number|null>(null);
@@ -22,7 +23,7 @@ export function ReviewSession({ prompts, sample, onAnswer, onExit, cue }: { prom
       const correct = i===q.a;
       setPicked(i); if(correct)setRight(right+1); cue?.(correct?'correct':'incorrect'); if(!sample)onAnswer(item.key,correct);
     }}>{option}</button>)}
-    {picked!==null && <><AnswerFeedback correct={picked===q.a} reason={q.why} topic={item.topic}/><button className="hs-btn pri" onClick={()=>{cue?.('continue');setPicked(null);setIndex(index+1);}}>{index+1===prompts.length?'See results':'Next question'}</button></>}
+    {picked!==null && <><AnswerFeedback correct={picked===q.a} reason={q.why} art={item.art} topic={item.topic}/><button className="hs-btn pri" onClick={()=>{cue?.('continue');setPicked(null);setIndex(index+1);}}>{index+1===prompts.length?'See results':'Next question'}</button></>}
     <button className="hs-link hs-exit" onClick={onExit}>Leave review</button>
   </div>;
 }

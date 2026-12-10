@@ -220,3 +220,5 @@ input.hs-btn{font-weight:400;text-align:center}
 
 .hs-app .hs-part.hs-delayed-recall{text-align:center;margin-inline:auto}
 .hs-app .hs-delayed-recall > div{width:100%}
+
+.hs-app .hs-feedback-art .hs-lesson-art{max-height:125px;width:auto;max-width:100%;margin:8px auto}

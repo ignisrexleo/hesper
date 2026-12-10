@@ -1,3 +1,4 @@
+import { feedbackArt } from './question-art';
 import { courseProgress } from './course-progress';
 import { lessonArt } from './lesson-art';
 import { contextCard, contextCase } from './context-catalog';
@@ -164,7 +165,7 @@ function Session({ contexts, mod, country, scenarioRun, onDone, onLeave, onResul
     <div className="hs-eyebrow">{pos >= initial.length ? 'Try again' : item.followup ? 'Related practice' : isScenario && pos === 0 ? 'Start with a scenario' : item.card.title} · {item.kind === 'tap' ? 'What next?' : item.kind === 'x' ? 'Keep going' : 'Scenario'}</div>
     <div className="hs-step" style={{ fontSize: 19, margin: '4px 0 12px' }}>{q.q}</div>
     {q.o.map((o, i) => <button key={i} className={'hs-btn' + (answered ? (i === q.a ? ' ok' : i === pick ? ' bad' : '') : '')} aria-disabled={answered} onClick={() => choose(i)}>{o}</button>)}
-    {answered && <><AnswerFeedback correct={pick===q.a} reason={q.why} retry={pick!==q.a} /><button className="hs-btn pri" onClick={next}>{isScenario && pos === 0 && queue[pos + 1]?.kind === 'step' ? 'See the steps' : 'Continue'}</button></>}
+    {answered && <><AnswerFeedback correct={pick===q.a} reason={q.why} art={feedbackArt(pz.q)} retry={pick!==q.a} /><button className="hs-btn pri" onClick={next}>{isScenario && pos === 0 && queue[pos + 1]?.kind === 'step' ? 'See the steps' : 'Continue'}</button></>}
     {leave}
   </div>;
 }
@@ -283,7 +284,7 @@ export function App() {
   };
   const reviewPrompts: ReviewPrompt[] = PLAYABLE.flatMap(mod => (CLINICAL_DRAFT[mod.id] ?? []).flatMap(base=>{
     const card = contextCard(base,mod.id,country,contexts);
-    return (['tap','sc'] as const).map(kind=>({ key:keyFor(mod.id,card.n,kind), moduleId:mod.id, priority:['cpr-adult','choking','bleeding','cpr-child','cpr-baby','choking-baby'].includes(mod.id), topic:card.title, q:practiceQuestion(kind==='tap' ? card.tap : card.sc,country) }));
+    return (['tap','sc'] as const).map(kind=>({ key:keyFor(mod.id,card.n,kind), moduleId:mod.id, priority:['cpr-adult','choking','bleeding','cpr-child','cpr-baby','choking-baby'].includes(mod.id), topic:card.title, q:practiceQuestion(card[kind],country), art:feedbackArt(card[kind]) }));
   }));
   const duePrompts = reviewDue(reviewPrompts,reviewHistory,Date.now());
   const recall = delayedTotals(reviewPrompts,reviewHistory);
