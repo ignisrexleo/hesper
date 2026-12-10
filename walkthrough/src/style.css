@@ -170,3 +170,12 @@ input.hs-btn{font-weight:400;text-align:center}
 .hs-answer-mark{width:23px;height:23px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font:700 16px/1 system-ui,sans-serif}
 .hs-answer-feedback p{margin:6px 0 0}.hs-answer-feedback small{display:block;margin:5px 0 0;font-size:12px;color:var(--mut)}
 .hs-missed-topic{color:var(--hs-bad);font:650 12px/1.4 system-ui,sans-serif;margin-bottom:5px}
+
+/* A fixed icon rail keeps the heading and explanation aligned, with quiet metadata below. */
+.hs-answer-feedback{display:grid;grid-template-columns:27px minmax(0,1fr);gap:10px;border:1px solid color-mix(in srgb,var(--feedback-edge) 47%,transparent);border-radius:16px;padding:12px;margin:6px 0 11px}
+.hs-answer-mark{width:27px;height:27px;border:none;background:var(--feedback-ink);color:var(--feedback-bg);font-size:17px}
+.hs-answer-feedback.is-incorrect .hs-answer-mark{font-size:20px}
+.hs-answer-heading{min-height:27px;align-items:center}
+.hs-answer-copy p{margin:3px 0 0;font-size:13px;line-height:1.45}
+.hs-answer-copy .hs-answer-retry{display:flex;align-items:center;gap:6px;border-top:1px solid color-mix(in srgb,var(--feedback-edge) 31%,transparent);padding-top:6px;margin-top:7px;font-size:12px;line-height:1.25}
+.hs-answer-retry span{color:var(--feedback-ink);font-size:15px;line-height:1}
