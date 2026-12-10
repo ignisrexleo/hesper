@@ -77,7 +77,7 @@ const decisionsOf = (m: Mod, country: string) => cardsOf(m, country).flatMap(c =
 function DraftLabel({ mod, country }: {mod: Mod; country: string}) {
   if (!SHOW_REVIEW_CHROME || !isDraft(mod, country)) return null;
   const ref = (HOLD[mod.id] ?? UK_ONLY_UPDATE[mod.id])!;
-  return <details className="hs-draft"><summary>UK draft · Sources</summary><p>Awaiting review by a qualified first aid professional.</p><a href={ref.source} target="_blank" rel="noreferrer">{ref.title} ↗</a>{ref.more?.map(link => <React.Fragment key={link.source}> · <a href={link.source} target="_blank" rel="noreferrer">{link.title} ↗</a></React.Fragment>)}</details>;
+  return <details className="hs-draft"><summary>UK draft · Sources</summary><p>Awaiting review by a qualified first-aid professional.</p><a href={ref.source} target="_blank" rel="noreferrer">{ref.title} ↗</a>{ref.more?.map(link => <React.Fragment key={link.source}> · <a href={link.source} target="_blank" rel="noreferrer">{link.title} ↗</a></React.Fragment>)}</details>;
 }
 
 function LessonImage({art,lazy=false}:{art:NonNullable<ReturnType<typeof lessonArt>>;lazy?:boolean}) {
@@ -179,7 +179,7 @@ function Setup({ contexts,setContexts, place, setPlace, area, setArea, finish, s
     {step === 0 ? <>
       <div style={{ display: 'grid', placeItems: 'center', margin: '28px 0 8px' }}><Logo size={84} /></div>
       <h1 className="hs-h1">Welcome to Hesper</h1>
-      <p className="hs-p">Calm, practical first aid, shaped around your life.<br />A few quick questions and you are ready to start.</p>
+      <p className="hs-p">Calm, practical first-aid, shaped around your life.<br />A few quick questions and you are ready to start.</p>
       <button className="hs-btn pri" onClick={next}>Get started</button>
       <button className="hs-link hs-skip" onClick={skip}>Skip for now</button>
     </> : <>
@@ -335,7 +335,7 @@ export function App() {
     <div className="hs-score" data-tour-target="score"><b>{course.percent}%</b>questions completed<b>{streak}</b>day streak</div>
     <button className="hs-hero" data-tour-target="next" onClick={() => openModule(upNext)}><div className="hs-eyebrow">{Object.values(prog).some(v => v) ? 'Up next' : 'Up first'} · Stage {stageOf(upNext.id)} of 4</div><h2>{upNext.title}</h2>{(!isDraft(upNext, country) || SHOW_REVIEW_CHROME) && <p>{isDraft(upNext, country) ? "UK training preview" : upNext.blurb}</p>}</button>
     <button className="hs-row hs-rapid-entry" data-tour-target="scenarios" onClick={() => setScenarioRuns(true)}><span className="t"><strong>Scenario runs</strong><small>Four situations around a theme</small></span><span className="p" aria-hidden="true">›</span></button>
-    <button ref={rapidEntry} className="hs-row hs-rapid-entry" data-tour-target="quiz" onClick={() => setRapid(true)}><span className="t"><strong>Rapid-fire quiz</strong><small>Ten random questions across first aid</small></span><span className="p" aria-hidden="true">›</span></button>
+    <button ref={rapidEntry} className="hs-row hs-rapid-entry" data-tour-target="quiz" onClick={() => setRapid(true)}><span className="t"><strong>Rapid-fire quiz</strong><small>Ten random questions across first-aid</small></span><span className="p" aria-hidden="true">›</span></button>
     {duePrompts.length>0 ? <button className="hs-row hs-rapid-entry" onClick={()=>setReviewRun({prompts:duePrompts,sample:false})}><span className="t"><strong>Due review</strong><small>{duePrompts.length} {duePrompts.length===1?'question':'questions'} to recall</small></span><span className="p" aria-hidden="true">›</span></button> : inviteOpen && completedForReview.length >= 3 ? <section className="hs-row hs-review-invite" aria-label="Optional sample review"><div className="hs-review-invite-copy"><strong>Try a sample review</strong><small>Two questions from modules you've finished. No change to your progress.</small></div><div className="hs-review-invite-actions"><button type="button" className="hs-btn" onClick={()=>{setInviteOpen(false);setReviewRun({prompts:samplePrompts(),sample:true});}}>Try it</button><button type="button" className="hs-link" onClick={dismissInvite}>Not now</button></div></section> : null}
     {['Foundations', 'Common emergencies', 'Injuries and environment'].map(g => <div key={g}><div className="hs-eyebrow">{g}</div>
       {MODULES.map((m, i) => ({ m, i })).filter(x => x.m.group === g).map(({ m, i }) => <button key={m.id} className="hs-row" data-tour-target={i === 0 ? 'lessons' : undefined} onClick={() => openModule(m)}><span className="n">{i + 1}</span><span className="t">{m.title}</span><span className="p">{modulePercent(m) + '%'}</span></button>)}</div>)}
