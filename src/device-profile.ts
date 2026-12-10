@@ -1,5 +1,5 @@
 export const deviceKeys = {
- family:'hs.fam.v2', theme:'hs.mode.v2', place:'hs.place.v2', legacyPlace:'hs.country.v1', area:'hs.dispatch-area.v1',
+ haptics:'hs.haptics.v1', family:'hs.fam.v2', theme:'hs.mode.v2', place:'hs.place.v2', legacyPlace:'hs.country.v1', area:'hs.dispatch-area.v1',
  progress:'hs.prog.v1', setup:'hs.setup.v1', places:'hs.places.v1', around:'hs.around.v1', tour:'hs.tour.v1', quickTour:'hs.quick-tour.v2',
  scenarioVisits:'hs.scenario-visits.v1', stats:'hs.stats.v1'
 } as const;
@@ -14,7 +14,7 @@ const count=(v:unknown)=>Number.isSafeInteger(v) && Number(v)>=0 && Number(v)<=1
 const check=(k:string,v:unknown):boolean=>{
  switch(k){
  case deviceKeys.places: case deviceKeys.around:return list(v);
- case deviceKeys.setup: case deviceKeys.tour: case deviceKeys.quickTour:return typeof v==='boolean';
+ case deviceKeys.haptics: case deviceKeys.setup: case deviceKeys.tour: case deviceKeys.quickTour:return typeof v==='boolean';
  case deviceKeys.family:return ['navy','delft','sage','plum'].includes(String(v));
  case deviceKeys.theme:return ['light','dark'].includes(String(v));
  case deviceKeys.area:return ['','iqaluit','nunavut','elsewhere'].includes(String(v));

@@ -1,3 +1,4 @@
+import { AnswerFeedback } from './AnswerFeedback';
 import { practiceText, practiceQuestion } from './practice-locale';
 import React, { useMemo, useState } from 'react';
 import { useLocalState } from '@instinct/files';
@@ -63,14 +64,22 @@ function Session({ mod, country, scenarioRun, onDone, onLeave, onResult }: { mod
   const [pos, setPos] = useState(0);
   const [pick, setPick] = useState<number | null>(null);
   const [missed, setMissed] = useState<string[]>([]);
+  const [missedCards,setMissedCards] = useState<number[]>([]);
+  const [reviewSteps,setReviewSteps] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const totalDecisions = decisionsOf(mod, country).length;
   const firstTry = totalDecisions - missed.length;
   const score = Math.round(100 * firstTry / totalDecisions);
   const leave = <button className="hs-link hs-exit" onClick={() => setConfirmLeave(true)}>Leave session</button>;
   if (confirmLeave) return <div className="hs-body"><h1 className="hs-h1">Leave this session?</h1><p className="hs-p">{isScenario ? 'This session does not change your module progress. Next time starts a new scenario.' : 'Your correct answers are saved. Next time, this module starts from the beginning.'}</p><button className="hs-btn pri" onClick={() => setConfirmLeave(false)}>Keep training</button><button className="hs-btn" onClick={onLeave}>Leave session</button></div>;
+  if (reviewSteps) {
+    const cards = [...cardsOf(mod,country)].sort((a,b)=>Number(missedCards.includes(b.n))-Number(missedCards.includes(a.n)));
+    return <div className="hs-body" key="run-review"><h1 className="hs-h1">Review the steps</h1><p className="hs-p">{mod.title}{missedCards.length ? ' · Missed topics first' : ''}</p>
+      {cards.map(c=><div key={c.n} className="hs-row hs-part">{missedCards.includes(c.n) && <div className="hs-missed-topic">From a question you missed</div>}<b>{c.title}</b><ol>{c.steps.map((step,i)=><li key={i}>{practiceText(step,country)}</li>)}</ol></div>)}
+      <button className="hs-btn pri" onClick={()=>setReviewSteps(false)}>Back to results</button></div>;
+  }
   const item = queue[pos];
-  if (!item) return <div className="hs-body"><div className="hs-eyebrow">{isScenario ? 'Scenario complete' : 'Module complete'}</div><h1 className="hs-h1">{mod.title}</h1><DraftLabel mod={mod} country={country} /><p className="hs-score hs-run-score"><b>{firstTry} / {totalDecisions}</b></p><p className="hs-p">{missed.length ? 'Correct on the first try. You got every question right by the end.' : 'Every question right on the first try.'}</p><button className="hs-btn pri" onClick={() => onDone(score)}>Back to Train</button></div>;
+  if (!item) return <div className="hs-body"><div className="hs-eyebrow">{isScenario ? 'Scenario complete' : 'Module complete'}</div><h1 className="hs-h1">{mod.title}</h1><DraftLabel mod={mod} country={country} /><p className="hs-score hs-run-score"><b>{firstTry} / {totalDecisions}</b></p><p className="hs-p">{missed.length ? 'Correct on the first try. You got every question right by the end.' : 'Every question right on the first try.'}</p><button className="hs-btn pri" onClick={()=>setReviewSteps(true)}>{missedCards.length ? 'Review missed steps' : 'Review the steps'}</button><button className="hs-btn" onClick={() => onDone(score)}>Back to Train</button></div>;
   const bar = <div className="hs-prog" role="progressbar" aria-label="Session progress" aria-valuemin={0} aria-valuemax={initial.length} aria-valuenow={Math.min(pos, initial.length)}><i style={{ width: `${Math.min(pos / initial.length, 1) * 100}%` }} /></div>;
   const next = () => { setPick(null); setPos(pos + 1); };
   if (item.kind === 'step') {
@@ -98,6 +107,7 @@ function Session({ mod, country, scenarioRun, onDone, onLeave, onResult }: { mod
     if (answered) return; setPick(i);
     if (i === q.a) { onResult(key); return; }
     setMissed(prev => prev.includes(key) ? prev : [...prev, key]);
+    setMissedCards(prev=>prev.includes(item.card.n)?prev:[...prev,item.card.n]);
     setQueue(prev => {
       if (!isScenario || pos >= initial.length || item.followup) return [...prev, item];
       const rest = [...prev];
@@ -116,8 +126,8 @@ function Session({ mod, country, scenarioRun, onDone, onLeave, onResult }: { mod
     <div className="hs-eyebrow">{pos >= initial.length ? 'Try again' : item.followup ? 'Related practice' : isScenario && pos === 0 ? 'Start with a scenario' : item.card.title} · {item.kind === 'tap' ? 'What next?' : item.kind === 'x' ? 'Keep going' : 'Scenario'}</div>
     {art && <img className="hs-art" alt="" src={art} />}
     <div className="hs-step" style={{ fontSize: 19, margin: '4px 0 12px' }}>{q.q}</div>
-    {q.o.map((o, i) => <button key={i} className={'hs-btn' + (answered ? (i === q.a ? ' ok' : i === pick ? ' bad' : '') : '')} onClick={() => choose(i)}>{o}</button>)}
-    {answered && <><p className="hs-p" style={{ margin: '0 0 10px' }}>{pick === q.a ? 'Correct. ' : 'Not quite. This one comes back. '}{q.why}</p><button className="hs-btn pri" onClick={next}>{isScenario && pos === 0 && queue[pos + 1]?.kind === 'step' ? 'See the steps' : 'Continue'}</button></>}
+    {q.o.map((o, i) => <button key={i} className={'hs-btn' + (answered ? (i === q.a ? ' ok' : i === pick ? ' bad' : '') : '')} aria-disabled={answered} onClick={() => choose(i)}>{o}</button>)}
+    {answered && <><AnswerFeedback correct={pick===q.a} reason={q.why} retry={pick!==q.a} /><button className="hs-btn pri" onClick={next}>{isScenario && pos === 0 && queue[pos + 1]?.kind === 'step' ? 'See the steps' : 'Continue'}</button></>}
     {leave}
   </div>;
 }

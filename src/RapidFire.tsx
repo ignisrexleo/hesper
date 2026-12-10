@@ -1,3 +1,5 @@
+import type {HapticCue} from './haptics';
+import { AnswerFeedback } from './AnswerFeedback';
 import { practiceQuestion } from './practice-locale';
 import React, { useState } from 'react';
 import { MODULES } from './cards';
@@ -9,7 +11,7 @@ const QUESTIONS = MODULES.flatMap(mod => (CLINICAL_DRAFT[mod.id] ?? []).flatMap(
   cardDecisions(card).map(decision => ({ decision, topic: mod.title }))));
 const deck = (exclude = new Set<string>()) => shuffled(QUESTIONS).filter(({ decision }) => !exclude.has(`${decision.card.n}:${decision.kind}`)).map(item => ({ ...item, q: rotateQuestion(questionFor(item.decision), Math.floor(Math.random() * 3)) }));
 
-export function RapidFire({ onLeave, country }: { onLeave: () => void; country: string }) {
+export function RapidFire({ onLeave, country, cue }: { cue:(type:HapticCue)=>void; onLeave: () => void; country: string }) {
   const [questions, setQuestions] = useState(() => deck());
   const [start, setStart] = useState(0);
   const [index, setIndex] = useState(0);
@@ -38,10 +40,8 @@ export function RapidFire({ onLeave, country }: { onLeave: () => void; country: 
     <div className="hs-eyebrow">Rapid-fire quiz · Question {index + 1} of {size}</div>
     <div className="hs-step" style={{ fontSize: 19, margin: '4px 0 12px' }}>{q.q}</div>
     {q.o.map((o, i) => <button key={i} className={'hs-btn' + (picked === null ? '' : i === q.a ? ' ok' : i === picked ? ' bad' : '')}
-      aria-disabled={picked !== null} onClick={() => { if (picked === null) { setPicked(i); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}
-    {picked !== null && <><p className="hs-p" aria-live="polite" style={{ margin: '0 0 10px' }}>
-      {picked === q.a ? 'Correct. ' : 'Not quite. '}{q.why}<br /><small>{current.topic}</small>
-    </p><button className="hs-btn pri" onClick={() => { setPicked(null); setIndex(index + 1); }}>{index + 1 === size ? 'See score' : 'Next question'}</button></>}
+      aria-disabled={picked !== null} onClick={() => { if (picked === null) { setPicked(i); cue(i===q.a?'correct':'incorrect'); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}
+    {picked !== null && <><AnswerFeedback correct={picked===q.a} reason={q.why} topic={current.topic} /><button className="hs-btn pri" onClick={() => { cue(index+1===size?'complete':'confirm'); setPicked(null); setIndex(index + 1); }}>{index + 1 === size ? 'See score' : 'Next question'}</button></>}
     <button className="hs-link hs-exit" onClick={onLeave}>Leave quiz</button>
   </div>;
 }

@@ -1,3 +1,4 @@
+import { AnswerFeedback } from './AnswerFeedback';
 import { practiceQuestion } from './practice-locale';
 import React, { useState } from 'react';
 import { MODULES } from './cards';
@@ -39,9 +40,7 @@ export function RapidFire({ onLeave, country }: { onLeave: () => void; country: 
     <div className="hs-step" style={{ fontSize: 19, margin: '4px 0 12px' }}>{q.q}</div>
     {q.o.map((o, i) => <button key={i} className={'hs-btn' + (picked === null ? '' : i === q.a ? ' ok' : i === picked ? ' bad' : '')}
       aria-disabled={picked !== null} onClick={() => { if (picked === null) { setPicked(i); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}
-    {picked !== null && <><p className="hs-p" aria-live="polite" style={{ margin: '0 0 10px' }}>
-      {picked === q.a ? 'Correct. ' : 'Not quite. '}{q.why}<br /><small>{current.topic}</small>
-    </p><button className="hs-btn pri" onClick={() => { setPicked(null); setIndex(index + 1); }}>{index + 1 === size ? 'See score' : 'Next question'}</button></>}
+    {picked !== null && <><AnswerFeedback correct={picked===q.a} reason={q.why} topic={current.topic} /><button className="hs-btn pri" onClick={() => { setPicked(null); setIndex(index + 1); }}>{index + 1 === size ? 'See score' : 'Next question'}</button></>}
     <button className="hs-link hs-exit" onClick={onLeave}>Leave quiz</button>
   </div>;
 }
