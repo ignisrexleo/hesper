@@ -1,3 +1,4 @@
+import { lessonArt } from './lesson-art';
 import { contextCard } from './context-catalog';
 import { HomeKitPrompt, TrainingContexts } from './TrainingContexts';
 import type { TrainingContexts as Contexts } from './training-context';
@@ -62,6 +63,10 @@ function DraftLabel({ mod, country }: {mod: Mod; country: string}) {
   return <details className="hs-draft"><summary>UK draft · Sources</summary><p>Awaiting review by a qualified first aid professional.</p><a href={ref.source} target="_blank" rel="noreferrer">{ref.title} ↗</a>{ref.more?.map(link => <React.Fragment key={link.source}> · <a href={link.source} target="_blank" rel="noreferrer">{link.title} ↗</a></React.Fragment>)}</details>;
 }
 
+function StudyArt({card,i}:{card:Card;i:number}){
+ const art=lessonArt(card,i);return art ? <img className="hs-art hs-lesson-art" src={art.src} alt={art.alt} loading="lazy"/> : null;
+}
+
 function Session({ contexts, mod, country, scenarioRun, onDone, onLeave, onResult, cue }: { contexts:Contexts; cue:(type:HapticCue)=>void; mod: Mod; country: string; scenarioRun?: number; onDone: (score: number) => void; onLeave: () => void; onResult: (k: string) => void }) {
   const isScenario = scenarioRun !== undefined;
   const trainingCards = useMemo(()=>cardsOf(mod,country).map(card=>contextCard(card,mod.id,country,contexts)),[mod,country,contexts]);
@@ -84,7 +89,7 @@ function Session({ contexts, mod, country, scenarioRun, onDone, onLeave, onResul
   if (reviewSteps) {
     const cards = orderReviewCards(trainingCards,missedCards);
     return <div className="hs-body" key="run-review"><h1 className="hs-h1">Review the steps</h1><p className="hs-p">{mod.title}{missedCards.length ? ' · Missed topics first' : ''}</p>
-      {cards.map(c=><div key={c.n} className="hs-row hs-part">{missedCards.includes(c.n) && <div className="hs-missed-topic">From a question you missed</div>}<b>{c.title}</b><ol>{c.steps.map((step,i)=><li key={i}>{practiceText(step,country)}</li>)}</ol></div>)}
+      {cards.map(c=><div key={c.n} className="hs-row hs-part">{missedCards.includes(c.n) && <div className="hs-missed-topic">From a question you missed</div>}<b>{c.title}</b><ol>{c.steps.map((step,i)=><li key={i}>{practiceText(step,country)}<StudyArt card={c} i={i} /></li>)}</ol></div>)}
       <button className="hs-btn pri" onClick={()=>setReviewSteps(false)}>Back to results</button></div>;
   }
   const item = queue[pos];
@@ -93,13 +98,13 @@ function Session({ contexts, mod, country, scenarioRun, onDone, onLeave, onResul
   const next = () => { cue(pos+1>=queue.length ? 'complete' : 'confirm'); setPick(null); setPos(pos + 1); };
   if (item.kind === 'step') {
     const c = item.card, total = c.steps.length;
-    const art = isDraft(mod, country) ? undefined : ART[`s${String(c.n).padStart(2, '0')}-${item.i! + 1}`];
+    const art = lessonArt(c,item.i!);
     return <div className="hs-body hs-paged" key={pos}>
     {bar}<DraftLabel mod={mod} country={country} />
       <div className="hs-eyebrow">{c.title}</div>
       <div className="hs-dots">{c.steps.map((_, j) => <i key={j} className={j <= item.i! ? 'on' : ''} />)}</div>
       <div className="hs-p">Step {item.i! + 1} of {total}</div>
-      {art && <img className="hs-art" alt="" src={art} />}
+      {art && <img className="hs-art hs-lesson-art" alt={art.alt} src={art.src} />} 
       <div className="hs-step">{practiceText(c.steps[item.i!], country)}</div>
       <button className="hs-btn pri" onClick={next}>{item.i! + 1 < total ? 'Next step' : 'Continue to decision'}</button>
       {leave}
@@ -279,7 +284,7 @@ export function App() {
   else if (tab === 'study' && studyMod) { const m = studyMod; body = <div className="hs-body" key={'study-' + m.id}>
     <h1 className="hs-h1">{m.title}</h1>
     <DraftLabel mod={m} country={country} />{!isDraft(m, country) && WHY[m.id] && <p className="hs-p">{WHY[m.id]}</p>}
-    {cardsOf(m, country).map(card=>contextCard(card,m.id,country,contexts)).map(c => <div key={c.n} className="hs-row hs-part"><b>{c.title}</b><ol>{c.steps.map((s, i) => <li key={i}>{practiceText(s, country)}</li>)}</ol></div>)}
+    {cardsOf(m, country).map(card=>contextCard(card,m.id,country,contexts)).map(c => <div key={c.n} className="hs-row hs-part"><b>{c.title}</b><ol>{c.steps.map((s, i) => <li key={i}>{practiceText(s, country)}<StudyArt card={c} i={i} /></li>)}</ol></div>)}
     <button className="hs-btn pri" onClick={() => { setTab('train'); startSession(m); }}>Train this module</button>
     <button className="hs-link" onClick={() => setStudyMod(null)}>Back to Study</button></div>; }
   else if (tab === 'study') body = <div className="hs-body" key="study"><h1 className="hs-h1">Study</h1><p className="hs-p">Choose a topic to read through.</p>

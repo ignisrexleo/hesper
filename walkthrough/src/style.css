@@ -188,3 +188,6 @@ input.hs-btn{font-weight:400;text-align:center}
 /* Questionnaire answers use the same serif as the selectable setting cards. */
 .hs-context-item .hs-seg button{font-family:'Fraunces',Georgia,serif;font-size:16px;font-weight:500}
 .hs-context-item .hs-seg button[aria-pressed=true]{font-weight:600}
+
+.hs-app .hs-lesson-art{display:block;width:100%;margin:8px auto 13px;border-radius:14px;background:#fbfcfd;max-height:218px;object-fit:contain}
+.hs-app .hs-part .hs-lesson-art{margin-top:7px;margin-bottom:12px;max-height:170px}
