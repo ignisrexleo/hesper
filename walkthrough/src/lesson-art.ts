@@ -1,3 +1,4 @@
+import seizureMouth from './art/seizure-nothing-mouth.jpg';
 import shockCall from './art/shock-emergency-call.jpg';
 import directPressure from './art/wound-direct-pressure.jpg';
 import standClear from './art/aed-stand-clear.jpg';
@@ -21,5 +22,8 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [4,'If they do not respond, call 999 immediately on speaker and follow the call handler.',{src:call,alt:'A phone with the speaker on.'}],
  [5,'If there is no response, call 999 immediately on speaker and follow the call handler.',{src:call,alt:'A phone with the speaker on.'}],
  [10,'If they do not respond, call 999 on speaker and check breathing. Follow the call handler.',{src:call,alt:'A phone with the speaker on.'}],
+ [13,"Time: call 999 if you suspect a stroke, even if only one sign is present or the symptoms improve.",{src:shockCall,alt:"A helper calls for an ambulance."}],
+ [14,"Do not hold them down or put anything in their mouth. Do not give food or drink until fully recovered.",{src:seizureMouth,alt:"A crossed-out symbol shows that nothing should be put in the person’s mouth."}],
+ [22,"Keep any container or information about the substance if safe, but do not delay the call. Do not make them vomit or give them food or drink.",{src:lowSugar,alt:"A symbol for no food or drink by mouth."}],
 ];
 export function lessonArt(card:Card,i:number){return patterns.find(([n,text])=>n===card.n&&card.steps[i]===text)?.[2];}
