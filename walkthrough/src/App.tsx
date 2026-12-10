@@ -321,7 +321,7 @@ export function App() {
       {FAMS.map(f => <button key={f.id} className="hs-row" aria-pressed={!amoled && fam === f.id} onClick={() => pickFam(f.id)}><span className="hs-dots3">{DOTS[f.id].map(c => <i key={c} style={{ background: c }} />)}</span><span className="t">{f.name}</span></button>)}
       <button className="hs-row" aria-pressed={amoled} onClick={pickAmoled}><span className="hs-dots3"><i style={{ background: '#1c1c1c' }} /><i style={{ background: '#fc8b78' }} /><i style={{ background: '#000' }} /></span><span className="t">AMOLED</span></button>
       <button className="hs-btn" onClick={() => { setTab('train'); setAdding(true); }}>Add training</button>
-      <button className="hs-btn" onClick={() => setConfirmReset(true)}>Start over with a new profile</button></> : <>
+      <button className="hs-btn hs-reset-entry" onClick={() => setConfirmReset(true)}>Start over with a new profile</button></> : <>
       {savedPlace===null && legacy.status==='ambiguous' && <p className="hs-p">Your previous location matches more than one place. Search for it again to choose the right one.</p>}
       <PlacePicker value={place} onChange={setPlace} />
       <EmergencyPanel code={place} area={area} setArea={setArea} clear={()=>setPlace('')} />

@@ -199,3 +199,8 @@ input.hs-btn{font-weight:400;text-align:center}
 .hs-app[data-mode=dark] .hs-themed-lesson-art .hs-art-ink{display:block}
 .hs-paged .hs-themed-lesson-art .hs-art-ink{max-height:clamp(130px,29vh,190px)}
 .hs-app[data-black=true][data-amoled=true] .hs-themed-lesson-art .hs-art-ink{background:#121212}
+
+/* A quiet tint signals the consequence without making reset look primary. */
+.hs-app .hs-btn.hs-reset-entry{background:color-mix(in srgb,var(--s1) 93%,var(--acc) 7%);border-color:color-mix(in srgb,var(--line) 90%,var(--acc) 10%)}
+.hs-app[data-mode=dark] .hs-btn.hs-reset-entry{background:color-mix(in srgb,var(--s1) 91%,var(--acc) 9%)}
+.hs-app .hs-btn.hs-reset-entry:hover{background:color-mix(in srgb,var(--s1) 88%,var(--acc) 12%)}
