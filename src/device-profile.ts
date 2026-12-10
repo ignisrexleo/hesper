@@ -1,9 +1,10 @@
+import { REVIEW_INVITE_KEY, validReviewInvite } from './review-invite.ts';
 import { RETENTION_KEY, validReviewHistory } from './retention.ts';
 import {validTrainingContexts} from './training-context.ts';
 export const deviceKeys = {
  contexts:'hs.training-contexts.v1',haptics:'hs.haptics.v1', family:'hs.fam.v2', theme:'hs.mode.v2', place:'hs.place.v2', legacyPlace:'hs.country.v1', area:'hs.dispatch-area.v1',
  progress:'hs.prog.v1', setup:'hs.setup.v1', places:'hs.places.v1', around:'hs.around.v1', tour:'hs.tour.v1', quickTour:'hs.quick-tour.v2',
- scenarioVisits:'hs.scenario-visits.v1', stats:'hs.stats.v1', retention:RETENTION_KEY
+ scenarioVisits:'hs.scenario-visits.v1', stats:'hs.stats.v1', retention:RETENTION_KEY, reviewInvite:REVIEW_INVITE_KEY
 } as const;
 export const allowedKeys = Object.values(deviceKeys) as string[];
 export type ProfileSnapshot={schema:1; createdAt:string; profile:Record<string,unknown>};
@@ -24,6 +25,7 @@ const check=(k:string,v:unknown):boolean=>{
  case deviceKeys.place:return v===null || v==='' || (typeof v==='string' && /^[A-Z]{2}$/.test(v));
  case deviceKeys.legacyPlace:return str(v);
  case deviceKeys.retention:return validReviewHistory(v);
+ case deviceKeys.reviewInvite:return validReviewInvite(v);
  case deviceKeys.progress:return obj(v)&&Object.values(v).every(x=>typeof x==='boolean'||timestamp(x));
  case deviceKeys.scenarioVisits:return obj(v)&&Object.values(v).every(count);
  case deviceKeys.stats:return obj(v)&&Object.values(v).every(x=>obj(x)&&Object.keys(x).sort().join(',')==='best,last,runs'&&count(x.runs)&&count(x.best)&&Number(x.best)<=100&&str(x.last));

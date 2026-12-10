@@ -203,3 +203,9 @@ input.hs-btn{font-weight:400;text-align:center}
 .hs-app .hs-btn.hs-reset-entry{background:color-mix(in srgb,var(--s1) 93%,var(--acc) 7%);border-color:color-mix(in srgb,var(--line) 90%,var(--acc) 10%)}
 .hs-app[data-mode=dark] .hs-btn.hs-reset-entry{background:color-mix(in srgb,var(--s1) 91%,var(--acc) 9%)}
 .hs-app .hs-btn.hs-reset-entry:hover{background:color-mix(in srgb,var(--s1) 88%,var(--acc) 12%)}
+
+.hs-app .hs-review-invite{display:block;cursor:default;margin:0 0 14px}
+.hs-review-invite-copy{display:grid;gap:4px}
+.hs-review-invite-copy small{font-size:13px;color:var(--mut);line-height:1.4}
+.hs-review-invite-actions{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:6px}
+.hs-app .hs-review-invite-actions :is(.hs-btn,.hs-link){width:auto;min-height:44px;margin:0;padding:8px 12px;font-size:14px}

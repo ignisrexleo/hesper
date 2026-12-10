@@ -13,11 +13,12 @@ import { HOLD, UK_ONLY_UPDATE } from './review';
 import { CLINICAL_DRAFT, DRAFT_VERSION } from './clinical';
 import { CARDS, MODULES, Card, Mod } from './cards';
 import { personaliseDecision, priority, Profile } from './persona';
-import { questionFor, rotateQuestion, scenarioPilot, sessionPlan } from './session-plan';
+import { questionFor, rotateQuestion, scenarioPilot, sessionPlan, shuffled } from './session-plan';
 import { RapidFire } from './RapidFire';
 import { ScenarioRuns } from './ScenarioRuns';
 import { QuickTour } from './QuickTour';
 import { ReviewSession, type ReviewPrompt } from './ReviewSession';
+import { EMPTY_INVITE, REVIEW_INVITE_KEY, considerReviewInvite, validReviewInvite } from './review-invite';
 import { RETENTION_KEY, type ReviewHistory, retentionKey, recordExposure, recordDelayedAnswer, reviewDue, delayedTotals } from './retention';
 
 const FAMS = [
@@ -194,8 +195,12 @@ export function App() {
   const [contexts,setContexts]=useLocalState<Contexts>('hs.training-contexts.v1',[]);
   const country = place === 'GB' ? 'United Kingdom' : place;
   const [prog, setProg] = useLocalState<Prog>('hs.prog.v1', {});
-  const [reviewHistory,setReviewHistory] = useLocalState<ReviewHistory>(RETENTION_KEY, {});
+  const [reviewHistory,setReviewHistory,historyStorage] = useLocalState<ReviewHistory>(RETENTION_KEY, {});
   const [reviewRun,setReviewRun] = useState<{ prompts: ReviewPrompt[]; sample: boolean } | null>(null);
+  const [inviteState,setInviteState,inviteStorage] = useLocalState(REVIEW_INVITE_KEY, EMPTY_INVITE);
+  const [inviteOpen,setInviteOpen] = useState(false);
+  const inviteVisit = React.useRef(false);
+  const trainHero = React.useRef<HTMLButtonElement>(null);
   const [,refreshReviewClock] = useState(0);
   React.useEffect(()=>{ const refresh=()=>refreshReviewClock(v=>v+1); const t=window.setInterval(refresh,30_000); window.addEventListener('focus',refresh); return ()=>{window.clearInterval(t);window.removeEventListener('focus',refresh);}; },[]);
   const [setupDone, setSetupDone] = useLocalState('hs.setup.v1', false);
@@ -223,13 +228,13 @@ export function App() {
       setSession({ mod, scenarioRun: run });
     } else setSession({ mod });
   };
-  const [stats, setStats] = useLocalState<Record<string, { runs: number; best: number; last: string }>>('hs.stats.v1', {});
+  const [stats, setStats, statsStorage] = useLocalState<Record<string, { runs: number; best: number; last: string }>>('hs.stats.v1', {});
 
   const dark = mode === 'dark' || amoled;
   const toggle = () => { if (amoled) { setAmoled(false); setMode('light'); setRemember(true); } else if (mode === 'light') { setMode('dark'); setAmoled(remember); setBlack(remember); } else { setMode('light'); } };
   const pickFam = (id: string) => { setFam(id); setAmoled(false); setRemember(false); setBlack(false); };
   const pickAmoled = () => { setMode('dark'); setAmoled(true); setBlack(false); setRemember(true); };
-  const startOver = () => { setScenarioRuns(false); setRapid(false); setConfirmReset(false); setProg({}); setReviewHistory({}); setReviewRun(null); setStats({}); setScenarioVisits({}); setLsPlaces([]); setLsAround([]); setContexts([]); setLegacyCountry(''); setSavedPlace(''); setArea(''); setSetupDone(false); setTourDone(false); setReplayingTour(false); setTab('train'); setActive(null); setSession(null); };
+  const startOver = () => { setScenarioRuns(false); setRapid(false); setConfirmReset(false); setProg({}); setReviewHistory({}); setReviewRun(null); setInviteOpen(false); setInviteState(EMPTY_INVITE); setStats({}); setScenarioVisits({}); setLsPlaces([]); setLsAround([]); setContexts([]); setLegacyCountry(''); setSavedPlace(''); setArea(''); setSetupDone(false); setTourDone(false); setReplayingTour(false); setTab('train'); setActive(null); setSession(null); };
   const PLAYABLE = MODULES;
   const done = PLAYABLE.flatMap(m => decisionsOf(m, country)).filter(key => !!prog[key]).length;
   const daySet = new Set(Object.values(prog).map(v => (typeof v === 'string' ? v.slice(0, 10) : '')).filter(Boolean));
@@ -259,6 +264,22 @@ export function App() {
   const trainHome = setupDone && tab === 'train' && !session && !active && !adding && !rapid && !scenarioRuns && !reviewRun;
   const tourOpen = trainHome && tourStorage.ready && (!tourDone || replayingTour);
   const tourLocked = tourOpen || (trainHome && !tourStorage.ready);
+  const completedForReview = PLAYABLE.filter(m => (stats[statsKey(m,country)]?.runs ?? 0) > 0 && reviewPrompts.some(p=>p.moduleId===m.id));
+  const samplePrompts = () => shuffled(completedForReview).slice(0,2).map(m=>shuffled(reviewPrompts.filter(p=>p.moduleId===m.id))[0]!);
+  const reviewDueNow = duePrompts.length > 0;
+  const inviteReady = inviteStorage.ready && statsStorage.ready && historyStorage.ready;
+  const inviteHome = trainHome && !tourLocked && !confirmReset;
+  React.useEffect(()=>{
+    if (!inviteHome || reviewDueNow) { inviteVisit.current=false; setInviteOpen(false); return; }
+    if (!inviteReady || inviteVisit.current) return;
+    inviteVisit.current=true;
+    const current = validReviewInvite(inviteState) ? inviteState : EMPTY_INVITE;
+    const result = considerReviewInvite(completedForReview.map(m=>m.id),false,current,Date.now());
+    if (result.state!==current) setInviteState(result.state);
+    if (result.show) setInviteOpen(true);
+  },[inviteHome,reviewDueNow,inviteReady,completedForReview.length,inviteState]);
+  const dismissInvite = () => { setInviteOpen(false); trainHero.current?.focus({preventScroll:true}); };
+
   const finishTour = () => {
     if (!tourDone) setTourDone(true);
     setReplayingTour(false);
@@ -270,7 +291,7 @@ export function App() {
   else if (reviewRun) body = <ReviewSession prompts={reviewRun.prompts} sample={reviewRun.sample} onAnswer={(key,correct)=>setReviewHistory(recordDelayedAnswer(reviewHistory,key,correct,Date.now()))} onExit={()=>setReviewRun(null)} />;
   else if (scenarioRuns) body = <ScenarioRuns onExposure={onExposure} contexts={contexts} country={country} onLeave={() => setScenarioRuns(false)} />;
   else if (rapid) body = <RapidFire onExposure={onExposure} contexts={contexts} country={country} onLeave={() => setRapid(false)} />;
-  else if (session) body = <Session onExposure={onExposure} contexts={contexts} mod={session.mod} country={country} scenarioRun={session.scenarioRun} onLeave={() => { setSession(null); }} onDone={(score) => { if (session.scenarioRun !== undefined) { setSession(null); return; } const s = stats[statsKey(session.mod, country)] ?? { runs: 0, best: 0, last: '' }; setStats({ ...stats, [statsKey(session.mod, country)]: { runs: s.runs + 1, best: Math.max(s.best, score), last: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) } }); setSession(null); }} onResult={(k) => { if (session.scenarioRun === undefined) setProg({ ...prog, [k]: new Date().toISOString() }); }} />;
+  else if (session) body = <Session onExposure={onExposure} contexts={contexts} mod={session.mod} country={country} scenarioRun={session.scenarioRun} onLeave={() => { setSession(null); }} onDone={(score) => { if (session.scenarioRun !== undefined) { setSession(null); return; } const s = stats[statsKey(session.mod, country)] ?? { runs: 0, best: 0, last: '' }; setStats({ ...stats, [statsKey(session.mod, country)]: { runs: s.runs + 1, best: Math.max(s.best, score), last: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) } }); setSession(null); setActive(null); }} onResult={(k) => { if (session.scenarioRun === undefined) setProg({ ...prog, [k]: new Date().toISOString() }); }} />;
   else if (tab === 'train' && adding) { const tg = (l: string[], s: (v: string[]) => void, x: string) => s(l.includes(x) ? l.filter(y => y !== x) : [...l, x]); body = <div className="hs-body" key="add">
     <h1 className="hs-h1">Add training</h1><p className="hs-p">Add anything that is part of your life and your training will fit around it.</p>
     <div className="hs-eyebrow">Where you spend time</div>
@@ -288,8 +309,8 @@ export function App() {
     <button className="hs-btn" onClick={() => setActive(null)}>Back</button></div>;
   else if (tab === 'train') body = <div className="hs-body" key="train">
     <div className="hs-score" data-tour-target="score"><b>{Math.round(100 * done / total)}%</b>questions completed<b>{streak}</b>day streak</div>
-    {duePrompts.length>0 ? <button className="hs-row hs-rapid-entry" onClick={()=>setReviewRun({prompts:duePrompts,sample:false})}><span className="t"><strong>Due review</strong><small>{duePrompts.length} {duePrompts.length===1?'question':'questions'} to recall</small></span><span className="p" aria-hidden="true">›</span></button> : <button className="hs-row hs-rapid-entry" onClick={()=>setReviewRun({prompts:reviewPrompts.filter(p=>p.moduleId==='cpr-adult'||p.moduleId==='choking').filter((p,i,all)=>all.findIndex(x=>x.moduleId===p.moduleId)===i),sample:true})}><span className="t"><strong>Try a sample review</strong><small>No questions due. This sample won't affect progress.</small></span><span className="p" aria-hidden="true">›</span></button>}
-    <button className="hs-hero" data-tour-target="next" onClick={() => setActive(upNext)}><div className="hs-eyebrow">{Object.values(prog).some(v => v) ? 'Up next' : 'Up first'} · Stage {stageOf(upNext.id)} of 4</div><h2>{upNext.title}</h2>{(!isDraft(upNext, country) || SHOW_REVIEW_CHROME) && <p>{isDraft(upNext, country) ? "UK training preview" : upNext.blurb}</p>}</button>
+    {duePrompts.length>0 ? <button className="hs-row hs-rapid-entry" onClick={()=>setReviewRun({prompts:duePrompts,sample:false})}><span className="t"><strong>Due review</strong><small>{duePrompts.length} {duePrompts.length===1?'question':'questions'} to recall</small></span><span className="p" aria-hidden="true">›</span></button> : inviteOpen && completedForReview.length >= 3 ? <section className="hs-row hs-review-invite" aria-label="Optional sample review"><div className="hs-review-invite-copy"><strong>Try a sample review</strong><small>Two questions from modules you've finished. No change to your progress.</small></div><div className="hs-review-invite-actions"><button type="button" className="hs-btn" onClick={()=>{setInviteOpen(false);setReviewRun({prompts:samplePrompts(),sample:true});}}>Try it</button><button type="button" className="hs-link" onClick={dismissInvite}>Not now</button></div></section> : null}
+    <button ref={trainHero} className="hs-hero" data-tour-target="next" onClick={() => setActive(upNext)}><div className="hs-eyebrow">{Object.values(prog).some(v => v) ? 'Up next' : 'Up first'} · Stage {stageOf(upNext.id)} of 4</div><h2>{upNext.title}</h2>{(!isDraft(upNext, country) || SHOW_REVIEW_CHROME) && <p>{isDraft(upNext, country) ? "UK training preview" : upNext.blurb}</p>}</button>
     <button className="hs-row hs-rapid-entry" data-tour-target="scenarios" onClick={() => setScenarioRuns(true)}><span className="t"><strong>Scenario runs</strong><small>Four situations around a theme</small></span><span className="p" aria-hidden="true">›</span></button>
     <button className="hs-row hs-rapid-entry" data-tour-target="quiz" onClick={() => setRapid(true)}><span className="t"><strong>Rapid-fire quiz</strong><small>Ten random questions across first aid</small></span><span className="p" aria-hidden="true">›</span></button>
     {['Foundations', 'Common emergencies', 'Injuries and environment'].map(g => <div key={g}><div className="hs-eyebrow">{g}</div>
@@ -319,7 +340,7 @@ export function App() {
     {tourDone && !['saved', 'saving'].includes(tourStorage.status) && <p className="hs-tour-status" role="status">{tourStorage.message}</p>}
     {mtab === 'look' ? <>
       {FAMS.map(f => <button key={f.id} className="hs-row" aria-pressed={!amoled && fam === f.id} onClick={() => pickFam(f.id)}><span className="hs-dots3">{DOTS[f.id].map(c => <i key={c} style={{ background: c }} />)}</span><span className="t">{f.name}</span></button>)}
-      <button className="hs-row" aria-pressed={amoled} onClick={pickAmoled}><span className="hs-dots3"><i style={{ background: '#1c1c1c' }} /><i style={{ background: '#fc8b78' }} /><i style={{ background: '#000' }} /></span><span className="t">AMOLED</span></button>
+      <button className="hs-row" aria-pressed={amoled} onClick={pickAmoled}><span className="hs-dots3"><i style={{ background: '#1c1c1c' }} /><i style={{ background: '#fc8b78' }} /><i style={{ background: '#000' }} /></span><span className="t">Midnight</span></button>
       <button className="hs-btn" onClick={() => { setTab('train'); setAdding(true); }}>Add training</button>
       <button className="hs-btn hs-reset-entry" onClick={() => setConfirmReset(true)}>Start over with a new profile</button></> : <>
       {savedPlace===null && legacy.status==='ambiguous' && <p className="hs-p">Your previous location matches more than one place. Search for it again to choose the right one.</p>}
