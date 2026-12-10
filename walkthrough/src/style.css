@@ -222,4 +222,8 @@ input.hs-btn{font-weight:400;text-align:center}
 .hs-app .hs-part.hs-delayed-recall{text-align:center;margin-inline:auto}
 .hs-app .hs-delayed-recall > div{width:100%}
 
-.hs-app .hs-feedback-art .hs-lesson-art{max-height:125px;width:auto;max-width:100%;margin:8px auto}
+.hs-answer-topic{grid-column:1/-1;display:block;margin:1px 0 0;text-align:right;font:600 11px/1.3 system-ui,sans-serif;letter-spacing:.07em;color:var(--mut)}
+.hs-feedback-art{grid-column:1/-1;margin:9px -12px -12px;padding:10px 12px 11px;display:grid;place-items:center;border-top:1px solid color-mix(in srgb,var(--feedback-edge) 31%,transparent);border-radius:0 0 15px 15px}
+.hs-feedback-art .hs-lesson-art{max-height:132px;width:auto;max-width:100%;margin:0;background:none;border-radius:0}
+.hs-feedback-art img{mix-blend-mode:multiply}
+[data-mode='dark'] .hs-feedback-art img:not(.hs-art-ink){filter:invert(1) hue-rotate(185deg) saturate(.55);mix-blend-mode:screen}
