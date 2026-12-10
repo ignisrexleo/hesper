@@ -1,0 +1,47 @@
+import type { Card, Q } from './cards';
+
+export type DecisionKind = 'tap' | 'sc' | 'x';
+export type Decision = { kind: DecisionKind; card: Card; followup?: boolean }; 
+export type SessionItem = Decision | { kind: 'step'; card: Card; i: number };
+
+const PILOT = new Set(['cpr-adult', 'choking', 'bleeding']);
+export const scenarioPilot = (id: string, _country: string) => PILOT.has(id);
+
+export function cardDecisions(card: Card): Decision[] {
+  return [{ kind: 'tap', card }, { kind: 'sc', card }, ...(card.x ? [{ kind: 'x' as const, card }] : [])];
+}
+
+export const questionFor = (d: Decision): Q => d.kind === 'tap' ? d.card.tap : d.kind === 'sc' ? d.card.sc : d.card.x!;
+
+export function rotateQuestion(q: Q, offset: number): Q {
+  const n = q.o.length;
+  const t = ((offset % n) + n) % n;
+  return t ? { ...q, o: [...q.o.slice(t), ...q.o.slice(0, t)], a: (q.a - t + n) % n } : q;
+}
+
+export function sessionPlan(cards: Card[], run?: number): SessionItem[] {
+  if (run === undefined) return cards.flatMap((card) => {
+    const steps: SessionItem[] = card.steps.map((_, i) => ({ kind: 'step', card, i }));
+    return [...steps, ...cardDecisions(card)];
+  });
+  // Rotate complete, standalone prompts; choking's single card has two such scenarios.
+  const openers: Decision[] = cards.map(card => ({ kind: 'sc', card }));
+  if (cards.length === 1 && cards[0]?.n === 6 && cards[0].x) openers.push({ kind: 'x', card: cards[0] });
+  const opener = openers[run % openers.length]!;
+  const items: SessionItem[] = [opener];
+  cards.forEach(card => {
+    const steps: SessionItem[] = card.steps.map((_, i) => ({ kind: 'step', card, i }));
+    const decisions = cardDecisions(card).filter(d => d.card !== opener.card || d.kind !== opener.kind);
+    items.push(...steps, ...decisions);
+  });
+  return items;
+}
+
+export function shuffled<T>(items: readonly T[], random = Math.random): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j]!, copy[i]!];
+  }
+  return copy;
+}

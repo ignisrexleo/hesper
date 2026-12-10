@@ -1,0 +1,47 @@
+import { practiceQuestion } from './practice-locale';
+import React, { useState } from 'react';
+import { MODULES } from './cards';
+import { CLINICAL_DRAFT } from './clinical';
+import { cardDecisions, questionFor, rotateQuestion, shuffled } from './session-plan';
+
+const ROUND_SIZE = 10;
+const QUESTIONS = MODULES.flatMap(mod => (CLINICAL_DRAFT[mod.id] ?? []).flatMap(card =>
+  cardDecisions(card).map(decision => ({ decision, topic: mod.title }))));
+const deck = (exclude = new Set<string>()) => shuffled(QUESTIONS).filter(({ decision }) => !exclude.has(`${decision.card.n}:${decision.kind}`)).map(item => ({ ...item, q: rotateQuestion(questionFor(item.decision), Math.floor(Math.random() * 3)) }));
+
+export function RapidFire({ onLeave, country }: { onLeave: () => void; country: string }) {
+  const [questions, setQuestions] = useState(() => deck());
+  const [start, setStart] = useState(0);
+  const [index, setIndex] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [correct, setCorrect] = useState(0);
+  const size = Math.min(ROUND_SIZE, questions.length - start);
+  const current = questions[start + index];
+  if (index === size || !current) return <div className="hs-body" key="rapid-result">
+    <div className="hs-eyebrow">Round complete</div><h1 className="hs-h1">Rapid-fire quiz</h1>
+    <p className="hs-score hs-run-score"><b>{correct} / {size}</b></p>
+    <button className="hs-btn pri" onClick={() => {
+      const remaining = questions.slice(start + size);
+      if (remaining.length < ROUND_SIZE) {
+        const keys = new Set(remaining.map(({ decision }) => `${decision.card.n}:${decision.kind}`));
+        setQuestions([...remaining, ...deck(keys)]);
+        setStart(0);
+      } else setStart(start + size);
+      setIndex(0); setCorrect(0); setPicked(null);
+    }}>Play another round</button><button className="hs-link" onClick={onLeave}>Back to Train</button>
+  </div>;
+  const q = practiceQuestion(current.q, country);
+  return <div className="hs-body hs-paged" key={start + index}>
+    <div className="hs-prog" role="progressbar" aria-label="Quiz progress" aria-valuemin={0} aria-valuemax={size} aria-valuenow={index}>
+      <i style={{ width: `${index / size * 100}%` }} />
+    </div>
+    <div className="hs-eyebrow">Rapid-fire quiz · Question {index + 1} of {size}</div>
+    <div className="hs-step" style={{ fontSize: 19, margin: '4px 0 12px' }}>{q.q}</div>
+    {q.o.map((o, i) => <button key={i} className={'hs-btn' + (picked === null ? '' : i === q.a ? ' ok' : i === picked ? ' bad' : '')}
+      aria-disabled={picked !== null} onClick={() => { if (picked === null) { setPicked(i); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}
+    {picked !== null && <><p className="hs-p" aria-live="polite" style={{ margin: '0 0 10px' }}>
+      {picked === q.a ? 'Correct. ' : 'Not quite. '}{q.why}<br /><small>{current.topic}</small>
+    </p><button className="hs-btn pri" onClick={() => { setPicked(null); setIndex(index + 1); }}>{index + 1 === size ? 'See score' : 'Next question'}</button></>}
+    <button className="hs-link hs-exit" onClick={onLeave}>Leave quiz</button>
+  </div>;
+}

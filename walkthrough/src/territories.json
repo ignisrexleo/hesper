@@ -1,0 +1,1242 @@
+[
+  {
+    "code": "DZ",
+    "name": "Algeria",
+    "m49": "012"
+  },
+  {
+    "code": "EG",
+    "name": "Egypt",
+    "m49": "818"
+  },
+  {
+    "code": "LY",
+    "name": "Libya",
+    "m49": "434"
+  },
+  {
+    "code": "MA",
+    "name": "Morocco",
+    "m49": "504"
+  },
+  {
+    "code": "SD",
+    "name": "Sudan",
+    "m49": "729"
+  },
+  {
+    "code": "TN",
+    "name": "Tunisia",
+    "m49": "788"
+  },
+  {
+    "code": "EH",
+    "name": "Western Sahara",
+    "m49": "732"
+  },
+  {
+    "code": "IO",
+    "name": "British Indian Ocean Territory",
+    "m49": "086"
+  },
+  {
+    "code": "BI",
+    "name": "Burundi",
+    "m49": "108"
+  },
+  {
+    "code": "KM",
+    "name": "Comoros",
+    "m49": "174"
+  },
+  {
+    "code": "DJ",
+    "name": "Djibouti",
+    "m49": "262"
+  },
+  {
+    "code": "ER",
+    "name": "Eritrea",
+    "m49": "232"
+  },
+  {
+    "code": "ET",
+    "name": "Ethiopia",
+    "m49": "231"
+  },
+  {
+    "code": "TF",
+    "name": "French Southern Territories",
+    "m49": "260"
+  },
+  {
+    "code": "KE",
+    "name": "Kenya",
+    "m49": "404"
+  },
+  {
+    "code": "MG",
+    "name": "Madagascar",
+    "m49": "450"
+  },
+  {
+    "code": "MW",
+    "name": "Malawi",
+    "m49": "454"
+  },
+  {
+    "code": "MU",
+    "name": "Mauritius",
+    "m49": "480"
+  },
+  {
+    "code": "YT",
+    "name": "Mayotte",
+    "m49": "175"
+  },
+  {
+    "code": "MZ",
+    "name": "Mozambique",
+    "m49": "508"
+  },
+  {
+    "code": "RE",
+    "name": "Réunion",
+    "m49": "638"
+  },
+  {
+    "code": "RW",
+    "name": "Rwanda",
+    "m49": "646"
+  },
+  {
+    "code": "SC",
+    "name": "Seychelles",
+    "m49": "690"
+  },
+  {
+    "code": "SO",
+    "name": "Somalia",
+    "m49": "706"
+  },
+  {
+    "code": "SS",
+    "name": "South Sudan",
+    "m49": "728"
+  },
+  {
+    "code": "UG",
+    "name": "Uganda",
+    "m49": "800"
+  },
+  {
+    "code": "TZ",
+    "name": "United Republic of Tanzania",
+    "m49": "834"
+  },
+  {
+    "code": "ZM",
+    "name": "Zambia",
+    "m49": "894"
+  },
+  {
+    "code": "ZW",
+    "name": "Zimbabwe",
+    "m49": "716"
+  },
+  {
+    "code": "AO",
+    "name": "Angola",
+    "m49": "024"
+  },
+  {
+    "code": "CM",
+    "name": "Cameroon",
+    "m49": "120"
+  },
+  {
+    "code": "CF",
+    "name": "Central African Republic",
+    "m49": "140"
+  },
+  {
+    "code": "TD",
+    "name": "Chad",
+    "m49": "148"
+  },
+  {
+    "code": "CG",
+    "name": "Congo",
+    "m49": "178"
+  },
+  {
+    "code": "CD",
+    "name": "Democratic Republic of the Congo",
+    "m49": "180"
+  },
+  {
+    "code": "GQ",
+    "name": "Equatorial Guinea",
+    "m49": "226"
+  },
+  {
+    "code": "GA",
+    "name": "Gabon",
+    "m49": "266"
+  },
+  {
+    "code": "ST",
+    "name": "Sao Tome and Principe",
+    "m49": "678"
+  },
+  {
+    "code": "BW",
+    "name": "Botswana",
+    "m49": "072"
+  },
+  {
+    "code": "SZ",
+    "name": "Eswatini",
+    "m49": "748"
+  },
+  {
+    "code": "LS",
+    "name": "Lesotho",
+    "m49": "426"
+  },
+  {
+    "code": "NA",
+    "name": "Namibia",
+    "m49": "516"
+  },
+  {
+    "code": "ZA",
+    "name": "South Africa",
+    "m49": "710"
+  },
+  {
+    "code": "BJ",
+    "name": "Benin",
+    "m49": "204"
+  },
+  {
+    "code": "BF",
+    "name": "Burkina Faso",
+    "m49": "854"
+  },
+  {
+    "code": "CV",
+    "name": "Cabo Verde",
+    "m49": "132"
+  },
+  {
+    "code": "CI",
+    "name": "Côte d’Ivoire",
+    "m49": "384"
+  },
+  {
+    "code": "GM",
+    "name": "Gambia",
+    "m49": "270"
+  },
+  {
+    "code": "GH",
+    "name": "Ghana",
+    "m49": "288"
+  },
+  {
+    "code": "GN",
+    "name": "Guinea",
+    "m49": "324"
+  },
+  {
+    "code": "GW",
+    "name": "Guinea-Bissau",
+    "m49": "624"
+  },
+  {
+    "code": "LR",
+    "name": "Liberia",
+    "m49": "430"
+  },
+  {
+    "code": "ML",
+    "name": "Mali",
+    "m49": "466"
+  },
+  {
+    "code": "MR",
+    "name": "Mauritania",
+    "m49": "478"
+  },
+  {
+    "code": "NE",
+    "name": "Niger",
+    "m49": "562"
+  },
+  {
+    "code": "NG",
+    "name": "Nigeria",
+    "m49": "566"
+  },
+  {
+    "code": "SH",
+    "name": "Saint Helena",
+    "m49": "654"
+  },
+  {
+    "code": "SN",
+    "name": "Senegal",
+    "m49": "686"
+  },
+  {
+    "code": "SL",
+    "name": "Sierra Leone",
+    "m49": "694"
+  },
+  {
+    "code": "TG",
+    "name": "Togo",
+    "m49": "768"
+  },
+  {
+    "code": "AI",
+    "name": "Anguilla",
+    "m49": "660"
+  },
+  {
+    "code": "AG",
+    "name": "Antigua and Barbuda",
+    "m49": "028"
+  },
+  {
+    "code": "AW",
+    "name": "Aruba",
+    "m49": "533"
+  },
+  {
+    "code": "BS",
+    "name": "Bahamas",
+    "m49": "044"
+  },
+  {
+    "code": "BB",
+    "name": "Barbados",
+    "m49": "052"
+  },
+  {
+    "code": "BQ",
+    "name": "Bonaire, Sint Eustatius and Saba",
+    "m49": "535"
+  },
+  {
+    "code": "VG",
+    "name": "British Virgin Islands",
+    "m49": "092"
+  },
+  {
+    "code": "KY",
+    "name": "Cayman Islands",
+    "m49": "136"
+  },
+  {
+    "code": "CU",
+    "name": "Cuba",
+    "m49": "192"
+  },
+  {
+    "code": "CW",
+    "name": "Curaçao",
+    "m49": "531"
+  },
+  {
+    "code": "DM",
+    "name": "Dominica",
+    "m49": "212"
+  },
+  {
+    "code": "DO",
+    "name": "Dominican Republic",
+    "m49": "214"
+  },
+  {
+    "code": "GD",
+    "name": "Grenada",
+    "m49": "308"
+  },
+  {
+    "code": "GP",
+    "name": "Guadeloupe",
+    "m49": "312"
+  },
+  {
+    "code": "HT",
+    "name": "Haiti",
+    "m49": "332"
+  },
+  {
+    "code": "JM",
+    "name": "Jamaica",
+    "m49": "388"
+  },
+  {
+    "code": "MQ",
+    "name": "Martinique",
+    "m49": "474"
+  },
+  {
+    "code": "MS",
+    "name": "Montserrat",
+    "m49": "500"
+  },
+  {
+    "code": "PR",
+    "name": "Puerto Rico",
+    "m49": "630"
+  },
+  {
+    "code": "BL",
+    "name": "Saint Barthélemy",
+    "m49": "652"
+  },
+  {
+    "code": "KN",
+    "name": "Saint Kitts and Nevis",
+    "m49": "659"
+  },
+  {
+    "code": "LC",
+    "name": "Saint Lucia",
+    "m49": "662"
+  },
+  {
+    "code": "MF",
+    "name": "Saint Martin (French Part)",
+    "m49": "663"
+  },
+  {
+    "code": "VC",
+    "name": "Saint Vincent and the Grenadines",
+    "m49": "670"
+  },
+  {
+    "code": "SX",
+    "name": "Sint Maarten (Dutch part)",
+    "m49": "534"
+  },
+  {
+    "code": "TT",
+    "name": "Trinidad and Tobago",
+    "m49": "780"
+  },
+  {
+    "code": "TC",
+    "name": "Turks and Caicos Islands",
+    "m49": "796"
+  },
+  {
+    "code": "VI",
+    "name": "United States Virgin Islands",
+    "m49": "850"
+  },
+  {
+    "code": "BZ",
+    "name": "Belize",
+    "m49": "084"
+  },
+  {
+    "code": "CR",
+    "name": "Costa Rica",
+    "m49": "188"
+  },
+  {
+    "code": "SV",
+    "name": "El Salvador",
+    "m49": "222"
+  },
+  {
+    "code": "GT",
+    "name": "Guatemala",
+    "m49": "320"
+  },
+  {
+    "code": "HN",
+    "name": "Honduras",
+    "m49": "340"
+  },
+  {
+    "code": "MX",
+    "name": "Mexico",
+    "m49": "484"
+  },
+  {
+    "code": "NI",
+    "name": "Nicaragua",
+    "m49": "558"
+  },
+  {
+    "code": "PA",
+    "name": "Panama",
+    "m49": "591"
+  },
+  {
+    "code": "AR",
+    "name": "Argentina",
+    "m49": "032"
+  },
+  {
+    "code": "BO",
+    "name": "Bolivia (Plurinational State of)",
+    "m49": "068"
+  },
+  {
+    "code": "BV",
+    "name": "Bouvet Island",
+    "m49": "074"
+  },
+  {
+    "code": "BR",
+    "name": "Brazil",
+    "m49": "076"
+  },
+  {
+    "code": "CL",
+    "name": "Chile",
+    "m49": "152"
+  },
+  {
+    "code": "CO",
+    "name": "Colombia",
+    "m49": "170"
+  },
+  {
+    "code": "EC",
+    "name": "Ecuador",
+    "m49": "218"
+  },
+  {
+    "code": "FK",
+    "name": "Falkland Islands (Malvinas)",
+    "m49": "238"
+  },
+  {
+    "code": "GF",
+    "name": "French Guiana",
+    "m49": "254"
+  },
+  {
+    "code": "GY",
+    "name": "Guyana",
+    "m49": "328"
+  },
+  {
+    "code": "PY",
+    "name": "Paraguay",
+    "m49": "600"
+  },
+  {
+    "code": "PE",
+    "name": "Peru",
+    "m49": "604"
+  },
+  {
+    "code": "GS",
+    "name": "South Georgia and the South Sandwich Islands",
+    "m49": "239"
+  },
+  {
+    "code": "SR",
+    "name": "Suriname",
+    "m49": "740"
+  },
+  {
+    "code": "UY",
+    "name": "Uruguay",
+    "m49": "858"
+  },
+  {
+    "code": "VE",
+    "name": "Venezuela (Bolivarian Republic of)",
+    "m49": "862"
+  },
+  {
+    "code": "BM",
+    "name": "Bermuda",
+    "m49": "060"
+  },
+  {
+    "code": "CA",
+    "name": "Canada",
+    "m49": "124"
+  },
+  {
+    "code": "GL",
+    "name": "Greenland",
+    "m49": "304"
+  },
+  {
+    "code": "PM",
+    "name": "Saint Pierre and Miquelon",
+    "m49": "666"
+  },
+  {
+    "code": "US",
+    "name": "United States of America",
+    "m49": "840"
+  },
+  {
+    "code": "AQ",
+    "name": "Antarctica",
+    "m49": "010"
+  },
+  {
+    "code": "KZ",
+    "name": "Kazakhstan",
+    "m49": "398"
+  },
+  {
+    "code": "KG",
+    "name": "Kyrgyzstan",
+    "m49": "417"
+  },
+  {
+    "code": "TJ",
+    "name": "Tajikistan",
+    "m49": "762"
+  },
+  {
+    "code": "TM",
+    "name": "Turkmenistan",
+    "m49": "795"
+  },
+  {
+    "code": "UZ",
+    "name": "Uzbekistan",
+    "m49": "860"
+  },
+  {
+    "code": "CN",
+    "name": "China",
+    "m49": "156"
+  },
+  {
+    "code": "HK",
+    "name": "China, Hong Kong Special Administrative Region",
+    "m49": "344"
+  },
+  {
+    "code": "MO",
+    "name": "China, Macao Special Administrative Region",
+    "m49": "446"
+  },
+  {
+    "code": "KP",
+    "name": "Democratic People's Republic of Korea",
+    "m49": "408"
+  },
+  {
+    "code": "JP",
+    "name": "Japan",
+    "m49": "392"
+  },
+  {
+    "code": "MN",
+    "name": "Mongolia",
+    "m49": "496"
+  },
+  {
+    "code": "KR",
+    "name": "Republic of Korea",
+    "m49": "410"
+  },
+  {
+    "code": "BN",
+    "name": "Brunei Darussalam",
+    "m49": "096"
+  },
+  {
+    "code": "KH",
+    "name": "Cambodia",
+    "m49": "116"
+  },
+  {
+    "code": "ID",
+    "name": "Indonesia",
+    "m49": "360"
+  },
+  {
+    "code": "LA",
+    "name": "Lao People's Democratic Republic",
+    "m49": "418"
+  },
+  {
+    "code": "MY",
+    "name": "Malaysia",
+    "m49": "458"
+  },
+  {
+    "code": "MM",
+    "name": "Myanmar",
+    "m49": "104"
+  },
+  {
+    "code": "PH",
+    "name": "Philippines",
+    "m49": "608"
+  },
+  {
+    "code": "SG",
+    "name": "Singapore",
+    "m49": "702"
+  },
+  {
+    "code": "TH",
+    "name": "Thailand",
+    "m49": "764"
+  },
+  {
+    "code": "TL",
+    "name": "Timor-Leste",
+    "m49": "626"
+  },
+  {
+    "code": "VN",
+    "name": "Viet Nam",
+    "m49": "704"
+  },
+  {
+    "code": "AF",
+    "name": "Afghanistan",
+    "m49": "004"
+  },
+  {
+    "code": "BD",
+    "name": "Bangladesh",
+    "m49": "050"
+  },
+  {
+    "code": "BT",
+    "name": "Bhutan",
+    "m49": "064"
+  },
+  {
+    "code": "IN",
+    "name": "India",
+    "m49": "356"
+  },
+  {
+    "code": "IR",
+    "name": "Iran (Islamic Republic of)",
+    "m49": "364"
+  },
+  {
+    "code": "MV",
+    "name": "Maldives",
+    "m49": "462"
+  },
+  {
+    "code": "NP",
+    "name": "Nepal",
+    "m49": "524"
+  },
+  {
+    "code": "PK",
+    "name": "Pakistan",
+    "m49": "586"
+  },
+  {
+    "code": "LK",
+    "name": "Sri Lanka",
+    "m49": "144"
+  },
+  {
+    "code": "AM",
+    "name": "Armenia",
+    "m49": "051"
+  },
+  {
+    "code": "AZ",
+    "name": "Azerbaijan",
+    "m49": "031"
+  },
+  {
+    "code": "BH",
+    "name": "Bahrain",
+    "m49": "048"
+  },
+  {
+    "code": "CY",
+    "name": "Cyprus",
+    "m49": "196"
+  },
+  {
+    "code": "GE",
+    "name": "Georgia",
+    "m49": "268"
+  },
+  {
+    "code": "IQ",
+    "name": "Iraq",
+    "m49": "368"
+  },
+  {
+    "code": "IL",
+    "name": "Israel",
+    "m49": "376"
+  },
+  {
+    "code": "JO",
+    "name": "Jordan",
+    "m49": "400"
+  },
+  {
+    "code": "KW",
+    "name": "Kuwait",
+    "m49": "414"
+  },
+  {
+    "code": "LB",
+    "name": "Lebanon",
+    "m49": "422"
+  },
+  {
+    "code": "OM",
+    "name": "Oman",
+    "m49": "512"
+  },
+  {
+    "code": "QA",
+    "name": "Qatar",
+    "m49": "634"
+  },
+  {
+    "code": "SA",
+    "name": "Saudi Arabia",
+    "m49": "682"
+  },
+  {
+    "code": "PS",
+    "name": "State of Palestine",
+    "m49": "275"
+  },
+  {
+    "code": "SY",
+    "name": "Syrian Arab Republic",
+    "m49": "760"
+  },
+  {
+    "code": "TR",
+    "name": "Türkiye",
+    "m49": "792"
+  },
+  {
+    "code": "AE",
+    "name": "United Arab Emirates",
+    "m49": "784"
+  },
+  {
+    "code": "YE",
+    "name": "Yemen",
+    "m49": "887"
+  },
+  {
+    "code": "BY",
+    "name": "Belarus",
+    "m49": "112"
+  },
+  {
+    "code": "BG",
+    "name": "Bulgaria",
+    "m49": "100"
+  },
+  {
+    "code": "CZ",
+    "name": "Czechia",
+    "m49": "203"
+  },
+  {
+    "code": "HU",
+    "name": "Hungary",
+    "m49": "348"
+  },
+  {
+    "code": "PL",
+    "name": "Poland",
+    "m49": "616"
+  },
+  {
+    "code": "MD",
+    "name": "Republic of Moldova",
+    "m49": "498"
+  },
+  {
+    "code": "RO",
+    "name": "Romania",
+    "m49": "642"
+  },
+  {
+    "code": "RU",
+    "name": "Russian Federation",
+    "m49": "643"
+  },
+  {
+    "code": "SK",
+    "name": "Slovakia",
+    "m49": "703"
+  },
+  {
+    "code": "UA",
+    "name": "Ukraine",
+    "m49": "804"
+  },
+  {
+    "code": "AX",
+    "name": "Åland Islands",
+    "m49": "248"
+  },
+  {
+    "code": "DK",
+    "name": "Denmark",
+    "m49": "208"
+  },
+  {
+    "code": "EE",
+    "name": "Estonia",
+    "m49": "233"
+  },
+  {
+    "code": "FO",
+    "name": "Faroe Islands",
+    "m49": "234"
+  },
+  {
+    "code": "FI",
+    "name": "Finland",
+    "m49": "246"
+  },
+  {
+    "code": "GG",
+    "name": "Guernsey",
+    "m49": "831"
+  },
+  {
+    "code": "IS",
+    "name": "Iceland",
+    "m49": "352"
+  },
+  {
+    "code": "IE",
+    "name": "Ireland",
+    "m49": "372"
+  },
+  {
+    "code": "IM",
+    "name": "Isle of Man",
+    "m49": "833"
+  },
+  {
+    "code": "JE",
+    "name": "Jersey",
+    "m49": "832"
+  },
+  {
+    "code": "LV",
+    "name": "Latvia",
+    "m49": "428"
+  },
+  {
+    "code": "LT",
+    "name": "Lithuania",
+    "m49": "440"
+  },
+  {
+    "code": "NO",
+    "name": "Norway",
+    "m49": "578"
+  },
+  {
+    "code": "SJ",
+    "name": "Svalbard and Jan Mayen Islands",
+    "m49": "744"
+  },
+  {
+    "code": "SE",
+    "name": "Sweden",
+    "m49": "752"
+  },
+  {
+    "code": "GB",
+    "name": "United Kingdom of Great Britain and Northern Ireland",
+    "m49": "826"
+  },
+  {
+    "code": "AL",
+    "name": "Albania",
+    "m49": "008"
+  },
+  {
+    "code": "AD",
+    "name": "Andorra",
+    "m49": "020"
+  },
+  {
+    "code": "BA",
+    "name": "Bosnia and Herzegovina",
+    "m49": "070"
+  },
+  {
+    "code": "HR",
+    "name": "Croatia",
+    "m49": "191"
+  },
+  {
+    "code": "GI",
+    "name": "Gibraltar",
+    "m49": "292"
+  },
+  {
+    "code": "GR",
+    "name": "Greece",
+    "m49": "300"
+  },
+  {
+    "code": "VA",
+    "name": "Holy See",
+    "m49": "336"
+  },
+  {
+    "code": "IT",
+    "name": "Italy",
+    "m49": "380"
+  },
+  {
+    "code": "MT",
+    "name": "Malta",
+    "m49": "470"
+  },
+  {
+    "code": "ME",
+    "name": "Montenegro",
+    "m49": "499"
+  },
+  {
+    "code": "MK",
+    "name": "North Macedonia",
+    "m49": "807"
+  },
+  {
+    "code": "PT",
+    "name": "Portugal",
+    "m49": "620"
+  },
+  {
+    "code": "SM",
+    "name": "San Marino",
+    "m49": "674"
+  },
+  {
+    "code": "RS",
+    "name": "Serbia",
+    "m49": "688"
+  },
+  {
+    "code": "SI",
+    "name": "Slovenia",
+    "m49": "705"
+  },
+  {
+    "code": "ES",
+    "name": "Spain",
+    "m49": "724"
+  },
+  {
+    "code": "AT",
+    "name": "Austria",
+    "m49": "040"
+  },
+  {
+    "code": "BE",
+    "name": "Belgium",
+    "m49": "056"
+  },
+  {
+    "code": "FR",
+    "name": "France",
+    "m49": "250"
+  },
+  {
+    "code": "DE",
+    "name": "Germany",
+    "m49": "276"
+  },
+  {
+    "code": "LI",
+    "name": "Liechtenstein",
+    "m49": "438"
+  },
+  {
+    "code": "LU",
+    "name": "Luxembourg",
+    "m49": "442"
+  },
+  {
+    "code": "MC",
+    "name": "Monaco",
+    "m49": "492"
+  },
+  {
+    "code": "NL",
+    "name": "Netherlands (Kingdom of the)",
+    "m49": "528"
+  },
+  {
+    "code": "CH",
+    "name": "Switzerland",
+    "m49": "756"
+  },
+  {
+    "code": "AU",
+    "name": "Australia",
+    "m49": "036"
+  },
+  {
+    "code": "CX",
+    "name": "Christmas Island",
+    "m49": "162"
+  },
+  {
+    "code": "CC",
+    "name": "Cocos (Keeling) Islands",
+    "m49": "166"
+  },
+  {
+    "code": "HM",
+    "name": "Heard Island and McDonald Islands",
+    "m49": "334"
+  },
+  {
+    "code": "NZ",
+    "name": "New Zealand",
+    "m49": "554"
+  },
+  {
+    "code": "NF",
+    "name": "Norfolk Island",
+    "m49": "574"
+  },
+  {
+    "code": "FJ",
+    "name": "Fiji",
+    "m49": "242"
+  },
+  {
+    "code": "NC",
+    "name": "New Caledonia",
+    "m49": "540"
+  },
+  {
+    "code": "PG",
+    "name": "Papua New Guinea",
+    "m49": "598"
+  },
+  {
+    "code": "SB",
+    "name": "Solomon Islands",
+    "m49": "090"
+  },
+  {
+    "code": "VU",
+    "name": "Vanuatu",
+    "m49": "548"
+  },
+  {
+    "code": "GU",
+    "name": "Guam",
+    "m49": "316"
+  },
+  {
+    "code": "KI",
+    "name": "Kiribati",
+    "m49": "296"
+  },
+  {
+    "code": "MH",
+    "name": "Marshall Islands",
+    "m49": "584"
+  },
+  {
+    "code": "FM",
+    "name": "Micronesia (Federated States of)",
+    "m49": "583"
+  },
+  {
+    "code": "NR",
+    "name": "Naoero",
+    "m49": "520"
+  },
+  {
+    "code": "MP",
+    "name": "Northern Mariana Islands",
+    "m49": "580"
+  },
+  {
+    "code": "PW",
+    "name": "Palau",
+    "m49": "585"
+  },
+  {
+    "code": "UM",
+    "name": "United States Minor Outlying Islands",
+    "m49": "581"
+  },
+  {
+    "code": "AS",
+    "name": "American Samoa",
+    "m49": "016"
+  },
+  {
+    "code": "CK",
+    "name": "Cook Islands",
+    "m49": "184"
+  },
+  {
+    "code": "PF",
+    "name": "French Polynesia",
+    "m49": "258"
+  },
+  {
+    "code": "NU",
+    "name": "Niue",
+    "m49": "570"
+  },
+  {
+    "code": "PN",
+    "name": "Pitcairn",
+    "m49": "612"
+  },
+  {
+    "code": "WS",
+    "name": "Samoa",
+    "m49": "882"
+  },
+  {
+    "code": "TK",
+    "name": "Tokelau",
+    "m49": "772"
+  },
+  {
+    "code": "TO",
+    "name": "Tonga",
+    "m49": "776"
+  },
+  {
+    "code": "TV",
+    "name": "Tuvalu",
+    "m49": "798"
+  },
+  {
+    "code": "WF",
+    "name": "Wallis and Futuna Islands",
+    "m49": "876"
+  }
+]

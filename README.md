@@ -26,3 +26,7 @@ Use Node 22 or newer. Run `npm ci`, `npm test`, `npm run build`, and `npx cap sy
 ## Reproduce
 
 Use Node 22+, run `npm ci`, `npm test`, `npm run build`, and `npx cap sync`. Then open the native shells with the appropriate platform tools. Sources are included; the bundle is regenerated before copying to the platform shells. Changes to Android backup and sharing configuration should be kept when regenerating shells. Provider documentation: https://developer.apple.com/documentation/cloudkit/enabling-cloudkit-in-your-app.md and https://developers.google.com/workspace/drive/api/guides/appdata .
+
+## Testing walkthrough
+
+The source for the hosted walkthrough is in [`walkthrough/`](walkthrough/README.md). The repository root is the native app.

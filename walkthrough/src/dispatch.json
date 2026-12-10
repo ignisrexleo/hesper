@@ -1,0 +1,1278 @@
+{
+  "AL": {
+    "number": "127",
+    "source": "https://www.gov.uk/foreign-travel-advice/albania/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "DZ": {
+    "number": "16 or 1021",
+    "source": "https://www.gov.uk/foreign-travel-advice/algeria/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "AD": {
+    "number": "116",
+    "source": "https://www.gov.uk/foreign-travel-advice/andorra/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "AO": {
+    "number": "112",
+    "source": "https://www.gov.uk/foreign-travel-advice/angola/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "AI": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/anguilla/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "AG": {
+    "number": "999 or 911",
+    "source": "https://www.gov.uk/foreign-travel-advice/antigua-and-barbuda/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "AM": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/armenia/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "AW": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/aruba/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "AU": {
+    "number": "000",
+    "authority": "Triple Zero",
+    "source": "https://www.triplezero.gov.au/triple-zero/How-to-Call-000"
+  },
+  "AT": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "AZ": {
+    "number": "103",
+    "source": "https://www.gov.uk/foreign-travel-advice/azerbaijan/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BS": {
+    "number": "911 or 919",
+    "source": "https://www.gov.uk/foreign-travel-advice/the-bahamas/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BH": {
+    "number": "999",
+    "source": "https://www.gov.uk/foreign-travel-advice/bahrain/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BD": {
+    "number": "999",
+    "source": "https://www.gov.uk/foreign-travel-advice/bangladesh/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BB": {
+    "number": "511",
+    "source": "https://www.gov.uk/foreign-travel-advice/barbados/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BY": {
+    "number": "103",
+    "source": "https://www.gov.uk/foreign-travel-advice/belarus/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BE": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "BZ": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/belize/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BJ": {
+    "number": "118",
+    "source": "https://www.gov.uk/foreign-travel-advice/benin/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BM": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/bermuda/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BT": {
+    "number": "112",
+    "source": "https://www.gov.uk/foreign-travel-advice/bhutan/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BO": {
+    "number": "118",
+    "source": "https://www.gov.uk/foreign-travel-advice/bolivia/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BA": {
+    "number": "124",
+    "source": "https://www.gov.uk/foreign-travel-advice/bosnia-and-herzegovina/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BW": {
+    "number": "997",
+    "source": "https://www.gov.uk/foreign-travel-advice/botswana/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BR": {
+    "number": "192",
+    "source": "https://www.gov.uk/foreign-travel-advice/brazil/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "VG": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/british-virgin-islands/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BN": {
+    "number": "991",
+    "source": "https://www.gov.uk/foreign-travel-advice/brunei/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BG": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "BI": {
+    "number": "112",
+    "source": "https://www.gov.uk/foreign-travel-advice/burundi/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "KH": {
+    "number": "119",
+    "source": "https://www.gov.uk/foreign-travel-advice/cambodia/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "CM": {
+    "number": "112",
+    "source": "https://www.gov.uk/foreign-travel-advice/cameroon/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "CV": {
+    "number": "130",
+    "source": "https://www.gov.uk/foreign-travel-advice/cape-verde/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "KY": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/cayman-islands/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "TD": {
+    "number": "112 or 18",
+    "source": "https://www.gov.uk/foreign-travel-advice/chad/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "CL": {
+    "number": "131",
+    "source": "https://www.gov.uk/foreign-travel-advice/chile/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "CN": {
+    "number": "120",
+    "source": "https://www.gov.uk/foreign-travel-advice/china/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "CO": {
+    "number": "123",
+    "source": "https://www.gov.uk/foreign-travel-advice/colombia/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "CR": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/costa-rica/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "CI": {
+    "number": "185",
+    "source": "https://www.gov.uk/foreign-travel-advice/cote-d-ivoire/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "HR": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "CU": {
+    "number": "104",
+    "source": "https://www.gov.uk/foreign-travel-advice/cuba/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "CW": {
+    "number": "912",
+    "source": "https://www.gov.uk/foreign-travel-advice/curacao/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "CY": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "CZ": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "DK": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "DM": {
+    "number": "999",
+    "source": "https://www.gov.uk/foreign-travel-advice/dominica/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "EC": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/ecuador/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "EG": {
+    "number": "123",
+    "source": "https://www.gov.uk/foreign-travel-advice/egypt/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "SV": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/el-salvador/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "GQ": {
+    "number": "3101",
+    "source": "https://www.gov.uk/foreign-travel-advice/equatorial-guinea/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "ER": {
+    "number": "122244",
+    "source": "https://www.gov.uk/foreign-travel-advice/eritrea/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "EE": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "SZ": {
+    "number": "977",
+    "source": "https://www.gov.uk/foreign-travel-advice/eswatini/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "FK": {
+    "number": "999",
+    "note": "Coverage outside Stanley is limited and assistance may be delayed.",
+    "source": "https://www.gov.uk/foreign-travel-advice/falkland-islands/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "FM": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/federated-states-of-micronesia/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "FJ": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/fiji/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "FI": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "FR": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "GF": {
+    "number": "15 or 112",
+    "source": "https://www.gov.uk/foreign-travel-advice/french-guiana/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "GE": {
+    "number": "112",
+    "source": "https://www.gov.uk/foreign-travel-advice/georgia/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "DE": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "GH": {
+    "number": "999 or 112",
+    "source": "https://www.gov.uk/foreign-travel-advice/ghana/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "GI": {
+    "number": "999",
+    "source": "https://www.gov.uk/foreign-travel-advice/gibraltar/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "GR": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "GP": {
+    "number": "112 or 15",
+    "source": "https://www.gov.uk/foreign-travel-advice/guadeloupe/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "GT": {
+    "number": "122 or 123",
+    "source": "https://www.gov.uk/foreign-travel-advice/guatemala/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "GW": {
+    "number": "1313",
+    "source": "https://www.gov.uk/foreign-travel-advice/guinea-bissau/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "GY": {
+    "number": "913",
+    "source": "https://www.gov.uk/foreign-travel-advice/guyana/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "HT": {
+    "number": "116",
+    "source": "https://www.gov.uk/foreign-travel-advice/haiti/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "HN": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/honduras/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "HK": {
+    "number": "999",
+    "source": "https://www.gov.uk/foreign-travel-advice/hong-kong/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "HU": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "IS": {
+    "number": "112",
+    "source": "https://www.gov.uk/foreign-travel-advice/iceland/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "IN": {
+    "number": "112",
+    "authority": "Emergency Response Support System",
+    "source": "https://www.112.gov.in/"
+  },
+  "IR": {
+    "number": "115",
+    "source": "https://www.gov.uk/foreign-travel-advice/iran/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "IQ": {
+    "number": "122",
+    "source": "https://www.gov.uk/foreign-travel-advice/iraq/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "IE": {
+    "number": "112 or 999",
+    "authority": "Health Service Executive",
+    "source": "https://www2.hse.ie/emergencies/when-to-call-112-or-999/"
+  },
+  "IL": {
+    "number": "101",
+    "source": "https://www.gov.uk/foreign-travel-advice/israel/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "IT": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "JM": {
+    "number": "110",
+    "source": "https://www.gov.uk/foreign-travel-advice/jamaica/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "JP": {
+    "number": "119",
+    "authority": "Fire and Disaster Management Agency",
+    "source": "https://www.fdma.go.jp/publication/portal/items/portal001_pamphiet_english.pdf"
+  },
+  "JO": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/jordan/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "KZ": {
+    "number": "103",
+    "source": "https://www.gov.uk/foreign-travel-advice/kazakhstan/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "KE": {
+    "number": "999",
+    "source": "https://www.gov.uk/foreign-travel-advice/kenya/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "XK": {
+    "number": "112 or 194 (mobile) or 94 (landline)",
+    "source": "https://www.gov.uk/foreign-travel-advice/kosovo/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "KW": {
+    "number": "112",
+    "source": "https://www.gov.uk/foreign-travel-advice/kuwait/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "KG": {
+    "number": "103",
+    "source": "https://www.gov.uk/foreign-travel-advice/kyrgyzstan/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "LV": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "LB": {
+    "number": "140",
+    "source": "https://www.gov.uk/foreign-travel-advice/lebanon/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "LS": {
+    "number": "112",
+    "source": "https://www.gov.uk/foreign-travel-advice/lesotho/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "LY": {
+    "number": "1415",
+    "source": "https://www.gov.uk/foreign-travel-advice/libya/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "LI": {
+    "number": "144 or 112",
+    "source": "https://www.gov.uk/foreign-travel-advice/liechtenstein/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "LT": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "LU": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "MO": {
+    "number": "999",
+    "source": "https://www.gov.uk/foreign-travel-advice/macao/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "MG": {
+    "number": "117 (mobile) or 17 (landline)",
+    "source": "https://www.gov.uk/foreign-travel-advice/madagascar/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "MW": {
+    "number": "998",
+    "source": "https://www.gov.uk/foreign-travel-advice/malawi/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "MY": {
+    "number": "999 or 112 (mobile)",
+    "source": "https://www.gov.uk/foreign-travel-advice/malaysia/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "MV": {
+    "number": "102",
+    "source": "https://www.gov.uk/foreign-travel-advice/maldives/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "ML": {
+    "number": "15",
+    "source": "https://www.gov.uk/foreign-travel-advice/mali/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "MT": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "MQ": {
+    "number": "112 or 15",
+    "source": "https://www.gov.uk/foreign-travel-advice/martinique/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "MR": {
+    "number": "101",
+    "source": "https://www.gov.uk/foreign-travel-advice/mauritania/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "MU": {
+    "number": "999 or 114",
+    "source": "https://www.gov.uk/foreign-travel-advice/mauritius/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "YT": {
+    "number": "112 or 15",
+    "source": "https://www.gov.uk/foreign-travel-advice/mayotte/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "MX": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/mexico/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "MD": {
+    "number": "112",
+    "source": "https://www.gov.uk/foreign-travel-advice/moldova/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "MC": {
+    "number": "112 (mobile) or 18 (landline)",
+    "source": "https://www.gov.uk/foreign-travel-advice/monaco/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "MN": {
+    "number": "103",
+    "source": "https://www.gov.uk/foreign-travel-advice/mongolia/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "ME": {
+    "number": "112",
+    "source": "https://www.gov.uk/foreign-travel-advice/montenegro/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "MS": {
+    "number": "911 or 999",
+    "source": "https://www.gov.uk/foreign-travel-advice/montserrat/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "MA": {
+    "number": "150",
+    "source": "https://www.gov.uk/foreign-travel-advice/morocco/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "MM": {
+    "number": "192",
+    "source": "https://www.gov.uk/foreign-travel-advice/myanmar/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "NR": {
+    "number": "111",
+    "source": "https://www.gov.uk/foreign-travel-advice/naoero/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "NL": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "NZ": {
+    "number": "111",
+    "authority": "New Zealand Government",
+    "source": "https://www.govt.nz/browse/law-crime-and-justice/crimes-and-emergencies/111-emergency-service/"
+  },
+  "NI": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/nicaragua/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "NE": {
+    "number": "15",
+    "source": "https://www.gov.uk/foreign-travel-advice/niger/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "NG": {
+    "number": "112",
+    "source": "https://www.gov.uk/foreign-travel-advice/nigeria/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "MK": {
+    "number": "194",
+    "source": "https://www.gov.uk/foreign-travel-advice/north-macedonia/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "NO": {
+    "number": "113",
+    "source": "https://www.gov.uk/foreign-travel-advice/norway/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "OM": {
+    "number": "9999",
+    "source": "https://www.gov.uk/foreign-travel-advice/oman/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "PW": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/palau/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "PA": {
+    "number": "103 or 911",
+    "source": "https://www.gov.uk/foreign-travel-advice/panama/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "PG": {
+    "number": "111",
+    "source": "https://www.gov.uk/foreign-travel-advice/papua-new-guinea/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "PY": {
+    "number": "141",
+    "source": "https://www.gov.uk/foreign-travel-advice/paraguay/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "PH": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/philippines/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "PL": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "PT": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "QA": {
+    "number": "999",
+    "source": "https://www.gov.uk/foreign-travel-advice/qatar/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "RE": {
+    "number": "112 or 15",
+    "source": "https://www.gov.uk/foreign-travel-advice/reunion/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "RO": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "RU": {
+    "number": "112",
+    "source": "https://www.gov.uk/foreign-travel-advice/russia/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "RW": {
+    "number": "112",
+    "source": "https://www.gov.uk/foreign-travel-advice/rwanda/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "WS": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/samoa/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "SM": {
+    "number": "118",
+    "source": "https://www.gov.uk/foreign-travel-advice/san-marino/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "ST": {
+    "number": "222 22 22",
+    "source": "https://www.gov.uk/foreign-travel-advice/sao-tome-and-principe/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "SN": {
+    "number": "15",
+    "source": "https://www.gov.uk/foreign-travel-advice/senegal/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "RS": {
+    "number": "194",
+    "source": "https://www.gov.uk/foreign-travel-advice/serbia/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "SC": {
+    "number": "999",
+    "source": "https://www.gov.uk/foreign-travel-advice/seychelles/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "SL": {
+    "number": "117",
+    "source": "https://www.gov.uk/foreign-travel-advice/sierra-leone/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "SG": {
+    "number": "995",
+    "authority": "Singapore Civil Defence Force",
+    "source": "https://www.scdf.gov.sg/home/about-scdf/emergency-medical-services"
+  },
+  "SX": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/sint-maarten/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "SK": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "SI": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "SB": {
+    "number": "111",
+    "source": "https://www.gov.uk/foreign-travel-advice/solomon-islands/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "ZA": {
+    "number": "10177",
+    "authority": "Department of Tourism",
+    "source": "https://www.tourism.gov.za/Pages/Safety--Travel-Tips-Info.aspx"
+  },
+  "KR": {
+    "number": "119",
+    "source": "https://www.gov.uk/foreign-travel-advice/south-korea/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "ES": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "LK": {
+    "number": "1990",
+    "source": "https://www.gov.uk/foreign-travel-advice/sri-lanka/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "KN": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/st-kitts-and-nevis/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "LC": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/st-lucia/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "PM": {
+    "number": "112 or 15",
+    "source": "https://www.gov.uk/foreign-travel-advice/st-pierre-and-miquelon/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "VC": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/st-vincent-and-the-grenadines/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "SD": {
+    "number": "999",
+    "source": "https://www.gov.uk/foreign-travel-advice/sudan/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "SR": {
+    "number": "113 or 115",
+    "source": "https://www.gov.uk/foreign-travel-advice/suriname/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "SE": {
+    "number": "112",
+    "authority": "European Commission",
+    "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+  },
+  "CH": {
+    "number": "144",
+    "authority": "Swiss Confederation",
+    "source": "https://www.ch.ch/en/safety-and-justice/emergencies-and-danger/"
+  },
+  "TW": {
+    "number": "119",
+    "source": "https://www.gov.uk/foreign-travel-advice/taiwan/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "TJ": {
+    "number": "103 (mobile) or 03 (landline)",
+    "source": "https://www.gov.uk/foreign-travel-advice/tajikistan/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "TH": {
+    "number": "1669 or 191",
+    "source": "https://www.gov.uk/foreign-travel-advice/thailand/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "TG": {
+    "number": "8200",
+    "source": "https://www.gov.uk/foreign-travel-advice/togo/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "TO": {
+    "number": "933 or 911",
+    "source": "https://www.gov.uk/foreign-travel-advice/tonga/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "TT": {
+    "number": "811",
+    "source": "https://www.gov.uk/foreign-travel-advice/trinidad-and-tobago/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "TN": {
+    "number": "190",
+    "source": "https://www.gov.uk/foreign-travel-advice/tunisia/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "TR": {
+    "number": "112",
+    "source": "https://www.gov.uk/foreign-travel-advice/turkey/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "TM": {
+    "number": "003 (mobile) or 03 (landline)",
+    "source": "https://www.gov.uk/foreign-travel-advice/turkmenistan/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "TC": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/turks-and-caicos-islands/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "TV": {
+    "number": "999",
+    "source": "https://www.gov.uk/foreign-travel-advice/tuvalu/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "US": {
+    "number": "911",
+    "authority": "National 911 Program",
+    "source": "https://www.911.gov/calling-911/"
+  },
+  "UG": {
+    "number": "999",
+    "source": "https://www.gov.uk/foreign-travel-advice/uganda/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "UA": {
+    "number": "103",
+    "source": "https://www.gov.uk/foreign-travel-advice/ukraine/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "AE": {
+    "number": "998",
+    "authority": "United Arab Emirates Government",
+    "source": "https://u.ae/en/information-and-services/justice-safety-and-the-law/safety/handling-emergencies"
+  },
+  "UY": {
+    "number": "911",
+    "source": "https://www.gov.uk/foreign-travel-advice/uruguay/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "UZ": {
+    "number": "103",
+    "source": "https://www.gov.uk/foreign-travel-advice/uzbekistan/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "VU": {
+    "number": "115",
+    "source": "https://www.gov.uk/foreign-travel-advice/vanuatu/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "VN": {
+    "number": "115",
+    "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "WF": {
+    "number": "15 (mobile) or 721772 (landline)",
+    "source": "https://www.gov.uk/foreign-travel-advice/wallis-and-futuna/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "YE": {
+    "number": "191",
+    "source": "https://www.gov.uk/foreign-travel-advice/yemen/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "ZW": {
+    "number": "112 (mobile)",
+    "source": "https://www.gov.uk/foreign-travel-advice/zimbabwe/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "GB": {
+    "number": "999 or 112",
+    "authority": "GOV.UK",
+    "source": "https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers"
+  },
+  "AF": {
+    "number": "102",
+    "heading": "Kabul ambulance",
+    "note": "Kabul only. Other provinces have their own emergency numbers and public ambulance services are limited.",
+    "source": "https://www.gov.uk/foreign-travel-advice/afghanistan/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "CD": {
+    "note": "For an ambulance, contact a local hospital. The fire and police numbers listed for Kinshasa are not national ambulance numbers.",
+    "source": "https://www.gov.uk/foreign-travel-advice/democratic-republic-of-the-congo/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BF": {
+    "number": "18",
+    "heading": "Ouagadougou ambulance",
+    "note": "Verified for Ouagadougou. For other places, check with a local hospital.",
+    "source": "https://www.gov.uk/foreign-travel-advice/burkina-faso/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "ET": {
+    "number": "907",
+    "heading": "Addis Ababa ambulance",
+    "note": "Verified for Addis Ababa. For other places, check with a local hospital.",
+    "source": "https://www.gov.uk/foreign-travel-advice/ethiopia/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "DO": {
+    "number": "911",
+    "heading": "Santo Domingo emergency services",
+    "note": "This source confirms ambulance routing in Santo Domingo. Check coverage locally outside the capital.",
+    "source": "https://www.gov.uk/foreign-travel-advice/dominican-republic/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "CK": {
+    "number": "999",
+    "heading": "Emergency ambulance",
+    "note": "Confirmed for the Cook Islands.",
+    "source": "https://www.gov.uk/foreign-travel-advice/cook-islands-tokelau-and-niue/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "NU": {
+    "number": "999",
+    "heading": "Emergency ambulance",
+    "note": "Confirmed for Niue.",
+    "source": "https://www.gov.uk/foreign-travel-advice/cook-islands-tokelau-and-niue/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "IO": {
+    "note": "The FCDO reports no hospitals or air ambulances and limited rescue facilities. Check arrangements with your local operator before travel.",
+    "source": "https://www.gov.uk/foreign-travel-advice/british-indian-ocean-territory/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "AR": {
+    "number": "107 or 911",
+    "source": "https://www.gov.uk/foreign-travel-advice/argentina/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "ID": {
+    "number": "118",
+    "source": "https://www.gov.uk/foreign-travel-advice/indonesia/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "PK": {
+    "number": "1122",
+    "note": "Response can be limited in remote or mountainous areas.",
+    "source": "https://www.gov.uk/foreign-travel-advice/pakistan/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "TZ": {
+    "number": "112",
+    "source": "https://www.gov.uk/foreign-travel-advice/tanzania/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "CF": {
+    "number": "117 or 610600",
+    "source": "https://www.gov.uk/foreign-travel-advice/central-african-republic/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "DJ": {
+    "number": "21 35 09 62 or 21 35 27 12",
+    "source": "https://www.gov.uk/foreign-travel-advice/djibouti/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "NA": {
+    "number": "211111 (Windhoek) or 10111 (elsewhere)",
+    "source": "https://www.gov.uk/foreign-travel-advice/namibia/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "MZ": {
+    "number": "112",
+    "note": "Ask for an ambulance.",
+    "source": "https://www.gov.uk/foreign-travel-advice/mozambique/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BQ": {
+    "number": "911 or 913",
+    "source": "https://www.gov.uk/foreign-travel-advice/bonaire-sint-eustatius-saba/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "NC": {
+    "number": "15",
+    "source": "https://www.gov.uk/foreign-travel-advice/new-caledonia/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "BL": {
+    "number": "15 or 112",
+    "source": "https://www.gov.uk/foreign-travel-advice/st-martin-and-st-barthelemy/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "MF": {
+    "number": "15 or 112",
+    "source": "https://www.gov.uk/foreign-travel-advice/st-martin-and-st-barthelemy/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "PF": {
+    "number": "15 or 4048 5906 (landline)",
+    "source": "https://www.gov.uk/foreign-travel-advice/french-polynesia/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "TL": {
+    "number": "110 or +670 331 1044",
+    "source": "https://www.gov.uk/foreign-travel-advice/timor-leste/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "MH": {
+    "number": "625 4142",
+    "source": "https://www.gov.uk/foreign-travel-advice/marshall-islands/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "PE": {
+    "number": "106",
+    "note": "Availability can vary; the source also lists separate private providers for Lima.",
+    "source": "https://www.gov.uk/foreign-travel-advice/peru/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "KI": {
+    "number": "999 or 994",
+    "source": "https://www.gov.uk/foreign-travel-advice/kiribati/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "VE": {
+    "number": "911",
+    "note": "Ambulance services in remote areas can be unreliable.",
+    "source": "https://www.gov.uk/foreign-travel-advice/venezuela/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "ZM": {
+    "number": "992",
+    "source": "https://www.gov.uk/foreign-travel-advice/zambia/getting-help",
+    "authority": "UK FCDO travel advice"
+  },
+  "SS": {
+    "note": "There is no public emergency medical number. The FCDO reports limited private ambulance services through clinics.",
+    "source": "https://www.gov.uk/foreign-travel-advice/south-sudan/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "LR": {
+    "note": "The FCDO reports no reliable ambulance service. Arrange emergency transport to a hospital locally.",
+    "source": "https://www.gov.uk/foreign-travel-advice/liberia/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "KM": {
+    "note": "Numbers differ by island. Contact a local hospital and ask for an ambulance.",
+    "source": "https://www.gov.uk/foreign-travel-advice/comoros/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "NP": {
+    "note": "The FCDO reports no central public ambulance service. Ask the nearest hospital about local transport.",
+    "source": "https://www.gov.uk/foreign-travel-advice/nepal/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "SA": {
+    "number": "997",
+    "source": "https://my.gov.sa/en/emergency-contact",
+    "authority": "Saudi national portal"
+  },
+  "GD": {
+    "number": "434 (St George’s) · 724 (Grenville) · 774 (Carriacou)",
+    "source": "https://www.gov.gd/index.php/resident/emergency-services",
+    "authority": "Government of Grenada",
+    "note": "Use the number for the hospital serving your area.",
+    "heading": "Local ambulance services"
+  },
+  "GN": {
+    "number": "18",
+    "source": "https://dev.gouvernement.gov.gn/numero-utiles/",
+    "authority": "Government of Guinea",
+    "note": "The local government lists this fire service number for urgent medical help and transport. Check local coverage."
+  },
+  "AX": {
+    "number": "112",
+    "source": "https://www.ahs.ax/patienter/alla-mottagningar-och-avdelningar/akutmottagning/ambulanssjukvard",
+    "authority": "Åland Health and Medical Care"
+  },
+  "FO": {
+    "number": "112",
+    "source": "https://www.torshavn.fo/in-english/practical-matters-and-self-service/emergencies",
+    "authority": "Tórshavn municipality"
+  },
+  "JE": {
+    "number": "999",
+    "source": "https://www.gov.je/pages/contacts.aspx?contactId=87",
+    "authority": "Government of Jersey"
+  },
+  "GG": {
+    "number": "999 or 112",
+    "source": "https://www.gov.gg/article/120203/Emergencies",
+    "authority": "States of Guernsey"
+  },
+  "IM": {
+    "number": "999",
+    "source": "https://www.gov.im/ambulance",
+    "authority": "Isle of Man Ambulance Service"
+  },
+  "GL": {
+    "number": "+299 344 112",
+    "source": "https://peqqik.gl/kl-GL/Kontakt/AKUT?sc_lang=da-DK",
+    "authority": "Greenland Health Service",
+    "note": "This number is for Nuuk only. The health service lists a separate urgent-care number by community and time of day.",
+    "heading": "Nuuk urgent medical care"
+  },
+  "GU": {
+    "number": "911",
+    "source": "https://governor.guam.gov/press_release/next-generation-911-system-set-to-go-live/",
+    "authority": "Government of Guam"
+  },
+  "VI": {
+    "number": "911",
+    "source": "https://vitema.vi.gov/emergency-communication-center/",
+    "authority": "US Virgin Islands emergency management"
+  },
+  "MP": {
+    "number": "911",
+    "source": "https://travel.gc.ca/destinations/northern-marianas",
+    "authority": "Government of Canada travel advice"
+  },
+  "AS": {
+    "number": "911",
+    "source": "https://www.dhs.gov/see-something-say-something/reporting/american-samoa",
+    "authority": "US Department of Homeland Security"
+  },
+  "PR": {
+    "number": "911",
+    "source": "https://www.911.pr.gov/sobre-nosotros",
+    "authority": "Puerto Rico 911 Emergency Systems Bureau"
+  },
+  "NF": {
+    "number": "000",
+    "source": "https://norfolkislandhealth.gov.nf/2022/11/18/knowing-how-to-call-triple-zero-000-in-a-medical-emergency-can-be-the-difference-between-life-and-death/",
+    "authority": "Norfolk Island Health and Residential Aged Care Service"
+  },
+  "CX": {
+    "number": "000",
+    "source": "https://christmasislandnationalpark.gov.au/static/cdf95f16f14147cd5e86fd84faaef8c1/cinp-document-visitor-guide.pdf",
+    "authority": "Christmas Island National Park"
+  },
+  "CC": {
+    "source": "https://www.shire.cc/en/your-community/medical-information.html",
+    "authority": "Shire of Cocos (Keeling) Islands",
+    "note": "The shire lists emergency health contacts separately for Home Island and West Island."
+  },
+  "SJ": {
+    "number": "113",
+    "source": "https://www.sysselmesteren.no/siteassets/ferdsel-pa-svalbard/turoperatorer/longyearbyen-hospital-updated-version-15.06.2023.pdf",
+    "authority": "Longyearbyen Hospital via Governor of Svalbard",
+    "note": "The hospital publishes this for Svalbard. For Jan Mayen, use local arrangements before travelling.",
+    "heading": "Svalbard medical emergencies"
+  },
+  "PS": {
+    "number": "101",
+    "source": "https://www.palestinercs.org/en/Article/11233/101-Call-Center",
+    "authority": "Palestine Red Crescent Society",
+    "note": "This central dispatch number is confirmed for the West Bank. Gaza has separate local dispatch arrangements; Jerusalem has its own emergency number.",
+    "heading": "West Bank ambulance dispatch"
+  },
+  "CG": {
+    "source": "https://www.diplomatie.gouv.fr/fr/information-par-pays/congo/conseils-aux-voyageurs-contacts-utiles",
+    "authority": "France Diplomatie",
+    "note": "The source lists contacts in Brazzaville and Pointe-Noire. No nationwide ambulance number was confirmed."
+  },
+  "GM": {
+    "number": "116",
+    "source": "https://gambia.gov.gm/emergency/",
+    "authority": "Government of The Gambia"
+  },
+  "LA": {
+    "number": "1195",
+    "source": "https://kpl.gov.la/Page/information/Emergency.aspx",
+    "authority": "Lao News Agency"
+  },
+  "SY": {
+    "number": "110",
+    "source": "https://www.gov.br/mre/pt-br/embaixada-damasco/emergencies",
+    "authority": "Brazilian Embassy in Damascus"
+  },
+  "SO": {
+    "number": "999",
+    "source": "https://aaminambulance.org/emergency-medical-services/",
+    "authority": "Aamin Ambulance",
+    "note": "This is the provider’s hotline. Do not assume nationwide service.",
+    "heading": "Aamin Ambulance hotline"
+  },
+  "EH": {
+    "number": "150",
+    "source": "https://www.gov.uk/foreign-travel-advice/western-sahara/health",
+    "authority": "UK FCDO travel advice"
+  },
+  "GA": {
+    "number": "117",
+    "source": "https://www.gov.uk/foreign-travel-advice/gabon/health",
+    "authority": "UK FCDO travel advice",
+    "note": "Other provider numbers can vary by network."
+  },
+  "SH": {
+    "number": "999",
+    "source": "https://www.gov.uk/foreign-travel-advice/st-helena-ascension-and-tristan-da-cunha/health",
+    "authority": "UK FCDO travel advice",
+    "note": "Confirmed for St Helena and Ascension. For Tristan da Cunha, arrange assistance locally.",
+    "heading": "St Helena and Ascension emergency services"
+  },
+  "TK": {
+    "source": "https://www.gov.uk/foreign-travel-advice/cook-islands-tokelau-and-niue/health",
+    "authority": "UK FCDO travel advice",
+    "note": "Tokelau has no hospital or ambulance service. Arrange medical help and evacuation locally."
+  },
+  "PN": {
+    "source": "https://www.gov.uk/foreign-travel-advice/pitcairn-island/health",
+    "authority": "UK FCDO travel advice",
+    "note": "No airport. Emergency evacuation depends on the availability of vessels. Arrange local medical and evacuation contacts before travelling."
+  },
+  "GS": {
+    "source": "https://www.gov.uk/foreign-travel-advice/south-georgia-and-south-sandwich-islands/health",
+    "authority": "UK FCDO travel advice",
+    "note": "There are no search and rescue or other emergency services on the islands. Plan evacuation with your vessel operator."
+  },
+  "AQ": {
+    "source": "https://www.gov.uk/foreign-travel-advice/antarctica-british-antarctic-territory/getting-help",
+    "authority": "UK FCDO travel advice",
+    "note": "For emergency help, contact your expedition leader or tour operator. There is no verified territory-wide ambulance number here."
+  },
+  "VA": {
+    "source": "https://dsi.va/contatti",
+    "authority": "Vatican Directorate of Health and Hygiene",
+    "note": "Check the Directorate’s contact information and on-site arrangements. No territory-wide ambulance number was confirmed here."
+  },
+  "BV": {
+    "source": "https://npolar.no/en/themes/bouvetoya/",
+    "authority": "Norwegian Polar Institute",
+    "note": "Remote nature reserve. No public ambulance route was verified. Use your expedition or vessel emergency plan."
+  },
+  "HM": {
+    "source": "https://www.antarctica.gov.au/antarctic-operations/stations-and-field-locations/heard-island/",
+    "authority": "Australian Antarctic Program",
+    "note": "The islands are unoccupied. Use your expedition or vessel emergency plan; no public ambulance contact is listed."
+  },
+  "TF": {
+    "source": "https://taaf.fr/acceder-aux-territoires/demandes-dactivites-et-dacces/acces-et-mouillage-dans-les-australes/",
+    "authority": "French Southern and Antarctic Lands administration",
+    "note": "Contact your station or vessel team. No territory-wide public ambulance route was verified."
+  },
+  "UM": {
+    "source": "https://fws.gov/refuge/wake-atoll",
+    "authority": "US Fish and Wildlife Service",
+    "note": "No public ambulance route was verified for this group of remote islands. Arrange help through your island operator or expedition team."
+  },
+  "KP": {
+    "source": "https://www.smartraveller.gov.au/destinations/asia/north-korea-democratic-peoples-republic-korea",
+    "authority": "Australian government travel advice",
+    "note": "No public ambulance number was confirmed. Arrange local medical and evacuation contacts with your host in advance."
+  }
+}
