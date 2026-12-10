@@ -6,7 +6,6 @@ import { AnswerFeedback } from './AnswerFeedback';
 import { practiceText, practiceQuestion } from './practice-locale';
 import React, { useMemo, useState } from 'react';
 import { useLocalState } from '@instinct/files';
-import { ART } from './art';
 import { PlacePicker } from './PlacePicker';
 import { EmergencyPanel } from './EmergencyPanel';
 import { matchTerritory } from './territory';
@@ -99,8 +98,8 @@ function Session({ contexts, mod, country, scenarioRun, onDone, onLeave, onResul
       <div className="hs-eyebrow">{c.title}</div>
       <div className="hs-dots">{c.steps.map((_, j) => <i key={j} className={j <= item.i! ? 'on' : ''} />)}</div>
       <div className="hs-p">Step {item.i! + 1} of {total}</div>
-      {art && <img className="hs-art hs-lesson-art" alt={art.alt} src={art.src} />}
       <div className="hs-step">{practiceText(c.steps[item.i!], country)}</div>
+      {art && <img className="hs-art hs-lesson-art" alt={art.alt} src={art.src} />}
       <button className="hs-btn pri" onClick={next}>{item.i! + 1 < total ? 'Next step' : 'Continue to decision'}</button>
       {leave}
     </div>;
@@ -110,7 +109,6 @@ function Session({ contexts, mod, country, scenarioRun, onDone, onLeave, onResul
   const offset = isDraft(mod, country) ? (item.card.n + (item.kind === 'tap' ? 0 : item.kind === 'sc' ? 1 : 2)) % 3 : 0;
   const q = rotateQuestion(practiceQuestion(pz.q, country), offset + (scenarioRun ?? 0) + (isScenario && pos >= initial.length ? pos - initial.length + 1 : 0));
   const key = decisionKey(mod, country, item.card.n, item.kind);
-  const art = isDraft(mod, country) ? undefined : item.card.n === 8 ? ART['s08-1'] : ART[`c${String(item.card.n).padStart(2, '0')}-${pz?.w?.q ? 'hero' : item.kind}`];
   const answered = pick !== null;
   const choose = (i: number) => {
     if (answered) return; setPick(i);
@@ -133,7 +131,6 @@ function Session({ contexts, mod, country, scenarioRun, onDone, onLeave, onResul
   return <div className="hs-body hs-paged" key={pos}>
     {bar}<DraftLabel mod={mod} country={country} />
     <div className="hs-eyebrow">{pos >= initial.length ? 'Try again' : item.followup ? 'Related practice' : isScenario && pos === 0 ? 'Start with a scenario' : item.card.title} · {item.kind === 'tap' ? 'What next?' : item.kind === 'x' ? 'Keep going' : 'Scenario'}</div>
-    {art && <img className="hs-art" alt="" src={art} />}
     <div className="hs-step" style={{ fontSize: 19, margin: '4px 0 12px' }}>{q.q}</div>
     {q.o.map((o, i) => <button key={i} className={'hs-btn' + (answered ? (i === q.a ? ' ok' : i === pick ? ' bad' : '') : '')} aria-disabled={answered} onClick={() => choose(i)}>{o}</button>)}
     {answered && <><AnswerFeedback correct={pick===q.a} reason={q.why} retry={pick!==q.a} /><button className="hs-btn pri" onClick={next}>{isScenario && pos === 0 && queue[pos + 1]?.kind === 'step' ? 'See the steps' : 'Continue'}</button></>}
@@ -264,7 +261,7 @@ export function App() {
     {scenarioPilot(active.id, country) && <button className="hs-btn" onClick={() => startSession(active, true)}>Step-by-step training</button>}
     <button className="hs-btn" onClick={() => setActive(null)}>Back</button></div>;
   else if (tab === 'train') body = <div className="hs-body" key="train">
-    <div className="hs-score" data-tour-target="score"><b>{Math.round(100 * done / total)}%</b>practice score<b>{streak}</b>day streak</div>
+    <div className="hs-score" data-tour-target="score"><b>{Math.round(100 * done / total)}%</b>questions completed<b>{streak}</b>day streak</div>
     <button className="hs-hero" data-tour-target="next" onClick={() => setActive(upNext)}><div className="hs-eyebrow">{Object.values(prog).some(v => v) ? 'Up next' : 'Up first'} · Stage {stageOf(upNext.id)} of 4</div><h2>{upNext.title}</h2>{(!isDraft(upNext, country) || SHOW_REVIEW_CHROME) && <p>{isDraft(upNext, country) ? "UK training preview" : upNext.blurb}</p>}</button>
     <button className="hs-row hs-rapid-entry" data-tour-target="scenarios" onClick={() => setScenarioRuns(true)}><span className="t"><strong>Scenario runs</strong><small>Four situations around a theme</small></span><span className="p" aria-hidden="true">›</span></button>
     <button className="hs-row hs-rapid-entry" data-tour-target="quiz" onClick={() => setRapid(true)}><span className="t"><strong>Rapid-fire quiz</strong><small>Ten random questions across first aid</small></span><span className="p" aria-hidden="true">›</span></button>

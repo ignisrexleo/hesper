@@ -40,11 +40,11 @@ export function ScenarioRuns({ contexts,onLeave, country, cue }: { contexts:Trai
   const q = practiceQuestion(current.q, country);
   return <div className="hs-body hs-paged" key={index}>
     <div className="hs-prog" role="progressbar" aria-label="Run progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index}><i style={{ width: `${index / total * 100}%` }} /></div>
-    <div className="hs-eyebrow">Case {index + 1} of {total} · {current.topic}</div>
+    <div className="hs-eyebrow">Case {index + 1} of {total}</div>
     <div className="hs-step" style={{ fontSize: 19, margin: '4px 0 12px' }}>{q.q}</div>
     {q.o.map((o, i) => <button key={i} className={'hs-btn' + (picked === null ? '' : i === q.a ? ' ok' : i === picked ? ' bad' : '')} aria-disabled={picked !== null}
       onClick={() => { if (picked === null) { setPicked(i); cue(i===q.a?'correct':'incorrect'); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}
-    {picked !== null && <><AnswerFeedback correct={picked===q.a} reason={q.why} />
+    {picked !== null && <><AnswerFeedback correct={picked===q.a} reason={q.why} topic={current.topic} />
       <button className="hs-btn pri" onClick={() => { cue(index+1===total?'complete':'confirm'); setPicked(null); setIndex(index + 1); }}>{index + 1 === total ? 'See score' : 'Next situation'}</button></>}
     <button className="hs-link hs-exit" onClick={onLeave}>Leave run</button>
   </div>;
