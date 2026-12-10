@@ -64,8 +64,12 @@ function DraftLabel({ mod, country }: {mod: Mod; country: string}) {
   return <details className="hs-draft"><summary>UK draft · Sources</summary><p>Awaiting review by a qualified first aid professional.</p><a href={ref.source} target="_blank" rel="noreferrer">{ref.title} ↗</a>{ref.more?.map(link => <React.Fragment key={link.source}> · <a href={link.source} target="_blank" rel="noreferrer">{link.title} ↗</a></React.Fragment>)}</details>;
 }
 
+function LessonImage({art,lazy=false}:{art:NonNullable<ReturnType<typeof lessonArt>>;lazy?:boolean}) {
+ return art.dark ? <span className="hs-themed-lesson-art"><img className="hs-art hs-lesson-art hs-art-light" src={art.src} alt={art.alt} loading={lazy?'lazy':undefined}/><img className="hs-lesson-art hs-art-ink" src={art.dark} alt={art.alt} loading={lazy?'lazy':undefined}/></span> : <img className="hs-art hs-lesson-art" src={art.src} alt={art.alt} loading={lazy?'lazy':undefined}/>;
+}
+
 function StudyArt({card,i}:{card:Card;i:number}){
- const art=lessonArt(card,i);return art ? <img className="hs-art hs-lesson-art" src={art.src} alt={art.alt} loading="lazy"/> : null;
+ const art=lessonArt(card,i);return art ? <LessonImage art={art} lazy/> : null;
 }
 
 function Session({ contexts, mod, country, scenarioRun, onDone, onLeave, onResult, onExposure, cue }: { contexts:Contexts; cue:(type:HapticCue)=>void; mod: Mod; country: string; scenarioRun?: number; onDone: (score: number) => void; onLeave: () => void; onResult: (k: string) => void; onExposure: (moduleId: string, card: number, kind: string) => void }) {
@@ -106,7 +110,7 @@ function Session({ contexts, mod, country, scenarioRun, onDone, onLeave, onResul
       <div className="hs-dots">{c.steps.map((_, j) => <i key={j} className={j <= item.i! ? 'on' : ''} />)}</div>
       <div className="hs-p">Step {item.i! + 1} of {total}</div>
       <div className="hs-step">{practiceText(c.steps[item.i!], country)}</div>
-      {art && <img className="hs-art hs-lesson-art" alt={art.alt} src={art.src} />}
+      {art && <LessonImage art={art}/>}
       <button className="hs-btn pri" onClick={next}>{item.i! + 1 < total ? 'Next step' : 'Continue to decision'}</button>
       {leave}
     </div>;

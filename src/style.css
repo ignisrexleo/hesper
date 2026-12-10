@@ -190,3 +190,11 @@ input.hs-btn{font-weight:400;text-align:center}
 
 .hs-app .hs-lesson-art{display:block;width:100%;margin:8px auto 13px;border-radius:14px;background:#fbfcfd;max-height:218px;object-fit:contain}
 .hs-app .hs-part .hs-lesson-art{margin-top:7px;margin-bottom:12px;max-height:170px}
+
+/* High-detail art has a separate dark ink treatment; the light artwork stays unchanged. */
+.hs-themed-lesson-art{display:block}
+.hs-app .hs-themed-lesson-art .hs-art-ink{display:none;filter:none;background:var(--s1);height:190px}
+.hs-app[data-mode=dark] .hs-themed-lesson-art .hs-art-light{display:none}
+.hs-app[data-mode=dark] .hs-themed-lesson-art .hs-art-ink{display:block}
+.hs-paged .hs-themed-lesson-art .hs-art-ink{max-height:clamp(130px,29vh,190px)}
+.hs-app[data-black=true][data-amoled=true] .hs-themed-lesson-art .hs-art-ink{background:#121212}
