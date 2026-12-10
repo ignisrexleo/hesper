@@ -1,3 +1,6 @@
+import { contextCard } from './context-catalog';
+import { HomeKitPrompt, TrainingContexts } from './TrainingContexts';
+import type { TrainingContexts as Contexts } from './training-context';
 import { playHaptic, type HapticCue } from './haptics';
 import { deviceKeys } from './device-profile';
 import { AnswerFeedback } from './AnswerFeedback';
@@ -59,9 +62,10 @@ function DraftLabel({ mod, country }: {mod: Mod; country: string}) {
   return <details className="hs-draft"><summary>UK draft · Sources</summary><p>Awaiting review by a qualified first aid professional.</p><a href={ref.source} target="_blank" rel="noreferrer">{ref.title} ↗</a>{ref.more?.map(link => <React.Fragment key={link.source}> · <a href={link.source} target="_blank" rel="noreferrer">{link.title} ↗</a></React.Fragment>)}</details>;
 }
 
-function Session({ mod, country, scenarioRun, onDone, onLeave, onResult, cue }: { cue:(type:HapticCue)=>void; mod: Mod; country: string; scenarioRun?: number; onDone: (score: number) => void; onLeave: () => void; onResult: (k: string) => void }) {
+function Session({ contexts, mod, country, scenarioRun, onDone, onLeave, onResult, cue }: { contexts:Contexts; cue:(type:HapticCue)=>void; mod: Mod; country: string; scenarioRun?: number; onDone: (score: number) => void; onLeave: () => void; onResult: (k: string) => void }) {
   const isScenario = scenarioRun !== undefined;
-  const initial = useMemo(() => sessionPlan(cardsOf(mod, country), scenarioRun), [mod, country, scenarioRun]);
+  const trainingCards = useMemo(()=>cardsOf(mod,country).map(card=>contextCard(card,mod.id,country,contexts)),[mod,country,contexts]);
+  const initial = useMemo(() => sessionPlan(trainingCards, scenarioRun), [trainingCards, scenarioRun]);
   const [places] = useLocalState<string[]>('hs.places.v1', []);
   const [around] = useLocalState<string[]>('hs.around.v1', []);
   const profile: Profile = { places, around };
@@ -78,7 +82,7 @@ function Session({ mod, country, scenarioRun, onDone, onLeave, onResult, cue }: 
   const leave = <button className="hs-link hs-exit" onClick={() => setConfirmLeave(true)}>Leave session</button>;
   if (confirmLeave) return <div className="hs-body"><h1 className="hs-h1">Leave this session?</h1><p className="hs-p">{isScenario ? 'This session does not change your module progress. Next time starts a new scenario.' : 'Your correct answers are saved. Next time, this module starts from the beginning.'}</p><button className="hs-btn pri" onClick={() => setConfirmLeave(false)}>Keep training</button><button className="hs-btn" onClick={onLeave}>Leave session</button></div>;
   if (reviewSteps) {
-    const cards = orderReviewCards(cardsOf(mod,country),missedCards);
+    const cards = orderReviewCards(trainingCards,missedCards);
     return <div className="hs-body" key="run-review"><h1 className="hs-h1">Review the steps</h1><p className="hs-p">{mod.title}{missedCards.length ? ' · Missed topics first' : ''}</p>
       {cards.map(c=><div key={c.n} className="hs-row hs-part">{missedCards.includes(c.n) && <div className="hs-missed-topic">From a question you missed</div>}<b>{c.title}</b><ol>{c.steps.map((step,i)=><li key={i}>{practiceText(step,country)}</li>)}</ol></div>)}
       <button className="hs-btn pri" onClick={()=>setReviewSteps(false)}>Back to results</button></div>;
@@ -138,7 +142,7 @@ function Session({ mod, country, scenarioRun, onDone, onLeave, onResult, cue }: 
 }
 
 const WHY: Record<string, string> = {"cpr-adult": "Cardiac arrest is the emergency where minutes decide the outcome, and bystander CPR can double survival.", "recovery": "It keeps the airway clear for someone who is breathing but not responding.", "choking": "Back blows and thrusts clear a blocked airway before it becomes cardiac arrest.", "bleeding": "Severe bleeding can be fatal quickly and pressure is the first thing that works.", "cpr-child": "Children usually arrest from breathing problems, so breaths matter more.", "cpr-baby": "Babies need a gentler technique and the order of steps differs.", "choking-baby": "Infant choking is common and needs different back blows and chest thrusts.", "shock": "Spotting shock early gives you time to act before it worsens.", "heart-stroke": "Both are time critical, so the fast signs and a quick call matter.", "seizures": "Most seizures end alone, and knowing what not to do prevents harm.", "asthma": "Quick use of a reliever and calm support can stop an attack escalating.", "allergy": "Anaphylaxis can progress in minutes and the auto-injector needs to be used early.", "diabetic": "Low blood sugar looks like confusion and needs sugar quickly.", "fractures": "Good support limits pain and further damage until help arrives.", "head-spine": "Moving the wrong way can make a spinal injury worse.", "electric": "Your own safety comes first, so you must cut the power before you touch anyone.", "heat-cold": "Heat stroke and hypothermia both worsen fast without action.", "poisoning": "Knowing what to do and who to call matters more than guessing a cure.", "drowning": "Rescue breaths come first, and your own safety around water comes before any rescue."};
-function Setup({ place, setPlace, area, setArea, finish, skip, places, setPlaces, around, setAround }: { place:string; setPlace:(c:string)=>void; area:string; setArea:(s:string)=>void; finish:()=>void; skip:()=>void; places:string[]; setPlaces:(v:string[])=>void; around:string[]; setAround:(v:string[])=>void }) {
+function Setup({ contexts,setContexts, place, setPlace, area, setArea, finish, skip, places, setPlaces, around, setAround }: { contexts:Contexts;setContexts:(v:Contexts)=>void;place:string; setPlace:(c:string)=>void; area:string; setArea:(s:string)=>void; finish:()=>void; skip:()=>void; places:string[]; setPlaces:(v:string[])=>void; around:string[]; setAround:(v:string[])=>void }) {
   const [step, setStep] = useState(0);
   const toggle = (list: string[], set: (v: string[]) => void, x: string) => set(list.includes(x) ? list.filter(y => y !== x) : [...list, x]);
   const sel = step === 1 ? places : around;
@@ -160,6 +164,7 @@ function Setup({ place, setPlace, area, setArea, finish, skip, places, setPlaces
         {place && <EmergencyPanel code={place} area={area} setArea={setArea} clear={()=>setPlace('')}/>}
         <button className="hs-btn pri" onClick={next}>{place ? 'Start training' : 'Start training without a location'}</button>
       </>}
+      {step === 1 && places.includes('At home') && <HomeKitPrompt value={contexts} onChange={setContexts} />}
       {step < 3 && <button className="hs-btn pri" onClick={next}>{sel.length ? 'Continue' : 'Skip'}</button>}
       <button className="hs-link" onClick={() => setStep(step - 1)}>Back</button>
     </>}
@@ -183,6 +188,7 @@ export function App() {
   const legacy = matchTerritory(legacyCountry);
   const place = savedPlace ?? (legacy.status==='matched' ? legacy.code ?? '' : '');
   const setPlace = (code:string) => { if(code!==place) setArea(''); setSavedPlace(code); };
+  const [contexts,setContexts]=useLocalState<Contexts>(deviceKeys.contexts,[]);
   const country = place === 'GB' ? 'United Kingdom' : place;
   const [prog, setProg] = useLocalState<Prog>('hs.prog.v1', {});
   const [setupDone, setSetupDone] = useLocalState('hs.setup.v1', false);
@@ -219,7 +225,7 @@ export function App() {
   const toggle = () => { cue('navigate'); if (amoled) { setAmoled(false); setMode('light'); setRemember(true); } else if (mode === 'light') { setMode('dark'); setAmoled(remember); setBlack(remember); } else { setMode('light'); } };
   const pickFam = (id: string) => { cue('navigate'); setFam(id); setAmoled(false); setRemember(false); setBlack(false); };
   const pickAmoled = () => { setMode('dark'); setAmoled(true); setBlack(false); setRemember(true); };
-  const startOver = () => { setScenarioRuns(false); setRapid(false); setConfirmReset(false); setProg({}); setStats({}); setScenarioVisits({}); setLsPlaces([]); setLsAround([]); setLegacyCountry(''); setSavedPlace(''); setArea(''); setSetupDone(false); setTourDone(false); setReplayingTour(false); setTab('train'); setActive(null); setSession(null); };
+  const startOver = () => { setScenarioRuns(false); setRapid(false); setConfirmReset(false); setProg({}); setStats({}); setScenarioVisits({}); setLsPlaces([]); setLsAround([]); setContexts([]); setLegacyCountry(''); setSavedPlace(''); setArea(''); setSetupDone(false); setTourDone(false); setReplayingTour(false); setTab('train'); setActive(null); setSession(null); };
   const PLAYABLE = MODULES.filter(m=>canOpen(m.id,appAccess));
   const done = PLAYABLE.flatMap(m => decisionsOf(m, country)).filter(key => !!prog[key]).length;
   const daySet = new Set(Object.values(prog).map(v => (typeof v === 'string' ? v.slice(0, 10) : '')).filter(Boolean));
@@ -240,17 +246,18 @@ export function App() {
   };
 
   let body: React.ReactNode;
-  if (!setupDone) body = <Setup places={lsPlaces} setPlaces={setLsPlaces} around={lsAround} setAround={setLsAround} place={place} setPlace={setPlace} area={area} setArea={setArea} finish={() => setSetupDone(true)} skip={() => setSetupDone(true)} />;
+  if (!setupDone) body = <Setup contexts={contexts} setContexts={setContexts} places={lsPlaces} setPlaces={setLsPlaces} around={lsAround} setAround={setLsAround} place={place} setPlace={setPlace} area={area} setArea={setArea} finish={() => setSetupDone(true)} skip={() => setSetupDone(true)} />;
   else if (upgrade) body=<div className="hs-body"><h1 className="hs-h1">Full training</h1><p className="hs-p">The demo includes adult CPR and choking. The remaining lessons and practice modes are part of the full subscription. Store purchases are not enabled in this build.</p><button className="hs-btn pri" onClick={()=>setUpgrade(false)}>Back to demo</button></div>;
-  else if (scenarioRuns) body = <ScenarioRuns cue={cue} country={country} onLeave={() => setScenarioRuns(false)} />;
-  else if (rapid) body = <RapidFire cue={cue} country={country} onLeave={() => setRapid(false)} />;
-  else if (session) body = <Session cue={cue} mod={session.mod} country={country} scenarioRun={session.scenarioRun} onLeave={() => { setSession(null); }} onDone={(score) => { if (session.scenarioRun !== undefined) { setSession(null); return; } const s = stats[statsKey(session.mod, country)] ?? { runs: 0, best: 0, last: '' }; setStats({ ...stats, [statsKey(session.mod, country)]: { runs: s.runs + 1, best: Math.max(s.best, score), last: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) } }); setSession(null); }} onResult={(k) => { if (session.scenarioRun === undefined) setProg({ ...prog, [k]: new Date().toISOString() }); }} />;
+  else if (scenarioRuns) body = <ScenarioRuns contexts={contexts} cue={cue} country={country} onLeave={() => setScenarioRuns(false)} />;
+  else if (rapid) body = <RapidFire contexts={contexts} cue={cue} country={country} onLeave={() => setRapid(false)} />;
+  else if (session) body = <Session contexts={contexts} cue={cue} mod={session.mod} country={country} scenarioRun={session.scenarioRun} onLeave={() => { setSession(null); }} onDone={(score) => { if (session.scenarioRun !== undefined) { setSession(null); return; } const s = stats[statsKey(session.mod, country)] ?? { runs: 0, best: 0, last: '' }; setStats({ ...stats, [statsKey(session.mod, country)]: { runs: s.runs + 1, best: Math.max(s.best, score), last: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) } }); setSession(null); }} onResult={(k) => { if (session.scenarioRun === undefined) setProg({ ...prog, [k]: new Date().toISOString() }); }} />;
   else if (tab === 'train' && adding) { const tg = (l: string[], s: (v: string[]) => void, x: string) => s(l.includes(x) ? l.filter(y => y !== x) : [...l, x]); body = <div className="hs-body" key="add">
     <h1 className="hs-h1">Add training</h1><p className="hs-p">Add anything that is part of your life and your training will fit around it.</p>
     <div className="hs-eyebrow">Where you spend time</div>
     <div className="hs-grid">{PLACES.map(x => <button key={x} className="hs-row" aria-pressed={lsPlaces.includes(x)} onClick={() => tg(lsPlaces, setLsPlaces, x)}><span className="t" style={{ textAlign: 'center' }}>{x}</span></button>)}</div>
     <div className="hs-eyebrow">Who is around you</div>
     <div className="hs-grid">{AROUND.map(x => <button key={x} className="hs-row" aria-pressed={lsAround.includes(x)} onClick={() => tg(lsAround, setLsAround, x)}><span className="t" style={{ textAlign: 'center' }}>{x}</span></button>)}</div>
+    <TrainingContexts value={contexts} onChange={setContexts} />
     <button className="hs-btn pri" style={{ marginTop: 14 }} onClick={() => setAdding(false)}>Done</button></div>; }
   else if (tab === 'train' && active) body = <div className="hs-body" key={active.id}>
     <h1 className="hs-h1">{active.title}</h1>{(!isDraft(active, country) || SHOW_REVIEW_CHROME) && <p className="hs-p">{isDraft(active, country) ? "UK training preview" : active.blurb}</p>}<DraftLabel mod={active} country={country} />{!isDraft(active, country) && WHY[active.id] && <><div className="hs-eyebrow">Why it matters</div><p className="hs-p">{WHY[active.id]}</p></>}
@@ -272,7 +279,7 @@ export function App() {
   else if (tab === 'study' && studyMod) { const m = studyMod; body = <div className="hs-body" key={'study-' + m.id}>
     <h1 className="hs-h1">{m.title}</h1>
     <DraftLabel mod={m} country={country} />{!isDraft(m, country) && WHY[m.id] && <p className="hs-p">{WHY[m.id]}</p>}
-    {cardsOf(m, country).map(c => <div key={c.n} className="hs-row hs-part"><b>{c.title}</b><ol>{c.steps.map((s, i) => <li key={i}>{practiceText(s, country)}</li>)}</ol></div>)}
+    {cardsOf(m, country).map(card=>contextCard(card,m.id,country,contexts)).map(c => <div key={c.n} className="hs-row hs-part"><b>{c.title}</b><ol>{c.steps.map((s, i) => <li key={i}>{practiceText(s, country)}</li>)}</ol></div>)}
     <button className="hs-btn pri" onClick={() => { setTab('train'); startSession(m); }}>Train this module</button>
     <button className="hs-link" onClick={() => setStudyMod(null)}>Back to Study</button></div>; }
   else if (tab === 'study') body = <div className="hs-body" key="study"><h1 className="hs-h1">Study</h1><p className="hs-p">Choose a topic to read through.</p>

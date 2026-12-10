@@ -1,3 +1,5 @@
+import {contextCard} from './context-catalog';
+import type {TrainingContexts} from './training-context';
 import type {HapticCue} from './haptics';
 import { AnswerFeedback } from './AnswerFeedback';
 import { practiceQuestion } from './practice-locale';
@@ -7,12 +9,12 @@ import { CLINICAL_DRAFT } from './clinical';
 import { cardDecisions, questionFor, rotateQuestion, shuffled } from './session-plan';
 
 const ROUND_SIZE = 10;
-const QUESTIONS = MODULES.flatMap(mod => (CLINICAL_DRAFT[mod.id] ?? []).flatMap(card =>
-  cardDecisions(card).map(decision => ({ decision, topic: mod.title }))));
-const deck = (exclude = new Set<string>()) => shuffled(QUESTIONS).filter(({ decision }) => !exclude.has(`${decision.card.n}:${decision.kind}`)).map(item => ({ ...item, q: rotateQuestion(questionFor(item.decision), Math.floor(Math.random() * 3)) }));
+const questions = (country:string,contexts:TrainingContexts) => MODULES.flatMap(mod => (CLINICAL_DRAFT[mod.id] ?? []).flatMap(card =>
+  cardDecisions(contextCard(card,mod.id,country,contexts)).map(decision => ({ decision, topic: mod.title }))));
+const deck = (country:string,contexts:TrainingContexts,exclude = new Set<string>()) => shuffled(questions(country,contexts)).filter(({ decision }) => !exclude.has(`${decision.card.n}:${decision.kind}`)).map(item => ({ ...item, q: rotateQuestion(questionFor(item.decision), Math.floor(Math.random() * 3)) }));
 
-export function RapidFire({ onLeave, country, cue }: { cue:(type:HapticCue)=>void; onLeave: () => void; country: string }) {
-  const [questions, setQuestions] = useState(() => deck());
+export function RapidFire({ contexts,onLeave, country, cue }: { contexts:TrainingContexts; cue:(type:HapticCue)=>void; onLeave: () => void; country: string }) {
+  const [questions, setQuestions] = useState(() => deck(country,contexts));
   const [start, setStart] = useState(0);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -26,7 +28,7 @@ export function RapidFire({ onLeave, country, cue }: { cue:(type:HapticCue)=>voi
       const remaining = questions.slice(start + size);
       if (remaining.length < ROUND_SIZE) {
         const keys = new Set(remaining.map(({ decision }) => `${decision.card.n}:${decision.kind}`));
-        setQuestions([...remaining, ...deck(keys)]);
+        setQuestions([...remaining, ...deck(country,contexts,keys)]);
         setStart(0);
       } else setStart(start + size);
       setIndex(0); setCorrect(0); setPicked(null);

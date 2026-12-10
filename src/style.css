@@ -178,3 +178,12 @@ input.hs-btn{font-weight:400;text-align:center}
 .hs-answer-copy p{margin:3px 0 0;font-size:13px;line-height:1.45}
 .hs-answer-copy .hs-answer-retry{display:flex;align-items:center;gap:6px;border-top:1px solid color-mix(in srgb,var(--feedback-edge) 31%,transparent);padding-top:6px;margin-top:7px;font-size:12px;line-height:1.25}
 .hs-answer-retry span{color:var(--feedback-ink);font-size:15px;line-height:1}
+.hs-context{margin-block:18px 2px;border:1px solid var(--line);border-radius:18px;padding:0 12px 10px;background:var(--s1);text-align:left;font-family:system-ui,sans-serif}
+.hs-context summary{padding:13px 2px;min-height:44px;cursor:pointer;font-size:15px;font-weight:650}
+.hs-context-field,.hs-context-item{display:grid;gap:4px;font-size:13px;font-weight:600;margin-block:10px}
+.hs-context-field select{width:100%;min-height:44px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:6px 9px}
+.hs-context-item .hs-seg{margin:0}
+.hs-context-item .hs-seg button{min-height:44px}
+/* Questionnaire answers use the same serif as the selectable setting cards. */
+.hs-context-item .hs-seg button{font-family:'Fraunces',Georgia,serif;font-size:16px;font-weight:500}
+.hs-context-item .hs-seg button[aria-pressed=true]{font-weight:600}

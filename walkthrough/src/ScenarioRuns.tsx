@@ -1,3 +1,5 @@
+import {contextCard} from './context-catalog';
+import type {TrainingContexts} from './training-context';
 import { AnswerFeedback } from './AnswerFeedback';
 import { practiceQuestion } from './practice-locale';
 import React, { useState } from 'react';
@@ -11,19 +13,20 @@ const RUNS = [
 ] as const;
 
 type Run = typeof RUNS[number];
-const questionsFor = (run: Run) => run.cases.map(([mod, n], i) => {
-  const card = CLINICAL_DRAFT[mod]?.find(c => c.n === n);
-  if (!card) return null;
+const questionsFor = (run: Run,country:string,contexts:TrainingContexts) => run.cases.map(([mod, n], i) => {
+  const base = CLINICAL_DRAFT[mod]?.find(c => c.n === n);
+  if (!base) return null;
+  const card = contextCard(base,mod,country,contexts);
   return { topic: card.topic, q: rotateQuestion(card.sc, i + Math.floor(Math.random() * card.sc.o.length)) };
 }).filter((item): item is NonNullable<typeof item> => item !== null);
 
-export function ScenarioRuns({ onLeave, country }: { onLeave: () => void; country: string }) {
+export function ScenarioRuns({ contexts,onLeave, country }: { contexts:TrainingContexts; onLeave: () => void; country: string }) {
   const [run, setRun] = useState<Run | null>(null);
   const [questions, setQuestions] = useState<ReturnType<typeof questionsFor>>([]);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [correct, setCorrect] = useState(0);
-  const start = (next: Run) => { setQuestions(questionsFor(next)); setIndex(0); setPicked(null); setCorrect(0); setRun(next); };
+  const start = (next: Run) => { setQuestions(questionsFor(next,country,contexts)); setIndex(0); setPicked(null); setCorrect(0); setRun(next); };
   if (!run) return <div className="hs-body"><h1 className="hs-h1">Scenario runs</h1>
     <p className="hs-p">Practise four separate situations around a theme.</p>
     {RUNS.map(r => <button className="hs-row hs-rapid-entry" key={r.title} onClick={() => start(r)}><span className="t"><strong>{r.title}</strong><small>{r.description}</small></span><span className="p" aria-hidden="true">›</span></button>)}
