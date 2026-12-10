@@ -1,0 +1,28 @@
+# Hesper
+
+10 December 2026 · Internal, unreviewed app development build. Not a store release or clinical approval. The app targets iOS and Android. The separate hosted testing walkthrough is for feedback and does not have native features.
+
+## Getting started
+
+Use Node 22 or newer. Run `npm ci`, `npm test`, `npm run build`, and `npx cap sync`. Then open the iOS project in Xcode or the Android project in Android Studio. The generated app bundle is not tracked.
+
+## What can be exercised now
+
+- A seven-card tour runs on first arrival to Train. Menu → Replay quick tour starts it again. The fifth card highlights Add training at the natural bottom of the lesson list. The rest of the app is unavailable until the tour completes.
+
+- Source-backed Safety directory, location aliases and disambiguation, 250 place states. The contact text is part of the app bundle; source links need internet when a person chooses to open them.
+- The iOS and Android project shells use bundled files (front end, fonts, art, lessons and dispatch); no runtime download is required before using the demo. No location permission; place is chosen manually. Source links are not required for app navigation.
+- Local questionnaire and progress are read from private app storage. On iOS the file uses the Filesystem plugin's LibraryNoCloud directory; on Android it uses internal app files with general app backup disabled. The browser harness uses browser local storage. The core view blocks network connections via `connect-src 'none'`; no Hesper server, external assets, telemetry, a developer viewer, or profile accounts exist in this build. Android has no ordinary Internet permission in this baseline; audit the merged manifest on device once integrations are added.
+- Questionnaire responses influence local module prioritisation after adult CPR, never treatment steps or correct answers. Local progress and questionnaire data are independent of payment.
+- Menu → Data and storage → Move data to another phone holds voluntary cross-platform transfer. The versioned Hesper file is encrypted on-device with AES‑256‑GCM, a random nonce and a fresh PBKDF2 salt (600,000 SHA‑256 iterations). The passphrase is not saved. Backups contain allowlisted profile/progress/settings, never receipts or subscription access. Wrong passwords, tampering and unsupported files fail closed. Restore requires confirmation and replaces the local data. Only the encrypted file is passed to the system share sheet or browser download, when requested. Save the file and its password separately.
+- Draft demo: adult CPR and choking. Other cards and both cross-module practice modes show the full-training gate; Safety stays free. The draft entitlement defaults to demo. Do not use a local editable setting, cloud backup or import as proof of purchase.
+
+## What is not wired to production
+
+- Real cloud accounts are not connected and no cloud upload is active. `private-cloud.ts` specifies the native port and tests the safe reconciliation plan. The private iCloud container and Google Drive app-data folder should hold the same validated snapshot (questionnaire answers and progress included) when authorised by the user. Implement conditional writes, separate the last-seen cloud revision by account, and test multi-device conflict, account change, offline/retry, clearing local data and clearing cloud data independently. Keep a local copy when auth, cloud, or connectivity is unavailable. Consider client-side encryption for the provider copy with a user-held or OS-protected recovery mechanism; do not treat the developer dashboard alone as proof of this property. iCloud and Drive do not sync to one another. Manual transfer is the cross-platform path.
+- Real StoreKit and Play Billing integration, account restore and offline entitlement grace are not enabled. Use verified store entitlements, recheck revocations on reconnection, and don't put receipts, purchase history or IDs into any Hesper profile or logs. Store subscriptions do not automatically qualify a privacy label. Verify final SDKs, provider flows, diagnostics and package behaviour against https://developer.apple.com/app-store/app-privacy-details/ and https://support.google.com/googleplay/android-developer/answer/10787469?hl=en .
+- Signed iOS/Android apps, physical-device cold starts in airplane mode, native file sharing/picking, and actual cloud restoration are not tested. Native builds require Xcode and an Apple team, and the Android SDK/Gradle environment. The package ID is a local placeholder. App-store setup, pricing and public release were intentionally not started. Clinical content is unchanged; do not ship it as medically reviewed.
+
+## Reproduce
+
+Use Node 22+, run `npm ci`, `npm test`, `npm run build`, and `npx cap sync`. Then open the native shells with the appropriate platform tools. Sources are included; the bundle is regenerated before copying to the platform shells. Changes to Android backup and sharing configuration should be kept when regenerating shells. Provider documentation: https://developer.apple.com/documentation/cloudkit/enabling-cloudkit-in-your-app.md and https://developers.google.com/workspace/drive/api/guides/appdata .

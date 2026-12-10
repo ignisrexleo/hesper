@@ -1,0 +1,12 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {deviceKeys,makeSnapshot,parseSnapshot,replaceProfile,type Store} from '../src/device-profile.ts';
+import {encryptProfile,decryptProfile} from '../src/backup.ts';import {canOpen} from '../src/access.ts';
+const sample={schema:1 as const,createdAt:'2026-12-10T19:00:00.000Z',profile:{[deviceKeys.places]:['At home'],[deviceKeys.around]:['Babies'],[deviceKeys.progress]:{'uk-draft-v1:1-tap':'2026-12-10T19:00:00.000Z'},[deviceKeys.stats]:{'uk-draft-v1:cpr-adult':{best:100,runs:1,last:'10/12/2026'}},[deviceKeys.place]:'JP'}};
+const pass='test only sample passphrase';
+const storage=()=>{const m=new Map<string,string>();return {getItem:(k:string)=>m.get(k)??null,setItem:(k:string,v:string)=>void m.set(k,v),removeItem:(k:string)=>void m.delete(k)} satisfies Store;};
+test('restore includes questionnaire, location and practice progress; does not touch unknown keys',()=>{const store=storage();store.setItem('outside-hesper','untouched');replaceProfile(store,sample);assert.deepEqual(makeSnapshot(store,new Date(sample.createdAt)),sample);assert.equal(store.getItem('outside-hesper'),'untouched');});
+test('unknown fields and unsupported schema cannot be restored',()=>{assert.throws(()=>parseSnapshot({...sample,schema:5}));assert.throws(()=>parseSnapshot({...sample,profile:{...sample.profile,subscription:'subscriber'}}));});
+test('unrelated input never exports, and a backup does not carry entitlement',()=>{const store=storage();store.setItem('app-receipt','private');assert.equal(makeSnapshot(store).profile['app-receipt'],undefined);});
+test('encrypted migration round trips with random salt and IV; plaintext is absent',async()=>{const [a,b]=await Promise.all([encryptProfile(sample,pass),encryptProfile(sample,pass)]);assert.notDeepEqual(a,b);assert(!new TextDecoder().decode(a).includes('Babies'));assert.deepEqual(await decryptProfile(a.buffer,pass),sample);});
+test('a wrong passphrase or a modified file fails closed',async()=>{const e=await encryptProfile(sample,pass);await assert.rejects(()=>decryptProfile(e.buffer,'incorrect sample passphrase'));e[e.length-1]^=1;await assert.rejects(()=>decryptProfile(e.buffer,pass));});
+test('only two listed demo modules are unlocked by design; subscribers can open full training',()=>{assert(canOpen('cpr-adult','demo'));assert(canOpen('choking','demo'));assert(!canOpen('drowning','demo'));assert(canOpen('drowning','subscriber'));});

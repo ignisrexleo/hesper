@@ -1,0 +1,46 @@
+import { practiceQuestion } from './practice-locale';
+import React, { useState } from 'react';
+import { CLINICAL_DRAFT } from './clinical';
+import { rotateQuestion } from './session-plan';
+
+const RUNS = [
+  { title: 'When someone collapses', description: 'Recognition, adult CPR, AED and recovery position', cases: [['cpr-adult', 1], ['cpr-adult', 2], ['cpr-adult', 3], ['recovery', 10]] },
+  { title: 'Choking and breathing', description: 'Adult choking, baby choking, asthma and severe allergy', cases: [['choking', 6], ['choking-baby', 7], ['asthma', 15], ['allergy', 17]] },
+  { title: 'Injuries and emergencies', description: 'Severe bleeding, shock, head and spine injury, and electric shock', cases: [['bleeding', 8], ['shock', 11], ['head-spine', 19], ['electric', 20]] },
+] as const;
+
+type Run = typeof RUNS[number];
+const questionsFor = (run: Run) => run.cases.map(([mod, n], i) => {
+  const card = CLINICAL_DRAFT[mod]?.find(c => c.n === n);
+  if (!card) return null;
+  return { topic: card.topic, q: rotateQuestion(card.sc, i + Math.floor(Math.random() * card.sc.o.length)) };
+}).filter((item): item is NonNullable<typeof item> => item !== null);
+
+export function ScenarioRuns({ onLeave, country }: { onLeave: () => void; country: string }) {
+  const [run, setRun] = useState<Run | null>(null);
+  const [questions, setQuestions] = useState<ReturnType<typeof questionsFor>>([]);
+  const [index, setIndex] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [correct, setCorrect] = useState(0);
+  const start = (next: Run) => { setQuestions(questionsFor(next)); setIndex(0); setPicked(null); setCorrect(0); setRun(next); };
+  if (!run) return <div className="hs-body"><h1 className="hs-h1">Scenario runs</h1>
+    <p className="hs-p">Practise four separate situations around a theme.</p>
+    {RUNS.map(r => <button className="hs-row hs-rapid-entry" key={r.title} onClick={() => start(r)}><span className="t"><strong>{r.title}</strong><small>{r.description}</small></span><span className="p" aria-hidden="true">›</span></button>)}
+    <button className="hs-link" onClick={onLeave}>Back to Train</button></div>;
+  const current = questions[index];
+  const total = questions.length;
+  if (!current) return <div className="hs-body"><div className="hs-eyebrow">Run complete</div><h1 className="hs-h1">{run.title}</h1>
+    <p className="hs-score hs-run-score"><b>{correct} / {total}</b></p><p className="hs-p">Correct on the first try.</p>
+    <button className="hs-btn pri" onClick={() => setRun(null)}>Choose another run</button><button className="hs-link" onClick={onLeave}>Back to Train</button></div>;
+  const q = practiceQuestion(current.q, country);
+  return <div className="hs-body hs-paged" key={index}>
+    <div className="hs-prog" role="progressbar" aria-label="Run progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index}><i style={{ width: `${index / total * 100}%` }} /></div>
+    <div className="hs-eyebrow">Case {index + 1} of {total} · {current.topic}</div>
+    <div className="hs-step" style={{ fontSize: 19, margin: '4px 0 12px' }}>{q.q}</div>
+    {q.o.map((o, i) => <button key={i} className={'hs-btn' + (picked === null ? '' : i === q.a ? ' ok' : i === picked ? ' bad' : '')} aria-disabled={picked !== null}
+      onClick={() => { if (picked === null) { setPicked(i); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}
+    {picked !== null && <><p className="hs-p" aria-live="polite" style={{ margin: '0 0 10px' }}>{picked === q.a ? 'Correct. ' : 'Not quite. '}{q.why}</p>
+      <button className="hs-btn pri" onClick={() => { setPicked(null); setIndex(index + 1); }}>{index + 1 === total ? 'See score' : 'Next situation'}</button></>}
+    <button className="hs-link hs-exit" onClick={onLeave}>Leave run</button>
+  </div>;
+}
