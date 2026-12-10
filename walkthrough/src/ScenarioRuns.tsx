@@ -17,10 +17,10 @@ const questionsFor = (run: Run,country:string,contexts:TrainingContexts) => run.
   const base = CLINICAL_DRAFT[mod]?.find(c => c.n === n);
   if (!base) return null;
   const card = contextCard(base,mod,country,contexts);
-  return { topic: card.topic, q: rotateQuestion(card.sc, i + Math.floor(Math.random() * card.sc.o.length)) };
+  return { moduleId: mod, card: n, topic: card.topic, q: rotateQuestion(card.sc, i + Math.floor(Math.random() * card.sc.o.length)) };
 }).filter((item): item is NonNullable<typeof item> => item !== null);
 
-export function ScenarioRuns({ contexts,onLeave, country }: { contexts:TrainingContexts; onLeave: () => void; country: string }) {
+export function ScenarioRuns({ onExposure,contexts,onLeave, country }: { onExposure:(moduleId:string,n:number,kind:string)=>void; contexts:TrainingContexts; onLeave: () => void; country: string }) {
   const [run, setRun] = useState<Run | null>(null);
   const [questions, setQuestions] = useState<ReturnType<typeof questionsFor>>([]);
   const [index, setIndex] = useState(0);
@@ -42,7 +42,7 @@ export function ScenarioRuns({ contexts,onLeave, country }: { contexts:TrainingC
     <div className="hs-eyebrow">Case {index + 1} of {total}</div>
     <div className="hs-step" style={{ fontSize: 19, margin: '4px 0 12px' }}>{q.q}</div>
     {q.o.map((o, i) => <button key={i} className={'hs-btn' + (picked === null ? '' : i === q.a ? ' ok' : i === picked ? ' bad' : '')} aria-disabled={picked !== null}
-      onClick={() => { if (picked === null) { setPicked(i); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}
+      onClick={() => { if (picked === null) { onExposure(current.moduleId,current.card,'sc'); setPicked(i); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}
     {picked !== null && <><AnswerFeedback correct={picked===q.a} reason={q.why} topic={current.topic} />
       <button className="hs-btn pri" onClick={() => { setPicked(null); setIndex(index + 1); }}>{index + 1 === total ? 'See score' : 'Next situation'}</button></>}
     <button className="hs-link hs-exit" onClick={onLeave}>Leave run</button>

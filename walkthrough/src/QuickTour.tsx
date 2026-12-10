@@ -7,7 +7,7 @@ const STEPS = [
   { target: 'quiz', title: 'Rapid-fire quiz', detail: 'Try ten random questions to see what you remember.' },
   { target: 'lessons', title: 'Browse all lessons', detail: 'Choose any topic from the list, starting with the foundations.' },
   { target: 'add', title: 'Add to your training', detail: 'Use Add training to tailor your course to the situations you want to practise.' },
-  { target: 'score', title: 'Track your practice', detail: 'See your score and streak here. Progress shows your results by topic.' },
+  { target: 'score', title: 'Track your practice', detail: 'See completion and streak here. Progress keeps delayed recall separate from completed questions.' },
   { target: 'navigation', title: 'Find your way around', detail: 'Read lessons in Study. Find Safety, settings and this tour in Menu.' },
 ];
 
