@@ -228,6 +228,10 @@ export function App() {
       setSession({ mod, scenarioRun: run });
     } else setSession({ mod });
   };
+  const openModule = (mod: Mod) => {
+    if (cardsOf(mod, country).length === 1) { startSession(mod, true); return; }
+    setActive(mod);
+  };
   const [stats, setStats, statsStorage] = useLocalState<Record<string, { runs: number; best: number; last: string }>>('hs.stats.v1', {});
 
   const dark = mode === 'dark' || amoled;
@@ -310,11 +314,11 @@ export function App() {
   else if (tab === 'train') body = <div className="hs-body" key="train">
     <div className="hs-score" data-tour-target="score"><b>{Math.round(100 * done / total)}%</b>questions completed<b>{streak}</b>day streak</div>
     {duePrompts.length>0 ? <button className="hs-row hs-rapid-entry" onClick={()=>setReviewRun({prompts:duePrompts,sample:false})}><span className="t"><strong>Due review</strong><small>{duePrompts.length} {duePrompts.length===1?'question':'questions'} to recall</small></span><span className="p" aria-hidden="true">›</span></button> : inviteOpen && completedForReview.length >= 3 ? <section className="hs-row hs-review-invite" aria-label="Optional sample review"><div className="hs-review-invite-copy"><strong>Try a sample review</strong><small>Two questions from modules you've finished. No change to your progress.</small></div><div className="hs-review-invite-actions"><button type="button" className="hs-btn" onClick={()=>{setInviteOpen(false);setReviewRun({prompts:samplePrompts(),sample:true});}}>Try it</button><button type="button" className="hs-link" onClick={dismissInvite}>Not now</button></div></section> : null}
-    <button ref={trainHero} className="hs-hero" data-tour-target="next" onClick={() => setActive(upNext)}><div className="hs-eyebrow">{Object.values(prog).some(v => v) ? 'Up next' : 'Up first'} · Stage {stageOf(upNext.id)} of 4</div><h2>{upNext.title}</h2>{(!isDraft(upNext, country) || SHOW_REVIEW_CHROME) && <p>{isDraft(upNext, country) ? "UK training preview" : upNext.blurb}</p>}</button>
+    <button ref={trainHero} className="hs-hero" data-tour-target="next" onClick={() => openModule(upNext)}><div className="hs-eyebrow">{Object.values(prog).some(v => v) ? 'Up next' : 'Up first'} · Stage {stageOf(upNext.id)} of 4</div><h2>{upNext.title}</h2>{(!isDraft(upNext, country) || SHOW_REVIEW_CHROME) && <p>{isDraft(upNext, country) ? "UK training preview" : upNext.blurb}</p>}</button>
     <button className="hs-row hs-rapid-entry" data-tour-target="scenarios" onClick={() => setScenarioRuns(true)}><span className="t"><strong>Scenario runs</strong><small>Four situations around a theme</small></span><span className="p" aria-hidden="true">›</span></button>
     <button className="hs-row hs-rapid-entry" data-tour-target="quiz" onClick={() => setRapid(true)}><span className="t"><strong>Rapid-fire quiz</strong><small>Ten random questions across first aid</small></span><span className="p" aria-hidden="true">›</span></button>
     {['Foundations', 'Common emergencies', 'Injuries and environment'].map(g => <div key={g}><div className="hs-eyebrow">{g}</div>
-      {MODULES.map((m, i) => ({ m, i })).filter(x => x.m.group === g).map(({ m, i }) => <button key={m.id} className="hs-row" data-tour-target={i === 0 ? 'lessons' : undefined} onClick={() => setActive(m)}><span className="n">{i + 1}</span><span className="t">{m.title}</span><span className="p">{pct(m, country, prog) + '%'}</span></button>)}</div>)}
+      {MODULES.map((m, i) => ({ m, i })).filter(x => x.m.group === g).map(({ m, i }) => <button key={m.id} className="hs-row" data-tour-target={i === 0 ? 'lessons' : undefined} onClick={() => openModule(m)}><span className="n">{i + 1}</span><span className="t">{m.title}</span><span className="p">{pct(m, country, prog) + '%'}</span></button>)}</div>)}
     <button className="hs-row" data-tour-target="add" style={{ borderStyle: 'dashed', color: 'var(--mut)' }} onClick={() => setAdding(true)}><span className="n">+</span><span className="t">Add training</span></button>
     
   </div>;
@@ -329,7 +333,7 @@ export function App() {
     <div className="hs-eyebrow">{studyGroup}</div>
     {MODULES.filter(m => m.group === studyGroup).map(m => <button key={m.id} className="hs-row" onClick={() => setStudyMod(m)}><span className="n">{MODULES.indexOf(m) + 1}</span><span className="t">{m.title}</span><span className="p">{`${cardsOf(m, country).length} ${cardsOf(m, country).length === 1 ? 'part' : 'parts'}`}</span></button>)}</div>;
   else if (tab === 'progress') body = <div className="hs-body" key="progress"><h1 className="hs-h1">Progress</h1><p className="hs-p">{done} of {total} decisions answered correctly.</p>
-    <section className="hs-row hs-part" aria-label="Delayed recall"><div><b>Delayed recall</b><p className="hs-p">{recall.attempts ? `${recall.correct} of ${recall.attempts} correct on the first try (${Math.round(100*recall.correct/recall.attempts)}%)` : 'No delayed answers yet. Complete a due review to start measuring recall.'}</p><small>Only due-review answers after at least 24 hours since you last answered that question count.</small></div></section>
+    <section className="hs-row hs-part hs-delayed-recall" aria-label="Delayed recall"><div><b>Delayed recall</b><p className="hs-p">{recall.attempts ? `${recall.correct} of ${recall.attempts} correct on the first try (${Math.round(100*recall.correct/recall.attempts)}%)` : 'No delayed answers yet. Complete a due review to start measuring recall.'}</p><small>Only due-review answers after at least 24 hours since you last answered that question count.</small></div></section>
     <table className="hs-tbl"><thead><tr>{['Module', 'Done', 'Runs', 'Best', 'Last'].map(h => <th key={h} className="hs-th">{h}</th>)}</tr></thead><tbody>{MODULES.map(m => { const s = stats[statsKey(m, country)]; return <tr key={m.id}><td style={{ textAlign: 'left' }}>{m.title}</td><td style={{ color: 'var(--acc2)' }}>{pct(m, country, prog) + '%'}</td><td>{s?.runs ?? 0}</td><td>{s ? s.best + '%' : '–'}</td><td style={{ fontSize: 12 }}>{s?.last || 'never'}</td></tr>; })}</tbody></table>
     <div className="hs-note" style={{ borderTop: 0 }}>Done is the share of module questions ever answered correctly. Best is your highest first-try score in a completed run.</div></div>;
   else if (confirmReset) body = <div className="hs-body" key="reset"><h1 className="hs-h1">Start over?</h1><p className="hs-p">This clears your profile, training progress and scores on this device.</p><button className="hs-btn pri" onClick={() => setConfirmReset(false)}>Keep my progress</button><button className="hs-btn" onClick={startOver}>Clear and start over</button></div>;

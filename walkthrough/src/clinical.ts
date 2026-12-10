@@ -6,7 +6,7 @@ export const CLINICAL_DRAFT: Partial<Record<string, Card[]>> = {seizures: [
   {
     n: 14, title: 'Seizure: Protect, time and check breathing', topic: 'Seizures', who: 'Adult',
     steps: [
-      'Note when the seizure starts. Move hazards away and cushion their head if they are on the ground. Only move the person if they are in danger.',
+      'If someone has a seizure, note when it starts. Move hazards away and cushion their head if they are on the ground. Only move the person if they are in danger.',
       'Do not hold them down or put anything in their mouth. Do not give food or drink until fully recovered.',
       'When the convulsions stop, check breathing. If unresponsive but breathing normally and there is no suspected trauma, put them on their side. If they are not breathing normally, call 999 if not already connected, start CPR and follow the call handler.',
       'Call 999 for a first seizure; a seizure longer than usual, or over 5 minutes if you do not know what is usual; repeated seizures without regaining consciousness; no full recovery; serious injury; or difficulty breathing afterwards.',
@@ -20,7 +20,7 @@ export const CLINICAL_DRAFT: Partial<Record<string, Card[]>> = {seizures: [
 ],
 'head-spine': [
 card(19, 'Head and spine: Keep still and prioritise the airway', 'Head and spine', 'Adult', [
-  'Suspect a neck or spine injury after a serious fall, crash, dive or similar injury. Call 999.',
+  'If someone has had a serious fall, crash, dive or similar injury, suspect a neck or spine injury and call 999.',
   'If they are awake and alert, encourage them to keep their neck still in a comfortable, stable position. Do not force a position.',
   'If they do not respond, follow the call handler and check their breathing. Opening the airway takes priority over keeping the neck still.',
   'If they are unresponsive and not breathing normally, start CPR and follow the call handler.',
@@ -36,7 +36,7 @@ card(20, 'Electric shock: Keep back until safe', 'Electric shock', 'Adult', [
 ],
 'heat-cold': [
 card(21, 'Heat and cold: Recognise when to call', 'Heat and cold', 'Adult', [
-  'Heat exhaustion: move them somewhere cool, remove unnecessary clothing and cool their skin. Offer water or a rehydration drink only if alert and able to swallow.',
+  'If someone has heat exhaustion, move them somewhere cool, remove unnecessary clothing and cool their skin. Offer water or a rehydration drink only if they are alert and able to swallow.',
   'Call 999 for suspected heatstroke, such as overheating with confusion and poor coordination, or if they are still unwell after 30 minutes of active cooling. Keep cooling and follow the call handler.',
   'Call 999 for suspected hypothermia. Get them to shelter if possible, remove wet clothing and insulate them with dry layers or blankets, including their head.',
   'Offer a warm non-alcoholic drink only if they are fully awake and can swallow. Do not rub their limbs or use direct heat.',
@@ -44,7 +44,7 @@ card(21, 'Heat and cold: Recognise when to call', 'Heat and cold', 'Adult', [
 ],
 'cpr-adult': [
 card(1, 'Check, call, check breathing', 'CPR', 'Adult', [
-  'Check it is safe to approach. Speak loudly and gently touch their shoulder to check if they respond.',
+  'Check that it is safe to approach the person. Speak loudly and gently touch their shoulder to check if they respond.',
   'If they do not respond, call 999 immediately. Put the phone on speaker. If someone else is with you, ask them to call.',
   'Check their breathing while the call connects. Occasional gasps, slow or laboured breathing, and panting are not normal. Follow the call handler.',
   'If they are not breathing normally, start CPR immediately. Ask another person to get an AED if one is available.',
@@ -65,7 +65,7 @@ card(3, 'Use an AED: Switch on and follow its prompts', 'CPR', 'Adult', [
 ],
 'recovery': [
 card(10, 'Recovery position: When to use it', 'Unresponsive but breathing', 'Adult or child; separate child review needed', [
-  'If they do not respond, call 999 on speaker and check breathing. Follow the call handler.',
+  'If you find someone who does not respond, call 999 on speaker and check their breathing. Follow the call handler.',
   'If they breathe normally, do not need CPR, and there is no suspected trauma, use the recovery position.',
   'Kneel beside them and straighten their legs. Place their nearer arm at a right angle to their body, with elbow bent and palm up.',
   'Bring their farther arm across their chest. Hold the back of that hand against the cheek nearest you.',
@@ -73,7 +73,7 @@ card(10, 'Recovery position: When to use it', 'Unresponsive but breathing', 'Adu
   'Tilt their head gently back and lift the chin to keep the airway open. Use the hand beneath their cheek for support.',
   'Stay with them and keep checking breathing. If breathing becomes abnormal, start CPR and follow the call handler.',
   'Do not use routine recovery positioning if they are only gasping or if you suspect trauma. Follow the call handler.',
-], q('They do not respond and are only gasping. Should you put them in the recovery position?', 'No. Call 999 if not already connected and start CPR', 'Yes. Put them on their side first', 'Yes. Then wait 10 minutes', 'Gasping is not normal breathing. Call and start CPR.'), q('An adult becomes unresponsive without a fall or injury. They are breathing normally. What next?', 'Call 999, put them on their side and keep checking breathing', 'Start CPR straight away', 'Sit them up and give them water', 'With normal breathing and no suspected trauma, use the recovery position and keep checking.'))
+], q('You find someone who does not respond and is only gasping. Should you put them in the recovery position?', 'No. Call 999 if not already connected and start CPR', 'Yes. Put them on their side first', 'Yes. Then wait 10 minutes', 'Gasping is not normal breathing. Call and start CPR.'), q('An adult becomes unresponsive without a fall or injury. They are breathing normally. What next?', 'Call 999, put them on their side and keep checking breathing', 'Start CPR straight away', 'Sit them up and give them water', 'With normal breathing and no suspected trauma, use the recovery position and keep checking.'))
 ],
 'cpr-child': [
 card(4, 'Child CPR: Call, check breathing, give five breaths', 'CPR', 'Child aged 1 year and older; this lesson is not for infants', [
@@ -108,7 +108,7 @@ card(7, 'Baby choking: Back blows and chest thrusts', 'Choking', 'Baby under 1 y
 ],
 'choking': [
 card(6, 'Choking: Back blows, thrusts and when to call', 'Choking', 'Adult or child aged 1 or older; not for pregnancy', [
-  'If they can cough effectively, encourage coughing. Stay with them and watch for the cough becoming ineffective.',
+  'If someone is choking but can cough effectively, encourage them to cough. Stay with them and watch for the cough becoming ineffective.',
   'If the cough is ineffective or they cannot cough, lean them forward and give up to 5 sharp back blows between the shoulder blades. If the blockage remains and abdominal thrusts are suitable, give up to 5. Stand behind them and lean them forward. Put your fist between the navel and the end of the breastbone, hold it with your other hand, and pull sharply inwards and upwards.',
   'Do not use abdominal thrusts if the person is pregnant. If pregnant or you cannot get your arms around them, call 999 and follow the call handler.',
   'For an adult in whom abdominal thrusts can be used, call 999 if the first round of abdominal thrusts does not clear it. For a child, call or ask someone to call as soon as possible.',
@@ -134,7 +134,7 @@ card(9, 'Tourniquet: Life-threatening limb bleeding', 'Severe bleeding', 'Arm or
 {
     n: 11, title: 'Shock: Call, treat the cause and keep warm', topic: 'Shock', who: 'Adult',
     steps: [
-      'Shock is a medical emergency. Signs can include pale or grey clammy skin, fast breathing, dizziness or confusion.',
+      'Shock is a medical emergency. A person in shock may have pale or grey clammy skin, fast breathing, dizziness or confusion.',
       'Call 999 and describe what happened. If a helper is present, have them call while you treat an obvious cause, such as severe bleeding.',
       'If there is no suspected trauma or breathing difficulty, help them lie down. If you suspect a neck or spine injury, encourage them to stay still; opening the airway takes priority. Follow the call handler’s positioning advice.',
       'Keep them warm and keep checking that they respond and breathe normally. Follow the call handler if they stop responding or breathing normally.',
@@ -145,7 +145,7 @@ card(9, 'Tourniquet: Life-threatening limb bleeding', 'Severe bleeding', 'Arm or
 ],
 'allergy': [
 card(17, 'Anaphylaxis: Adrenaline, call and position', 'Anaphylaxis', 'Adult or child', [
-  'If you suspect anaphylaxis, help them use their adrenaline auto-injector straight away if available. Follow the instructions on the device. It goes into the outer thigh.',
+  'If you think someone is having anaphylaxis, help them use their adrenaline auto-injector straight away if available. Follow the instructions on the device. It goes into the outer thigh.',
   'Call 999 and say you think they are having anaphylaxis.',
   'Help them lie down. If they struggle to breathe, let them raise their shoulders or sit up slowly with their legs extended. If pregnant, lie on the left side. Do not let them stand or walk.',
   'If symptoms have not improved after 5 minutes, use a second auto-injector if available. Follow the call handler, including if they stop responding.',
@@ -153,17 +153,17 @@ card(17, 'Anaphylaxis: Adrenaline, call and position', 'Anaphylaxis', 'Adult or 
 ],
 'asthma': [
 card(15, 'Asthma attack: Use the reliever and know when to call', 'Asthma attack', 'Use the person’s own reliever and asthma action plan', [
-  'Help them sit upright and stay calm.',
+  'Help the person having an asthma attack sit upright and stay calm.',
   'Help them use their own reliever and follow their personal asthma action plan, including any different maximum dose.',
   'For a blue reliever, NHS guidance is 1 puff every 30 to 60 seconds up to 10. Shake between puffs and use a spacer if available.',
   'For AIR or MART, NHS guidance is 1 puff every 1 to 3 minutes up to 6.',
   'Call 999 if they get worse at any time, are no better after the maximum dose, or have no inhaler.',
   'If they are still no better after 10 minutes and the ambulance has not arrived, NHS guidance says to repeat up to the same maximum dose. Follow the call handler.',
-], q('They are getting worse before they have reached their inhaler’s maximum dose. What next?', 'Call 999 now', 'Wait until they have reached the maximum dose before calling', 'Ask them to lie flat and rest', 'Getting worse at any time is a reason to call 999 immediately.'), q('Someone has an asthma attack and does not have their inhaler. What next?', 'Help them sit up and call 999', 'Wait for someone to bring a drink', 'Wait to see how they feel in 10 minutes', 'An asthma attack with no inhaler needs emergency help.'))
+], q('Someone having an asthma attack is getting worse before reaching their inhaler’s maximum dose. What next?', 'Call 999 now', 'Wait until they have reached the maximum dose before calling', 'Ask them to lie flat and rest', 'Getting worse at any time is a reason to call 999 immediately.'), q('Someone has an asthma attack and does not have their inhaler. What next?', 'Help them sit up and call 999', 'Wait for someone to bring a drink', 'Wait to see how they feel in 10 minutes', 'An asthma attack with no inhaler needs emergency help.'))
 ],
 'poisoning': [
 card(22, 'Poisoning and chemicals: Get the right help', 'Poisoning and chemicals', 'Adult or child', [
-  'Do not enter unsafe fumes or put yourself at risk. For suspected harmful exposure, call 999. Call NHS 111 if you are unsure whether the substance is harmful.',
+  'Do not enter unsafe fumes or put yourself at risk. If someone may have been exposed to a harmful substance, call 999. Call NHS 111 if you are unsure whether the substance is harmful.',
   'Keep any container or information about the substance if safe, but do not delay the call. Do not make them vomit or give them food or drink.',
   'If they do not respond, follow the call handler and check breathing. Start CPR if they are not breathing normally.',
   'For a strong chemical in the eye, get emergency help and rinse immediately with plenty of clean water. NHS eye guidance says at least 20 minutes and to keep rinsing while waiting for help.',
@@ -174,7 +174,7 @@ card(22, 'Poisoning and chemicals: Get the right help', 'Poisoning and chemicals
   {
     n: 12,title:'Heart attack: Call and help them rest',topic:'Heart attack and stroke',who:'Adult',
     steps:[
-      'Suspect a heart attack with chest tightness or pressure, especially if pain spreads to an arm, the jaw, back or neck. They may feel sick, sweaty or short of breath.',
+      'If someone has chest tightness or pressure, suspect a heart attack, especially if pain spreads to an arm, the jaw, back or neck. They may feel sick, sweaty or short of breath.',
       'Call 999 immediately. Help them rest in a comfortable supported sitting position.',
       'Follow the call handler, including on whether aspirin is suitable. Never give aspirin if they are allergic to it.',
       'Stay and keep checking whether they respond and breathe normally. If they stop responding and do not breathe normally, start CPR and follow the call handler.',
@@ -185,7 +185,7 @@ card(22, 'Poisoning and chemicals: Get the right help', 'Poisoning and chemicals
   {
     n:13,title:'Stroke: Face, arms, speech, time',topic:'Heart attack and stroke',who:'Adult',
     steps:[
-      'Face: can they smile? Is one side of the face drooping?',
+      'If you suspect a stroke, check the person’s face: can they smile? Is one side drooping?',
       'Arms: can they raise both arms and keep them up?',
       'Speech: is it suddenly slurred or confused?',
       'Time: call 999 if you suspect a stroke, even if only one sign is present or the symptoms improve.',
@@ -213,7 +213,7 @@ card(22, 'Poisoning and chemicals: Get the right help', 'Poisoning and chemicals
   {
     n:16,title:'Possible fracture or sprain: Support and get help',topic:'Fractures and sprains',who:'Adult',
     steps:[
-      'Keep the injured part still and support it in the position you found it. Do not try to straighten it.',
+      'If someone may have a fracture or sprain, keep the injured part still and support it in the position you found it. Do not try to straighten it.',
       'Call 999 for a bone through the skin, suspected long-bone, back, neck or pelvis fracture, heavy bleeding, or if moving them cannot be done safely.',
       'An injured part that has changed shape or colour, feels numb, or is cold to touch needs immediate medical care. Follow NHS guidance and do not drive yourself.',
       'For a milder sprain, protect and rest the area. If suitable, wrap a cold pack in a cloth and use it for up to 20 minutes. Seek urgent NHS advice if pain is severe or they cannot bear weight.',
@@ -226,7 +226,7 @@ card(22, 'Poisoning and chemicals: Get the right help', 'Poisoning and chemicals
   {
     n:23,title:'Drowning: Stay safe, call and follow the call handler',topic:'Drowning and aftercare',who:'Adult or child; use age-specific CPR',
     steps:[
-      'Do not enter the water unless you are trained in water rescue. Call 999 for professional help. From land, reach or throw something that floats if you can do so safely.',
+      'If someone is in trouble in the water, do not enter unless you are trained in water rescue. Call 999 for professional help. From land, reach or throw something that floats if you can do so safely.',
       'Once the person is out, check response and breathing. If they are not responding and not breathing normally, give five initial rescue breaths, then start age-appropriate CPR. Follow the call handler.',
       'If an AED is available, dry the chest quickly and follow its prompts. Ask a helper to get the AED so you can continue CPR.',
       'If they are breathing normally, keep them warm and watch for any change. Seek medical advice after drowning, even if they seem well.',

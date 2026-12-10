@@ -18,7 +18,7 @@ type Art={src:string;dark?:string;alt:string};
 const patterns:ReadonlyArray<[number,string,Art]>=[
  [1,'If they do not respond, call 999 immediately. Put the phone on speaker. If someone else is with you, ask them to call.',{src:call,alt:'A phone with the speaker on.'}],
  [3,'Use an AED as soon as one is available. Turn it on and follow its prompts.',{src:aed,alt:'An AED with the power button highlighted.'}],
- [6,'If they can cough effectively, encourage coughing. Stay with them and watch for the cough becoming ineffective.',{src:cough,dark:coughDark,alt:'An adult stays beside a child who is able to cough.'}],
+ [6,'If someone is choking but can cough effectively, encourage them to cough. Stay with them and watch for the cough becoming ineffective.',{src:cough,dark:coughDark,alt:'An adult stays beside a child who is able to cough.'}],
  [13,'If known, tell the call handler when symptoms started. Stay with them and follow the call handler.',{src:speech,dark:speechDark,alt:'A helper notes the time and calls for help.'}],
  [18,'If they cannot swallow safely or are unresponsive, give nothing by mouth. If you are a bystander without glucagon or you do not know how to use it, call 999. Follow the call handler and check whether they are breathing normally.',{src:lowSugar,alt:'A symbol for no food or drink by mouth.'}],
  [3,'Make sure nobody touches the person while the AED analyses the rhythm or delivers a shock. Some AEDs deliver a shock automatically; others tell you to press a button.',{src:standClear,alt:'A crossed-out symbol shows hands staying off the person.'}],
@@ -26,7 +26,7 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [11,'Call 999 and describe what happened. If a helper is present, have them call while you treat an obvious cause, such as severe bleeding.',{src:shockCall,dark:shockCallDark,alt:'A helper calls for an ambulance.'}],
  [4,'If they do not respond, call 999 immediately on speaker and follow the call handler.',{src:call,alt:'A phone with the speaker on.'}],
  [5,'If there is no response, call 999 immediately on speaker and follow the call handler.',{src:call,alt:'A phone with the speaker on.'}],
- [10,'If they do not respond, call 999 on speaker and check breathing. Follow the call handler.',{src:call,alt:'A phone with the speaker on.'}],
+ [10,'If you find someone who does not respond, call 999 on speaker and check their breathing. Follow the call handler.',{src:call,alt:'A phone with the speaker on.'}],
  [13,"Time: call 999 if you suspect a stroke, even if only one sign is present or the symptoms improve.",{src:shockCall,dark:shockCallDark,alt:"A helper calls for an ambulance."}],
  [14,"Do not hold them down or put anything in their mouth. Do not give food or drink until fully recovered.",{src:seizureMouth,alt:"A crossed-out symbol shows that nothing should be put in the person’s mouth."}],
  [22,"Keep any container or information about the substance if safe, but do not delay the call. Do not make them vomit or give them food or drink.",{src:lowSugar,alt:"A symbol for no food or drink by mouth."}],
