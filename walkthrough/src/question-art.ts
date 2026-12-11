@@ -9,7 +9,6 @@ import infantBackBlows from './art/infant-back-blows.png';
 import infantChestThrusts from './art/infant-chest-thrusts.png';
 import abdominalThrusts from './art/abdominal-thrusts.png';
 import babyThumbs from './art/baby-thumb-compressions.png';
-import anaphylaxisInjector from './art/anaphylaxis-injector.png';
 import anaphylaxisPosition from './art/anaphylaxis-position.png';
 import asthmaCall from './art/asthma-call.png';
 import shockNeckStill from './art/shock-neck-still.png';
@@ -207,12 +206,6 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Both thumbs on the lower half of the breastbone, hands around the chest',
     feedback: 'Use both thumbs with your hands encircling the chest.',
     art: {src: babyThumbs, alt: 'A baby lies on their back on a firm surface while a rescuer encircles the baby’s chest with both hands and presses with both thumbs side by side on the lower half of the breastbone.'},
-  },
-  {
-    stem: 'Someone has swollen lips and wheezes after eating a known allergen. What is the first treatment if their prescribed injector is available?',
-    correct: 'Use their adrenaline auto-injector immediately',
-    feedback: 'Use their adrenaline auto-injector promptly and call 999.',
-    art: {src: anaphylaxisInjector, alt: 'A helper kneels at the side of a seated person and presses an adrenaline auto-injector firmly into the outer side of their thigh, steadying the other leg.'},
   },
   {
     stem: 'Someone still has trouble breathing after using an adrenaline auto-injector for anaphylaxis. A helper has called 999. How should you position the person?',
