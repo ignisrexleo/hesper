@@ -28,6 +28,8 @@ import electricMainsOff from './art/electric-mains-off.jpg';
 import electricStayBack from './art/electric-stay-back.jpg';
 import heatstrokeCool from './art/heatstroke-cool.jpg';
 import hypothermiaWrap from './art/hypothermia-wrap.jpg';
+import poisonCall from './art/poison-call.jpg';
+import chemicalEyeRinse from './art/chemical-eye-rinse.jpg';
 
 const matches: readonly FeedbackMatch[] = [
   {
@@ -209,6 +211,18 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Call for emergency help, shelter them and wrap them in dry layers',
     feedback: 'Suspected hypothermia needs immediate medical help. Keep them warm while help is on the way.',
     art: {src: hypothermiaWrap, alt: 'A helper kneels beside a seated hiker and wraps them snugly in a dry blanket that also covers their head, a pile of removed wet clothing lying to one side.'},
+  },
+  {
+    stem: 'A toddler has swallowed a household cleaning chemical that may be harmful. What next?',
+    correct: 'Call 999 and do not make them vomit or give them anything to drink',
+    feedback: 'Get emergency help for a suspected harmful substance. Do not make them sick or give them food or drink.',
+    art: {src: poisonCall, alt: 'A worried parent kneels beside a toddler, phone held to their ear calling for help, a household cleaning bottle standing nearby.'},
+  },
+  {
+    stem: 'A strong cleaning chemical splashes straight into someone’s eye. What next?',
+    correct: 'Get emergency help and start rinsing the eye with plenty of clean water',
+    feedback: 'Rinse immediately and keep rinsing while waiting for emergency help.',
+    art: {src: chemicalEyeRinse, alt: 'A worker leans over an emergency basin rinsing their eye under a steady stream of clean water while a colleague stands nearby phoning for emergency help.'},
   },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);

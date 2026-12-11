@@ -47,6 +47,9 @@ import electricCheck from './art/electric-check.jpg';
 import heatstrokeCool from './art/heatstroke-cool.jpg';
 import hypothermiaWrap from './art/hypothermia-wrap.jpg';
 import warmDrink from './art/warm-drink.jpg';
+import poisonCall from './art/poison-call.jpg';
+import chemicalEyeRinse from './art/chemical-eye-rinse.jpg';
+import chemicalRinse from './art/chemical-rinse.jpg';
 import type {Card} from './cards';
 import call from './art/call-help.svg';
 import aed from './art/aed-power.svg';
@@ -110,7 +113,11 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [10,'With your free hand, bend their farther knee until their foot is flat. Keeping their hand against their cheek, pull the knee gently towards you to roll them onto their side. Adjust their top leg to a right angle.',{src:recoveryRoll,alt:'A rescuer bends the casualty’s farther knee until the foot is flat, keeps the hand against the cheek and pulls the knee towards themselves to roll the casualty onto their side.'}],
  [13,"Time: call 999 if you suspect a stroke, even if only one sign is present or the symptoms improve.",{src:shockCall,dark:shockCallDark,alt:"A helper calls for an ambulance."}],
  [14,"Do not hold them down or put anything in their mouth. Do not give food or drink until fully recovered.",{src:seizureMouth,alt:"A crossed-out symbol shows that nothing should be put in the person’s mouth."}],
+ [22,'Do not enter unsafe fumes or put yourself at risk. If someone may have been exposed to a harmful substance, call 999. Call NHS 111 if you are unsure whether the substance is harmful.',{src:shockCall,dark:shockCallDark,alt:'A helper calls for an ambulance.'}],
  [22,"Keep any container or information about the substance if safe, but do not delay the call. Do not make them vomit or give them food or drink.",{src:lowSugar,alt:"A symbol for no food or drink by mouth."}],
+ [22,'If they do not respond, follow the call handler and check breathing. Start CPR if they are not breathing normally.',{src:electricCheck,alt:'A helper kneels beside an adult lying on their back, one hand on their shoulder, leaning their head close to the casualty\'s face to look, listen and feel for breathing.'}],
+ [22,'For a strong chemical in the eye, get emergency help and rinse immediately with plenty of clean water. NHS eye guidance says at least 20 minutes and to keep rinsing while waiting for help.',{src:chemicalEyeRinse,alt:'A worker leans over an emergency basin rinsing their eye under a steady stream of clean water while a colleague stands nearby phoning for emergency help.'}],
+ [22,'For suspected chemical burns on the skin, call 999 and follow the call handler. NHS chemical-burn guidance covers protecting yourself, removing contamination and prolonged rinsing.',{src:chemicalRinse,alt:'A person holds their forearm and hand under a stream of running tap water at a sink, sleeve rolled up, rinsing their skin thoroughly.'}],
  [2,'To start chest compressions, kneel beside the adult. Put the heel of one hand on the lower half of the breastbone, in the centre of the chest. Put the other hand on top and interlock your fingers.',{src:cprHands,alt:'A rescuer kneels beside an adult on their back, the heel of one hand on the centre of the chest with the other hand on top and fingers interlocked, arms straight and shoulders over the hands.'}],
  [7,'Give up to 5 sharp blows between the shoulder blades.',{src:infantBackBlows,alt:'A seated adult supports a baby face down along the forearm with the head held lower than the chest while giving a sharp blow between the shoulder blades.'}],
  [7,'If the blockage remains, turn the baby onto their back on your knees. Encircle their chest with your hands and use both thumbs to give up to 5 sharp chest thrusts over the lower half of the breastbone.',{src:infantChestThrusts,alt:'A baby lies on its back across a carer’s knees while both hands encircle its chest and both thumbs press the lower half of the breastbone.'}],
