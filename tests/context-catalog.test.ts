@@ -190,3 +190,15 @@ test('stroke cases distinguish last known well from observed onset and keep esca
  assert.match(cases[2]!.card.sc.o[0]!,/still need urgent assessment/);
  assert.equal(practiceCases(base,'heart-stroke','France',[emptyContext('home')],undefined,['Office or desk work']).length,1);
 });
+test('heart attack cases use the authored venue route and do not assume medicines',()=>{
+ const base=CLINICAL_DRAFT['heart-stroke']![0]!;
+ const tags=['In the air','Healthcare or care homes'];
+ const cases=practiceCases(base,'heart-stroke',gb,[],undefined,tags);
+ assert.deepEqual(cases.map(c=>c.id),['core','heart-attack-flight-crew-v1','heart-attack-care-home-visitor-uk-v1']);
+ assert.equal(cases[0]!.card,base);
+ assert.match(cases[1]!.card.tap.o[0]!,/alert cabin crew immediately/);
+ assert.doesNotMatch(JSON.stringify(cases[1]),/\b999\b|call handler/);
+ assert.match(cases[2]!.card.tap.o[0]!,/staff member to call 999 immediately/);
+ assert.match(cases[2]!.card.sc.o[0]!,/update the call handler/);
+ assert.equal(practiceCases(base,'heart-stroke','France',[],undefined,['Healthcare or care homes']).length,1);
+});
