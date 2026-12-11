@@ -16,6 +16,8 @@ import shockPressureCall from './art/shock-pressure-call.jpg';
 import heartRest from './art/heart-rest.jpg';
 import strokeDroopCall from './art/stroke-droop-call.jpg';
 import speech from './art/c13-sc.jpg';
+import seizureCall from './art/seizure-call.jpg';
+import cprHands from './art/cpr-hands.jpg';
 
 const matches: readonly FeedbackMatch[] = [
   {
@@ -125,6 +127,18 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Call 999 and tell the call handler when the speech changes started',
     feedback: 'Stroke symptoms can improve and still need emergency help.',
     art: {src: speech, alt: 'A helper notes the time and calls for help.'},
+  },
+  {
+    stem: 'An adult has been having a seizure for more than five minutes. You do not know how long their seizures usually last. What next?',
+    correct: 'Call 999, keep them safe and follow the call handler',
+    feedback: 'When their usual seizure length is unknown, a seizure lasting more than five minutes needs emergency help.',
+    art: {src: seizureCall, alt: 'An adult lies on the ground with a folded jacket cushioning their head, limbs moving in an ongoing seizure, while a helper kneels nearby making an emergency phone call.'},
+  },
+  {
+    stem: 'A person’s seizure stops. They do not respond and are only gasping. 999 is on speaker. What now?',
+    correct: 'Start CPR and follow the call handler',
+    feedback: 'Gasping is not normal breathing. Start CPR.',
+    art: {src: cprHands, alt: 'A rescuer kneels beside an adult on their back, the heel of one hand on the centre of the chest with the other hand on top and fingers interlocked, arms straight and shoulders over the hands.'},
   },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);
