@@ -232,5 +232,5 @@ input.hs-btn{font-weight:400;text-align:center}
 [data-mode='dark'] .hs-prompt-art img{filter:invert(1) hue-rotate(185deg) saturate(.55)}
 
 .hs-case-setting{margin:8px 0 10px;color:var(--mut);font:600 13px/1.45 system-ui,sans-serif;}
-.hs-for-you .t{display:flex;flex-direction:column;gap:4px;text-align:left;}
-.hs-for-you small{font:12px/1.4 system-ui,sans-serif;color:var(--mut);}
+.hs-for-you .t{display:flex;flex-direction:column;gap:2px;text-align:left;}
+.hs-for-you .hs-rec-note{font:400 11px/1.35 system-ui,sans-serif;color:var(--mut);letter-spacing:0;}
