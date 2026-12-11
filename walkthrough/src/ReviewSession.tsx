@@ -4,7 +4,7 @@ import type { Q } from './cards';
 import { AnswerFeedback } from './AnswerFeedback';
 import { rotateQuestion } from './session-plan';
 import type { ReviewChoice } from './retention';
-export type ReviewPrompt = ReviewChoice & { topic: string; q: Q; art?: QuestionArt };
+export type ReviewPrompt = ReviewChoice & { topic: string; setting:string; q: Q; art?: QuestionArt };
 export function ReviewSession({ prompts, sample, onAnswer, onExit, cue }: { prompts: ReviewPrompt[]; sample: boolean; onAnswer: (key:string, correct:boolean)=>void; onExit:()=>void; cue?:(value:'correct'|'incorrect'|'continue')=>void }) {
   const [index,setIndex] = useState(0);
   const [picked,setPicked] = useState<number|null>(null);
@@ -17,6 +17,7 @@ export function ReviewSession({ prompts, sample, onAnswer, onExit, cue }: { prom
   return <div className="hs-body hs-paged" key={index}>
     <div className="hs-eyebrow">{title} · {index+1} of {prompts.length}</div>
     {sample && index === 0 && <p className="hs-p">Try the flow now. Sample answers do not count toward delayed recall.</p>}
+    <p className="hs-case-setting">Practice setting: {item.setting}.</p>
     <div className="hs-step" style={{fontSize:19,margin:'8px 0 12px'}}>{q.q}</div>
     {item.art && <div className="hs-prompt-art"><img className="hs-lesson-art" src={item.art.src} alt={item.art.alt}/></div>}
     {q.o.map((option,i)=><button key={i} type="button" className={'hs-btn'+(picked===null?'':i===q.a?' ok':i===picked?' bad':'')} aria-disabled={picked!==null} onClick={()=>{

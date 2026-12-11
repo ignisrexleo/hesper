@@ -1,6 +1,7 @@
 // Personalisation engine (spec v0.1, draft). Core clinical steps and the right answer's meaning are locked in cards.ts.
 // A wrapper only changes: scenario wording, setting, people, distractors, and the wording of the correct option (c) to fit the scene.
 import type { Q } from './cards';
+import type { TrainingContexts } from './training-context.ts';
 export type Profile = { places: string[]; around: string[] };
 export type Wrap = { tags: string[]; q?: string; d?: [string, string]; c?: string; set: string };
 
@@ -169,6 +170,13 @@ export const priority = (id: string, p: Profile): number => [...p.places, ...p.a
 export function reasonFor(id: string, p: Profile): string | null {
   const t = [...p.places, ...p.around].find(x => RISK[x]?.includes(id));
   return t ? `Because of: ${t.toLowerCase()}` : null;
+}
+
+// One selection layer: saved equipment/settings contexts merge into the questionnaire tags that drive personalisation.
+const ENV_TAGS: Record<string, string[]> = { home: ['At home'], land: [], 'airliner-passenger': ['In the air'], 'vessel-passenger': ['On or near water'], 'vessel-operator': ['On or near water'], 'offshore-installation': ['On or near water'], 'remote-land': ['Farms or remote outdoors'] };
+export function profileWithContexts(p: Profile, contexts: TrainingContexts): Profile {
+  const extra = contexts.flatMap(c => ENV_TAGS[c.environment] ?? []);
+  return { places: [...new Set([...p.places, ...extra])], around: p.around };
 }
 
 // These wrappers preserve the original answer choices and explanation, and do not change the medical situation.

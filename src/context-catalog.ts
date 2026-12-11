@@ -41,3 +41,18 @@ export function contextCard(base:Card,moduleId:string,country:string,saved:Train
  const choice=contextCase(base,moduleId,country,saved,session);
  return choice ? {...base,...choice.content}:base;
 }
+export type PracticeCase = { id:string; card:Card; setting:string };
+export const CORE_CASE = 'core';
+const land = 'On land, with phone service';
+const setting: Record<TrainingContext['environment'],string> = {
+ home:'At home on land, with phone service', land, 'airliner-passenger':'On a commercial flight in the air',
+ 'vessel-passenger':'On a crewed vessel at sea', 'vessel-operator':'Operating a boat in UK waters with a working marine radio',
+ 'offshore-installation':'On a UK offshore installation with a site emergency plan', 'remote-land':'In a remote area on land with no phone signal and a working group emergency plan',
+};
+const asCase=(base:Card, entry:Entry):PracticeCase => ({id:entry.id,card:{...base,...entry.content},setting:setting[entry.when.environment]});
+export const coreCase = (card:Card):PracticeCase => ({id:CORE_CASE, card, setting:land});
+// Tags affect recommendations. A case is always a self-contained authored scene, not inferred incident facts.
+export function practiceCases(base:Card,moduleId:string,country:string,saved:TrainingContexts,seen:(id:string)=>boolean=()=>false):PracticeCase[]{
+ const all=moduleId==='bleeding'?contextCatalogue.filter(e=>e.card===base.n&&(!e.regions||e.regions.includes(country))):[];
+ return [coreCase(base), ...all.filter(e=>seen(e.id) || saved.some(c=>matches(c,e.when))).map(e=>asCase(base,e))];
+}

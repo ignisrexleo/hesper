@@ -2,6 +2,7 @@ export const RETENTION_KEY = 'hs.delayed-review.v1';
 export const REVIEW_DAY = 86_400_000;
 const GAPS = [1, 3, 7, 14, 30] as const;
 export type ReviewRecord = { seen: number; due: number; level: number; attempts: number; correct: number };
+export type Exposure = (moduleId:string,card:number,kind:string,caseId:string) => void;
 export type ReviewHistory = Record<string, ReviewRecord>;
 export type ReviewChoice = { key: string; moduleId: string; priority: boolean };
 export const retentionKey = (version: string, locale: string, moduleId: string, card: number, kind: string, variant = 'core') => [version, locale || 'default', moduleId, card, kind, variant].join(':');

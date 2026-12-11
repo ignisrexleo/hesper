@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {CLINICAL_DRAFT} from '../src/clinical.ts';import {contextCard,contextCase,contextCatalogue} from '../src/context-catalog.ts';import {emptyContext} from '../src/training-context.ts';
+import {CLINICAL_DRAFT} from '../src/clinical.ts';import {contextCard,practiceCases,contextCase,contextCatalogue} from '../src/context-catalog.ts';import {emptyContext} from '../src/training-context.ts';
 const [first,next]=CLINICAL_DRAFT.bleeding!; const gb='United Kingdom';
 const id=(geo:string,...contexts:Parameters<typeof contextCase>[3])=>contextCase(first,'bleeding',geo,contexts)?.id;
 test('seven distinct sourced variants preserve question shape and context boundaries',()=>{
@@ -13,4 +13,21 @@ test('seven distinct sourced variants preserve question shape and context bounda
  assert.equal(id(gb,boat),'bleed-vessel-operator-uk-v1');assert.equal(id('JP',boat),undefined);assert.equal(id(gb,emptyContext('vessel-operator')),undefined);
  const remote={...emptyContext('remote-land'),channels:{phone:'unavailable' as const,'remote-plan':'available' as const}};
  assert.equal(id(gb,remote),'bleed-remote-plan-v1');assert.equal(contextCase(first,'bleeding',gb,[home],emptyContext('land')),undefined);
+});
+test('practice cases preserve the core and include every matched variant once',()=>{
+ const home={...emptyContext('home'),equipment:{'commercial-tourniquet':'unavailable' as const}};
+ const profile=[home,emptyContext('airliner-passenger'),emptyContext('vessel-passenger'),emptyContext('vessel-operator')];
+ const cases=practiceCases(first,'bleeding',gb,profile);
+ assert.deepEqual(cases.map(c=>c.id),['core','bleed-home-no-kit-first-v1','bleed-cabin-passenger-v1','bleed-vessel-passenger-uk-v1']);
+ assert.equal(cases[0]!.card,first);assert.match(cases[0]!.setting,/On land, with phone service/);
+ assert.match(cases[2]!.card.sc.o[0]!,/Alert cabin crew/);assert.match(cases[3]!.card.sc.o[0]!,/Alert the vessel/);
+ assert.equal(practiceCases(first,'choking',gb,profile).length,1);
+});
+test('a saved review stays available after settings change, without exposing it in regular practice',()=>{
+ const old='bleed-installation-uk-v1';
+ assert.equal(practiceCases(first,'bleeding',gb,[]).length,1);
+ const due=practiceCases(first,'bleeding',gb,[],id=>id===old);
+ assert.deepEqual(due.map(c=>c.id),['core',old]);
+ assert.match(due[1]!.setting,/offshore installation/);assert.match(due[1]!.card.sc.o[0]!,/site emergency plan/);
+ assert.equal(practiceCases(first,'bleeding','JP',[],id=>id===old).length,1);
 });

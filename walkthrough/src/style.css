@@ -230,3 +230,8 @@ input.hs-btn{font-weight:400;text-align:center}
 .hs-prompt-art .hs-lesson-art{max-height:132px;width:auto;max-width:100%;margin:0;background:none;border-radius:0}
 .hs-prompt-art img{filter:saturate(0) brightness(1.06)}
 [data-mode='dark'] .hs-prompt-art img{filter:invert(1) hue-rotate(185deg) saturate(.55)}
+
+.hs-case-setting{margin:8px 0 10px;color:var(--mut);font:600 13px/1.45 system-ui,sans-serif;}
+.hs-for-you .t{display:flex;flex-direction:column;gap:4px;text-align:left;}
+.hs-for-you small{font:12px/1.4 system-ui,sans-serif;color:var(--mut);}
+.hs-storage-status{width:calc(100% - 32px);max-width:420px;margin:12px auto 0;padding:8px 10px;color:#363d50;text-align:center;font:13px/1.45 system-ui,sans-serif;}

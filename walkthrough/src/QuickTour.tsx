@@ -3,9 +3,9 @@ import './quick-tour.css';
 
 const STEPS = [
   { target: 'next', title: 'Start with this lesson', detail: 'The large card picks up where you are in your training.' },
-  { target: 'scenarios', title: 'Scenario runs', detail: 'Practise four situations around one theme.' },
+  { target: 'scenarios', title: 'Scenario runs', detail: 'Practise situations around one theme, with extra cases for your settings.' },
   { target: 'quiz', title: 'Rapid-fire quiz', detail: 'Try ten random questions to see what you remember.' },
-  { target: 'lessons', title: 'Browse all lessons', detail: 'Choose any topic from the list, starting with the foundations.' },
+  { target: 'lessons', title: 'Browse all lessons', detail: 'Your recommendations are above. Browse all training opens the full lesson library.' },
   { target: 'add', title: 'Add to your training', detail: 'Use Add training to tailor your course to the situations you want to practise.' },
   { target: 'score', title: 'Track your practice', detail: 'See completion and streak here. Progress keeps delayed recall separate from completed questions.' },
   { target: 'navigation', title: 'Find your way around', detail: 'Read lessons in Study. Find Safety, settings and this tour in Menu.' },

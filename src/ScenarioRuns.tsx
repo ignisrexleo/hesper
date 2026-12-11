@@ -1,5 +1,6 @@
 import { feedbackArt } from './question-art';
-import {contextCard} from './context-catalog';
+import {practiceCases} from './context-catalog';
+import type {Exposure} from './retention';
 import type {TrainingContexts} from './training-context';
 import type {HapticCue} from './haptics';
 import { AnswerFeedback } from './AnswerFeedback';
@@ -15,14 +16,12 @@ const RUNS = [
 ] as const;
 
 type Run = typeof RUNS[number];
-const questionsFor = (run: Run,country:string,contexts:TrainingContexts) => run.cases.map(([mod, n], i) => {
+const questionsFor = (run: Run,country:string,contexts:TrainingContexts) => run.cases.flatMap(([mod, n], i) => {
   const base = CLINICAL_DRAFT[mod]?.find(c => c.n === n);
-  if (!base) return null;
-  const card = contextCard(base,mod,country,contexts);
-  return { moduleId: mod, card: n, topic: card.topic, q: rotateQuestion(card.sc, i + Math.floor(Math.random() * card.sc.o.length)) };
-}).filter((item): item is NonNullable<typeof item> => item !== null);
+  return base ? practiceCases(base,mod,country,contexts).map(({card,id,setting})=>({ moduleId:mod, card:n, id, setting, topic:card.topic, art:feedbackArt(card.sc), q:rotateQuestion(card.sc,i+Math.floor(Math.random()*card.sc.o.length)) })) : [];
+});
 
-export function ScenarioRuns({ onExposure,contexts,onLeave, country, cue }: { onExposure:(moduleId:string,n:number,kind:string)=>void; contexts:TrainingContexts; cue:(type:HapticCue)=>void; onLeave: () => void; country: string }) {
+export function ScenarioRuns({ onExposure,contexts,onLeave, country, cue }: { onExposure:Exposure; contexts:TrainingContexts; cue:(type:HapticCue)=>void; onLeave: () => void; country: string }) {
   const [run, setRun] = useState<Run | null>(null);
   const [questions, setQuestions] = useState<ReturnType<typeof questionsFor>>([]);
   const [index, setIndex] = useState(0);
@@ -30,7 +29,7 @@ export function ScenarioRuns({ onExposure,contexts,onLeave, country, cue }: { on
   const [correct, setCorrect] = useState(0);
   const start = (next: Run) => { setQuestions(questionsFor(next,country,contexts)); setIndex(0); setPicked(null); setCorrect(0); setRun(next); };
   if (!run) return <div className="hs-body"><h1 className="hs-h1">Scenario runs</h1>
-    <p className="hs-p">Practise four separate situations around a theme.</p>
+    <p className="hs-p">Practise four core situations around a theme, plus any matching extra cases.</p>
     {RUNS.map(r => <button className="hs-row hs-rapid-entry" key={r.title} onClick={() => start(r)}><span className="t"><strong>{r.title}</strong><small>{r.description}</small></span><span className="p" aria-hidden="true">›</span></button>)}
     <button className="hs-link" onClick={onLeave}>Back to Train</button></div>;
   const current = questions[index];
@@ -42,10 +41,11 @@ export function ScenarioRuns({ onExposure,contexts,onLeave, country, cue }: { on
   return <div className="hs-body hs-paged" key={index}>
     <div className="hs-prog" role="progressbar" aria-label="Run progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index}><i style={{ width: `${index / total * 100}%` }} /></div>
     <div className="hs-eyebrow">Case {index + 1} of {total}</div>
+    <p className="hs-case-setting">Practice setting: {current.setting}.</p>
     <div className="hs-step" style={{ fontSize: 19, margin: '4px 0 12px' }}>{q.q}</div>
     {q.o.map((o, i) => <button key={i} className={'hs-btn' + (picked === null ? '' : i === q.a ? ' ok' : i === picked ? ' bad' : '')} aria-disabled={picked !== null}
-      onClick={() => { if (picked === null) { onExposure(current.moduleId,current.card,'sc'); setPicked(i); cue(i===q.a?'correct':'incorrect'); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}
-    {picked !== null && <><AnswerFeedback correct={picked===q.a} reason={q.why} art={feedbackArt(current.q)} topic={current.topic} />
+      onClick={() => { if (picked === null) { onExposure(current.moduleId,current.card,'sc',current.id); setPicked(i); cue(i===q.a?'correct':'incorrect'); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}
+    {picked !== null && <><AnswerFeedback correct={picked===q.a} reason={q.why} art={current.art} topic={current.topic} />
       <button className="hs-btn pri" onClick={() => { cue(index+1===total?'complete':'confirm'); setPicked(null); setIndex(index + 1); }}>{index + 1 === total ? 'See score' : 'Next situation'}</button></>}
     <button className="hs-link hs-exit" onClick={onLeave}>Leave run</button>
   </div>;

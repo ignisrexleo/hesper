@@ -1,4 +1,5 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {recommendModule} from '../src/ordering.ts';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {recommendModule} from '../src/ordering.ts';import {profileWithContexts} from '../src/persona.ts';import {emptyContext} from '../src/training-context.ts';
 const a={id:'drowning'},b={id:'cpr-baby'},c={id:'cpr-adult'};
 test('local questionnaire changes module order without changing module data',()=>{const stages=[a,b];assert.equal(recommendModule(stages,{places:['On or near water'],around:[]},a),a);assert.equal(recommendModule(stages,{places:[],around:['Babies']},a),b);assert.deepEqual(stages,[a,b]);});
 test('initial adult CPR retains clinical teaching priority',()=>assert.equal(recommendModule([a,b,c],{places:[],around:['Babies']},a),c));
+test('equipment/settings contexts merge into the personalisation profile as one selection layer',()=>{const merged=profileWithContexts({places:[],around:[]},[emptyContext('vessel-operator')]);assert(merged.places.includes('On or near water'));assert.equal(recommendModule([a,b],merged,a),a);assert.deepEqual(profileWithContexts({places:['At home'],around:['Babies']},[]),{places:['At home'],around:['Babies']});});
