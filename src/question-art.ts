@@ -11,6 +11,8 @@ import babyThumbs from './art/baby-thumb-compressions.jpg';
 import anaphylaxisInjector from './art/anaphylaxis-injector.jpg';
 import anaphylaxisPosition from './art/anaphylaxis-position.jpg';
 import asthmaCall from './art/asthma-call.jpg';
+import shockNeckStill from './art/shock-neck-still.jpg';
+import shockPressureCall from './art/shock-pressure-call.jpg';
 
 const matches: readonly FeedbackMatch[] = [
   {
@@ -84,6 +86,18 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Help them sit up and call 999',
     feedback: 'An asthma attack with no inhaler needs emergency help.',
     art: {src: asthmaCall, alt: 'A person sits upright in a chair struggling to breathe while a helper kneels beside them making an emergency call on a phone, a hand on their shoulder. There is no inhaler in the scene.'},
+  },
+  {
+    stem: 'After a crash, someone is pale and clammy but alert. They say their neck hurts. What next?',
+    correct: 'Call 999, encourage them to keep their neck still and check for severe bleeding',
+    feedback: 'Suspect a neck injury. Avoid unnecessary movement, call 999 and treat an obvious cause such as severe bleeding.',
+    art: {src: shockNeckStill, alt: 'A casualty lies still on their back while a helper kneels at their head and holds it steady with both hands, one on each side, keeping the neck straight. A phone on speaker lies nearby.'},
+  },
+  {
+    stem: 'An adult loses a lot of blood from a cut and feels faint. There is a bystander with a phone. What next?',
+    correct: 'Have the bystander call 999 while you apply firm direct pressure',
+    feedback: 'Get help coming and treat the cause of shock without waiting.',
+    art: {src: shockPressureCall, alt: 'A helper kneels and presses both hands firmly on a bleeding forearm wound through a dressing while a bystander behind them makes an emergency phone call.'},
   },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);

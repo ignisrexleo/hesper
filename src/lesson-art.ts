@@ -16,6 +16,7 @@ import anaphylaxisInjector from './art/anaphylaxis-injector.jpg';
 import anaphylaxisPosition from './art/anaphylaxis-position.jpg';
 import asthmaReliever from './art/asthma-reliever.jpg';
 import asthmaCall from './art/asthma-call.jpg';
+import shockKeepWarm from './art/shock-keep-warm.jpg';
 import recoveryMonitor from './art/recovery-monitor.jpg';
 import adultBackBlows from './art/adult-back-blows.jpg';
 import childAirway from './art/child-airway-check.jpg';
@@ -60,6 +61,7 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [17,'Help them lie down. If they struggle to breathe, let them raise their shoulders or sit up slowly with their legs extended. If pregnant, lie on the left side. Do not let them stand or walk.',{src:anaphylaxisPosition,alt:'A person who is struggling to breathe sits on the floor with their upper body propped up on their arms behind them, shoulders raised and legs stretched out flat in front, while a helper supports their shoulder.'}],
  [15,'Help them use their own reliever and follow their personal asthma action plan, including any different maximum dose.',{src:asthmaReliever,alt:'A person sits upright in a chair during an asthma attack while a helper beside them holds their own reliever inhaler ready, an arm around their shoulder.'}],
  [15,'Call 999 if they get worse at any time, are no better after the maximum dose, or have no inhaler.',{src:asthmaCall,alt:'A person sits upright in a chair struggling to breathe while a helper kneels beside them making an emergency call on a phone, a hand on their shoulder. There is no inhaler in the scene.'}],
+ [11,'Keep them warm and keep checking that they respond and breathe normally. Follow the call handler if they stop responding or breathing normally.',{src:shockKeepWarm,alt:'A casualty lies covered with a blanket while a helper kneels beside them, keeping pressure on a bleeding forearm wound and checking on them.'}],
  [6,'If the cough is ineffective or they cannot cough, lean them forward and give up to 5 sharp back blows between the shoulder blades. If the blockage remains and abdominal thrusts are suitable, give up to 5. Stand behind them and lean them forward. Put your fist between the navel and the end of the breastbone, hold it with your other hand, and pull sharply inwards and upwards.',{src:adultBackBlows,alt:'A choking adult leans well forward while a rescuer stands beside them and gives a sharp back blow with the heel of one hand between the shoulder blades, the other hand supporting the casualty’s chest.'}],
  [10,'Kneel beside them and straighten their legs. Place their nearer arm at a right angle to their body, with elbow bent and palm up.',{src:recoveryArm,alt:'A casualty lies on their back while a rescuer kneels beside them, placing the nearer arm out at a right angle with the elbow bent and the palm facing up.'}],
  [10,'Bring their farther arm across their chest. Hold the back of that hand against the cheek nearest you.',{src:recoveryCheek,alt:'A rescuer brings the casualty’s farther arm across their chest and holds the back of that hand against the cheek nearest the rescuer.'}],
