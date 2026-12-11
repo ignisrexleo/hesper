@@ -266,3 +266,19 @@ test('heat/cold and chemical cases encode access and make no kit or call-route i
  assert.match(cs[2]!.card.sc.o[0]!,/at least 20 minutes/);
  assert.equal(practiceCases(poison,'poisoning','France',[emptyContext('home')],undefined,['Factories or warehouses']).length,1);
 });
+test('drowning and compressions cases distinguish shore safety, CPR, and local scope',()=>{
+ const wet=CLINICAL_DRAFT.drowning![0]!;
+ const tags=['On or near water','Sport, gyms or events'];
+ const ws=practiceCases(wet,'drowning',gb,[],undefined,tags);
+ assert.deepEqual(ws.map(c=>c.id),['core','drowning-coast-shore-flotation-uk-v1','drowning-pool-post-rescue-uk-v1']);
+ assert.equal(ws[0]!.card,wet);
+ assert.match(ws[1]!.card.tap.o[0]!,/Coastguard.*stay on shore/);
+ assert.match(ws[2]!.card.tap.o[0]!,/five initial rescue breaths/);
+ assert.match(ws[2]!.card.sc.o[0]!,/Dry the chest quickly/);
+ assert.equal(practiceCases(wet,'drowning','France',[],undefined,tags).length,1);
+ const cpr=CLINICAL_DRAFT['cpr-adult']![1]!;
+ const ps=practiceCases(cpr,'cpr-adult',gb,[emptyContext('home')],undefined,tags);
+ assert.deepEqual(ps.map(c=>c.id),['core','adult-cpr-gym-recoil-uk-v1','adult-cpr-home-bed-uk-v1']);
+ assert.match(ps[1]!.card.sc.o[0]!,/chest rises fully/);
+ assert.match(ps[2]!.card.tap.o[0]!,/Start chest compressions on the bed/);
+});

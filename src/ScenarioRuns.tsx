@@ -17,6 +17,7 @@ const RUNS = [
   { title: 'Low blood sugar', description: 'Decide when fast-acting sugar is safe and when to get emergency help', cases: [['diabetic', 18]] },
   { title: 'Fractures and sprains', description: 'Support an injury and decide how urgently to get help', cases: [['fractures', 16]] },
   { title: 'Heat, cold and chemical exposure', description: 'Spot urgent symptoms and give first-aid while help is on the way', cases: [['heat-cold', 21], ['poisoning', 22]] },
+  { title: 'Drowning and aftercare', description: 'Help safely from shore and practise what to do after rescue', cases: [['drowning', 23]] },
   { title: 'Injuries and emergencies', description: 'Severe bleeding, shock, head and spine injury, and electric shock', cases: [['bleeding', 8], ['shock', 11], ['head-spine', 19], ['electric', 20]] },
 ] as const;
 
