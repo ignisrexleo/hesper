@@ -3,7 +3,7 @@ import {CLINICAL_DRAFT} from '../src/clinical.ts';import {contextCard,practiceCa
 const [first,next]=CLINICAL_DRAFT.bleeding!; const gb='United Kingdom';
 const id=(geo:string,...contexts:Parameters<typeof contextCase>[3])=>contextCase(first,'bleeding',geo,contexts)?.id;
 test('seven distinct sourced variants preserve question shape and context boundaries',()=>{
- assert.equal(contextCatalogue.length,7);for(const c of contextCatalogue){assert.equal(typeof c.content.x,'undefined'===typeof (c.card===8?first:next).x?'undefined':'object');for(const q of [c.content.tap,c.content.sc,c.content.x].filter(Boolean)){assert.equal(q?.o.length,3);assert.equal(q?.a,0);}}
+ assert.equal(contextCatalogue.filter(c=>c.card===8||c.card===9).length,7);for(const c of contextCatalogue.filter(c=>c.card===8||c.card===9)){assert.equal(typeof c.content.x,'undefined'===typeof (c.card===8?first:next).x?'undefined':'object');for(const q of [c.content.tap,c.content.sc,c.content.x].filter(Boolean)){assert.equal(q?.o.length,3);assert.equal(q?.a,0);}}
  assert.equal(id(gb,emptyContext('home')),undefined);
  const home={...emptyContext('home'),equipment:{'commercial-tourniquet':'unavailable' as const}};
  assert.equal(id('',home),undefined);assert.equal(contextCase(next,'bleeding',gb,[home])?.id,'bleed-home-no-kit-controlled-v1');
@@ -41,4 +41,20 @@ test('home dressing and tourniquet evidence are independent, and unknown does no
  const [noDressings,hasTourniquet]=resolve({'commercial-tourniquet':'available','standard-dressing':'unavailable','haemostatic-dressing':'unavailable'});
  assert.equal(noDressings.length,2);assert.match(noDressings[1]!.card.sc.q,/no first-aid dressing/);assert.equal(hasTourniquet.length,1);
  assert.equal(practiceCases(first,'bleeding',gb,[],id=>id==='bleed-home-no-kit-first-v1')[1]?.id,'bleed-home-no-kit-first-v1');
+});
+test('adult CPR practice separates on-land and explicit alternative alert routes',()=>{
+ const base=CLINICAL_DRAFT['cpr-adult']![0]!;
+ const installation={...emptyContext('offshore-installation'),channels:{'site-plan':'available' as const}};
+ const remote={...emptyContext('remote-land'),channels:{phone:'unavailable' as const,'remote-plan':'available' as const}};
+ const all=practiceCases(base,'cpr-adult',gb,[installation,remote],undefined,['In the air','On or near water']);
+ assert.deepEqual(all.map(x=>x.id),['core','adult-cpr-cabin-alert-v1','adult-cpr-vessel-alert-v1','adult-cpr-installation-alert-uk-v1','adult-cpr-remote-alert-v1','adult-cpr-unknown-signal-v1']);
+ assert.match(all[0]!.setting,/On land, with phone service/);assert.match(all[0]!.card.tap.o[0]!,/999/);
+ for(const c of all.slice(1)){
+  assert.doesNotMatch(JSON.stringify(c.card),/\b999\b|call handler/);
+  assert.equal(c.card.sc.o[c.card.sc.a],'Start CPR immediately');
+  assert.match(c.card.sc.why,/already raising the alert/);
+ }
+ assert.match(all[3]!.card.tap.o[0]!,/site emergency plan/);assert.match(all[4]!.card.tap.o[0]!,/agreed emergency plan/);assert.match(all[5]!.card.tap.o[0]!,/ranger station/);
+ assert.deepEqual(practiceCases(base,'cpr-adult',gb,[emptyContext('vessel-operator')]).map(c=>c.id),['core']);
+ assert.deepEqual(practiceCases(base,'cpr-adult','JP',[installation]).map(c=>c.id),['core']);
 });

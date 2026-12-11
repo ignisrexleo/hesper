@@ -11,12 +11,12 @@ import { CLINICAL_DRAFT } from './clinical';
 import { cardDecisions, questionFor, rotateQuestion, shuffled } from './session-plan';
 
 const ROUND_SIZE = 10;
-const questions = (country:string,contexts:TrainingContexts) => MODULES.flatMap(mod => (CLINICAL_DRAFT[mod.id] ?? []).flatMap(card =>
-  practiceCases(card,mod.id,country,contexts).flatMap(({card:c,id,setting}) => cardDecisions(c).map(decision => ({ decision, moduleId: mod.id, id, setting, art:feedbackArt(questionFor(decision)), topic: c === card ? mod.title : c.title })))));
-const deck = (country:string,contexts:TrainingContexts,exclude = new Set<string>()) => shuffled(questions(country,contexts)).filter(({ decision,id }) => !exclude.has(`${decision.card.n}:${decision.kind}:${id}`)).map(item => ({ ...item, q: rotateQuestion(questionFor(item.decision), Math.floor(Math.random() * 3)) }));
+const questions = (country:string,contexts:TrainingContexts,tags:readonly string[]) => MODULES.flatMap(mod => (CLINICAL_DRAFT[mod.id] ?? []).flatMap(card =>
+  practiceCases(card,mod.id,country,contexts,undefined,tags).flatMap(({card:c,id,setting}) => cardDecisions(c).map(decision => ({ decision, moduleId: mod.id, id, setting, art:feedbackArt(questionFor(decision)), topic: c === card ? mod.title : c.title })))));
+const deck = (country:string,contexts:TrainingContexts,tags:readonly string[],exclude = new Set<string>()) => shuffled(questions(country,contexts,tags)).filter(({ decision,id }) => !exclude.has(`${decision.card.n}:${decision.kind}:${id}`)).map(item => ({ ...item, q: rotateQuestion(questionFor(item.decision), Math.floor(Math.random() * 3)) }));
 
-export function RapidFire({ onExposure,contexts,onLeave, country, cue }: { onExposure:Exposure; contexts:TrainingContexts; cue:(type:HapticCue)=>void; onLeave: () => void; country: string }) {
-  const [questions, setQuestions] = useState(() => deck(country,contexts));
+export function RapidFire({ onExposure,contexts,tags,onLeave, country, cue }: { onExposure:Exposure; contexts:TrainingContexts; tags:readonly string[]; cue:(type:HapticCue)=>void; onLeave: () => void; country: string }) {
+  const [questions, setQuestions] = useState(() => deck(country,contexts,tags));
   const [start, setStart] = useState(0);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -30,7 +30,7 @@ export function RapidFire({ onExposure,contexts,onLeave, country, cue }: { onExp
       const remaining = questions.slice(start + size);
       if (remaining.length < ROUND_SIZE) {
         const keys = new Set(remaining.map(({ decision,id }) => `${decision.card.n}:${decision.kind}:${id}`));
-        setQuestions([...remaining, ...deck(country,contexts,keys)]);
+        setQuestions([...remaining, ...deck(country,contexts,tags,keys)]);
         setStart(0);
       } else setStart(start + size);
       setIndex(0); setCorrect(0); setPicked(null);

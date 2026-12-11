@@ -286,10 +286,10 @@ export function App() {
     if (kind==='x' || !PLAYABLE.some(m=>m.id===moduleId) || !CLINICAL_DRAFT[moduleId]?.some(c=>c.n===n)) return;
     setReviewHistory(recordExposure(reviewHistory,keyFor(moduleId,n,kind,id),Date.now()));
   };
-  const modulesCases = (mod:Mod) => cardsOf(mod,country).flatMap(base=>practiceCases(base,mod.id,country,contexts));
+  const modulesCases = (mod:Mod) => cardsOf(mod,country).flatMap(base=>practiceCases(base,mod.id,country,contexts,undefined,lsPlaces));
   const availableCases = (mod:Mod) => modulesCases(mod).filter(c=>c.id!==CORE_CASE);
   const reviewPrompts: ReviewPrompt[] = PLAYABLE.flatMap(mod => (CLINICAL_DRAFT[mod.id] ?? []).flatMap(base=>
-    practiceCases(base,mod.id,country,contexts,id=>['tap','sc'].some(kind=>!!reviewHistory[keyFor(mod.id,base.n,kind,id)]))
+    practiceCases(base,mod.id,country,contexts,id=>['tap','sc'].some(kind=>!!reviewHistory[keyFor(mod.id,base.n,kind,id)]),lsPlaces)
     .flatMap(({card,id,setting})=>(['tap','sc'] as const).map(kind=>({ key:keyFor(mod.id,card.n,kind,id), moduleId:mod.id, setting, priority:['cpr-adult','choking','bleeding','cpr-child','cpr-baby','choking-baby'].includes(mod.id), topic:card.title, q:practiceQuestion(card[kind],country), art:feedbackArt(card[kind]) })))));
   const duePrompts = reviewDue(reviewPrompts,reviewHistory,Date.now());
   const recall = delayedTotals(reviewPrompts,reviewHistory);
@@ -329,8 +329,8 @@ export function App() {
   if (!setupDone) body = <Setup contexts={contexts} setContexts={setContexts} places={lsPlaces} setPlaces={setLsPlaces} around={lsAround} setAround={setLsAround} place={place} setPlace={setPlace} area={area} setArea={setArea} finish={() => setSetupDone(true)} skip={() => setSetupDone(true)} />;
   else if (upgrade) body=<div className="hs-body"><h1 className="hs-h1">Full training</h1><p className="hs-p">The demo includes adult CPR and choking. The remaining lessons and practice modes are part of the full subscription. Store purchases are not enabled in this build.</p><button className="hs-btn pri" onClick={()=>setUpgrade(false)}>Back to demo</button></div>;
   else if (reviewRun) body = <ReviewSession prompts={reviewRun.prompts} sample={reviewRun.sample} onAnswer={(key,correct)=>setReviewHistory(recordDelayedAnswer(reviewHistory,key,correct,Date.now()))} onExit={()=>setReviewRun(null)} cue={value=>cue(value==='continue'?'confirm':value)} />;
-  else if (scenarioRuns) body = <ScenarioRuns onExposure={onExposure} contexts={contexts} cue={cue} country={country} onLeave={() => setScenarioRuns(false)} />;
-  else if (rapid) body = <RapidFire onExposure={onExposure} contexts={contexts} cue={cue} country={country} onLeave={() => setRapid(false)} />;
+  else if (scenarioRuns) body = <ScenarioRuns onExposure={onExposure} contexts={contexts} tags={lsPlaces} cue={cue} country={country} onLeave={() => setScenarioRuns(false)} />;
+  else if (rapid) body = <RapidFire onExposure={onExposure} contexts={contexts} tags={lsPlaces} cue={cue} country={country} onLeave={() => setRapid(false)} />;
   else if (session) body = <Session onExposure={onExposure} variant={session.variant} cue={cue} mod={session.mod} country={country} scenarioRun={session.scenarioRun} onLeave={() => { setSession(null); }} onDone={(score) => { setLibrary(false); if (session.scenarioRun !== undefined || session.variant) { setSession(null); setActive(null); setLibrary(false); return; } const s = stats[statsKey(session.mod, country)] ?? { runs: 0, best: 0, last: '' }; setStats({ ...stats, [statsKey(session.mod, country)]: { runs: s.runs + 1, best: Math.max(s.best, score), last: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) } }); setSession(null); setActive(null); }} onResult={(k) => { if (session.scenarioRun === undefined && !session.variant) setProg({ ...prog, [k]: new Date().toISOString() }); }} />;
   else if (tab === 'train' && adding) { const tg = (l: string[], s: (v: string[]) => void, x: string) => s(l.includes(x) ? l.filter(y => y !== x) : [...l, x]); body = <div className="hs-body" key="add">
     <h1 className="hs-h1">Add training</h1><p className="hs-p">Add anything that is part of your life and your training will fit around it.</p>

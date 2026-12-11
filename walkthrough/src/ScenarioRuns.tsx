@@ -16,18 +16,18 @@ const RUNS = [
 ] as const;
 
 type Run = typeof RUNS[number];
-const questionsFor = (run: Run,country:string,contexts:TrainingContexts) => run.cases.flatMap(([mod, n], i) => {
+const questionsFor = (run: Run,country:string,contexts:TrainingContexts,tags:readonly string[]) => run.cases.flatMap(([mod, n], i) => {
   const base = CLINICAL_DRAFT[mod]?.find(c => c.n === n);
-  return base ? practiceCases(base,mod,country,contexts).map(({card,id,setting})=>({ moduleId:mod, card:n, id, setting, topic:card.topic, art:feedbackArt(card.sc), q:rotateQuestion(card.sc,i+Math.floor(Math.random()*card.sc.o.length)) })) : [];
+  return base ? practiceCases(base,mod,country,contexts,undefined,tags).map(({card,id,setting})=>({ moduleId:mod, card:n, id, setting, topic:card.topic, art:feedbackArt(card.sc), q:rotateQuestion(card.sc,i+Math.floor(Math.random()*card.sc.o.length)) })) : [];
 });
 
-export function ScenarioRuns({ onExposure,contexts,onLeave, country, cue }: { onExposure:Exposure; contexts:TrainingContexts; cue:(type:HapticCue)=>void; onLeave: () => void; country: string }) {
+export function ScenarioRuns({ onExposure,contexts,tags,onLeave, country, cue }: { onExposure:Exposure; contexts:TrainingContexts; tags:readonly string[]; cue:(type:HapticCue)=>void; onLeave: () => void; country: string }) {
   const [run, setRun] = useState<Run | null>(null);
   const [questions, setQuestions] = useState<ReturnType<typeof questionsFor>>([]);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [correct, setCorrect] = useState(0);
-  const start = (next: Run) => { setQuestions(questionsFor(next,country,contexts)); setIndex(0); setPicked(null); setCorrect(0); setRun(next); };
+  const start = (next: Run) => { setQuestions(questionsFor(next,country,contexts,tags)); setIndex(0); setPicked(null); setCorrect(0); setRun(next); };
   if (!run) return <div className="hs-body"><h1 className="hs-h1">Scenario runs</h1>
     <p className="hs-p">Practise four core situations around a theme, plus any matching extra cases.</p>
     {RUNS.map(r => <button className="hs-row hs-rapid-entry" key={r.title} onClick={() => start(r)}><span className="t"><strong>{r.title}</strong><small>{r.description}</small></span><span className="p" aria-hidden="true">›</span></button>)}

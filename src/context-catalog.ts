@@ -18,7 +18,23 @@ const vessel=venue('Severe bleeding: On a crewed vessel','You are a passenger on
 const operator=venue('Severe bleeding: Operating a boat','You are operating a boat in UK waters. The boat has a working marine VHF radio.','Use the marine VHF distress procedure to alert the Coastguard on Channel 16','UK Coastguard guidance uses marine VHF Channel 16 for distress. The situation has a working radio and a life-threatening emergency.','Follow Coastguard instructions.');
 const installation=venue('Severe bleeding: On an offshore installation','You are on a UK offshore installation with a site emergency plan.','Activate the site emergency plan to reach the medic or first-aider','The installation has an emergency procedure and designated first-aid or medical support.','Follow the site emergency team’s instructions.');
 const remote=venue('Severe bleeding: In a remote area','You are in a remote area with no phone signal. Your group has an agreed emergency plan and a working way to use it.','Activate the agreed emergency plan now','The case gives you a working way to summon help when there is no phone signal.','Use the group’s agreed procedure to report your location, what happened and what help you need.');
-type Entry={id:string; card:number; when:TrainingContext; regions?:readonly string[]; content:ReturnType<typeof patch>};
+// Explicit authored alert-route exercises. Personalisation only chooses a card; it never supplies incident facts.
+function collapse(title:string,scene:string,route:string,reason:string){
+ const start=`${scene} It is safe to approach an adult who has collapsed and does not respond.`;
+ return patch(title,[
+  `${start} ${route}.`,
+  'Check breathing. Occasional gasps are not normal breathing.',
+  'If they are not breathing normally, start CPR immediately. If an AED is available, ask someone else to bring it.',
+ ],q(`${start} How do you raise help now?`,route,'Wait to see if they wake up','Wait until you find an AED before raising the alert',reason),
+ q(`${scene} Another person is raising the alert. The adult is still unresponsive and only gasping. What should you do?`,'Start CPR immediately','Put them on their side and wait','Wait for the responders before you start','Occasional gasps are not normal breathing. The other person is already raising the alert, so start CPR now.'));
+}
+const collapseCabin=collapse('Adult CPR: On a commercial flight','You are a passenger on a commercial flight in the air. Cabin crew are nearby.','Alert cabin crew immediately','Cabin crew are trained in first-aid and can coordinate medical help on board.');
+const collapseVessel=collapse('Adult CPR: On a crewed vessel','You are a passenger on a crewed vessel at sea. A crew member is nearby.','Alert the vessel’s crew immediately','The crew can start the vessel’s emergency response and contact outside assistance.');
+const collapseInstallation=collapse('Adult CPR: On an offshore installation','You are on a UK offshore installation with a site emergency plan.','Activate the site emergency plan to reach the medic or first-aider','Use the installation’s emergency procedure to get its designated first-aid or medical support.');
+const collapseRemote=collapse('Adult CPR: No phone signal','You are on land in a remote area with no phone signal. Your group has an agreed emergency plan and a working way to use it.','Activate the agreed emergency plan now','The group’s plan gives you a working way to raise help without a phone signal.');
+const collapseUnknown=collapse('Adult CPR: Phone signal is unknown','You are at a trailhead on land. You do not know if your phone has a signal. A nearby staffed ranger station has a confirmed working phone and another person can safely reach it.','Ask the other person to raise emergency help from the ranger station now','The ranger station has a confirmed working way to raise help. Do not assume your mobile phone can connect.');
+const collapseRadio=collapse('Adult CPR: Operating a boat','You are operating a boat in UK waters. The boat has a working marine VHF radio.','Use the marine VHF distress procedure to alert the Coastguard on Channel 16','UK Coastguard guidance uses marine VHF Channel 16 for distress. This case has a working radio and a life-threatening emergency.');
+type Entry={id:string; card:number; when:TrainingContext; regions?:readonly string[]; contextLabel?:string; tags?:readonly string[]; content:ReturnType<typeof patch>};
 export const contextCatalogue:readonly Entry[]=[
  {id:'bleed-home-no-kit-first-v1',card:8,when:{environment:'home',equipment:{'standard-dressing':'unavailable','haemostatic-dressing':'unavailable'},channels:{}},content:firstWithoutDressings},
  {id:'bleed-home-no-kit-controlled-v1',card:9,when:{environment:'home',equipment:{'commercial-tourniquet':'unavailable'},channels:{}},content:controlledWithoutTourniquet},
@@ -27,6 +43,12 @@ export const contextCatalogue:readonly Entry[]=[
  {id:'bleed-vessel-operator-uk-v1',card:8,when:{environment:'vessel-operator',equipment:{},channels:{'marine-radio':'available'}},regions:['United Kingdom'],content:operator},
  {id:'bleed-installation-uk-v1',card:8,when:{environment:'offshore-installation',equipment:{},channels:{'site-plan':'available'}},regions:['United Kingdom'],content:installation},
  {id:'bleed-remote-plan-v1',card:8,when:{environment:'remote-land',equipment:{},channels:{phone:'unavailable','remote-plan':'available'}},content:remote},
+ {id:'adult-cpr-cabin-alert-v1',card:1,when:{environment:'airliner-passenger',equipment:{},channels:{}},tags:['In the air'],content:collapseCabin},
+ {id:'adult-cpr-vessel-alert-v1',card:1,when:{environment:'vessel-passenger',equipment:{},channels:{}},tags:['On or near water'],content:collapseVessel},
+ {id:'adult-cpr-radio-alert-uk-v1',card:1,when:{environment:'vessel-operator',equipment:{},channels:{'marine-radio':'available'}},regions:['United Kingdom'],content:collapseRadio},
+ {id:'adult-cpr-installation-alert-uk-v1',card:1,when:{environment:'offshore-installation',equipment:{},channels:{'site-plan':'available'}},regions:['United Kingdom'],content:collapseInstallation},
+ {id:'adult-cpr-remote-alert-v1',card:1,when:{environment:'remote-land',equipment:{},channels:{phone:'unavailable','remote-plan':'available'}},content:collapseRemote},
+ {id:'adult-cpr-unknown-signal-v1',card:1,when:{environment:'remote-land',equipment:{},channels:{}},contextLabel:'On land at a trailhead, with unknown mobile signal and a working phone at a staffed station',tags:['Farms or remote outdoors'],content:collapseUnknown},
 ];
 const matches=(actual:TrainingContext,needed:TrainingContext)=>actual.environment===needed.environment && Object.entries(needed.equipment).every(([key,v])=>actual.equipment[key as keyof typeof actual.equipment]===v) && Object.entries(needed.channels).every(([key,v])=>actual.channels[key as keyof typeof actual.channels]===v);
 export function contextCase(base:Card,moduleId:string,country:string,saved:TrainingContexts,session?:TrainingContext){
@@ -49,10 +71,10 @@ const setting: Record<TrainingContext['environment'],string> = {
  'vessel-passenger':'On a crewed vessel at sea', 'vessel-operator':'Operating a boat in UK waters with a working marine radio',
  'offshore-installation':'On a UK offshore installation with a site emergency plan', 'remote-land':'In a remote area on land with no phone signal and a working group emergency plan',
 };
-const asCase=(base:Card, entry:Entry):PracticeCase => ({id:entry.id,card:{...base,...entry.content},setting:setting[entry.when.environment]});
+const asCase=(base:Card, entry:Entry):PracticeCase => ({id:entry.id,card:{...base,...entry.content},setting:entry.contextLabel ?? setting[entry.when.environment]});
 export const coreCase = (card:Card):PracticeCase => ({id:CORE_CASE, card, setting:land});
 // Tags affect recommendations. A case is always a self-contained authored scene, not inferred incident facts.
-export function practiceCases(base:Card,moduleId:string,country:string,saved:TrainingContexts,seen:(id:string)=>boolean=()=>false):PracticeCase[]{
- const all=moduleId==='bleeding'?contextCatalogue.filter(e=>e.card===base.n&&(!e.regions||e.regions.includes(country))):[];
- return [coreCase(base), ...all.filter(e=>seen(e.id) || saved.some(c=>matches(c,e.when))).map(e=>asCase(base,e))];
+export function practiceCases(base:Card,moduleId:string,country:string,saved:TrainingContexts,seen:(id:string)=>boolean=()=>false,tags:readonly string[]=[]):PracticeCase[]{
+ const all=(moduleId==='bleeding'||moduleId==='cpr-adult')?contextCatalogue.filter(e=>e.card===base.n&&(!e.regions||e.regions.includes(country))):[];
+ return [coreCase(base), ...all.filter(e=>seen(e.id) || saved.some(c=>matches(c,e.when)) || e.tags?.some(tag=>tags.includes(tag))).map(e=>asCase(base,e))];
 }
