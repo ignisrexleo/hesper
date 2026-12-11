@@ -20,6 +20,8 @@ import seizureCall from './art/seizure-call.jpg';
 import cprHands from './art/cpr-hands.jpg';
 import diabeticSugar from './art/diabetic-sugar.jpg';
 import diabeticCall from './art/diabetic-call.jpg';
+import fractureSupport from './art/fracture-support.jpg';
+import sprainColdpack from './art/sprain-coldpack.jpg';
 
 const matches: readonly FeedbackMatch[] = [
   {
@@ -153,6 +155,18 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Call 999 and give nothing by mouth',
     feedback: 'Without glucagon or training, call 999. Someone who does not respond cannot swallow safely.',
     art: {src: diabeticCall, alt: 'An unresponsive man sits slumped on a bus stop bench while a woman kneels beside him making an emergency phone call, with a crossed-out food and drink symbol showing nothing should be given by mouth.'},
+  },
+  {
+    stem: 'A wrist is visibly bent after a fall. What next?',
+    correct: 'Support it as it is and get immediate medical help',
+    feedback: 'Do not straighten an injured limb. An odd angle needs immediate medical care.',
+    art: {src: fractureSupport, alt: 'A seated casualty holds their injured wrist still while a helper crouches beside them, gently supporting their hand and calling for medical help on the phone.'},
+  },
+  {
+    stem: 'A runner hurts their ankle and cannot put weight on it. There is no visible deformity. What next?',
+    correct: 'Protect it from further injury and get urgent NHS advice',
+    feedback: 'Being unable to bear weight after the injury is a reason to get urgent advice.',
+    art: {src: sprainColdpack, alt: 'A seated runner with one shoe off rests while a helper kneels and holds a cloth-wrapped cold pack against their ankle.'},
   },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);
