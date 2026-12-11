@@ -152,3 +152,18 @@ test('asthma cases separate a personal plan from explicit absence of an inhaler'
  assert.equal(practiceCases(base,'asthma','France',[],undefined,tags).length,1);
  assert.equal(practiceCases(base,'asthma',gb,[emptyContext('land')]).length,1);
 });
+test('anaphylaxis practice uses only explicitly available prescribed devices and the correct alert route',()=>{
+ const base=CLINICAL_DRAFT.allergy![0]!;
+ const tags=['Schools or nurseries','In the air'];
+ const cases=practiceCases(base,'allergy',gb,[],undefined,tags);
+ assert.deepEqual(cases.map(c=>c.id),['core','anaphylaxis-school-own-device-uk-v1','anaphylaxis-flight-own-device-v1']);
+ assert.equal(cases[0]!.card,base);
+ assert.match(cases[1]!.card.tap.o[0]!,/own injector promptly.*call 999/);
+ assert.match(cases[1]!.card.sc.q,/Five minutes.*second prescribed injector is available/);
+ assert.match(cases[1]!.card.sc.o[0]!,/second dose/);
+ assert.match(cases[2]!.card.tap.o[0]!,/their injector promptly.*alert cabin crew/);
+ assert.match(cases[2]!.card.sc.o[0]!,/whether a second prescribed injector is available/);
+ assert.doesNotMatch(JSON.stringify(cases[2]),/\b999\b|call handler/);
+ assert.equal(practiceCases(base,'allergy','France',[],undefined,['Schools or nurseries']).length,1);
+ assert.equal(practiceCases(base,'allergy',gb,[emptyContext('land')]).length,1);
+});
