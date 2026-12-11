@@ -10,7 +10,7 @@ export function AnswerFeedback({correct,reason,retry,topic,art}:{correct:boolean
    </div>
    {topic && <small className="hs-answer-topic">{topic}</small>}
    {art && <div className="hs-feedback-art">
-     {art.dark ? <span className="hs-themed-lesson-art"><img className="hs-lesson-art hs-art-light" src={art.src} alt={art.alt}/><img className="hs-lesson-art hs-art-ink" src={art.dark} alt={art.alt}/></span> : <img className="hs-lesson-art" src={art.src} alt={art.alt}/>}
+     <img className="hs-lesson-art" src={art.src} alt={art.alt}/>
    </div>}
  </div>;
 }

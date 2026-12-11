@@ -4,7 +4,7 @@
 .hs-tour{position:absolute;inset:0;z-index:15;touch-action:none;overscroll-behavior:contain}
 .hs-tour-shade{position:absolute;inset:0;width:100%;height:100%;background:rgba(11,22,36,.71);pointer-events:none}
 .hs-app .hs-tour-ring{position:absolute;pointer-events:none;border:2px solid var(--acc);box-shadow:0 0 0 1100px rgba(11,22,36,.71)!important;transition:left .34s cubic-bezier(.22,.82,.26,1),top .34s cubic-bezier(.22,.82,.26,1),width .34s cubic-bezier(.22,.82,.26,1),height .34s cubic-bezier(.22,.82,.26,1),border-radius .34s ease}
-.hs-app .hs-tour-card{position:absolute;transition:top .34s cubic-bezier(.22,.82,.26,1);left:13px;right:13px;width:auto;max-width:364px;margin:0 auto;padding:15px 16px 12px;border:1px solid var(--line);border-radius:21px;background:var(--s1);color:var(--ink);text-align:left}
+.hs-app .hs-tour-card{position:absolute;transition:top .34s cubic-bezier(.22,.82,.26,1);left:13px;right:13px;width:auto;max-width:364px;margin:0 auto;padding:15px 16px 12px;border:2px solid var(--acc);border-radius:21px;background:var(--s1);color:var(--ink);text-align:left}
 .hs-tour-meta{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font:650 11px/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .hs-tour-progress{display:flex;gap:4px;margin:9px 0 12px}
 .hs-tour-progress i{flex:1 1 0;height:3px;background:var(--line);border-radius:2px}

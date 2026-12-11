@@ -45,3 +45,8 @@ export function shuffled<T>(items: readonly T[], random = Math.random): T[] {
   }
   return copy;
 }
+
+export function orderReviewCards(cards: readonly Card[], missed: readonly number[]): Card[] {
+  const misses = new Set(missed);
+  return [...cards.filter(card=>misses.has(card.n)),...cards.filter(card=>!misses.has(card.n))];
+}

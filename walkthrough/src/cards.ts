@@ -268,7 +268,7 @@ export const CARDS:Card[]=[
    "why": "Lifting it breaks the clot. Add more on top and keep pressing."
   },
   "sc": {
-   "q": "A friend cuts his forearm on glass. Blood is spurting. There is no first aid kit.  ",
+   "q": "A friend cuts his forearm on glass. Blood is spurting. There is no first-aid kit.  ",
    "o": [
     "Press hard with clean cloth or your hands and call for help  ",
     "Rinse it first  ",

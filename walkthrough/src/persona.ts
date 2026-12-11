@@ -51,11 +51,11 @@ export const WRAP: Record<number, Wrap[]> = {
     W(['Schools or nurseries'], 'Nursery', 'An 8-month-old at the nursery chokes on a piece of apple. She is silent and her lips look blue.'),
   ],
   8: [
-    W(['Kitchens or hospitality'], 'Kitchen', 'A colleague cuts his forearm on a broken glass during service. Blood is spurting. The first aid kit is across the building.', ['Rinse it first', 'Wait for someone to find a kit']),
-    W(['Building sites or workshops', 'Factories or warehouses'], 'Work site', 'A worker slices his forearm on sheet metal. Blood is spurting. There is no first aid kit nearby.'),
+    W(['Kitchens or hospitality'], 'Kitchen', 'A colleague cuts his forearm on a broken glass during service. Blood is spurting. The first-aid kit is across the building.', ['Rinse it first', 'Wait for someone to find a kit']),
+    W(['Building sites or workshops', 'Factories or warehouses'], 'Work site', 'A worker slices his forearm on sheet metal. Blood is spurting. There is no first-aid kit nearby.'),
     W(['Farms or remote outdoors'], 'Remote outdoors', 'A friend cuts his forearm on a fence wire. Blood is spurting. You are an hour from help and have no kit.'),
-    W(['Office or desk work'], 'Office', 'A colleague cuts his forearm on a broken mug. Blood is spurting. The first aid kit is on another floor.', ['Rinse it first', 'Wait for someone to find a kit']),
-    W(['In the air'], 'Aircraft', 'A passenger gashes his forearm on a broken glass. Blood is spurting. The first aid kit is at the back of the cabin.', ['Rinse it first', 'Wait for someone to bring the kit']),
+    W(['Office or desk work'], 'Office', 'A colleague cuts his forearm on a broken mug. Blood is spurting. The first-aid kit is on another floor.', ['Rinse it first', 'Wait for someone to find a kit']),
+    W(['In the air'], 'Aircraft', 'A passenger gashes his forearm on a broken glass. Blood is spurting. The first-aid kit is at the back of the cabin.', ['Rinse it first', 'Wait for someone to bring the kit']),
   ],
   9: [
     W(['Building sites or workshops', 'Factories or warehouses'], 'Work site', 'A worker\'s leg is crushed by a load. Dressings and pressure are soaking through and he is getting pale.'),

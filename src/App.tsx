@@ -4,18 +4,23 @@ import { lessonArt } from './lesson-art';
 import { contextCard, contextCase } from './context-catalog';
 import { HomeKitPrompt, TrainingContexts } from './TrainingContexts';
 import type { TrainingContexts as Contexts } from './training-context';
+import { playHaptic, type HapticCue } from './haptics';
+import { deviceKeys } from './device-profile';
 import { AnswerFeedback } from './AnswerFeedback';
 import { practiceText, practiceQuestion } from './practice-locale';
 import React, { useMemo, useState } from 'react';
-import { useLocalState } from '@instinct/files';
+import { useLocalState } from './on-device';
+import { appAccess,canOpen } from './access';
+import { Transfer } from './Transfer';
+import {recommendModule} from './ordering';
 import { PlacePicker } from './PlacePicker';
 import { EmergencyPanel } from './EmergencyPanel';
 import { matchTerritory } from './territory';
 import { HOLD, UK_ONLY_UPDATE } from './review';
 import { CLINICAL_DRAFT, DRAFT_VERSION } from './clinical';
 import { CARDS, MODULES, Card, Mod } from './cards';
-import { personaliseDecision, priority, Profile } from './persona';
-import { questionFor, rotateQuestion, scenarioPilot, sessionPlan, shuffled } from './session-plan';
+import { personaliseDecision, Profile } from './persona';
+import { orderReviewCards, questionFor, rotateQuestion, scenarioPilot, sessionPlan, shuffled } from './session-plan';
 import { RapidFire } from './RapidFire';
 import { ScenarioRuns } from './ScenarioRuns';
 import { QuickTour } from './QuickTour';
@@ -81,14 +86,14 @@ function DraftLabel({ mod, country }: {mod: Mod; country: string}) {
 }
 
 function LessonImage({art,lazy=false}:{art:NonNullable<ReturnType<typeof lessonArt>>;lazy?:boolean}) {
- return art.dark ? <span className="hs-themed-lesson-art"><img className="hs-art hs-lesson-art hs-art-light" src={art.src} alt={art.alt} loading={lazy?'lazy':undefined}/><img className="hs-lesson-art hs-art-ink" src={art.dark} alt={art.alt} loading={lazy?'lazy':undefined}/></span> : <img className="hs-art hs-lesson-art" src={art.src} alt={art.alt} loading={lazy?'lazy':undefined}/>;
+ return <img className="hs-art hs-lesson-art" src={art.src} alt={art.alt} loading={lazy?'lazy':undefined}/>;
 }
 
 function StudyArt({card,i}:{card:Card;i:number}){
  const art=lessonArt(card,i);return art ? <LessonImage art={art} lazy/> : null;
 }
 
-function Session({ contexts, mod, country, scenarioRun, onDone, onLeave, onResult, onExposure }: { contexts:Contexts; mod: Mod; country: string; scenarioRun?: number; onDone: (score: number) => void; onLeave: () => void; onResult: (k: string) => void; onExposure: (moduleId: string, card: number, kind: string) => void }) {
+function Session({ contexts, mod, country, scenarioRun, onDone, onLeave, onResult, onExposure, cue }: { contexts:Contexts; cue:(type:HapticCue)=>void; mod: Mod; country: string; scenarioRun?: number; onDone: (score: number) => void; onLeave: () => void; onResult: (k: string) => void; onExposure: (moduleId: string, card: number, kind: string) => void }) {
   const isScenario = scenarioRun !== undefined;
   const trainingCards = useMemo(()=>cardsOf(mod,country).map(card=>contextCard(card,mod.id,country,contexts)),[mod,country,contexts]);
   const initial = useMemo(() => sessionPlan(trainingCards, scenarioRun), [trainingCards, scenarioRun]);
@@ -108,15 +113,15 @@ function Session({ contexts, mod, country, scenarioRun, onDone, onLeave, onResul
   const leave = <button className="hs-link hs-exit" onClick={() => setConfirmLeave(true)}>Leave session</button>;
   if (confirmLeave) return <div className="hs-body"><h1 className="hs-h1">Leave this session?</h1><p className="hs-p">{isScenario ? 'This session does not change your module progress. Next time starts a new scenario.' : 'Your correct answers are saved. Next time, this module starts from the beginning.'}</p><button className="hs-btn pri" onClick={() => setConfirmLeave(false)}>Keep training</button><button className="hs-btn" onClick={onLeave}>Leave session</button></div>;
   if (reviewSteps) {
-    const cards = [...trainingCards].sort((a,b)=>Number(missedCards.includes(b.n))-Number(missedCards.includes(a.n)));
+    const cards = orderReviewCards(trainingCards,missedCards);
     return <div className="hs-body" key="run-review"><h1 className="hs-h1">Review the steps</h1><p className="hs-p">{mod.title}{missedCards.length ? ' · Missed topics first' : ''}</p>
       {cards.map(c=><div key={c.n} className="hs-row hs-part">{missedCards.includes(c.n) && <div className="hs-missed-topic">From a question you missed</div>}<b>{c.title}</b><ol>{c.steps.map((step,i)=><li key={i}>{practiceText(step,country)}<StudyArt card={c} i={i} /></li>)}</ol></div>)}
       <button className="hs-btn pri" onClick={()=>setReviewSteps(false)}>Back to results</button></div>;
   }
   const item = queue[pos];
-  if (!item) return <div className="hs-body"><div className="hs-eyebrow">{isScenario ? 'Scenario complete' : 'Module complete'}</div><h1 className="hs-h1">{mod.title}</h1><DraftLabel mod={mod} country={country} /><p className="hs-score hs-run-score"><b>{firstTry} / {totalDecisions}</b></p><p className="hs-p">{missed.length ? 'Correct on the first try. You got every question right by the end.' : 'Every question right on the first try.'}</p><button className="hs-btn pri" onClick={()=>setReviewSteps(true)}>{missedCards.length ? 'Review missed steps' : 'Review the steps'}</button><button className="hs-btn" onClick={() => onDone(score)}>Back to Train</button></div>;
+  if (!item) return <div className="hs-body"><div className="hs-eyebrow">{isScenario ? 'Scenario complete' : 'Module complete'}</div><h1 className="hs-h1">{mod.title}</h1><DraftLabel mod={mod} country={country} /><p className="hs-score hs-run-score"><b>{firstTry} / {totalDecisions}</b></p><p className="hs-p">{missed.length ? 'Correct on the first try. You got every question right by the end.' : 'Every question right on the first try.'}</p><button className="hs-btn pri" onClick={()=>{cue('navigate');setReviewSteps(true);}}>{missedCards.length ? 'Review missed steps' : 'Review the steps'}</button><button className="hs-btn" onClick={() => onDone(score)}>Back to Train</button></div>;
   const bar = <div className="hs-prog" role="progressbar" aria-label="Session progress" aria-valuemin={0} aria-valuemax={initial.length} aria-valuenow={Math.min(pos, initial.length)}><i style={{ width: `${Math.min(pos / initial.length, 1) * 100}%` }} /></div>;
-  const next = () => { setPick(null); setPos(pos + 1); };
+  const next = () => { cue(pos+1>=queue.length ? 'complete' : 'confirm'); setPick(null); setPos(pos + 1); };
   if (item.kind === 'step') {
     const c = item.card, total = c.steps.length;
     const art = lessonArt(c,item.i!);
@@ -138,7 +143,7 @@ function Session({ contexts, mod, country, scenarioRun, onDone, onLeave, onResul
   const key = decisionKey(mod, country, item.card.n, item.kind);
   const answered = pick !== null;
   const choose = (i: number) => {
-    if (answered) return; onExposure(mod.id,item.card.n,item.kind); setPick(i);
+    if (answered) return; onExposure(mod.id,item.card.n,item.kind); setPick(i); cue(i===q.a ? 'correct' : 'incorrect');
     if (i === q.a) { onResult(key); return; }
     setMissed(prev => prev.includes(key) ? prev : [...prev, key]);
     setMissedCards(prev=>prev.includes(item.card.n)?prev:[...prev,item.card.n]);
@@ -166,10 +171,8 @@ function Session({ contexts, mod, country, scenarioRun, onDone, onLeave, onResul
 }
 
 const WHY: Record<string, string> = {"cpr-adult": "Cardiac arrest is the emergency where minutes decide the outcome, and bystander CPR can double survival.", "recovery": "It keeps the airway clear for someone who is breathing but not responding.", "choking": "Back blows and thrusts clear a blocked airway before it becomes cardiac arrest.", "bleeding": "Severe bleeding can be fatal quickly and pressure is the first thing that works.", "cpr-child": "Children usually arrest from breathing problems, so breaths matter more.", "cpr-baby": "Babies need a gentler technique and the order of steps differs.", "choking-baby": "Infant choking is common and needs different back blows and chest thrusts.", "shock": "Spotting shock early gives you time to act before it worsens.", "heart-stroke": "Both are time critical, so the fast signs and a quick call matter.", "seizures": "Most seizures end alone, and knowing what not to do prevents harm.", "asthma": "Quick use of a reliever and calm support can stop an attack escalating.", "allergy": "Anaphylaxis can progress in minutes and the auto-injector needs to be used early.", "diabetic": "Low blood sugar looks like confusion and needs sugar quickly.", "fractures": "Good support limits pain and further damage until help arrives.", "head-spine": "Moving the wrong way can make a spinal injury worse.", "electric": "Your own safety comes first, so you must cut the power before you touch anyone.", "heat-cold": "Heat stroke and hypothermia both worsen fast without action.", "poisoning": "Knowing what to do and who to call matters more than guessing a cure.", "drowning": "Rescue breaths come first, and your own safety around water comes before any rescue."};
-function Setup({ contexts,setContexts, place, setPlace, area, setArea, finish, skip }: { contexts:Contexts;setContexts:(v:Contexts)=>void;place:string; setPlace:(c:string)=>void; area:string; setArea:(s:string)=>void; finish:()=>void; skip:()=>void }) {
+function Setup({ contexts,setContexts, place, setPlace, area, setArea, finish, skip, places, setPlaces, around, setAround }: { contexts:Contexts;setContexts:(v:Contexts)=>void;place:string; setPlace:(c:string)=>void; area:string; setArea:(s:string)=>void; finish:()=>void; skip:()=>void; places:string[]; setPlaces:(v:string[])=>void; around:string[]; setAround:(v:string[])=>void }) {
   const [step, setStep] = useState(0);
-  const [places, setPlaces] = useLocalState<string[]>('hs.places.v1', []);
-  const [around, setAround] = useLocalState<string[]>('hs.around.v1', []);
   const toggle = (list: string[], set: (v: string[]) => void, x: string) => set(list.includes(x) ? list.filter(y => y !== x) : [...list, x]);
   const sel = step === 1 ? places : around;
   const next = () => step === 3 ? finish() : setStep(step + 1);
@@ -201,6 +204,8 @@ const STAGES: string[][] = [['cpr-adult', 'recovery', 'choking', 'bleeding'], ['
 const stageOf = (id: string) => STAGES.findIndex(s => s.includes(id)) + 1;
 
 export function App() {
+  const [haptics,setHaptics] = useLocalState(deviceKeys.haptics,true);
+  const cue = (type:HapticCue) => playHaptic(type,haptics === true);
   const [fam, setFam] = useLocalState('hs.fam.v2', 'navy');
   const [mode, setMode] = useLocalState('hs.mode.v2', 'light');
   const [amoled, setAmoled] = useState(false);
@@ -212,12 +217,12 @@ export function App() {
   const legacy = matchTerritory(legacyCountry);
   const place = savedPlace ?? (legacy.status==='matched' ? legacy.code ?? '' : '');
   const setPlace = (code:string) => { if(code!==place) setArea(''); setSavedPlace(code); };
-  const [contexts,setContexts]=useLocalState<Contexts>('hs.training-contexts.v1',[]);
+  const [contexts,setContexts]=useLocalState<Contexts>(deviceKeys.contexts,[]);
   const country = place === 'GB' ? 'United Kingdom' : place;
   const [prog, setProg] = useLocalState<Prog>('hs.prog.v1', {});
-  const [reviewHistory,setReviewHistory,historyStorage] = useLocalState<ReviewHistory>(RETENTION_KEY, {});
+  const [reviewHistory,setReviewHistory] = useLocalState<ReviewHistory>(RETENTION_KEY, {});
   const [reviewRun,setReviewRun] = useState<{ prompts: ReviewPrompt[]; sample: boolean } | null>(null);
-  const [inviteState,setInviteState,inviteStorage] = useLocalState(REVIEW_INVITE_KEY, EMPTY_INVITE);
+  const [inviteState,setInviteState] = useLocalState(REVIEW_INVITE_KEY, EMPTY_INVITE);
   const [inviteOpen,setInviteOpen] = useState(false);
   const inviteVisit = React.useRef(false);
   const rapidEntry = React.useRef<HTMLButtonElement>(null);
@@ -227,7 +232,7 @@ export function App() {
   const [lsPlaces, setLsPlaces] = useLocalState<string[]>('hs.places.v1', []);
   const [lsAround, setLsAround] = useLocalState<string[]>('hs.around.v1', []);
   const [adding, setAdding] = useState(false);
-  const [tourDone, setTourDone, tourStorage] = useLocalState('hs.quick-tour.v2', false);
+  const [tourDone, setTourDone] = useLocalState('hs.quick-tour.v2', false);
   const [tab, setTab] = useState<Tab>('train');
   const [replayingTour, setReplayingTour] = useState(false);
   const tourReturnFocus = React.useRef<HTMLButtonElement>(null);
@@ -238,10 +243,13 @@ export function App() {
   const [confirmReset, setConfirmReset] = useState(false);
   const [rapid, setRapid] = useState(false);
   const [scenarioRuns, setScenarioRuns] = useState(false);
+  const [upgrade, setUpgrade] = useState(false);
   const [active, setActive] = useState<Mod | null>(null);
   const [session, setSession] = useState<{ mod: Mod; scenarioRun?: number } | null>(null);
   const [scenarioVisits, setScenarioVisits] = useLocalState<Record<string, number>>('hs.scenario-visits.v1', {});
   const startSession = (mod: Mod, walkthrough = false) => {
+    cue('confirm');
+    if (!canOpen(mod.id,appAccess)) { setUpgrade(true); return; }
     if (!walkthrough && scenarioPilot(mod.id, country)) {
       const run = scenarioVisits[mod.id] ?? 0;
       setScenarioVisits({ ...scenarioVisits, [mod.id]: run + 1 });
@@ -249,17 +257,18 @@ export function App() {
     } else setSession({ mod });
   };
   const openModule = (mod: Mod) => {
+    if (!canOpen(mod.id,appAccess)) { setUpgrade(true); return; }
     if (cardsOf(mod, country).length === 1) { startSession(mod, true); return; }
     setActive(mod);
   };
-  const [stats, setStats, statsStorage] = useLocalState<Record<string, { runs: number; best: number; last: string }>>('hs.stats.v1', {});
+  const [stats, setStats] = useLocalState<Record<string, { runs: number; best: number; last: string }>>('hs.stats.v1', {});
 
   const dark = mode === 'dark' || amoled;
-  const toggle = () => { if (amoled) { setAmoled(false); setMode('light'); setRemember(true); } else if (mode === 'light') { setMode('dark'); setAmoled(remember); setBlack(remember); } else { setMode('light'); } };
-  const pickFam = (id: string) => { setFam(id); setAmoled(false); setRemember(false); setBlack(false); };
+  const toggle = () => { cue('navigate'); if (amoled) { setAmoled(false); setMode('light'); setRemember(true); } else if (mode === 'light') { setMode('dark'); setAmoled(remember); setBlack(remember); } else { setMode('light'); } };
+  const pickFam = (id: string) => { cue('navigate'); setFam(id); setAmoled(false); setRemember(false); setBlack(false); };
   const pickAmoled = () => { setMode('dark'); setAmoled(true); setBlack(false); setRemember(true); };
   const startOver = () => { setScenarioRuns(false); setRapid(false); setConfirmReset(false); setProg({}); setReviewHistory({}); setReviewRun(null); setInviteOpen(false); setInviteState(EMPTY_INVITE); setStats({}); setScenarioVisits({}); setLsPlaces([]); setLsAround([]); setContexts([]); setLegacyCountry(''); setSavedPlace(''); setArea(''); setSetupDone(false); setTourDone(false); setReplayingTour(false); setTab('train'); setActive(null); setSession(null); };
-  const PLAYABLE = MODULES;
+  const PLAYABLE = MODULES.filter(m=>canOpen(m.id,appAccess));
   const { course, byModule } = courseProgress(PLAYABLE, m => decisionsOf(m, country), prog);
   const modulePercent = (m: Mod) => byModule.get(m.id)?.percent ?? 0;
   const daySet = new Set(Object.values(prog).map(v => (typeof v === 'string' ? v.slice(0, 10) : '')).filter(Boolean));
@@ -270,10 +279,10 @@ export function App() {
     return retentionKey(DRAFT_VERSION,country,moduleId,n,kind,variant);
   };
   const onExposure = (moduleId:string,n:number,kind:string) => {
-    if (kind==='x' || !MODULES.some(m=>m.id===moduleId) || !CLINICAL_DRAFT[moduleId]?.some(c=>c.n===n)) return;
+    if (kind==='x' || !PLAYABLE.some(m=>m.id===moduleId) || !CLINICAL_DRAFT[moduleId]?.some(c=>c.n===n)) return;
     setReviewHistory(recordExposure(reviewHistory,keyFor(moduleId,n,kind),Date.now()));
   };
-  const reviewPrompts: ReviewPrompt[] = MODULES.flatMap(mod => (CLINICAL_DRAFT[mod.id] ?? []).flatMap(base=>{
+  const reviewPrompts: ReviewPrompt[] = PLAYABLE.flatMap(mod => (CLINICAL_DRAFT[mod.id] ?? []).flatMap(base=>{
     const card = contextCard(base,mod.id,country,contexts);
     return (['tap','sc'] as const).map(kind=>({ key:keyFor(mod.id,card.n,kind), moduleId:mod.id, priority:['cpr-adult','choking','bleeding','cpr-child','cpr-baby','choking-baby'].includes(mod.id), topic:card.title, q:practiceQuestion(card[kind],country), art:feedbackArt(card[kind]) }));
   }));
@@ -281,18 +290,17 @@ export function App() {
   const recall = delayedTotals(reviewPrompts,reviewHistory);
   const profile: Profile = { places: lsPlaces, around: lsAround };
   const open = PLAYABLE.filter(m => modulePercent(m) < 100);
-  const universal = open.find(m => STAGES[0].includes(m.id));
-  const upNext = universal ?? [...open].sort((x, y) => priority(y.id, profile) - priority(x.id, profile) || MODULES.indexOf(x) - MODULES.indexOf(y))[0] ?? PLAYABLE[0];
-  const go = (t: Tab) => { setScenarioRuns(false); setRapid(false); setReviewRun(null); setConfirmReset(false); setAdding(false); setTab(t); setActive(null); setSession(null); setStudyMod(null); };
+  const upNext = recommendModule(open, profile, PLAYABLE[0]);
+  const go = (t: Tab) => { if(t!==tab)cue('navigate'); setUpgrade(false); setScenarioRuns(false); setRapid(false); setReviewRun(null); setConfirmReset(false); setAdding(false); setTab(t); setActive(null); setSession(null); setStudyMod(null); };
 
   const trainHome = setupDone && tab === 'train' && !session && !active && !adding && !rapid && !scenarioRuns && !reviewRun;
-  const tourOpen = trainHome && tourStorage.ready && (!tourDone || replayingTour);
-  const tourLocked = tourOpen || (trainHome && !tourStorage.ready);
+  const tourOpen = trainHome && (!tourDone || replayingTour);
+  const tourLocked = tourOpen;
   const completedForReview = PLAYABLE.filter(m => (stats[statsKey(m,country)]?.runs ?? 0) > 0 && reviewPrompts.some(p=>p.moduleId===m.id));
   const samplePrompts = () => shuffled(completedForReview).slice(0,2).map(m=>shuffled(reviewPrompts.filter(p=>p.moduleId===m.id))[0]!);
   const reviewDueNow = duePrompts.length > 0;
-  const inviteReady = inviteStorage.ready && statsStorage.ready && historyStorage.ready;
-  const inviteHome = trainHome && !tourLocked && !confirmReset;
+  const inviteReady = true;
+  const inviteHome = trainHome && !tourLocked && !confirmReset && !upgrade;
   React.useEffect(()=>{
     if (!inviteHome || reviewDueNow) { inviteVisit.current=false; setInviteOpen(false); return; }
     if (!inviteReady || inviteVisit.current) return;
@@ -311,11 +319,12 @@ export function App() {
   };
 
   let body: React.ReactNode;
-  if (!setupDone) body = <Setup contexts={contexts} setContexts={setContexts} place={place} setPlace={setPlace} area={area} setArea={setArea} finish={() => setSetupDone(true)} skip={() => setSetupDone(true)} />;
-  else if (reviewRun) body = <ReviewSession prompts={reviewRun.prompts} sample={reviewRun.sample} onAnswer={(key,correct)=>setReviewHistory(recordDelayedAnswer(reviewHistory,key,correct,Date.now()))} onExit={()=>setReviewRun(null)} />;
-  else if (scenarioRuns) body = <ScenarioRuns onExposure={onExposure} contexts={contexts} country={country} onLeave={() => setScenarioRuns(false)} />;
-  else if (rapid) body = <RapidFire onExposure={onExposure} contexts={contexts} country={country} onLeave={() => setRapid(false)} />;
-  else if (session) body = <Session onExposure={onExposure} contexts={contexts} mod={session.mod} country={country} scenarioRun={session.scenarioRun} onLeave={() => { setSession(null); }} onDone={(score) => { if (session.scenarioRun !== undefined) { setSession(null); return; } const s = stats[statsKey(session.mod, country)] ?? { runs: 0, best: 0, last: '' }; setStats({ ...stats, [statsKey(session.mod, country)]: { runs: s.runs + 1, best: Math.max(s.best, score), last: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) } }); setSession(null); setActive(null); }} onResult={(k) => { if (session.scenarioRun === undefined) setProg({ ...prog, [k]: new Date().toISOString() }); }} />;
+  if (!setupDone) body = <Setup contexts={contexts} setContexts={setContexts} places={lsPlaces} setPlaces={setLsPlaces} around={lsAround} setAround={setLsAround} place={place} setPlace={setPlace} area={area} setArea={setArea} finish={() => setSetupDone(true)} skip={() => setSetupDone(true)} />;
+  else if (upgrade) body=<div className="hs-body"><h1 className="hs-h1">Full training</h1><p className="hs-p">The demo includes adult CPR and choking. The remaining lessons and practice modes are part of the full subscription. Store purchases are not enabled in this build.</p><button className="hs-btn pri" onClick={()=>setUpgrade(false)}>Back to demo</button></div>;
+  else if (reviewRun) body = <ReviewSession prompts={reviewRun.prompts} sample={reviewRun.sample} onAnswer={(key,correct)=>setReviewHistory(recordDelayedAnswer(reviewHistory,key,correct,Date.now()))} onExit={()=>setReviewRun(null)} cue={value=>cue(value==='continue'?'confirm':value)} />;
+  else if (scenarioRuns) body = <ScenarioRuns onExposure={onExposure} contexts={contexts} cue={cue} country={country} onLeave={() => setScenarioRuns(false)} />;
+  else if (rapid) body = <RapidFire onExposure={onExposure} contexts={contexts} cue={cue} country={country} onLeave={() => setRapid(false)} />;
+  else if (session) body = <Session onExposure={onExposure} contexts={contexts} cue={cue} mod={session.mod} country={country} scenarioRun={session.scenarioRun} onLeave={() => { setSession(null); }} onDone={(score) => { if (session.scenarioRun !== undefined) { setSession(null); return; } const s = stats[statsKey(session.mod, country)] ?? { runs: 0, best: 0, last: '' }; setStats({ ...stats, [statsKey(session.mod, country)]: { runs: s.runs + 1, best: Math.max(s.best, score), last: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) } }); setSession(null); setActive(null); }} onResult={(k) => { if (session.scenarioRun === undefined) setProg({ ...prog, [k]: new Date().toISOString() }); }} />;
   else if (tab === 'train' && adding) { const tg = (l: string[], s: (v: string[]) => void, x: string) => s(l.includes(x) ? l.filter(y => y !== x) : [...l, x]); body = <div className="hs-body" key="add">
     <h1 className="hs-h1">Add training</h1><p className="hs-p">Add anything that is part of your life and your training will fit around it.</p>
     <div className="hs-eyebrow">Where you spend time</div>
@@ -334,11 +343,11 @@ export function App() {
   else if (tab === 'train') body = <div className="hs-body" key="train">
     <div className="hs-score" data-tour-target="score"><b>{course.percent}%</b>questions completed<b>{streak}</b>day streak</div>
     <button className="hs-hero" data-tour-target="next" onClick={() => openModule(upNext)}><div className="hs-eyebrow">{Object.values(prog).some(v => v) ? 'Up next' : 'Up first'} · Stage {stageOf(upNext.id)} of 4</div><h2>{upNext.title}</h2>{(!isDraft(upNext, country) || SHOW_REVIEW_CHROME) && <p>{isDraft(upNext, country) ? "UK training preview" : upNext.blurb}</p>}</button>
-    <button className="hs-row hs-rapid-entry" data-tour-target="scenarios" onClick={() => setScenarioRuns(true)}><span className="t"><strong>Scenario runs</strong><small>Four situations around a theme</small></span><span className="p" aria-hidden="true">›</span></button>
-    <button ref={rapidEntry} className="hs-row hs-rapid-entry" data-tour-target="quiz" onClick={() => setRapid(true)}><span className="t"><strong>Rapid-fire quiz</strong><small>Ten random questions across first-aid</small></span><span className="p" aria-hidden="true">›</span></button>
+    <button className="hs-row hs-rapid-entry" data-tour-target="scenarios" onClick={() => appAccess === 'subscriber' ? setScenarioRuns(true) : setUpgrade(true)}><span className="t"><strong>Scenario runs</strong><small>Four situations around a theme</small></span><span className="p" aria-hidden="true">›</span></button>
+    <button ref={rapidEntry} className="hs-row hs-rapid-entry" data-tour-target="quiz" onClick={() => appAccess === 'subscriber' ? setRapid(true) : setUpgrade(true)}><span className="t"><strong>Rapid-fire quiz</strong><small>Ten random questions across first-aid</small></span><span className="p" aria-hidden="true">›</span></button>
     {duePrompts.length>0 ? <button className="hs-row hs-rapid-entry" onClick={()=>setReviewRun({prompts:duePrompts,sample:false})}><span className="t"><strong>Due review</strong><small>{duePrompts.length} {duePrompts.length===1?'question':'questions'} to recall</small></span><span className="p" aria-hidden="true">›</span></button> : inviteOpen && completedForReview.length >= 3 ? <section className="hs-row hs-review-invite" aria-label="Optional sample review"><div className="hs-review-invite-copy"><strong>Try a sample review</strong><small>Two questions from modules you've finished. No change to your progress.</small></div><div className="hs-review-invite-actions"><button type="button" className="hs-btn" onClick={()=>{setInviteOpen(false);setReviewRun({prompts:samplePrompts(),sample:true});}}>Try it</button><button type="button" className="hs-link" onClick={dismissInvite}>Not now</button></div></section> : null}
     {['Foundations', 'Common emergencies', 'Injuries and environment'].map(g => <div key={g}><div className="hs-eyebrow">{g}</div>
-      {MODULES.map((m, i) => ({ m, i })).filter(x => x.m.group === g).map(({ m, i }) => <button key={m.id} className="hs-row" data-tour-target={i === 0 ? 'lessons' : undefined} onClick={() => openModule(m)}><span className="n">{i + 1}</span><span className="t">{m.title}</span><span className="p">{modulePercent(m) + '%'}</span></button>)}</div>)}
+      {MODULES.map((m, i) => ({ m, i })).filter(x => x.m.group === g).map(({ m, i }) => <button key={m.id} className="hs-row" data-tour-target={i === 0 ? 'lessons' : undefined} onClick={() => openModule(m)}><span className="n">{i + 1}</span><span className="t">{m.title}</span><span className="p">{canOpen(m.id,appAccess) ? modulePercent(m) + '%' : 'Full training'}</span></button>)}</div>)}
     <button className="hs-row" data-tour-target="add" style={{ borderStyle: 'dashed', color: 'var(--mut)' }} onClick={() => setAdding(true)}><span className="n">+</span><span className="t">Add training</span></button>
     
   </div>;
@@ -351,22 +360,22 @@ export function App() {
   else if (tab === 'study') body = <div className="hs-body" key="study"><h1 className="hs-h1">Study</h1><p className="hs-p">Choose a topic to read through.</p>
     <div className="hs-seg hs-seg3">{GROUPS.map(g => <button key={g} aria-pressed={studyGroup === g} onClick={() => setStudyGroup(g)}>{g.split(' ')[0]}</button>)}</div>
     <div className="hs-eyebrow">{studyGroup}</div>
-    {MODULES.filter(m => m.group === studyGroup).map(m => <button key={m.id} className="hs-row" onClick={() => setStudyMod(m)}><span className="n">{MODULES.indexOf(m) + 1}</span><span className="t">{m.title}</span><span className="p">{`${cardsOf(m, country).length} ${cardsOf(m, country).length === 1 ? 'part' : 'parts'}`}</span></button>)}</div>;
+    {MODULES.filter(m => m.group === studyGroup).map(m => <button key={m.id} className="hs-row" onClick={() => canOpen(m.id,appAccess) ? setStudyMod(m) : setUpgrade(true)}><span className="n">{MODULES.indexOf(m) + 1}</span><span className="t">{m.title}</span><span className="p">{`${cardsOf(m, country).length} ${cardsOf(m, country).length === 1 ? 'part' : 'parts'}`}</span></button>)}</div>;
   else if (tab === 'progress') body = <div className="hs-body" key="progress"><h1 className="hs-h1">Progress</h1><p className="hs-p">{course.percent}% complete · {course.done} of {course.total} questions answered correctly.</p>
     <section className="hs-row hs-part hs-delayed-recall" aria-label="Delayed recall"><div><b>Delayed recall</b><p className="hs-p">{recall.attempts ? `${recall.correct} of ${recall.attempts} correct on the first try (${Math.round(100*recall.correct/recall.attempts)}%)` : 'No delayed answers yet. Complete a due review to start measuring recall.'}</p><small>Only due-review answers after at least 24 hours since you last answered that question count.</small></div></section>
-    <table className="hs-tbl"><thead><tr>{['Module', 'Done', 'Runs', 'Best', 'Last'].map(h => <th key={h} className="hs-th">{h}</th>)}</tr></thead><tbody>{MODULES.map(m => { const s = stats[statsKey(m, country)]; return <tr key={m.id}><td style={{ textAlign: 'left' }}>{m.title}</td><td style={{ color: 'var(--acc2)' }}>{modulePercent(m) + '%'}</td><td>{s?.runs ?? 0}</td><td>{s ? s.best + '%' : '–'}</td><td style={{ fontSize: 12 }}>{s?.last || 'never'}</td></tr>; })}</tbody></table>
+    <table className="hs-tbl"><thead><tr>{['Module', 'Done', 'Runs', 'Best', 'Last'].map(h => <th key={h} className="hs-th">{h}</th>)}</tr></thead><tbody>{MODULES.map(m => { const s = stats[statsKey(m, country)]; return <tr key={m.id}><td style={{ textAlign: 'left' }}>{m.title}</td><td style={{ color: 'var(--acc2)' }}>{canOpen(m.id,appAccess) ? modulePercent(m) + '%' : '–'}</td><td>{s?.runs ?? 0}</td><td>{s ? s.best + '%' : '–'}</td><td style={{ fontSize: 12 }}>{s?.last || 'never'}</td></tr>; })}</tbody></table>
     <div className="hs-note" style={{ borderTop: 0 }}>Course completion counts questions in your current course. Done is the percentage answered correctly at least once in each module. Best is your highest first-try score in a completed run.</div></div>;
   else if (confirmReset) body = <div className="hs-body" key="reset"><h1 className="hs-h1">Start over?</h1><p className="hs-p">This clears your profile, training progress and scores on this device.</p><button className="hs-btn pri" onClick={() => setConfirmReset(false)}>Keep my progress</button><button className="hs-btn" onClick={startOver}>Clear and start over</button></div>;
   else body = <div className="hs-body" key="menu">
     <div className="hs-mast"><Logo size={56} /><h1 className="hs-h1" style={{ margin: '8px 0 2px' }}>Hesper</h1><p className="hs-p" style={{ margin: 0 }}>Calm in an emergency</p></div>
     <div className="hs-seg"><button aria-pressed={mtab === 'look'} onClick={() => setMtab('look')}>Theme</button><button aria-pressed={mtab === 'safety'} onClick={() => setMtab('safety')}>Safety</button></div>
+    <button type="button" className="hs-row hs-haptics" role="switch" aria-label="Haptics" aria-checked={haptics===true} onClick={()=>{const next=haptics!==true;setHaptics(next);if(next)playHaptic('confirm',true);}}><span className="t">Haptics</span><span className="p" aria-hidden="true">{haptics===true?'On':'Off'}</span></button>
     <button type="button" className="hs-link hs-tour-menu" onClick={() => { go('train'); setReplayingTour(true); }}>Replay quick tour</button>
-    {tourDone && !['saved', 'saving'].includes(tourStorage.status) && <p className="hs-tour-status" role="status">{tourStorage.message}</p>}
     {mtab === 'look' ? <>
       {FAMS.map(f => <button key={f.id} className="hs-row" aria-pressed={!amoled && fam === f.id} onClick={() => pickFam(f.id)}><span className="hs-dots3">{DOTS[f.id].map(c => <i key={c} style={{ background: c }} />)}</span><span className="t">{f.name}</span></button>)}
       <button className="hs-row" aria-pressed={amoled} onClick={pickAmoled}><span className="hs-dots3"><i style={{ background: '#1c1c1c' }} /><i style={{ background: '#fc8b78' }} /><i style={{ background: '#000' }} /></span><span className="t">Midnight</span></button>
       <button className="hs-btn" onClick={() => { setTab('train'); setAdding(true); }}>Add training</button>
-      <button className="hs-btn hs-reset-entry" onClick={() => setConfirmReset(true)}>Start over with a new profile</button></> : <>
+      <button className="hs-btn hs-reset-entry" onClick={() => setConfirmReset(true)}>Start over with a new profile</button><Transfer /></> : <>
       {savedPlace===null && legacy.status==='ambiguous' && <p className="hs-p">Your previous location matches more than one place. Search for it again to choose the right one.</p>}
       <PlacePicker value={place} onChange={setPlace} />
       <EmergencyPanel code={place} area={area} setArea={setArea} clear={()=>setPlace('')} />
@@ -382,6 +391,6 @@ export function App() {
     {body}
     {SHOW_REVIEW_CHROME && <div className="hs-note">Private prototype. Lesson content and illustrations have not been clinically reviewed. In an emergency, call the local emergency number.</div>}
     </div>
-    {tourOpen && <QuickTour onFinish={finishTour} />}
+    {tourOpen && <QuickTour onFinish={finishTour} demo={appAccess !== 'subscriber'} />}
   </div></div>;
 }
