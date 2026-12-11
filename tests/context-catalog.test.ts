@@ -214,3 +214,15 @@ test('electrical injury cases distinguish confirmed safe access from a dark disp
  assert.match(cases[2]!.card.sc.o[0]!,/Stay back until/);
  assert.equal(practiceCases(base,'electric','France',[],undefined,tags).length,1);
 });
+test('hypoglycaemia variants require safe swallowing before oral sugar',()=>{
+ const base=CLINICAL_DRAFT.diabetic![0]!;
+ const cases=practiceCases(base,'diabetic',gb,[emptyContext('home')],undefined,['Healthcare or care homes']);
+ assert.deepEqual(cases.map(c=>c.id),['core','hypo-home-safe-swallow-uk-v1','hypo-care-home-no-swallow-uk-v1']);
+ assert.equal(cases[0]!.card,base);
+ assert.match(cases[1]!.card.tap.q,/can swallow safely/);
+ assert.match(cases[1]!.card.sc.o[0]!,/repeat fast-acting sugar and recheck/);
+ assert.match(cases[2]!.card.tap.q,/No glucagon is available/);
+ assert.match(cases[2]!.card.tap.o[0]!,/Give nothing by mouth.*call 999/);
+ assert.match(cases[2]!.card.sc.o[0]!,/recovery position.*checking breathing/);
+ assert.equal(practiceCases(base,'diabetic','France',[emptyContext('home')],undefined,['Healthcare or care homes']).length,1);
+});

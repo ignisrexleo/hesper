@@ -14,6 +14,7 @@ const RUNS = [
   { title: 'Baby and child CPR', description: 'Recognise when to start CPR and practise the different steps for babies and children', cases: [['cpr-child', 4], ['cpr-baby', 5]] },
   { title: 'Choking and breathing', description: 'Adult choking, baby choking, seizures, asthma and severe allergy', cases: [['choking', 6], ['choking-baby', 7], ['seizures', 14], ['asthma', 15], ['allergy', 17]] },
   { title: 'Heart attack and stroke', description: 'Recognise urgent warning signs and report what changed and when', cases: [['heart-stroke', 12], ['heart-stroke', 13]] },
+  { title: 'Low blood sugar', description: 'Decide when fast-acting sugar is safe and when to get emergency help', cases: [['diabetic', 18]] },
   { title: 'Injuries and emergencies', description: 'Severe bleeding, shock, head and spine injury, and electric shock', cases: [['bleeding', 8], ['shock', 11], ['head-spine', 19], ['electric', 20]] },
 ] as const;
 
