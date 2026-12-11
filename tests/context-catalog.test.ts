@@ -251,3 +251,18 @@ test('shock and head/spine cases retain core, use independent recall IDs and UK 
   assert.equal(practiceCases(base,mod,'France',[],undefined,tags).length,1);
  }
 });
+test('heat/cold and chemical cases encode access and make no kit or call-route inference',()=>{
+ const heat=CLINICAL_DRAFT['heat-cold']![0]!;
+ const poison=CLINICAL_DRAFT.poisoning![0]!;
+ const coldContext={...emptyContext('remote-land'),channels:{phone:'available' as const}};
+ const hs=practiceCases(heat,'heat-cold',gb,[coldContext],undefined,['Kitchens or hospitality']);
+ assert.deepEqual(hs.map(c=>c.id),['core','heat-kitchen-confusion-uk-v1','cold-trail-shelter-phone-uk-v1']);
+ assert.equal(practiceCases(heat,'heat-cold',gb,[emptyContext('remote-land')]).length,1);
+ assert.match(hs[1]!.card.tap.o[0]!,/call 999 and start cooling/);
+ assert.match(hs[2]!.card.sc.o[0]!,/dry insulation/);
+ const cs=practiceCases(poison,'poisoning',gb,[emptyContext('home')],undefined,['Factories or warehouses']);
+ assert.deepEqual(cs.map(c=>c.id),['core','poison-home-cleaner-uk-v1','chemical-eye-workplace-water-uk-v1']);
+ assert.match(cs[1]!.card.tap.o[0]!,/Call 999.*nothing to eat or drink/);
+ assert.match(cs[2]!.card.sc.o[0]!,/at least 20 minutes/);
+ assert.equal(practiceCases(poison,'poisoning','France',[emptyContext('home')],undefined,['Factories or warehouses']).length,1);
+});
