@@ -67,6 +67,11 @@ import infantRecovers from './art/infant-recovers.jpg';
 import chokingCall from './art/choking-call.jpg';
 import speech from './art/c13-sc.jpg';
 import lowSugar from './art/no-food-drink.jpg';
+import embeddedObject from './art/embedded-object.jpg';
+import pressureDressing from './art/pressure-dressing.jpg';
+import tourniquetApply from './art/tourniquet-apply.jpg';
+import tourniquetTighten from './art/tourniquet-tighten.jpg';
+import tourniquetSecond from './art/tourniquet-second.jpg';
 type Art={src:string;dark?:string;alt:string};
 // Exact current action, not old step position; revised steps fall back to text unless mapped again.
 const patterns:ReadonlyArray<[number,string,Art]>=[
@@ -76,7 +81,13 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [13,'If known, tell the call handler when symptoms started. Stay with them and follow the call handler.',{src:speech,dark:speechDark,alt:'A helper notes the time and calls for help.'}],
  [18,'If they cannot swallow safely or are unresponsive, give nothing by mouth. If you are a bystander without glucagon or you do not know how to use it, call 999. Follow the call handler and check whether they are breathing normally.',{src:lowSugar,alt:'A symbol for no food or drink by mouth.'}],
  [3,'Make sure nobody touches the person while the AED analyses the rhythm or delivers a shock. Some AEDs deliver a shock automatically; others tell you to press a button.',{src:standClear,alt:'A crossed-out symbol shows hands staying off the person.'}],
+ [8,'Call 999 for life-threatening bleeding. Ask someone else to make the call if they can.',{src:shockCall,dark:shockCallDark,alt:'A helper calls for an ambulance.'}],
  [8,'Apply firm, direct pressure to the bleeding site. Use a dressing if you have one or clean material if you do not.',{src:directPressure,dark:directPressureDark,alt:'A helper presses a folded dressing directly onto a bleeding thigh wound.'}],
+ [8,'If something is stuck in the wound, do not pull it out. Apply pressure either side of it.',{src:embeddedObject,alt:'A first-aider kneels beside a seated casualty and presses firmly with both hands on either side of an object embedded in the casualty\'s forearm wound, keeping pressure around it without touching it.'}],
+ [8,'Once the bleeding is controlled, apply a pressure dressing. If life-threatening bleeding from an arm or leg is not controlled by direct pressure, follow the call handler and see the tourniquet guidance.',{src:pressureDressing,alt:'A first-aider wraps a roller bandage firmly around a casualty\'s forearm over a wound dressing, spiralling it to secure a pressure dressing while the casualty supports the arm.'}],
+ [9,'For life-threatening arm or leg bleeding not controlled by direct pressure, use a tourniquet as soon as possible if one is available. Make sure 999 has been called and follow the call handler.',{src:tourniquetApply,alt:'A kneeling helper applies a windlass tourniquet around a seated casualty\'s thigh above a bleeding shin wound, clear of the knee.'}],
+ [9,'Tighten it until bleeding stops. It may hurt. Note the time it was applied and tell the ambulance crew.',{src:tourniquetTighten,alt:'A helper kneels and tightens a windlass tourniquet on a casualty\'s upper arm while the casualty winces.'}],
+ [9,'Do not loosen it. Only a healthcare professional should release it. A second tourniquet may be needed above the first.',{src:tourniquetSecond,alt:'Close view of a casualty\'s thigh with two windlass tourniquets applied one above the other on the upper leg while a helper holds the second tourniquet\'s strap.'}],
  [11,'Call 999 and describe what happened. If a helper is present, have them call while you treat an obvious cause, such as severe bleeding.',{src:shockCall,dark:shockCallDark,alt:'A helper calls for an ambulance.'}],
  [4,'Check it is safe. Speak to the child and gently touch them to check for a response.',{src:childCheckResponse,alt:'A child lies on their back while an adult kneels beside them, leans over and speaks to them, gently touching their shoulder to check for a response.'}],
  [4,'If they do not respond, call 999 immediately on speaker and follow the call handler.',{src:call,alt:'A phone with the speaker on.'}],
