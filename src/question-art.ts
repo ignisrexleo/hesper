@@ -26,6 +26,8 @@ import headspineCall from './art/headspine-call.jpg';
 import headspineAirway from './art/headspine-airway.jpg';
 import electricMainsOff from './art/electric-mains-off.jpg';
 import electricStayBack from './art/electric-stay-back.jpg';
+import heatstrokeCool from './art/heatstroke-cool.jpg';
+import hypothermiaWrap from './art/hypothermia-wrap.jpg';
 
 const matches: readonly FeedbackMatch[] = [
   {
@@ -195,6 +197,18 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Stay clear, keep others back and call 999',
     feedback: 'Do not approach an active or unknown source. Report the electrical danger to emergency services.',
     art: {src: electricStayBack, alt: 'A fallen power line lies on the ground while an adult stands well back at a safe distance, one hand raised to keep another person away and a phone held to their ear.'},
+  },
+  {
+    stem: 'A runner is very hot, confused and stumbling. What next?',
+    correct: 'Call 999 now and start cooling',
+    feedback: 'Confusion with overheating can mean heatstroke. Call now and cool them.',
+    art: {src: heatstrokeCool, alt: 'A helper cools an overheated runner sitting on the ground, pressing a wet cloth to their forehead with water bottles ready, while another helper phones for help.'},
+  },
+  {
+    stem: 'A hiker has wet clothes, is shivering and slurring their words. What next?',
+    correct: 'Call for emergency help, shelter them and wrap them in dry layers',
+    feedback: 'Suspected hypothermia needs immediate medical help. Keep them warm while help is on the way.',
+    art: {src: hypothermiaWrap, alt: 'A helper kneels beside a seated hiker and wraps them snugly in a dry blanket that also covers their head, a pile of removed wet clothing lying to one side.'},
   },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);
