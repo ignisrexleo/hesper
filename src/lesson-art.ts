@@ -72,6 +72,7 @@ import pressureDressing from './art/pressure-dressing.jpg';
 import tourniquetApply from './art/tourniquet-apply.jpg';
 import tourniquetTighten from './art/tourniquet-tighten.jpg';
 import tourniquetSecond from './art/tourniquet-second.jpg';
+import shockPressureCall from './art/shock-pressure-call.jpg';
 type Art={src:string;dark?:string;alt:string};
 // Exact current action, not old step position; revised steps fall back to text unless mapped again.
 const patterns:ReadonlyArray<[number,string,Art]>=[
@@ -88,6 +89,12 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [9,'For life-threatening arm or leg bleeding not controlled by direct pressure, use a tourniquet as soon as possible if one is available. Make sure 999 has been called and follow the call handler.',{src:tourniquetApply,alt:'A kneeling helper applies a windlass tourniquet around a seated casualty\'s thigh above a bleeding shin wound, clear of the knee.'}],
  [9,'Tighten it until bleeding stops. It may hurt. Note the time it was applied and tell the ambulance crew.',{src:tourniquetTighten,alt:'A helper kneels and tightens a windlass tourniquet on a casualty\'s upper arm while the casualty winces.'}],
  [9,'Do not loosen it. Only a healthcare professional should release it. A second tourniquet may be needed above the first.',{src:tourniquetSecond,alt:'Close view of a casualty\'s thigh with two windlass tourniquets applied one above the other on the upper leg while a helper holds the second tourniquet\'s strap.'}],
+ [8,'If someone is bleeding heavily, ask a helper to call the local emergency number while you help the injured person.',{src:shockCall,dark:shockCallDark,alt:'A helper calls for an ambulance.'}],
+ [8,'Apply firm, direct pressure to the bleeding site. Use a first-aid dressing if there is one, or clean material if there is not.',{src:directPressure,dark:directPressureDark,alt:'A helper presses a folded dressing directly onto a bleeding thigh wound.'}],
+ [8,'Keep firm pressure on the bleeding site. Follow the emergency call handler\u2019s instructions.',{src:shockPressureCall,alt:'A helper kneels and presses both hands firmly on a bleeding forearm wound through a dressing while a bystander behind them makes an emergency phone call.'}],
+ [9,'If direct pressure is controlling heavy bleeding, keep pressing on the wound while you get emergency help.',{src:directPressure,dark:directPressureDark,alt:'A helper presses a folded dressing directly onto a bleeding thigh wound.'}],
+ [9,'If a dressing is available once the bleeding is controlled, apply a pressure dressing.',{src:pressureDressing,alt:'A first-aider wraps a roller bandage firmly around a casualty\'s forearm over a wound dressing, spiralling it to secure a pressure dressing while the casualty supports the arm.'}],
+ [9,'Keep the emergency call handler updated and follow their instructions. Tell them if the bleeding starts again.',{src:shockCall,dark:shockCallDark,alt:'A helper calls for an ambulance.'}],
  [11,'Call 999 and describe what happened. If a helper is present, have them call while you treat an obvious cause, such as severe bleeding.',{src:shockCall,dark:shockCallDark,alt:'A helper calls for an ambulance.'}],
  [4,'Check it is safe. Speak to the child and gently touch them to check for a response.',{src:childCheckResponse,alt:'A child lies on their back while an adult kneels beside them, leans over and speaks to them, gently touching their shoulder to check for a response.'}],
  [4,'If they do not respond, call 999 immediately on speaker and follow the call handler.',{src:call,alt:'A phone with the speaker on.'}],

@@ -39,6 +39,8 @@ import cprRate from './art/adult-cpr-rate.jpg';
 import embeddedObject from './art/embedded-object.jpg';
 import tourniquetApply from './art/tourniquet-apply.jpg';
 import tourniquetHandover from './art/tourniquet-handover.jpg';
+import directPressure from './art/wound-direct-pressure.jpg';
+import shockKeepWarm from './art/shock-keep-warm.jpg';
 
 const matches: readonly FeedbackMatch[] = [
   {
@@ -82,6 +84,36 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Leave it on and tell the ambulance crew when it went on',
     feedback: 'Only a healthcare professional should release a tourniquet.',
     art: {src: tourniquetHandover, alt: 'A paramedic kneels beside a seated casualty with a windlass tourniquet left secured on the thigh and notes the time, while a bystander makes an emergency phone call nearby.'},
+  },
+  {
+    stem: 'Someone is bleeding heavily and there is no first-aid dressing. What can you use to apply direct pressure?',
+    correct: 'Clean material, if available',
+    feedback: 'A first-aid dressing is useful, but you can use clean material to apply direct pressure if you have no dressing.',
+    art: {src: directPressure, alt: 'A helper presses a folded dressing directly onto a bleeding thigh wound.'},
+  },
+  {
+    stem: 'At home, someone is bleeding heavily from their forearm. A helper is there and can make a call. You have a clean cloth but no first-aid kit. What next?',
+    correct: 'Ask the helper to call the local emergency number while you apply firm direct pressure with the cloth',
+    feedback: 'Call for help and apply firm, direct pressure straight away. Clean material can be used in place of a dressing.',
+    art: {src: shockPressureCall, alt: 'A helper kneels and presses both hands firmly on a bleeding forearm wound through a dressing while a bystander behind them makes an emergency phone call.'},
+  },
+  {
+    stem: 'Pressure is controlling the bleeding and help is on the way. What should you do without a first-aid kit?',
+    correct: 'Keep pressure on the wound and follow the call handler',
+    feedback: 'Pressure is already controlling the bleeding. Keep pressure on the wound and follow the call handler.',
+    art: {src: directPressure, alt: 'A helper presses a folded dressing directly onto a bleeding thigh wound.'},
+  },
+  {
+    stem: 'Someone is bleeding heavily at home. You have no tourniquet, but firm pressure with clean material is controlling their bleeding and help is coming. What next?',
+    correct: 'Keep pressure on the wound and follow the call handler',
+    feedback: 'An improvised tie is not a replacement for pressure that is controlling the bleeding.',
+    art: {src: shockKeepWarm, alt: 'A casualty lies covered with a blanket while a helper kneels beside them, keeping pressure on a bleeding forearm wound and checking on them.'},
+  },
+  {
+    stem: 'Someone’s bleeding gets heavier while you are giving first-aid. A helper is on the emergency call. What should the helper do?',
+    correct: 'Tell the emergency call handler immediately and follow their instructions',
+    feedback: 'An important change in bleeding should be reported to the emergency call handler straight away.',
+    art: {src: shockCall, alt: 'A helper calls for an ambulance.'},
   },
   {
     stem: 'Where do you put a tourniquet?',
