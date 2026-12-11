@@ -137,3 +137,18 @@ test('paediatric CPR takes the authored help route and keeps age-specific care s
  assert.doesNotMatch(JSON.stringify(infant[2]),/\b999\b|call handler/);
  assert.equal(practiceCases(baby,'cpr-baby','France',[emptyContext('home')],undefined,['Babies']).length,1);
 });
+test('asthma cases separate a personal plan from explicit absence of an inhaler',()=>{
+ const base=CLINICAL_DRAFT.asthma![0]!;
+ const tags=['Schools or nurseries','Sport, gyms or events'];
+ const cases=practiceCases(base,'asthma',gb,[],undefined,tags);
+ assert.deepEqual(cases.map(c=>c.id),['core','asthma-school-personal-plan-uk-v1','asthma-pitch-no-reliever-uk-v1']);
+ assert.equal(cases[0]!.card,base);
+ assert.match(cases[1]!.card.tap.o[0]!,/own reliever as directed by their plan/);
+ assert.match(cases[1]!.card.sc.q,/getting worse before reaching/);
+ assert.match(cases[1]!.card.sc.o[0]!,/call 999 immediately/);
+ assert.match(cases[2]!.card.tap.q,/do not have their reliever/);
+ assert.match(cases[2]!.card.tap.o[0]!,/call 999 straight away/);
+ assert.match(cases[2]!.card.sc.o[0]!,/give the exact pitch and access route/);
+ assert.equal(practiceCases(base,'asthma','France',[],undefined,tags).length,1);
+ assert.equal(practiceCases(base,'asthma',gb,[emptyContext('land')]).length,1);
+});
