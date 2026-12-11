@@ -12,6 +12,7 @@ import recoveryPose from './art/recovery-final-pose.jpg';
 import recoveryArm from './art/recovery-arm-position.jpg';
 import recoveryCheek from './art/recovery-hand-cheek.jpg';
 import recoveryRoll from './art/recovery-roll-knee.jpg';
+import adultBackBlows from './art/adult-back-blows.jpg';
 import tourniquetPlace from './art/tourniquet-placement.jpg';
 import infantBackBlows from './art/infant-back-blows.jpg';
 import infantChestThrusts from './art/infant-chest-thrusts.jpg';
@@ -37,6 +38,7 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [5,'If there is no response, call 999 immediately on speaker and follow the call handler.',{src:call,alt:'A phone with the speaker on.'}],
  [10,'If you find someone who does not respond, call 999 on speaker and check their breathing. Follow the call handler.',{src:call,alt:'A phone with the speaker on.'}],
  [10,'Tilt their head gently back and lift the chin to keep the airway open. Use the hand beneath their cheek for support.',{src:recoveryPose,alt:'An adult lies on their side in the recovery position: head tilted back with the cheek resting on the back of the hand, the other arm out in front, and the upper knee bent to brace them.'}],
+ [6,'If the cough is ineffective or they cannot cough, lean them forward and give up to 5 sharp back blows between the shoulder blades. If the blockage remains and abdominal thrusts are suitable, give up to 5. Stand behind them and lean them forward. Put your fist between the navel and the end of the breastbone, hold it with your other hand, and pull sharply inwards and upwards.',{src:adultBackBlows,alt:'A choking adult leans well forward while a rescuer stands beside them and gives a sharp back blow with the heel of one hand between the shoulder blades, the other hand supporting the casualty’s chest.'}],
  [10,'Kneel beside them and straighten their legs. Place their nearer arm at a right angle to their body, with elbow bent and palm up.',{src:recoveryArm,alt:'A casualty lies on their back while a rescuer kneels beside them, placing the nearer arm out at a right angle with the elbow bent and the palm facing up.'}],
  [10,'Bring their farther arm across their chest. Hold the back of that hand against the cheek nearest you.',{src:recoveryCheek,alt:'A rescuer brings the casualty’s farther arm across their chest and holds the back of that hand against the cheek nearest the rescuer.'}],
  [10,'With your free hand, bend their farther knee until their foot is flat. Keeping their hand against their cheek, pull the knee gently towards you to roll them onto their side. Adjust their top leg to a right angle.',{src:recoveryRoll,alt:'A rescuer bends the casualty’s farther knee until the foot is flat, keeps the hand against the cheek and pulls the knee towards themselves to roll the casualty onto their side.'}],
