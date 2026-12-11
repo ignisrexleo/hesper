@@ -302,5 +302,11 @@ const matches: readonly FeedbackMatch[] = [
     feedback: 'Call at no response. The call handler can guide you through breathing checks and CPR.',
     art: {src: shockCall, alt: 'A helper calls for an ambulance.'},
   },
+  {
+    stem: 'A 3-month-old is limp in their cot and does not respond. You are alone with your phone. What next?',
+    correct: 'Call 999 immediately on speaker and check breathing while the call connects',
+    feedback: 'Call at no response. If they are not breathing normally, begin with five breaths before compressions.',
+    art: {src: shockCall, alt: 'A helper calls for an ambulance.'},
+  },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);
