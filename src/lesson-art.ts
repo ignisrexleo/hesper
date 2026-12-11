@@ -73,6 +73,11 @@ import tourniquetApply from './art/tourniquet-apply.jpg';
 import tourniquetTighten from './art/tourniquet-tighten.jpg';
 import tourniquetSecond from './art/tourniquet-second.jpg';
 import shockPressureCall from './art/shock-pressure-call.jpg';
+import alertCabin from './art/alert-cabin-crew.jpg';
+import alertVesselCrew from './art/alert-vessel-crew.jpg';
+import vhfDistress from './art/vhf-distress-call.jpg';
+import siteEmergency from './art/site-emergency-call.jpg';
+import remotePlan from './art/remote-plan-activation.jpg';
 type Art={src:string;dark?:string;alt:string};
 // Exact current action, not old step position; revised steps fall back to text unless mapped again.
 const patterns:ReadonlyArray<[number,string,Art]>=[
@@ -95,6 +100,16 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [9,'If direct pressure is controlling heavy bleeding, keep pressing on the wound while you get emergency help.',{src:directPressure,dark:directPressureDark,alt:'A helper presses a folded dressing directly onto a bleeding thigh wound.'}],
  [9,'If a dressing is available once the bleeding is controlled, apply a pressure dressing.',{src:pressureDressing,alt:'A first-aider wraps a roller bandage firmly around a casualty\'s forearm over a wound dressing, spiralling it to secure a pressure dressing while the casualty supports the arm.'}],
  [9,'Keep the emergency call handler updated and follow their instructions. Tell them if the bleeding starts again.',{src:shockCall,dark:shockCallDark,alt:'A helper calls for an ambulance.'}],
+ [8,'You are a passenger on a commercial flight in the air. Someone is bleeding heavily. Alert cabin crew immediately.',{src:alertCabin,alt:'A seated airliner passenger raises one hand to alert a cabin crew member who leans toward them in the aisle.'}],
+ [8,'Follow the cabin crew\u2019s instructions and tell them if the bleeding changes.',{src:alertCabin,alt:'A seated airliner passenger raises one hand to alert a cabin crew member who leans toward them in the aisle.'}],
+ [8,'You are a passenger on a crewed vessel at sea. Someone is bleeding heavily. Alert the vessel\u2019s crew immediately.',{src:alertVesselCrew,alt:'A passenger on a boat deck waves an arm to alert a uniformed crew member who hurries toward them.'}],
+ [8,'Follow the crew\u2019s instructions and tell them if the bleeding changes.',{src:alertVesselCrew,alt:'A passenger on a boat deck waves an arm to alert a uniformed crew member who hurries toward them.'}],
+ [8,'You are operating a boat in UK waters. The boat has a working marine VHF radio. Someone is bleeding heavily. Use the marine VHF distress procedure to alert the Coastguard on Channel 16.',{src:vhfDistress,alt:'A boat operator at the helm speaks into a marine VHF radio handset, the fixed radio unit mounted at the console.'}],
+ [8,'Follow Coastguard instructions.',{src:vhfDistress,alt:'A boat operator at the helm speaks into a marine VHF radio handset, the fixed radio unit mounted at the console.'}],
+ [8,'You are on a UK offshore installation with a site emergency plan. Someone is bleeding heavily. Activate the site emergency plan to reach the medic or first-aider.',{src:siteEmergency,alt:'A worker in a hard hat on an offshore installation speaks into a wall-mounted emergency telephone at a call point.'}],
+ [8,'Follow the site emergency team\u2019s instructions.',{src:siteEmergency,alt:'A worker in a hard hat on an offshore installation speaks into a wall-mounted emergency telephone at a call point.'}],
+ [8,'You are in a remote area with no phone signal. Your group has an agreed emergency plan and a working way to use it. Someone is bleeding heavily. Activate the agreed emergency plan now.',{src:remotePlan,alt:'A hiker kneels on open hillside operating a small handheld satellite communicator with an antenna, a backpack beside them.'}],
+ [8,'Use the group\u2019s agreed procedure to report your location, what happened and what help you need.',{src:remotePlan,alt:'A hiker kneels on open hillside operating a small handheld satellite communicator with an antenna, a backpack beside them.'}],
  [11,'Call 999 and describe what happened. If a helper is present, have them call while you treat an obvious cause, such as severe bleeding.',{src:shockCall,dark:shockCallDark,alt:'A helper calls for an ambulance.'}],
  [4,'Check it is safe. Speak to the child and gently touch them to check for a response.',{src:childCheckResponse,alt:'A child lies on their back while an adult kneels beside them, leans over and speaks to them, gently touching their shoulder to check for a response.'}],
  [4,'If they do not respond, call 999 immediately on speaker and follow the call handler.',{src:call,alt:'A phone with the speaker on.'}],

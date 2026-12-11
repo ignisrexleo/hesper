@@ -41,6 +41,11 @@ import tourniquetApply from './art/tourniquet-apply.jpg';
 import tourniquetHandover from './art/tourniquet-handover.jpg';
 import directPressure from './art/wound-direct-pressure.jpg';
 import shockKeepWarm from './art/shock-keep-warm.jpg';
+import alertCabin from './art/alert-cabin-crew.jpg';
+import alertVesselCrew from './art/alert-vessel-crew.jpg';
+import vhfDistress from './art/vhf-distress-call.jpg';
+import siteEmergency from './art/site-emergency-call.jpg';
+import remotePlan from './art/remote-plan-activation.jpg';
 
 const matches: readonly FeedbackMatch[] = [
   {
@@ -114,6 +119,66 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Tell the emergency call handler immediately and follow their instructions',
     feedback: 'An important change in bleeding should be reported to the emergency call handler straight away.',
     art: {src: shockCall, alt: 'A helper calls for an ambulance.'},
+  },
+  {
+    stem: 'You are a passenger on a commercial flight in the air. Someone is bleeding heavily. How should you first alert help?',
+    correct: 'Alert cabin crew immediately',
+    feedback: 'The cabin crew can get onboard support and coordinate with the pilot and ground medical help.',
+    art: {src: alertCabin, alt: 'A seated airliner passenger raises one hand to alert a cabin crew member who leans toward them in the aisle.'},
+  },
+  {
+    stem: 'You are a passenger on a commercial flight in the air. There is life-threatening bleeding. Another person is able to apply firm pressure. What should you do while they give first-aid?',
+    correct: 'Alert cabin crew immediately',
+    feedback: 'The cabin crew can get onboard support and coordinate with the pilot and ground medical help.',
+    art: {src: alertCabin, alt: 'A seated airliner passenger raises one hand to alert a cabin crew member who leans toward them in the aisle.'},
+  },
+  {
+    stem: 'You are a passenger on a crewed vessel at sea. Someone is bleeding heavily. How should you first alert help?',
+    correct: 'Alert the vessel’s crew immediately',
+    feedback: 'The vessel’s crew can start the ship’s emergency response and contact shore assistance.',
+    art: {src: alertVesselCrew, alt: 'A passenger on a boat deck waves an arm to alert a uniformed crew member who hurries toward them.'},
+  },
+  {
+    stem: 'You are a passenger on a crewed vessel at sea. There is life-threatening bleeding. Another person is able to apply firm pressure. What should you do while they give first-aid?',
+    correct: 'Alert the vessel’s crew immediately',
+    feedback: 'The vessel’s crew can start the ship’s emergency response and contact shore assistance.',
+    art: {src: alertVesselCrew, alt: 'A passenger on a boat deck waves an arm to alert a uniformed crew member who hurries toward them.'},
+  },
+  {
+    stem: 'You are operating a boat in UK waters. The boat has a working marine VHF radio. Someone is bleeding heavily. How should you first alert help?',
+    correct: 'Use the marine VHF distress procedure to alert the Coastguard on Channel 16',
+    feedback: 'UK Coastguard guidance uses marine VHF Channel 16 for distress. The situation has a working radio and a life-threatening emergency.',
+    art: {src: vhfDistress, alt: 'A boat operator at the helm speaks into a marine VHF radio handset, the fixed radio unit mounted at the console.'},
+  },
+  {
+    stem: 'You are operating a boat in UK waters. The boat has a working marine VHF radio. There is life-threatening bleeding. Another person is able to apply firm pressure. What should you do while they give first-aid?',
+    correct: 'Use the marine VHF distress procedure to alert the Coastguard on Channel 16',
+    feedback: 'UK Coastguard guidance uses marine VHF Channel 16 for distress. The situation has a working radio and a life-threatening emergency.',
+    art: {src: vhfDistress, alt: 'A boat operator at the helm speaks into a marine VHF radio handset, the fixed radio unit mounted at the console.'},
+  },
+  {
+    stem: 'You are on a UK offshore installation with a site emergency plan. Someone is bleeding heavily. How should you first alert help?',
+    correct: 'Activate the site emergency plan to reach the medic or first-aider',
+    feedback: 'The installation has an emergency procedure and designated first-aid or medical support.',
+    art: {src: siteEmergency, alt: 'A worker in a hard hat on an offshore installation speaks into a wall-mounted emergency telephone at a call point.'},
+  },
+  {
+    stem: 'You are on a UK offshore installation with a site emergency plan. There is life-threatening bleeding. Another person is able to apply firm pressure. What should you do while they give first-aid?',
+    correct: 'Activate the site emergency plan to reach the medic or first-aider',
+    feedback: 'The installation has an emergency procedure and designated first-aid or medical support.',
+    art: {src: siteEmergency, alt: 'A worker in a hard hat on an offshore installation speaks into a wall-mounted emergency telephone at a call point.'},
+  },
+  {
+    stem: 'You are in a remote area with no phone signal. Your group has an agreed emergency plan and a working way to use it. Someone is bleeding heavily. How should you first alert help?',
+    correct: 'Activate the agreed emergency plan now',
+    feedback: 'The case gives you a working way to summon help when there is no phone signal.',
+    art: {src: remotePlan, alt: 'A hiker kneels on open hillside operating a small handheld satellite communicator with an antenna, a backpack beside them.'},
+  },
+  {
+    stem: 'You are in a remote area with no phone signal. Your group has an agreed emergency plan and a working way to use it. There is life-threatening bleeding. Another person is able to apply firm pressure. What should you do while they give first-aid?',
+    correct: 'Activate the agreed emergency plan now',
+    feedback: 'The case gives you a working way to summon help when there is no phone signal.',
+    art: {src: remotePlan, alt: 'A hiker kneels on open hillside operating a small handheld satellite communicator with an antenna, a backpack beside them.'},
   },
   {
     stem: 'Where do you put a tourniquet?',
