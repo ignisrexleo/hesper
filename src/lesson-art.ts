@@ -50,6 +50,9 @@ import warmDrink from './art/warm-drink.jpg';
 import poisonCall from './art/poison-call.jpg';
 import chemicalEyeRinse from './art/chemical-eye-rinse.jpg';
 import chemicalRinse from './art/chemical-rinse.jpg';
+import drowningThrow from './art/drowning-throw.jpg';
+import rescueBreaths from './art/rescue-breaths.jpg';
+import drowningAftercare from './art/drowning-aftercare.jpg';
 import type {Card} from './cards';
 import call from './art/call-help.svg';
 import aed from './art/aed-power.svg';
@@ -107,6 +110,10 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [21,'Call 999 for suspected heatstroke, such as overheating with confusion and poor coordination, or if they are still unwell after 30 minutes of active cooling. Keep cooling and follow the call handler.',{src:shockCall,dark:shockCallDark,alt:'A helper calls for an ambulance.'}],
  [21,'If someone may have hypothermia, call 999. Get that person to shelter if possible, remove wet clothing and insulate them with dry layers or blankets, including their head.',{src:hypothermiaWrap,alt:'A helper kneels beside a seated hiker and wraps them snugly in a dry blanket that also covers their head, a pile of removed wet clothing lying to one side.'}],
  [21,'Offer a warm non-alcoholic drink only if they are fully awake and can swallow. Do not rub their limbs or use direct heat.',{src:warmDrink,alt:'A person wrapped in a warm blanket, fully awake, sips from a warm mug held in both hands while a helper sits nearby watching them.'}],
+ [23,'If someone is in trouble in the water, do not enter unless you are trained in water rescue. Call 999 for professional help. From land, reach or throw something that floats if you can do so safely.',{src:drowningThrow,alt:'A rescuer stands safely on a riverbank, one foot braced, throwing a ring-shaped life buoy on a rope toward a person in the water who reaches for it.'}],
+ [23,'Once the person is out, check response and breathing. If they are not responding and not breathing normally, give five initial rescue breaths, then start age-appropriate CPR. Follow the call handler.',{src:rescueBreaths,alt:'A rescuer gives a rescue breath to a casualty lying on their back, sealing their mouth over the casualty\'s mouth, one hand tilting the head back and the other supporting the chin.'}],
+ [23,'If an AED is available, dry the chest quickly and follow its prompts. Ask a helper to get the AED so you can continue CPR.',{src:aedPads,alt:'An adult bare chest with one AED pad below the right collarbone and the other pad on the left side of the chest below the armpit.'}],
+ [23,'If they are breathing normally, keep them warm and watch for any change. Seek medical advice after drowning, even if they seem well.',{src:drowningAftercare,alt:'A person rescued from the water sits wrapped in a warm blanket at the water\'s edge while a lifeguard supports them and a paramedic kneels nearby with a medical bag.'}],
  [6,'If the cough is ineffective or they cannot cough, lean them forward and give up to 5 sharp back blows between the shoulder blades. If the blockage remains and abdominal thrusts are suitable, give up to 5. Stand behind them and lean them forward. Put your fist between the navel and the end of the breastbone, hold it with your other hand, and pull sharply inwards and upwards.',{src:adultBackBlows,alt:'A choking adult leans well forward while a rescuer stands beside them and gives a sharp back blow with the heel of one hand between the shoulder blades, the other hand supporting the casualty’s chest.'}],
  [10,'Kneel beside them and straighten their legs. Place their nearer arm at a right angle to their body, with elbow bent and palm up.',{src:recoveryArm,alt:'A casualty lies on their back while a rescuer kneels beside them, placing the nearer arm out at a right angle with the elbow bent and the palm facing up.'}],
  [10,'Bring their farther arm across their chest. Hold the back of that hand against the cheek nearest you.',{src:recoveryCheek,alt:'A rescuer brings the casualty’s farther arm across their chest and holds the back of that hand against the cheek nearest the rescuer.'}],
