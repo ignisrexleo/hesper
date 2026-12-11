@@ -1,6 +1,5 @@
 import type { Q } from './cards';
 import { matchFeedbackArt, type FeedbackMatch } from './question-art-registry';
-import childBreath from './art/child-rescue-breath.png';
 import cough from './art/c06-sc.png';
 import standClear from './art/aed-stand-clear.png';
 import seizureMouth from './art/seizure-nothing-mouth.png';
@@ -406,12 +405,6 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Encourage coughing and stay with them',
     feedback: 'An effective cough is the first response. Watch for the cough becoming ineffective.',
     art: {src: cough, alt: 'An adult stays beside a child who is able to cough.'},
-  },
-  {
-    stem: 'A child is unresponsive and not breathing normally. 999 is on speaker. What comes before chest compressions?',
-    correct: '5 initial rescue breaths',
-    feedback: 'Paediatric CPR starts with five rescue breaths, then compressions.',
-    art: {src: childBreath, alt: 'A rescuer kneels beside a child on their back, pinches the child’s nose with the head tilted back and chin lifted, and seals their mouth over the child’s open mouth to give a rescue breath.'},
   },
   {
     stem: 'A child collapses in the sitting room and does not respond. You have your phone. What next?',
