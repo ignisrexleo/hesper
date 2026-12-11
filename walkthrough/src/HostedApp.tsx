@@ -24,7 +24,7 @@ export function HostedApp() {
   const saveFailed=statuses.some(s=>!['memory','saved','saving'].includes(s));
   return <>{allowedKeys.map(name=><Field name={name} update={update} key={name}/>)}
     {ready ? <>
-      {(memory || saveFailed) && <p className="hs-storage-status" role="status">{saveFailed ? 'Some Hesper data could not be saved on this device. Keep this tab open to keep practising.' : 'Progress in this walkthrough won’t be saved after you close or refresh this page.'}</p>}
+      {(memory || saveFailed) && <p className="hs-storage-status" role="status">{saveFailed ? 'Some of your progress couldn’t be saved. Keep Hesper open to continue this session.' : 'Progress from this session won’t be saved when you close or restart Hesper.'}</p>}
       <App />
     </> : <p className="hs-storage-status" role="status">Opening your training profile…</p>}
   </>;

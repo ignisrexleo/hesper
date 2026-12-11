@@ -90,6 +90,10 @@ function LessonImage({art,lazy=false}:{art:NonNullable<ReturnType<typeof lessonA
  return <img className="hs-art hs-lesson-art" src={art.src} alt={art.alt} loading={lazy?'lazy':undefined}/>;
 }
 
+function CourseScore({percent, streak, tour=false}: {percent:number; streak:number; tour?:boolean}) {
+ return <div className="hs-score" data-tour-target={tour ? 'score' : undefined}><b>{percent}%</b>questions completed<b>{streak}</b>day streak</div>;
+}
+
 function StudyArt({card,i}:{card:Card;i:number}){
  const art=lessonArt(card,i);return art ? <LessonImage art={art} lazy/> : null;
 }
@@ -353,7 +357,7 @@ export function App() {
     {GROUPS.map(g=><div key={g}><div className="hs-eyebrow">{g}</div>{MODULES.filter(m=>m.group===g).map(m=><button key={m.id} className="hs-row" onClick={()=>openModule(m)}><span className="n">{MODULES.indexOf(m)+1}</span><span className="t">{m.title}</span><span className="p">{canOpen(m.id,appAccess)?modulePercent(m)+'%':'Full training'}</span></button>)}</div>)}
     <button className="hs-btn" onClick={()=>setLibrary(false)}>Back to Train</button></div>;
   else if (tab === 'train') body = <div className="hs-body" key="train">
-    <div className="hs-score" data-tour-target="score"><b>{course.percent}%</b>questions completed<b>{streak}</b>day streak</div>
+    <CourseScore percent={course.percent} streak={streak} tour />
     <button className="hs-hero" data-tour-target="next" onClick={() => openModule(upNext)}><div className="hs-eyebrow">{Object.values(prog).some(v => v) ? 'Up next' : 'Up first'} · Stage {stageOf(upNext.id)} of 4</div><h2>{upNext.title}</h2>{(!isDraft(upNext, country) || SHOW_REVIEW_CHROME) && <p>{isDraft(upNext, country) ? "UK training preview" : upNext.blurb}</p>}</button>
     <button className="hs-row hs-rapid-entry" data-tour-target="scenarios" onClick={() => appAccess === 'subscriber' ? setScenarioRuns(true) : setUpgrade(true)}><span className="t"><strong>Scenario runs</strong><small>Themed situations, with extra cases for your settings</small></span><span className="p" aria-hidden="true">›</span></button>
     <button ref={rapidEntry} className="hs-row hs-rapid-entry" data-tour-target="quiz" onClick={() => appAccess === 'subscriber' ? setRapid(true) : setUpgrade(true)}><span className="t"><strong>Rapid-fire quiz</strong><small>Ten random questions across first-aid</small></span><span className="p" aria-hidden="true">›</span></button>
@@ -375,7 +379,7 @@ export function App() {
     <div className="hs-seg hs-seg3">{GROUPS.map(g => <button key={g} aria-pressed={studyGroup === g} onClick={() => setStudyGroup(g)}>{g.split(' ')[0]}</button>)}</div>
     <div className="hs-eyebrow">{studyGroup}</div>
     {MODULES.filter(m => m.group === studyGroup).map(m => <button key={m.id} className="hs-row" onClick={() => canOpen(m.id,appAccess) ? setStudyMod(m) : setUpgrade(true)}><span className="n">{MODULES.indexOf(m) + 1}</span><span className="t">{m.title}</span><span className="p">{`${cardsOf(m, country).length} ${cardsOf(m, country).length === 1 ? 'part' : 'parts'}`}</span></button>)}</div>;
-  else if (tab === 'progress') body = <div className="hs-body" key="progress"><h1 className="hs-h1">Progress</h1><p className="hs-p">{course.percent}% complete · {course.done} of {course.total} questions answered correctly.</p>
+  else if (tab === 'progress') body = <div className="hs-body" key="progress"><h1 className="hs-h1">Progress</h1><CourseScore percent={course.percent} streak={streak} />
     <section className="hs-row hs-part hs-delayed-recall" aria-label="Delayed recall"><div><b>Delayed recall</b><p className="hs-p">{recall.attempts ? `${recall.correct} of ${recall.attempts} correct on the first try (${Math.round(100*recall.correct/recall.attempts)}%)` : 'No delayed answers yet. Complete a due review to start measuring recall.'}</p><small>Only due-review answers after at least 24 hours since you last answered that question count.</small></div></section>
     <table className="hs-tbl"><thead><tr>{['Module', 'Done', 'Runs', 'Best', 'Last'].map(h => <th key={h} className="hs-th">{h}</th>)}</tr></thead><tbody>{MODULES.map(m => { const s = stats[statsKey(m, country)]; return <tr key={m.id}><td style={{ textAlign: 'left' }}>{m.title}</td><td style={{ color: 'var(--acc2)' }}>{canOpen(m.id,appAccess) ? modulePercent(m) + '%' : '–'}</td><td>{s?.runs ?? 0}</td><td>{s ? s.best + '%' : '–'}</td><td style={{ fontSize: 12 }}>{s?.last || 'never'}</td></tr>; })}</tbody></table>
     <div className="hs-note" style={{ borderTop: 0 }}>Course completion counts questions in your current course. Done is the percentage answered correctly at least once in each module. Best is your highest first-try score in a completed run.</div></div>;
