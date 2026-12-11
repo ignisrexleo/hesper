@@ -234,3 +234,5 @@ input.hs-btn{font-weight:400;text-align:center}
 .hs-case-setting{margin:8px 0 10px;color:var(--mut);font:600 13px/1.45 system-ui,sans-serif;}
 .hs-for-you .t{display:flex;flex-direction:column;gap:2px;text-align:left;}
 .hs-for-you .hs-rec-note{font:400 11px/1.35 system-ui,sans-serif;color:var(--mut);letter-spacing:0;}
+/* Keep critical transparent line art legible over the light Train session gradient. */
+.hs-app[data-mode=light] .hs-paged .hs-lesson-art:is([src*='baby-breaths'],[src*='injector-outer-thigh']){background:#f2f5fa;border-radius:14px;padding:7px}
