@@ -266,7 +266,7 @@ export function App() {
   const playVariant = (mod:Mod,variant:PracticeCase) => { cue('confirm'); setTab('train'); setActive(null); setSession({mod,variant}); };
   const openModule = (mod: Mod) => {
     if (!canOpen(mod.id,appAccess)) { setUpgrade(true); return; }
-    if (cardsOf(mod, country).length === 1) { startSession(mod, true); return; }
+    if (cardsOf(mod, country).length === 1 && availableCases(mod).length === 0) { startSession(mod, true); return; }
     setActive(mod);
   };
   const [stats, setStats] = useLocalState<Record<string, { runs: number; best: number; last: string }>>('hs.stats.v1', {});
@@ -344,8 +344,8 @@ export function App() {
     <h1 className="hs-h1">{active.title}</h1>{(!isDraft(active, country) || SHOW_REVIEW_CHROME) && <p className="hs-p">{isDraft(active, country) ? "UK training preview" : active.blurb}</p>}<DraftLabel mod={active} country={country} />{!isDraft(active, country) && WHY[active.id] && <><div className="hs-eyebrow">Why it matters</div><p className="hs-p">{WHY[active.id]}</p></>}
     <div className="hs-eyebrow">Parts</div>
     {cardsOf(active, country).map((c,i) => <div className="hs-row" key={c.n} style={{ cursor:'default' }}><span className="n">{i + 1}</span><span className="t">{c.title}</span></div>)}
-    <button className="hs-btn pri" style={{ marginTop: 14 }} onClick={() => startSession(active)}>Start training</button>
-    {scenarioPilot(active.id, country) && <button className="hs-btn" onClick={() => startSession(active, true)}>Step-by-step training</button>}
+    <button className="hs-btn pri" style={{ marginTop: 14 }} onClick={() => startSession(active, cardsOf(active, country).length === 1)}>Start training</button>
+    {cardsOf(active, country).length > 1 && scenarioPilot(active.id, country) && <button className="hs-btn" onClick={() => startSession(active, true)}>Step-by-step training</button>}
     {availableCases(active).length > 0 && <div className="hs-eyebrow">Extra practice for your settings</div>}
     {availableCases(active).map(v=><button key={v.id} className="hs-row hs-rapid-entry" onClick={()=>playVariant(active,v)}><span className="t"><strong>{v.card.title}</strong><small>{v.setting}</small></span><span className="p" aria-hidden="true">›</span></button>)}
     <button className="hs-btn" onClick={() => setActive(null)}>Back</button></div>;

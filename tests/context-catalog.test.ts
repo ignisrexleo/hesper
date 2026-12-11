@@ -58,3 +58,35 @@ test('adult CPR practice separates on-land and explicit alternative alert routes
  assert.deepEqual(practiceCases(base,'cpr-adult',gb,[emptyContext('vessel-operator')]).map(c=>c.id),['core']);
  assert.deepEqual(practiceCases(base,'cpr-adult','JP',[installation]).map(c=>c.id),['core']);
 });
+test('recovery practice tests safe positioning after the scene-specific alert',()=>{
+ const base=CLINICAL_DRAFT.recovery![0]!;
+ const remote={...emptyContext('remote-land'),channels:{phone:'unavailable' as const,'remote-plan':'available' as const}};
+ const cases=practiceCases(base,'recovery',gb,[remote],undefined,['On or near water']);
+ assert.deepEqual(cases.map(c=>c.id),['core','recovery-vessel-v1','recovery-remote-plan-v1']);
+ assert.equal(cases[0]!.card,base);
+ assert.match(cases[1]!.card.tap.o[0]!,/vessel’s crew/);assert.match(cases[2]!.card.tap.o[0]!,/agreed emergency plan/);
+ for(const {card} of cases.slice(1)){
+  assert.match(card.sc.q,/normally.*do not suspect an injury.*room/);
+  assert.match(card.sc.o[0]!,/recovery position and keep checking breathing/);
+  assert.match(card.steps.at(-1)!,/start CPR/);
+  assert.doesNotMatch(JSON.stringify(card),/\b999\b|call handler/);
+ }
+ assert.equal(practiceCases(base,'recovery',gb,[emptyContext('remote-land')]).length,1);
+ assert.deepEqual(practiceCases(base,'recovery',gb,[],id=>id==='recovery-remote-plan-v1').map(c=>c.id),['core','recovery-remote-plan-v1']);
+});
+test('adult choking cases separate effective cough, severe obstruction and aftercare',()=>{
+ const base=CLINICAL_DRAFT.choking![0]!;
+ const cases=practiceCases(base,'choking',gb,[],undefined,['Kitchens or hospitality','In the air','On or near water']);
+ assert.deepEqual(cases.map(c=>c.id),['core','choking-cabin-v1','choking-vessel-v1','choking-cafe-v1']);
+ assert.equal(cases[0]!.card,base);
+ assert.equal(practiceCases(base,'choking',gb,[emptyContext('land')]).length,1);
+ assert.equal(practiceCases(CLINICAL_DRAFT['choking-baby']![0]!,'choking-baby',gb,[emptyContext('airliner-passenger')]).length,1);
+ for(const {card} of cases.slice(1)){
+  assert.match(card.tap.q,/can still cough forcefully/);assert.match(card.tap.o[0]!,/Encourage them to cough/);
+  assert.match(card.sc.q,/not pregnant.*Five back blows and five abdominal thrusts have not cleared/);
+  assert.match(card.x!.o[0]!,/assessment by a healthcare professional/);
+ }
+ assert.match(cases[1]!.card.sc.o[0]!,/cabin crew/);assert.match(cases[2]!.card.sc.o[0]!,/vessel’s crew/);
+ assert.doesNotMatch(JSON.stringify(cases.slice(1,3)),/\b999\b|call handler/);
+ assert.match(cases[3]!.card.sc.o[0]!,/colleague to call 999/);
+});

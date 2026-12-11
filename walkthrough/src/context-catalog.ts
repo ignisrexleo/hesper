@@ -34,7 +34,34 @@ const collapseInstallation=collapse('Adult CPR: On an offshore installation','Yo
 const collapseRemote=collapse('Adult CPR: No phone signal','You are on land in a remote area with no phone signal. Your group has an agreed emergency plan and a working way to use it.','Activate the agreed emergency plan now','The group’s plan gives you a working way to raise help without a phone signal.');
 const collapseUnknown=collapse('Adult CPR: Phone signal is unknown','You are at a trailhead on land. You do not know if your phone has a signal. A nearby staffed ranger station has a confirmed working phone and another person can safely reach it.','Ask the other person to raise emergency help from the ranger station now','The ranger station has a confirmed working way to raise help. Do not assume your mobile phone can connect.');
 const collapseRadio=collapse('Adult CPR: Operating a boat','You are operating a boat in UK waters. The boat has a working marine VHF radio.','Use the marine VHF distress procedure to alert the Coastguard on Channel 16','UK Coastguard guidance uses marine VHF Channel 16 for distress. This case has a working radio and a life-threatening emergency.');
-type Entry={id:string; card:number; when:TrainingContext; regions?:readonly string[]; contextLabel?:string; tags?:readonly string[]; content:ReturnType<typeof patch>};
+// The learner is a witness; each scene specifies access, help and what has already happened.
+function recovery(title:string,scene:string,alert:string,handover:string){
+ const start=`${scene} An adult who was already lying down has stopped responding. There has been no fall or impact. It is safe to reach them and there is room to move them safely.`;
+ return patch(title,[
+  `${start} ${alert}. Check whether the adult is breathing normally.`,
+  'If they are breathing normally and you do not suspect an injury, turn them onto their side in the recovery position. Keep their airway open.',
+  `Stay with them and keep checking breathing. If they are only gasping or stop breathing normally, start CPR. ${handover}.`,
+ ],q(`${start} How should you get help while you check the adult’s breathing?`,alert,'Wait until after they come round','Go alone to look for supplies without alerting anyone','Get help as soon as they do not respond. The scene gives you a way to raise the alert while staying with the adult.'),
+ q(`${scene} Help has already been alerted. The unresponsive adult is breathing normally, there was no fall or impact, you do not suspect an injury and there is room to move them safely. What next?`,
+ 'Put them on their side in the recovery position and keep checking breathing','Start chest compressions while they are breathing normally','Leave them alone on their back until help arrives','With normal breathing, no suspected trauma and enough room, use the recovery position. Keep checking and start CPR if breathing becomes abnormal.'));
+}
+const recoveryVessel=recovery('Recovery position: On a crewed vessel','You are a passenger on a crewed vessel at sea. You are in a clear, sheltered space and another passenger is beside you.','Ask the other passenger to alert the vessel’s crew immediately','Tell the crew when the adult stopped responding and report any change in breathing');
+const recoveryRemote=recovery('Recovery position: No phone signal','Your group is on land in a remote area with no phone signal and has a working emergency plan. Another group member is beside you.','Ask the other group member to activate the agreed emergency plan now','Make sure the group knows where you are and tell them if breathing changes');
+function adultChoking(title:string,scene:string,alert:string){
+ return patch(title,[
+  `${scene} An adult choking after a bite of food can still cough forcefully. Encourage coughing and stay with them.`,
+  'If their cough becomes ineffective, lean them forward and give up to five sharp back blows between the shoulder blades. If the blockage stays and abdominal thrusts are suitable, give up to five abdominal thrusts.',
+  `If the first round of abdominal thrusts does not clear it, get emergency help: ${alert.charAt(0).toLowerCase() + alert.slice(1)}. Keep alternating up to five back blows and up to five abdominal thrusts until the blockage clears or they become unresponsive.`,
+  'If they become unresponsive, make sure emergency help has been alerted and start CPR. If they recover after abdominal thrusts or chest compressions, they still need a healthcare professional to assess them.',
+ ],q(`${scene} An adult chokes on a bite of food but can still cough forcefully. What should you do now?`,'Encourage them to cough and stay with them','Give abdominal thrusts before they stop coughing effectively','Offer water to wash the food down','Encourage an effective cough. Watch for it becoming weak or stopping; that is when you move to back blows.'),
+ q(`${scene} The adult is conscious and not pregnant. They cannot cough effectively. Five back blows and five abdominal thrusts have not cleared the blockage, and nobody has raised the alert yet. What next?`,
+ `${alert} while you continue alternating back blows and abdominal thrusts`,'Stop first aid while the adult is still choking','Give them a drink instead of alerting help','The first round of abdominal thrusts did not clear the blockage. Get emergency help started and continue first aid while the adult is responsive.'),
+ q(`${scene} The blockage has cleared after abdominal thrusts. The adult is breathing again. What should happen next?`,'Arrange an assessment by a healthcare professional','They do not need to be checked because they can breathe','Give more abdominal thrusts as a precaution','Abdominal thrusts can cause injury even when they clear the blockage. A healthcare professional should assess the person.'));
+}
+const chokingCabin=adultChoking('Choking: On a commercial flight','You are a passenger on a commercial flight in the air. Another passenger can reach cabin crew.','Ask the other passenger to alert cabin crew now');
+const chokingVessel=adultChoking('Choking: On a crewed vessel','You are a passenger in the dining area on a crewed vessel at sea. Another passenger can reach the vessel’s crew.','Ask the other passenger to alert the vessel’s crew now');
+const chokingCafe=adultChoking('Choking: During café service','You are working in a café on land. A colleague beside you has a working phone.','Ask your colleague to call 999 now');
+type Entry={id:string; card:number; when:TrainingContext; regions?:readonly string[]; contextLabel?:string; tags?:readonly string[]; tagOnly?:boolean; content:ReturnType<typeof patch>};
 export const contextCatalogue:readonly Entry[]=[
  {id:'bleed-home-no-kit-first-v1',card:8,when:{environment:'home',equipment:{'standard-dressing':'unavailable','haemostatic-dressing':'unavailable'},channels:{}},content:firstWithoutDressings},
  {id:'bleed-home-no-kit-controlled-v1',card:9,when:{environment:'home',equipment:{'commercial-tourniquet':'unavailable'},channels:{}},content:controlledWithoutTourniquet},
@@ -49,6 +76,11 @@ export const contextCatalogue:readonly Entry[]=[
  {id:'adult-cpr-installation-alert-uk-v1',card:1,when:{environment:'offshore-installation',equipment:{},channels:{'site-plan':'available'}},regions:['United Kingdom'],content:collapseInstallation},
  {id:'adult-cpr-remote-alert-v1',card:1,when:{environment:'remote-land',equipment:{},channels:{phone:'unavailable','remote-plan':'available'}},content:collapseRemote},
  {id:'adult-cpr-unknown-signal-v1',card:1,when:{environment:'remote-land',equipment:{},channels:{}},contextLabel:'On land at a trailhead, with unknown mobile signal and a working phone at a staffed station',tags:['Farms or remote outdoors'],content:collapseUnknown},
+ {id:'recovery-vessel-v1',card:10,when:{environment:'vessel-passenger',equipment:{},channels:{}},tags:['On or near water'],content:recoveryVessel},
+ {id:'recovery-remote-plan-v1',card:10,when:{environment:'remote-land',equipment:{},channels:{phone:'unavailable','remote-plan':'available'}},content:recoveryRemote},
+ {id:'choking-cabin-v1',card:6,when:{environment:'airliner-passenger',equipment:{},channels:{}},tags:['In the air'],content:chokingCabin},
+ {id:'choking-vessel-v1',card:6,when:{environment:'vessel-passenger',equipment:{},channels:{}},tags:['On or near water'],content:chokingVessel},
+ {id:'choking-cafe-v1',card:6,when:{environment:'land',equipment:{},channels:{}},tags:['Kitchens or hospitality'],tagOnly:true,contextLabel:'In a café on land, with a colleague who has a working phone',content:chokingCafe},
 ];
 const matches=(actual:TrainingContext,needed:TrainingContext)=>actual.environment===needed.environment && Object.entries(needed.equipment).every(([key,v])=>actual.equipment[key as keyof typeof actual.equipment]===v) && Object.entries(needed.channels).every(([key,v])=>actual.channels[key as keyof typeof actual.channels]===v);
 export function contextCase(base:Card,moduleId:string,country:string,saved:TrainingContexts,session?:TrainingContext){
@@ -73,8 +105,9 @@ const setting: Record<TrainingContext['environment'],string> = {
 };
 const asCase=(base:Card, entry:Entry):PracticeCase => ({id:entry.id,card:{...base,...entry.content},setting:entry.contextLabel ?? setting[entry.when.environment]});
 export const coreCase = (card:Card):PracticeCase => ({id:CORE_CASE, card, setting:land});
+const moduleByCard: Readonly<Partial<Record<number,string>>> = {1:'cpr-adult',6:'choking',8:'bleeding',9:'bleeding',10:'recovery'};
 // Tags affect recommendations. A case is always a self-contained authored scene, not inferred incident facts.
 export function practiceCases(base:Card,moduleId:string,country:string,saved:TrainingContexts,seen:(id:string)=>boolean=()=>false,tags:readonly string[]=[]):PracticeCase[]{
- const all=(moduleId==='bleeding'||moduleId==='cpr-adult')?contextCatalogue.filter(e=>e.card===base.n&&(!e.regions||e.regions.includes(country))):[];
- return [coreCase(base), ...all.filter(e=>seen(e.id) || saved.some(c=>matches(c,e.when)) || e.tags?.some(tag=>tags.includes(tag))).map(e=>asCase(base,e))];
+ const all=moduleByCard[base.n]===moduleId?contextCatalogue.filter(e=>e.card===base.n&&(!e.regions||e.regions.includes(country))):[];
+ return [coreCase(base), ...all.filter(e=>seen(e.id) || (!e.tagOnly && saved.some(c=>matches(c,e.when))) || e.tags?.some(tag=>tags.includes(tag))).map(e=>asCase(base,e))];
 }
