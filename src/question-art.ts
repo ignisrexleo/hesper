@@ -1,5 +1,6 @@
 import type { Q } from './cards';
 import { matchFeedbackArt, type FeedbackMatch } from './question-art-registry';
+import cough from './art/c06-sc.jpg';
 import standClear from './art/aed-stand-clear.jpg';
 import seizureMouth from './art/seizure-nothing-mouth.jpg';
 import recoveryPose from './art/recovery-final-pose.jpg';
@@ -275,6 +276,18 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'No. Call 999 if not already connected and start CPR',
     feedback: 'Gasping is not normal breathing. Call and start CPR.',
     art: {src: cprHands, alt: 'A rescuer kneels beside an adult on their back, the heel of one hand on the centre of the chest with the other hand on top and fingers interlocked, arms straight and shoulders over the hands.'},
+  },
+  {
+    stem: 'A child cannot cough effectively. A colleague is beside you. What should the colleague do?',
+    correct: 'Call 999 now while you start first-aid',
+    feedback: 'For a child, call as soon as possible. A helper can call while you begin first-aid.',
+    art: {src: shockCall, alt: 'A helper calls for an ambulance.'},
+  },
+  {
+    stem: 'A child coughs loudly and can still talk after a bite of food. What next?',
+    correct: 'Encourage coughing and stay with them',
+    feedback: 'An effective cough is the first response. Watch for the cough becoming ineffective.',
+    art: {src: cough, alt: 'An adult stays beside a child who is able to cough.'},
   },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);
