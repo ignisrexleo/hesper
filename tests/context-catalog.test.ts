@@ -90,3 +90,17 @@ test('adult choking cases separate effective cough, severe obstruction and after
  assert.doesNotMatch(JSON.stringify(cases.slice(1,3)),/\b999\b|call handler/);
  assert.match(cases[3]!.card.sc.o[0]!,/colleague to call 999/);
 });
+test('AED cases keep availability and who can fetch it explicit',()=>{
+ const base=CLINICAL_DRAFT['cpr-adult']![2]!;
+ const group={...emptyContext('remote-land'),channels:{phone:'unavailable' as const,'remote-plan':'available' as const}};
+ const cases=practiceCases(base,'cpr-adult',gb,[group],undefined,['In the air','Office or desk work']);
+ assert.deepEqual(cases.map(c=>c.id),['core','aed-cabin-confirmed-v1','aed-remote-absent-v1','aed-office-access-v1']);
+ assert.equal(cases[0]!.card,base);
+ assert.match(cases[1]!.card.tap.q,/crew have brought an AED/);
+ assert.match(cases[1]!.card.sc.o[0]!,/nobody touches/);
+ assert.match(cases[2]!.card.sc.q,/No AED is available nearby/);
+ assert.match(cases[2]!.card.sc.o[0]!,/Keep CPR going/);
+ assert.match(cases[3]!.card.sc.o[0]!,/second colleague to bring the AED/);
+ assert.deepEqual(practiceCases(base,'cpr-adult',gb,[emptyContext('land'),emptyContext('remote-land')]).map(c=>c.id),['core']);
+ assert.doesNotMatch(JSON.stringify(cases.slice(1,3)),/\b999\b|call handler/);
+});

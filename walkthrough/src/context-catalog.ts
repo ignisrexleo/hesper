@@ -61,6 +61,22 @@ function adultChoking(title:string,scene:string,alert:string){
 const chokingCabin=adultChoking('Choking: On a commercial flight','You are a passenger on a commercial flight in the air. Another passenger can reach cabin crew.','Ask the other passenger to alert cabin crew now');
 const chokingVessel=adultChoking('Choking: On a crewed vessel','You are a passenger in the dining area on a crewed vessel at sea. Another passenger can reach the vessel’s crew.','Ask the other passenger to alert the vessel’s crew now');
 const chokingCafe=adultChoking('Choking: During café service','You are working in a café on land. A colleague beside you has a working phone.','Ask your colleague to call 999 now');
+// Availability is part of each authored incident, not a claim about the learner’s workplace or flight.
+const aedCabin=patch('AED: Cabin crew bring the device',[
+ 'You are a passenger on a commercial flight. Cabin crew are already responding to an adult in cardiac arrest. One crew member brings a working AED while CPR is underway.',
+ 'Use the AED as soon as it arrives. Turn it on, follow its prompts, and put the pads on the bare chest as shown on the device or pads. If someone else is giving CPR, they can continue while the pads are attached.',
+ 'Make sure nobody touches the person during analysis or a shock. Restart compressions immediately after the device delivers a shock or says no shock is advised.',
+],q('On a commercial flight, cabin crew have brought an AED to an adult in cardiac arrest. Someone else is doing CPR. What next?','Turn on the AED and follow its prompts while the other rescuer continues CPR as the pads go on','Wait until landing to switch it on','Put the pads on over the shirt','The device is available in this case. Turn it on and use the pad diagrams to place the pads on bare skin.'),q('On a commercial flight, the AED is attached and the crew are helping. It says it is analysing the rhythm. What should everyone do?','Stand clear so nobody touches the person','Keep compressing while the machine analyses','Remove a pad to make room','Stand clear during analysis and any shock, then restart compressions immediately after a shock or a no-shock decision.'));
+const aedRemote=patch('AED: No device within reach',[
+ 'You are on a remote trail. An adult is in cardiac arrest and your group’s working emergency plan has already been activated. No AED is available nearby.',
+ 'Keep giving CPR. Do not stop to search for an AED when none is available nearby.',
+ 'If another person brings an AED later, use it as soon as it arrives and follow its prompts.',
+],q('On a remote trail, your group has already raised help. An adult is in cardiac arrest and no AED is available nearby. What now?','Keep giving CPR','Stop CPR to look for an AED even though none is nearby','Wait for an AED before doing compressions','CPR should continue while help is coming. Use an AED as soon as an available one reaches you.'),q('On a remote trail, a group member has used the agreed emergency plan, and you are giving CPR. No AED is available nearby. A companion can stay with you. What is the priority?','Keep CPR going while your companion helps with the response','Leave the person and send everyone to search for an unspecified AED','Stop compressions until the emergency team arrives','Do not interrupt CPR to search for an AED that is not available. Continue CPR while help is coming.'));
+const aedOffice=patch('AED: A colleague knows where it is',[
+ 'In an office on land, one colleague is calling emergency services from a working phone while you give an adult CPR. Another colleague can reach a working AED at reception.',
+ 'Ask the second colleague to bring the AED. Keep giving CPR while it is fetched.',
+ 'When the AED arrives, turn it on and follow the prompts. If there are two rescuers, keep CPR going while the pads go on. Stand clear when it analyses or delivers a shock.',
+],q('In an office with a working phone, a colleague has called for help. Another colleague can fetch the AED from reception. What should you do while they go?','Continue CPR','Stop CPR until they return','Go with them and leave the person alone','A helper can fetch the AED while you continue CPR. Use the AED as soon as it arrives.'),q('In an office, emergency services are on the phone and an adult needs CPR. A second colleague knows where the accessible AED is. How should you split the work?','Keep giving CPR and ask the second colleague to bring the AED','Have everyone go to reception to look for the AED','Take the caller away from the phone and wait for the responders','Use the people who are there: one stays on the call, one fetches the AED, and CPR continues.'));
 type Entry={id:string; card:number; when:TrainingContext; regions?:readonly string[]; contextLabel?:string; tags?:readonly string[]; tagOnly?:boolean; content:ReturnType<typeof patch>};
 export const contextCatalogue:readonly Entry[]=[
  {id:'bleed-home-no-kit-first-v1',card:8,when:{environment:'home',equipment:{'standard-dressing':'unavailable','haemostatic-dressing':'unavailable'},channels:{}},content:firstWithoutDressings},
@@ -81,6 +97,9 @@ export const contextCatalogue:readonly Entry[]=[
  {id:'choking-cabin-v1',card:6,when:{environment:'airliner-passenger',equipment:{},channels:{}},tags:['In the air'],content:chokingCabin},
  {id:'choking-vessel-v1',card:6,when:{environment:'vessel-passenger',equipment:{},channels:{}},tags:['On or near water'],content:chokingVessel},
  {id:'choking-cafe-v1',card:6,when:{environment:'land',equipment:{},channels:{}},tags:['Kitchens or hospitality'],tagOnly:true,contextLabel:'In a café on land, with a colleague who has a working phone',content:chokingCafe},
+ {id:'aed-cabin-confirmed-v1',card:3,when:{environment:'airliner-passenger',equipment:{},channels:{}},tags:['In the air'],contextLabel:'On a commercial flight where cabin crew bring a working AED',content:aedCabin},
+ {id:'aed-remote-absent-v1',card:3,when:{environment:'remote-land',equipment:{},channels:{phone:'unavailable','remote-plan':'available'}},contextLabel:'On a remote trail with help alerted and no AED nearby',content:aedRemote},
+ {id:'aed-office-access-v1',card:3,when:{environment:'land',equipment:{},channels:{}},tags:['Office or desk work'],tagOnly:true,contextLabel:'In an office on land with a working phone and AED at reception',content:aedOffice},
 ];
 const matches=(actual:TrainingContext,needed:TrainingContext)=>actual.environment===needed.environment && Object.entries(needed.equipment).every(([key,v])=>actual.equipment[key as keyof typeof actual.equipment]===v) && Object.entries(needed.channels).every(([key,v])=>actual.channels[key as keyof typeof actual.channels]===v);
 export function contextCase(base:Card,moduleId:string,country:string,saved:TrainingContexts,session?:TrainingContext){
@@ -105,7 +124,7 @@ const setting: Record<TrainingContext['environment'],string> = {
 };
 const asCase=(base:Card, entry:Entry):PracticeCase => ({id:entry.id,card:{...base,...entry.content},setting:entry.contextLabel ?? setting[entry.when.environment]});
 export const coreCase = (card:Card):PracticeCase => ({id:CORE_CASE, card, setting:land});
-const moduleByCard: Readonly<Partial<Record<number,string>>> = {1:'cpr-adult',6:'choking',8:'bleeding',9:'bleeding',10:'recovery'};
+const moduleByCard: Readonly<Partial<Record<number,string>>> = {1:'cpr-adult',3:'cpr-adult',6:'choking',8:'bleeding',9:'bleeding',10:'recovery'};
 // Tags affect recommendations. A case is always a self-contained authored scene, not inferred incident facts.
 export function practiceCases(base:Card,moduleId:string,country:string,saved:TrainingContexts,seen:(id:string)=>boolean=()=>false,tags:readonly string[]=[]):PracticeCase[]{
  const all=moduleByCard[base.n]===moduleId?contextCatalogue.filter(e=>e.card===base.n&&(!e.regions||e.regions.includes(country))):[];
