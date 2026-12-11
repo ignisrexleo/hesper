@@ -202,3 +202,15 @@ test('heart attack cases use the authored venue route and do not assume medicine
  assert.match(cases[2]!.card.sc.o[0]!,/update the call handler/);
  assert.equal(practiceCases(base,'heart-stroke','France',[],undefined,['Healthcare or care homes']).length,1);
 });
+test('electrical injury cases distinguish confirmed safe access from a dark display',()=>{
+ const base=CLINICAL_DRAFT.electric![0]!;
+ const tags=['Building sites or workshops','Factories or warehouses'];
+ const cases=practiceCases(base,'electric',gb,[],undefined,tags);
+ assert.deepEqual(cases.map(c=>c.id),['core','electrical-workshop-isolated-uk-v1','electrical-warehouse-unconfirmed-uk-v1']);
+ assert.equal(cases[0]!.card,base);
+ assert.match(cases[1]!.card.tap.q,/confirmed the supply is securely isolated/);
+ assert.match(cases[1]!.card.tap.o[0]!,/Check response and breathing/);
+ assert.match(cases[2]!.card.tap.o[0]!,/Keep back.*call 999/);
+ assert.match(cases[2]!.card.sc.o[0]!,/Stay back until/);
+ assert.equal(practiceCases(base,'electric','France',[],undefined,tags).length,1);
+});
