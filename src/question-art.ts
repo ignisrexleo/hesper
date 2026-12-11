@@ -7,6 +7,7 @@ import tourniquetPlace from './art/tourniquet-placement.jpg';
 import infantBackBlows from './art/infant-back-blows.jpg';
 import infantChestThrusts from './art/infant-chest-thrusts.jpg';
 import abdominalThrusts from './art/abdominal-thrusts.jpg';
+import babyThumbs from './art/baby-thumb-compressions.jpg';
 
 const matches: readonly FeedbackMatch[] = [
   {
@@ -50,6 +51,12 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Call 999 and continue alternating blows and thrusts while they remain conscious',
     feedback: 'If adult choking has not cleared after five abdominal thrusts, call 999 and continue until it clears or they become unresponsive.',
     art: {src: abdominalThrusts, alt: 'A rescuer stands behind a choking adult who leans forward, arms around the waist, one fist placed between the navel and the end of the breastbone with the other hand clasping it to pull inwards and upwards.'},
+  },
+  {
+    stem: 'Which hand position do you use for baby CPR?',
+    correct: 'Both thumbs on the lower half of the breastbone, hands around the chest',
+    feedback: 'Use both thumbs with your hands encircling the chest.',
+    art: {src: babyThumbs, alt: 'A baby lies on their back on a firm surface while a rescuer encircles the baby’s chest with both hands and presses with both thumbs side by side on the lower half of the breastbone.'},
   },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);
