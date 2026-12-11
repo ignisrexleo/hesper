@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {CLINICAL_DRAFT} from '../src/clinical.ts';import {contextCard,practiceCases,contextCase,contextCatalogue} from '../src/context-catalog.ts';import {emptyContext} from '../src/training-context.ts';
+import {CLINICAL_DRAFT} from '../src/clinical.ts';import {contextCard,practiceCases,browsablePracticeCases,contextCase,contextCatalogue} from '../src/context-catalog.ts';import {emptyContext} from '../src/training-context.ts';
 const [first,next]=CLINICAL_DRAFT.bleeding!; const gb='United Kingdom';
 const id=(geo:string,...contexts:Parameters<typeof contextCase>[3])=>contextCase(first,'bleeding',geo,contexts)?.id;
 test('seven distinct sourced variants preserve question shape and context boundaries',()=>{
@@ -281,4 +281,11 @@ test('drowning and compressions cases distinguish shore safety, CPR, and local s
  assert.deepEqual(ps.map(c=>c.id),['core','adult-cpr-gym-recoil-uk-v1','adult-cpr-home-bed-uk-v1']);
  assert.match(ps[1]!.card.sc.o[0]!,/chest rises fully/);
  assert.match(ps[2]!.card.tap.o[0]!,/Start chest compressions on the bed/);
+});
+test('browse offers locale-eligible cases before preferences, and ranks matches first',()=>{
+ const base=CLINICAL_DRAFT.diabetic![0]!;
+ const ids=['hypo-home-safe-swallow-uk-v1','hypo-care-home-no-swallow-uk-v1'];
+ assert.deepEqual(browsablePracticeCases(base,'diabetic',gb,[]).map(c=>c.id),ids);
+ assert.deepEqual(browsablePracticeCases(base,'diabetic',gb,[],['Healthcare or care homes']).map(c=>c.id),[...ids].reverse());
+ assert.equal(browsablePracticeCases(base,'diabetic','France',[]).length,0);
 });

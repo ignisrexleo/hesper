@@ -334,8 +334,13 @@ const setting: Record<TrainingContext['environment'],string> = {
 const asCase=(base:Card, entry:Entry):PracticeCase => ({id:entry.id,card:{...base,...entry.content},setting:entry.contextLabel ?? setting[entry.when.environment]});
 export const coreCase = (card:Card):PracticeCase => ({id:CORE_CASE, card, setting:land});
 const moduleByCard: Readonly<Partial<Record<number,string>>> = {1:'cpr-adult',2:'cpr-adult',3:'cpr-adult',4:'cpr-child',5:'cpr-baby',6:'choking',7:'choking-baby',8:'bleeding',9:'bleeding',10:'recovery',11:'shock',12:'heart-stroke',13:'heart-stroke',14:'seizures',15:'asthma',16:'fractures',17:'allergy',18:'diabetic',19:'head-spine',20:'electric',21:'heat-cold',22:'poisoning',23:'drowning'};
-// Tags affect recommendations. A case is always a self-contained authored scene, not inferred incident facts.
+// Tags rank recommendations. A case always states its own incident facts.
+const eligible=(base:Card,moduleId:string,country:string)=>moduleByCard[base.n]===moduleId?contextCatalogue.filter(e=>e.card===base.n&&(!e.regions||e.regions.includes(country))):[];
+const recommended=(e:Entry,saved:TrainingContexts,tags:readonly string[])=> (!e.tagOnly && saved.some(c=>matches(c,e.when))) || !!e.tags?.some(tag=>tags.includes(tag));
 export function practiceCases(base:Card,moduleId:string,country:string,saved:TrainingContexts,seen:(id:string)=>boolean=()=>false,tags:readonly string[]=[]):PracticeCase[]{
- const all=moduleByCard[base.n]===moduleId?contextCatalogue.filter(e=>e.card===base.n&&(!e.regions||e.regions.includes(country))):[];
- return [coreCase(base), ...all.filter(e=>seen(e.id) || (!e.tagOnly && saved.some(c=>matches(c,e.when))) || e.tags?.some(tag=>tags.includes(tag))).map(e=>asCase(base,e))];
+ return [coreCase(base), ...eligible(base,moduleId,country).filter(e=>seen(e.id) || recommended(e,saved,tags)).map(e=>asCase(base,e))];
+}
+export function browsablePracticeCases(base:Card,moduleId:string,country:string,saved:TrainingContexts,tags:readonly string[]=[]):PracticeCase[]{
+ const all=eligible(base,moduleId,country);
+ return [...all].sort((a,b)=>Number(recommended(b,saved,tags))-Number(recommended(a,saved,tags))).map(e=>asCase(base,e));
 }

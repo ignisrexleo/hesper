@@ -1,7 +1,8 @@
 import type { Card, Q } from './cards';
+import type { PracticeCheck } from './practice-depth';
 
 export type DecisionKind = 'tap' | 'sc' | 'x';
-export type Decision = { kind: DecisionKind; card: Card; followup?: boolean }; 
+export type Decision = { kind: DecisionKind; card: Card; followup?: boolean; practice?: PracticeCheck };
 export type SessionItem = Decision | { kind: 'step'; card: Card; i: number };
 
 const PILOT = new Set(['cpr-adult', 'choking', 'bleeding']);
@@ -11,7 +12,7 @@ export function cardDecisions(card: Card): Decision[] {
   return [{ kind: 'tap', card }, { kind: 'sc', card }, ...(card.x ? [{ kind: 'x' as const, card }] : [])];
 }
 
-export const questionFor = (d: Decision): Q => d.kind === 'tap' ? d.card.tap : d.kind === 'sc' ? d.card.sc : d.card.x!;
+export const questionFor = (d: Decision): Q => d.practice?.prompt ?? (d.kind === 'tap' ? d.card.tap : d.kind === 'sc' ? d.card.sc : d.card.x!);
 
 export function rotateQuestion(q: Q, offset: number): Q {
   const n = q.o.length;
@@ -19,11 +20,12 @@ export function rotateQuestion(q: Q, offset: number): Q {
   return t ? { ...q, o: [...q.o.slice(t), ...q.o.slice(0, t)], a: (q.a - t + n) % n } : q;
 }
 
-export function sessionPlan(cards: Card[], run?: number): SessionItem[] {
-  if (run === undefined) return cards.flatMap((card) => {
+export function sessionPlan(cards: Card[], run?: number, practice?: PracticeCheck): SessionItem[] {
+  const extra: Decision[] = practice && cards.length ? [{ kind: 'sc', card: cards[cards.length - 1]!, practice }] : [];
+  if (run === undefined) return [...cards.flatMap((card) => {
     const steps: SessionItem[] = card.steps.map((_, i) => ({ kind: 'step', card, i }));
     return [...steps, ...cardDecisions(card)];
-  });
+  }), ...extra];
   // Rotate complete, standalone prompts; choking's single card has two such scenarios.
   const openers: Decision[] = cards.map(card => ({ kind: 'sc', card }));
   if (cards.length === 1 && cards[0]?.n === 6 && cards[0].x) openers.push({ kind: 'x', card: cards[0] });
@@ -34,7 +36,7 @@ export function sessionPlan(cards: Card[], run?: number): SessionItem[] {
     const decisions = cardDecisions(card).filter(d => d.card !== opener.card || d.kind !== opener.kind);
     items.push(...steps, ...decisions);
   });
-  return items;
+  return [...items,...extra];
 }
 
 export function shuffled<T>(items: readonly T[], random = Math.random): T[] {

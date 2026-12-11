@@ -1,7 +1,8 @@
 import { feedbackArt } from './question-art';
 import { courseProgress } from './course-progress';
+import { practiceCheckFor } from './practice-depth';
 import { lessonArt } from './lesson-art';
-import { CORE_CASE, coreCase, practiceCases, type PracticeCase } from './context-catalog';
+import { CORE_CASE, coreCase, practiceCases, browsablePracticeCases, type PracticeCase } from './context-catalog';
 import { HomeKitPrompt, TrainingContexts } from './TrainingContexts';
 import type { TrainingContexts as Contexts } from './training-context';
 import { playHaptic, type HapticCue } from './haptics';
@@ -103,7 +104,7 @@ function Session({ mod, country, variant, scenarioRun, onDone, onLeave, onResult
   const trainingCards = useMemo(()=>variant ? [variant.card] : cardsOf(mod,country),[mod,country,variant]);
   const caseId = variant?.id ?? CORE_CASE;
   const setting = variant?.setting ?? coreCase(trainingCards[0]!).setting;
-  const initial = useMemo(() => sessionPlan(trainingCards, scenarioRun), [trainingCards, scenarioRun]);
+  const initial = useMemo(() => sessionPlan(trainingCards, scenarioRun, variant ? undefined : practiceCheckFor(mod.id)), [trainingCards, scenarioRun, variant, mod.id]);
   const [places] = useLocalState<string[]>('hs.places.v1', []);
   const [around] = useLocalState<string[]>('hs.around.v1', []);
   const profile: Profile = { places, around };
@@ -116,7 +117,9 @@ function Session({ mod, country, variant, scenarioRun, onDone, onLeave, onResult
   const [confirmLeave, setConfirmLeave] = useState(false);
   const totalDecisions = initial.filter(item=>item.kind!=='step').length;
   const firstTry = totalDecisions - missed.length;
-  const score = Math.round(100 * firstTry / totalDecisions);
+  const practiceId = variant ? undefined : practiceCheckFor(mod.id)?.id;
+  const coreTotal = totalDecisions - Number(!!practiceId);
+  const score = Math.round(100 * (coreTotal - missed.filter(k=>k!==practiceId).length) / coreTotal);
   const leave = <button className="hs-link hs-exit" onClick={() => setConfirmLeave(true)}>Leave session</button>;
   if (confirmLeave) return <div className="hs-body"><h1 className="hs-h1">Leave this session?</h1><p className="hs-p">{(isScenario || variant) ? 'This session does not change your module progress. Next time starts a new scenario.' : 'Your correct answers are saved. Next time, this module starts from the beginning.'}</p><button className="hs-btn pri" onClick={() => setConfirmLeave(false)}>Keep training</button><button className="hs-btn" onClick={onLeave}>Leave session</button></div>;
   if (reviewSteps) {
@@ -146,21 +149,21 @@ function Session({ mod, country, variant, scenarioRun, onDone, onLeave, onResult
     </div>;
   }
   const core = questionFor(item);
-  const pz = isDraft(mod, country) ? {q: core, w: null} : personaliseDecision(item.card.n, item.kind, core, profile);
+  const pz = item.practice || isDraft(mod, country) ? {q: core, w: null} : personaliseDecision(item.card.n, item.kind, core, profile);
   const offset = isDraft(mod, country) ? (item.card.n + (item.kind === 'tap' ? 0 : item.kind === 'sc' ? 1 : 2)) % 3 : 0;
   const q = rotateQuestion(practiceQuestion(pz.q, country), offset + (scenarioRun ?? 0) + (isScenario && pos >= initial.length ? pos - initial.length + 1 : 0));
-  const key = decisionKey(mod, country, item.card.n, item.kind);
+  const key = item.practice?.id ?? decisionKey(mod, country, item.card.n, item.kind);
   const answered = pick !== null;
   const choose = (i: number) => {
-    if (answered) return; onExposure(mod.id,item.card.n,item.kind,caseId); setPick(i); cue(i===q.a ? 'correct' : 'incorrect');
-    if (i === q.a) { onResult(key); return; }
+    if (answered) return; if (!item.practice) onExposure(mod.id,item.card.n,item.kind,caseId); setPick(i); cue(i===q.a ? 'correct' : 'incorrect');
+    if (i === q.a) { if (!item.practice) onResult(key); return; }
     setMissed(prev => prev.includes(key) ? prev : [...prev, key]);
     setMissedCards(prev=>prev.includes(item.card.n)?prev:[...prev,item.card.n]);
     setQueue(prev => {
-      if (!isScenario || pos >= initial.length || item.followup) return [...prev, item];
+      if (!isScenario || pos >= initial.length || item.followup || item.practice) return [...prev, item];
       const rest = [...prev];
       // A fresh decision on the same card comes next when available. Do not move an explicit continuation ahead of its context.
-      const sibIdx = rest.findIndex((it, j) => j > pos && j < initial.length && it.card.n === item.card.n && it.kind !== 'step' && it.kind !== item.kind && (it.kind !== 'x' || it.card.n === 6));
+      const sibIdx = rest.findIndex((it, j) => j > pos && j < initial.length && it.card.n === item.card.n && it.kind !== 'step' && !it.practice && it.kind !== item.kind && (it.kind !== 'x' || it.card.n === 6));
       if (sibIdx !== -1) {
         const followup = rest.splice(sibIdx, 1)[0]!;
         if (followup.kind !== 'step') rest.splice(pos + 1, 0, { ...followup, followup: true });
@@ -171,11 +174,11 @@ function Session({ mod, country, variant, scenarioRun, onDone, onLeave, onResult
   };
   return <div className="hs-body hs-paged" key={pos}>
     {bar}<DraftLabel mod={mod} country={country} />
-    <div className="hs-eyebrow">{pos >= initial.length ? 'Try again' : item.followup ? 'Related practice' : isScenario && pos === 0 ? 'Start with a scenario' : item.card.title} · {item.kind === 'tap' ? 'What next?' : item.kind === 'x' ? 'Keep going' : 'Scenario'}</div>
-    <p className="hs-case-setting">Practice setting: {setting}.</p>
+    <div className="hs-eyebrow">{pos >= initial.length ? 'Try again' : item.practice || item.followup ? 'Related practice' : isScenario && pos === 0 ? 'Start with a scenario' : item.card.title} · {item.kind === 'tap' ? 'What next?' : item.kind === 'x' ? 'Keep going' : 'Scenario'}</div>
+    <p className="hs-case-setting">Practice setting: {item.practice?.setting ?? setting}.</p>
     <div className="hs-step" style={{ fontSize: 19, margin: '4px 0 12px' }}>{q.q}</div>
     {q.o.map((o, i) => <button key={i} className={'hs-btn' + (answered ? (i === q.a ? ' ok' : i === pick ? ' bad' : '') : '')} aria-disabled={answered} onClick={() => choose(i)}>{o}</button>)}
-    {answered && <><AnswerFeedback correct={pick===q.a} reason={q.why} art={feedbackArt(pz.q)} retry={pick!==q.a} /><button className="hs-btn pri" onClick={next}>{isScenario && pos === 0 && queue[pos + 1]?.kind === 'step' ? 'See the steps' : 'Continue'}</button></>}
+    {answered && <><AnswerFeedback correct={pick===q.a} reason={q.why} art={item.practice ? undefined : feedbackArt(pz.q)} retry={pick!==q.a} /><button className="hs-btn pri" onClick={next}>{isScenario && pos === 0 && queue[pos + 1]?.kind === 'step' ? 'See the steps' : 'Continue'}</button></>}
     {leave}
   </div>;
 }
@@ -291,7 +294,11 @@ export function App() {
     setReviewHistory(recordExposure(reviewHistory,keyFor(moduleId,n,kind,id),Date.now()));
   };
   const modulesCases = (mod:Mod) => cardsOf(mod,country).flatMap(base=>practiceCases(base,mod.id,country,contexts,undefined,lsPlaces));
-  const availableCases = (mod:Mod) => modulesCases(mod).filter(c=>c.id!==CORE_CASE);
+  const matchedCases = (mod:Mod) => modulesCases(mod).filter(c=>c.id!==CORE_CASE);
+  const availableCases = (mod:Mod) => {
+    const matched = new Set(matchedCases(mod).map(c=>c.id));
+    return cardsOf(mod,country).flatMap(base=>browsablePracticeCases(base,mod.id,country,contexts,lsPlaces)).sort((a,b)=>Number(matched.has(b.id))-Number(matched.has(a.id)));
+  };
   const reviewPrompts: ReviewPrompt[] = PLAYABLE.flatMap(mod => (CLINICAL_DRAFT[mod.id] ?? []).flatMap(base=>
     practiceCases(base,mod.id,country,contexts,id=>['tap','sc'].some(kind=>!!reviewHistory[keyFor(mod.id,base.n,kind,id)]),lsPlaces)
     .flatMap(({card,id,setting})=>(['tap','sc'] as const).map(kind=>({ key:keyFor(mod.id,card.n,kind,id), moduleId:mod.id, setting, priority:['cpr-adult','choking','bleeding','cpr-child','cpr-baby','choking-baby'].includes(mod.id), topic:card.title, q:practiceQuestion(card[kind],country), art:feedbackArt(card[kind]) })))));
@@ -301,7 +308,7 @@ export function App() {
   const displayProfile = profileWithContexts(profile, contexts);
   const open = PLAYABLE.filter(m => modulePercent(m) < 100);
   const upNext = recommendModule(open, displayProfile, PLAYABLE[0]);
-  const forYou = PLAYABLE.filter(m => priority(m.id, displayProfile) > 0 || availableCases(m).length > 0).sort((a, b) => priority(b.id, displayProfile) - priority(a.id, displayProfile) || modulePercent(a) - modulePercent(b) || MODULES.indexOf(a) - MODULES.indexOf(b));
+  const forYou = PLAYABLE.filter(m => priority(m.id, displayProfile) > 0 || matchedCases(m).length > 0).sort((a, b) => priority(b.id, displayProfile) - priority(a.id, displayProfile) || modulePercent(a) - modulePercent(b) || MODULES.indexOf(a) - MODULES.indexOf(b));
   const go = (t: Tab) => { if(t!==tab)cue('navigate'); setUpgrade(false); setScenarioRuns(false); setRapid(false); setReviewRun(null); setConfirmReset(false); setAdding(false); setLibrary(false); setTab(t); setActive(null); setSession(null); setStudyMod(null); };
 
   const trainHome = setupDone && tab === 'train' && !session && !active && !adding && !library && !rapid && !scenarioRuns && !reviewRun;
@@ -350,7 +357,7 @@ export function App() {
     {cardsOf(active, country).map((c,i) => <div className="hs-row" key={c.n} style={{ cursor:'default' }}><span className="n">{i + 1}</span><span className="t">{c.title}</span></div>)}
     <button className="hs-btn pri" style={{ marginTop: 14 }} onClick={() => startSession(active, cardsOf(active, country).length === 1)}>Start training</button>
     {cardsOf(active, country).length > 1 && scenarioPilot(active.id, country) && <button className="hs-btn" onClick={() => startSession(active, true)}>Step-by-step training</button>}
-    {availableCases(active).length > 0 && <div className="hs-eyebrow">Extra practice for your settings</div>}
+    {availableCases(active).length > 0 && <div className="hs-eyebrow">Extra practice</div>}
     {availableCases(active).map(v=><button key={v.id} className="hs-row hs-rapid-entry" onClick={()=>playVariant(active,v)}><span className="t"><strong>{v.card.title}</strong><small>{v.setting}</small></span><span className="p" aria-hidden="true">›</span></button>)}
     <button className="hs-btn" onClick={() => setActive(null)}>Back</button></div>;
   else if (tab === 'train' && library) body = <div className="hs-body" key="train-library"><h1 className="hs-h1">Training library</h1><p className="hs-p">Browse the full course without changing your training profile.</p>
