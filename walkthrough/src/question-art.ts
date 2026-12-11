@@ -32,7 +32,6 @@ import heatstrokeCool from './art/heatstroke-cool.png';
 import hypothermiaWrap from './art/hypothermia-wrap.png';
 import poisonCall from './art/poison-call.png';
 import chemicalEyeRinse from './art/chemical-eye-rinse.png';
-import rescueBreaths from './art/rescue-breaths.png';
 import drowningAftercare from './art/drowning-aftercare.png';
 import shockCall from './art/shock-emergency-call.png';
 import cprRate from './art/adult-cpr-rate.png';
@@ -353,12 +352,6 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Get emergency help and start rinsing the eye with plenty of clean water',
     feedback: 'Rinse immediately and keep rinsing while waiting for emergency help.',
     art: {src: chemicalEyeRinse, alt: 'A worker leans over an emergency basin rinsing their eye under a steady stream of clean water while a colleague stands nearby phoning for emergency help.'},
-  },
-  {
-    stem: 'A person is out of the water and unresponsive, with abnormal breathing. 999 is on the line. What begins CPR after drowning?',
-    correct: 'Five initial rescue breaths',
-    feedback: 'Give five initial breaths, then age-appropriate CPR, following the call handler.',
-    art: {src: rescueBreaths, alt: 'A rescuer gives a rescue breath to a casualty lying on their back, sealing their mouth over the casualty\'s mouth, one hand tilting the head back and the other supporting the chin.'},
   },
   {
     stem: 'A person is helped out after drowning and is coughing, but says they feel fine. What next?',
