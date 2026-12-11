@@ -8,6 +8,8 @@ import infantBackBlows from './art/infant-back-blows.jpg';
 import infantChestThrusts from './art/infant-chest-thrusts.jpg';
 import abdominalThrusts from './art/abdominal-thrusts.jpg';
 import babyThumbs from './art/baby-thumb-compressions.jpg';
+import anaphylaxisInjector from './art/anaphylaxis-injector.jpg';
+import anaphylaxisPosition from './art/anaphylaxis-position.jpg';
 
 const matches: readonly FeedbackMatch[] = [
   {
@@ -57,6 +59,18 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Both thumbs on the lower half of the breastbone, hands around the chest',
     feedback: 'Use both thumbs with your hands encircling the chest.',
     art: {src: babyThumbs, alt: 'A baby lies on their back on a firm surface while a rescuer encircles the baby’s chest with both hands and presses with both thumbs side by side on the lower half of the breastbone.'},
+  },
+  {
+    stem: 'Someone has swollen lips and wheezes after eating a known allergen. What is the first treatment if their prescribed injector is available?',
+    correct: 'Use their adrenaline auto-injector immediately',
+    feedback: 'Use their adrenaline auto-injector promptly and call 999.',
+    art: {src: anaphylaxisInjector, alt: 'A helper kneels at the side of a seated person and presses an adrenaline auto-injector firmly into the outer side of their thigh, steadying the other leg.'},
+  },
+  {
+    stem: 'Someone still has trouble breathing after using an adrenaline auto-injector for anaphylaxis. A helper has called 999. How should you position the person?',
+    correct: 'Let them raise their shoulders or sit up slowly with their legs extended',
+    feedback: 'Breathlessness is an exception to lying flat. Do not let them stand or walk.',
+    art: {src: anaphylaxisPosition, alt: 'A person who is struggling to breathe sits on the floor with their upper body propped up on their arms behind them, shoulders raised and legs stretched out flat in front, while a helper supports their shoulder.'},
   },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);
