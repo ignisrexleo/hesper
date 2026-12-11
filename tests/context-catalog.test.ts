@@ -237,3 +237,17 @@ test('fracture and ankle cases distinguish emergency from urgent advice without 
  assert.match(cases[2]!.card.tap.o[0]!,/Keep weight off.*111/);
  assert.equal(practiceCases(base,'fractures','France',[emptyContext('home')],undefined,tags).length,1);
 });
+test('shock and head/spine cases retain core, use independent recall IDs and UK scope',()=>{
+ for(const [mod,tags,ids,needs] of [
+  ['shock',['Kitchens or hospitality','Shops or public places'],['shock-kitchen-ongoing-bleed-uk-v1','shock-shop-controlled-bleed-uk-v1'],[/999.*direct pressure/,/999.*suspected shock/]],
+  ['head-spine',['Building sites or workshops','Sport, gyms or events'],['spine-workshop-fall-uk-v1','head-sport-drowsy-uk-v1'],[/999.*stay still/,/999.*difficulty staying awake/]],
+ ] as const){
+  const base=CLINICAL_DRAFT[mod]![0]!;
+  const cases=practiceCases(base,mod,gb,[],undefined,tags);
+  assert.deepEqual(cases.map(c=>c.id),['core',...ids]);
+  assert.equal(cases[0]!.card,base);
+  assert.match(cases[1]!.card.tap.o[0]!,needs[0]);
+  assert.match(cases[2]!.card.tap.o[0]!,needs[1]);
+  assert.equal(practiceCases(base,mod,'France',[],undefined,tags).length,1);
+ }
+});
