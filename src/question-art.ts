@@ -10,6 +10,7 @@ import abdominalThrusts from './art/abdominal-thrusts.jpg';
 import babyThumbs from './art/baby-thumb-compressions.jpg';
 import anaphylaxisInjector from './art/anaphylaxis-injector.jpg';
 import anaphylaxisPosition from './art/anaphylaxis-position.jpg';
+import asthmaCall from './art/asthma-call.jpg';
 
 const matches: readonly FeedbackMatch[] = [
   {
@@ -71,6 +72,18 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Let them raise their shoulders or sit up slowly with their legs extended',
     feedback: 'Breathlessness is an exception to lying flat. Do not let them stand or walk.',
     art: {src: anaphylaxisPosition, alt: 'A person who is struggling to breathe sits on the floor with their upper body propped up on their arms behind them, shoulders raised and legs stretched out flat in front, while a helper supports their shoulder.'},
+  },
+  {
+    stem: 'Someone having an asthma attack is getting worse before reaching their inhaler’s maximum dose. What next?',
+    correct: 'Call 999 now',
+    feedback: 'Getting worse at any time is a reason to call 999 immediately.',
+    art: {src: asthmaCall, alt: 'A person sits upright in a chair struggling to breathe while a helper kneels beside them making an emergency call on a phone, a hand on their shoulder. There is no inhaler in the scene.'},
+  },
+  {
+    stem: 'Someone has an asthma attack and does not have their inhaler. What next?',
+    correct: 'Help them sit up and call 999',
+    feedback: 'An asthma attack with no inhaler needs emergency help.',
+    art: {src: asthmaCall, alt: 'A person sits upright in a chair struggling to breathe while a helper kneels beside them making an emergency call on a phone, a hand on their shoulder. There is no inhaler in the scene.'},
   },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);

@@ -14,6 +14,8 @@ import recoveryCheek from './art/recovery-hand-cheek.jpg';
 import recoveryRoll from './art/recovery-roll-knee.jpg';
 import anaphylaxisInjector from './art/anaphylaxis-injector.jpg';
 import anaphylaxisPosition from './art/anaphylaxis-position.jpg';
+import asthmaReliever from './art/asthma-reliever.jpg';
+import asthmaCall from './art/asthma-call.jpg';
 import recoveryMonitor from './art/recovery-monitor.jpg';
 import adultBackBlows from './art/adult-back-blows.jpg';
 import childAirway from './art/child-airway-check.jpg';
@@ -56,6 +58,8 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [10,'Stay with them and keep checking breathing. If breathing becomes abnormal, start CPR and follow the call handler.',{src:recoveryMonitor,alt:'A rescuer kneels calmly beside an adult lying on their side in the full recovery position, watching their face and chest to keep checking their breathing.'}],
  [17,'If you think someone is having anaphylaxis, help them use their adrenaline auto-injector straight away if available. Follow the instructions on the device. It goes into the outer thigh.',{src:anaphylaxisInjector,alt:'A helper kneels at the side of a seated person and presses an adrenaline auto-injector firmly into the outer side of their thigh, steadying the other leg.'}],
  [17,'Help them lie down. If they struggle to breathe, let them raise their shoulders or sit up slowly with their legs extended. If pregnant, lie on the left side. Do not let them stand or walk.',{src:anaphylaxisPosition,alt:'A person who is struggling to breathe sits on the floor with their upper body propped up on their arms behind them, shoulders raised and legs stretched out flat in front, while a helper supports their shoulder.'}],
+ [15,'Help them use their own reliever and follow their personal asthma action plan, including any different maximum dose.',{src:asthmaReliever,alt:'A person sits upright in a chair during an asthma attack while a helper beside them holds their own reliever inhaler ready, an arm around their shoulder.'}],
+ [15,'Call 999 if they get worse at any time, are no better after the maximum dose, or have no inhaler.',{src:asthmaCall,alt:'A person sits upright in a chair struggling to breathe while a helper kneels beside them making an emergency call on a phone, a hand on their shoulder. There is no inhaler in the scene.'}],
  [6,'If the cough is ineffective or they cannot cough, lean them forward and give up to 5 sharp back blows between the shoulder blades. If the blockage remains and abdominal thrusts are suitable, give up to 5. Stand behind them and lean them forward. Put your fist between the navel and the end of the breastbone, hold it with your other hand, and pull sharply inwards and upwards.',{src:adultBackBlows,alt:'A choking adult leans well forward while a rescuer stands beside them and gives a sharp back blow with the heel of one hand between the shoulder blades, the other hand supporting the casualty’s chest.'}],
  [10,'Kneel beside them and straighten their legs. Place their nearer arm at a right angle to their body, with elbow bent and palm up.',{src:recoveryArm,alt:'A casualty lies on their back while a rescuer kneels beside them, placing the nearer arm out at a right angle with the elbow bent and the palm facing up.'}],
  [10,'Bring their farther arm across their chest. Hold the back of that hand against the cheek nearest you.',{src:recoveryCheek,alt:'A rescuer brings the casualty’s farther arm across their chest and holds the back of that hand against the cheek nearest the rescuer.'}],
