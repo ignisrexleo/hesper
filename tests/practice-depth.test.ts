@@ -23,3 +23,18 @@ test('priority lessons use distinct, practice-only decisions and leave existing 
   assert.match(questionFor(plan[2]!).o[0]!,why);
  }
 });
+test('every current module offers at least three decisions on the default Train path without moving core keys',()=>{
+ const uniqueIds=new Set<string>();
+ let coreCount=0;
+ for(const [mod,cards] of Object.entries(CLINICAL_DRAFT)){
+  const core=cards!.flatMap(cardDecisions);
+  const extra=practiceCheckFor(mod);
+  const plan=sessionPlan(cards!,undefined,extra).filter(item=>item.kind!=='step');
+  assert.ok(plan.length>=3,mod);
+  assert.deepEqual(plan.filter(d=>!d.practice),core);
+  if(extra){assert.ok(!uniqueIds.has(extra.id));uniqueIds.add(extra.id);assert.equal(extra.prompt.o.length,3);}
+  coreCount+=core.length;
+ }
+ assert.equal(uniqueIds.size,14);
+ assert.equal(coreCount,49);
+});
