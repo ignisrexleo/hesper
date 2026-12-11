@@ -196,7 +196,7 @@ function Setup({ contexts,setContexts, place, setPlace, area, setArea, finish, s
       <div style={{ display: 'grid', placeItems: 'center', margin: '28px 0 8px' }}><Logo size={84} /></div>
       <h1 className="hs-h1">Welcome to Hesper</h1>
       <p className="hs-p">Calm, practical first-aid, shaped around your life.<br />A few quick questions to get you started</p>
-      <button className="hs-btn pri" onClick={next}>Get started</button>
+      <button className="hs-btn pri" onClick={next}>Begin</button>
       <button className="hs-link hs-skip" onClick={skip}>Skip for now</button>
     </> : <>
       <h1 className="hs-h1">{titles[step]}</h1>

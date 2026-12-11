@@ -3,7 +3,7 @@ const dir=fileURLToPath(new URL('../dist/',import.meta.url));const tmp=fs.mkdtem
 const requests=[],blocked=[],errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('**/*', async r=>{const u=new URL(r.request().url());if(u.origin!=='http://localhost:5178'){blocked.push(u.origin);return r.abort();}requests.push(u.pathname);const f=path.join(dir,u.pathname==='/'?'index.html':u.pathname);await r.fulfill({path:f});});
 await page.goto('http://localhost:5178/');
 const btn=(name,exact=true)=>page.getByRole('button',{name,exact});
-await btn('Get started').click();await btn('At home').click();await btn('Continue').click();await btn('Babies').click();await btn('Continue').click();await page.getByRole('searchbox').fill('日本');await btn('Japan JP').click();await page.getByText('119',{exact:true}).waitFor();await btn('Start training').click();
+await btn('Begin').click();await btn('At home').click();await btn('Continue').click();await btn('Babies').click();await btn('Continue').click();await page.getByRole('searchbox').fill('日本');await btn('Japan JP').click();await page.getByText('119',{exact:true}).waitFor();await btn('Start training').click();
 const dialog=page.getByRole('dialog',{name:'Start with this lesson'});
 await dialog.waitFor();
 assert.equal(await page.getByRole('button',{name:'Menu',exact:true}).count(),0);

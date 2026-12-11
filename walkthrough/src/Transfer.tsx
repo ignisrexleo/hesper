@@ -1,4 +1,4 @@
 import React from 'react';
 export function Transfer() {
-  return <details className="hs-review-list"><summary>Data and storage</summary><p className="hs-p">Hesper saves your progress and settings on this device when storage is available. You can’t back up or transfer your data from here.</p></details>;
+  return <details className="hs-review-list"><summary>Data and storage</summary><p className="hs-p">Your answers, progress and settings stay on this device when storage is available. They can’t be transferred from here.</p></details>;
 }
