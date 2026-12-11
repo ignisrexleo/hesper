@@ -80,7 +80,7 @@ test('adult choking cases separate effective cough, severe obstruction and after
  assert.deepEqual(cases.map(c=>c.id),['core','choking-cabin-v1','choking-vessel-v1','choking-cafe-v1']);
  assert.equal(cases[0]!.card,base);
  assert.equal(practiceCases(base,'choking',gb,[emptyContext('land')]).length,1);
- assert.equal(practiceCases(CLINICAL_DRAFT['choking-baby']![0]!,'choking-baby',gb,[emptyContext('airliner-passenger')]).length,1);
+ assert.ok(practiceCases(CLINICAL_DRAFT['choking-baby']![0]!,'choking-baby',gb,[emptyContext('airliner-passenger')]).every(c=>!c.id.startsWith('choking-cabin')));
  for(const {card} of cases.slice(1)){
   assert.match(card.tap.q,/can still cough forcefully/);assert.match(card.tap.o[0]!,/Encourage them to cough/);
   assert.match(card.sc.q,/not pregnant.*Five back blows and five abdominal thrusts have not cleared/);
@@ -103,4 +103,19 @@ test('AED cases keep availability and who can fetch it explicit',()=>{
  assert.match(cases[3]!.card.sc.o[0]!,/second colleague to bring the AED/);
  assert.deepEqual(practiceCases(base,'cpr-adult',gb,[emptyContext('land'),emptyContext('remote-land')]).map(c=>c.id),['core']);
  assert.doesNotMatch(JSON.stringify(cases.slice(1,3)),/\b999\b|call handler/);
+});
+test('infant choking cases preserve explicit infant ages, helper routes and infant-only next steps',()=>{
+ const base=CLINICAL_DRAFT['choking-baby']![0]!;
+ const cases=practiceCases(base,'choking-baby',gb,[],undefined,['Babies','In the air']);
+ assert.deepEqual(cases.map(c=>c.id),['core','infant-choking-home-helper-uk-v1','infant-choking-cabin-helper-v1']);
+ assert.equal(cases[0]!.card,base);
+ assert.match(cases[1]!.card.tap.q,/nine-month-old/);
+ assert.match(cases[1]!.card.tap.o[0]!,/call 999/);
+ assert.match(cases[1]!.card.sc.o[0]!,/chest thrusts using both thumbs/);
+ assert.match(cases[2]!.card.tap.q,/eight-month-old/);
+ assert.match(cases[2]!.card.tap.o[0]!,/alert cabin crew/);
+ assert.match(cases[2]!.card.sc.o[0]!,/Stop blows and thrusts/);
+ assert.doesNotMatch(JSON.stringify(cases[2]),/\b999\b|call handler/);
+ assert.equal(practiceCases(base,'choking-baby','France',[emptyContext('home')],undefined,['Babies']).length,1);
+ assert.equal(practiceCases(base,'choking-baby',gb,[emptyContext('land')]).length,1);
 });
