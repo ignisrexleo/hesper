@@ -18,6 +18,8 @@ import strokeDroopCall from './art/stroke-droop-call.jpg';
 import speech from './art/c13-sc.jpg';
 import seizureCall from './art/seizure-call.jpg';
 import cprHands from './art/cpr-hands.jpg';
+import diabeticSugar from './art/diabetic-sugar.jpg';
+import diabeticCall from './art/diabetic-call.jpg';
 
 const matches: readonly FeedbackMatch[] = [
   {
@@ -139,6 +141,18 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Start CPR and follow the call handler',
     feedback: 'Gasping is not normal breathing. Start CPR.',
     art: {src: cprHands, alt: 'A rescuer kneels beside an adult on their back, the heel of one hand on the centre of the chest with the other hand on top and fingers interlocked, arms straight and shoulders over the hands.'},
+  },
+  {
+    stem: 'Your friend with diabetes feels shaky and hungry but is fully awake and can swallow. What should you offer?',
+    correct: 'A fast source of sugar',
+    feedback: 'Fast sugar can help someone with low blood sugar who can swallow safely.',
+    art: {src: diabeticSugar, alt: 'A sweaty, trembling man sits looking confused while a woman beside him offers fast sugar, holding out glucose tablets with a small glass of juice on the table.'},
+  },
+  {
+    stem: 'A person with diabetes does not respond at a bus stop. There is no glucagon and no one trained in its use. What next?',
+    correct: 'Call 999 and give nothing by mouth',
+    feedback: 'Without glucagon or training, call 999. Someone who does not respond cannot swallow safely.',
+    art: {src: diabeticCall, alt: 'An unresponsive man sits slumped on a bus stop bench while a woman kneels beside him making an emergency phone call, with a crossed-out food and drink symbol showing nothing should be given by mouth.'},
   },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);
