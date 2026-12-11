@@ -236,3 +236,9 @@ input.hs-btn{font-weight:400;text-align:center}
 .hs-for-you .hs-rec-note{font:400 11px/1.35 system-ui,sans-serif;color:var(--mut);letter-spacing:0;}
 /* Keep critical transparent line art legible over the light Train session gradient. */
 .hs-app[data-mode=light] .hs-paged .hs-lesson-art:is([src*='baby-breaths'],[src*='injector-outer-thigh']){background:#f2f5fa;border-radius:14px;padding:7px}
+
+/* A single pill follows the home-kit answer without moving any controls. */
+.hs-home-kit-options{position:relative;isolation:isolate;overflow:hidden}
+.hs-home-kit-pill{position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/3);border-radius:18px;background:var(--s1);pointer-events:none}
+.hs-app .hs-home-kit-pill{transform:translateX(calc(var(--home-kit-index)*100%));transition:transform .48s cubic-bezier(.34,.02,.32,1.23),background-color .2s}
+.hs-home-kit-options button,.hs-home-kit-options button[aria-pressed=true]{position:relative;flex:1 1 0;min-width:0;background:none;font-weight:600}

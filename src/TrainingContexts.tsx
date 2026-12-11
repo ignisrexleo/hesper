@@ -27,5 +27,10 @@ export function HomeKitPrompt({value,onChange}:{value:Contexts;onChange:(value:C
  const home=value.find(c=>c.environment==='home')??emptyContext('home');
  const selected=home.equipment['commercial-tourniquet']??'unknown';
  const choose=(v:'available'|'unavailable'|'unknown')=>onChange([...value.filter(c=>c.environment!=='home'),{...home,equipment:{...home.equipment,'commercial-tourniquet':v}}]);
- return <div className="hs-context-item"><span>Do you usually have a manufactured tourniquet at home?</span><div className="hs-seg" role="group" aria-label="Do you usually have a manufactured tourniquet at home?">{(['available','unavailable','unknown'] as const).map(v=><button type="button" key={v} aria-pressed={selected===v} onClick={()=>choose(v)}>{v==='available'?'Yes':v==='unavailable'?'No':'Not sure'}</button>)}</div></div>;
+ const options = ['available','unavailable','unknown'] as const;
+ return <div className="hs-context-item"><span>Do you usually have a manufactured tourniquet at home?</span>
+  <div className="hs-seg hs-home-kit-options" role="group" aria-label="Do you usually have a manufactured tourniquet at home?" style={{'--home-kit-index':options.indexOf(selected)} as React.CSSProperties}>
+   <span className="hs-home-kit-pill" aria-hidden="true" />
+   {options.map(v=><button type="button" key={v} aria-pressed={selected===v} onClick={()=>choose(v)}>{v==='available'?'Yes':v==='unavailable'?'No':'Not sure'}</button>)}
+  </div></div>;
 }
