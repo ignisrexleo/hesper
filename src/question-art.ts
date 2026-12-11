@@ -270,5 +270,11 @@ const matches: readonly FeedbackMatch[] = [
     feedback: 'Whether or not a shock was given, restart chest compressions immediately.',
     art: {src: cprHands, alt: 'A rescuer kneels beside an adult on their back, the heel of one hand on the centre of the chest with the other hand on top and fingers interlocked, arms straight and shoulders over the hands.'},
   },
+  {
+    stem: 'You find someone who does not respond and is only gasping. Should you put them in the recovery position?',
+    correct: 'No. Call 999 if not already connected and start CPR',
+    feedback: 'Gasping is not normal breathing. Call and start CPR.',
+    art: {src: cprHands, alt: 'A rescuer kneels beside an adult on their back, the heel of one hand on the centre of the chest with the other hand on top and fingers interlocked, arms straight and shoulders over the hands.'},
+  },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);
