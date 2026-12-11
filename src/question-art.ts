@@ -22,6 +22,8 @@ import diabeticSugar from './art/diabetic-sugar.jpg';
 import diabeticCall from './art/diabetic-call.jpg';
 import fractureSupport from './art/fracture-support.jpg';
 import sprainColdpack from './art/sprain-coldpack.jpg';
+import headspineCall from './art/headspine-call.jpg';
+import headspineAirway from './art/headspine-airway.jpg';
 
 const matches: readonly FeedbackMatch[] = [
   {
@@ -167,6 +169,18 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Protect it from further injury and get urgent NHS advice',
     feedback: 'Being unable to bear weight after the injury is a reason to get urgent advice.',
     art: {src: sprainColdpack, alt: 'A seated runner with one shoe off rests while a helper kneels and holds a cloth-wrapped cold pack against their ankle.'},
+  },
+  {
+    stem: 'A cyclist is fully awake after a fall but has neck pain. What next?',
+    correct: 'Encourage them to stay still in a comfortable position and call 999',
+    feedback: 'Minimise neck movement. Never force the person into a position.',
+    art: {src: headspineCall, alt: 'A cyclist wearing a helmet lies still after a fall, their bicycle on the ground nearby, while a helper kneels at their head, keeps it steady and calls for an ambulance.'},
+  },
+  {
+    stem: 'A person is unresponsive after a crash. You suspect a neck injury and 999 is on the line. What takes priority?',
+    correct: 'Follow the call handler and make sure the airway is open',
+    feedback: 'Opening the airway takes priority over limiting neck movement.',
+    art: {src: headspineAirway, alt: 'A helper kneels at the head of an unresponsive adult lying on their back and gently opens their airway, fingertips under the chin and one hand at the forehead, moving the head as little as possible.'},
   },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);
