@@ -226,3 +226,14 @@ test('hypoglycaemia variants require safe swallowing before oral sugar',()=>{
  assert.match(cases[2]!.card.sc.o[0]!,/recovery position.*checking breathing/);
  assert.equal(practiceCases(base,'diabetic','France',[emptyContext('home')],undefined,['Healthcare or care homes']).length,1);
 });
+test('fracture and ankle cases distinguish emergency from urgent advice without changing core',()=>{
+ const base=CLINICAL_DRAFT.fractures![0]!;
+ const tags=['Sport, gyms or events'];
+ const cases=practiceCases(base,'fractures',gb,[emptyContext('home')],undefined,tags);
+ assert.deepEqual(cases.map(c=>c.id),['core','fracture-pitch-bent-leg-uk-v1','ankle-home-urgent-advice-uk-v1']);
+ assert.equal(cases[0]!.card,base);
+ assert.match(cases[1]!.card.tap.o[0]!,/call 999.*keep the player still/);
+ assert.match(cases[1]!.card.sc.o[0]!,/padding.*without moving/);
+ assert.match(cases[2]!.card.tap.o[0]!,/Keep weight off.*111/);
+ assert.equal(practiceCases(base,'fractures','France',[emptyContext('home')],undefined,tags).length,1);
+});
