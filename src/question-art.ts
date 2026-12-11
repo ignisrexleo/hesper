@@ -32,6 +32,8 @@ import poisonCall from './art/poison-call.jpg';
 import chemicalEyeRinse from './art/chemical-eye-rinse.jpg';
 import rescueBreaths from './art/rescue-breaths.jpg';
 import drowningAftercare from './art/drowning-aftercare.jpg';
+import shockCall from './art/shock-emergency-call.jpg';
+import cprRate from './art/adult-cpr-rate.jpg';
 
 const matches: readonly FeedbackMatch[] = [
   {
@@ -237,6 +239,36 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Keep them warm, monitor breathing and get medical advice',
     feedback: 'Medical advice is needed even if they seem well after a drowning incident.',
     art: {src: drowningAftercare, alt: 'A person rescued from the water sits wrapped in a warm blanket at the water\'s edge while a lifeguard supports them and a paramedic kneels nearby with a medical bag.'},
+  },
+  {
+    stem: 'It is safe to approach an adult who has collapsed, but they do not respond. What next?',
+    correct: 'Call 999 immediately and check breathing while the call connects',
+    feedback: 'Call as soon as you find they do not respond. Check breathing as the call connects.',
+    art: {src: shockCall, alt: 'A helper calls for an ambulance.'},
+  },
+  {
+    stem: 'An adult collapses in a shop. They do not respond and only gasp every few seconds. Emergency help has not been called. What next?',
+    correct: 'Call 999 on speaker and start CPR',
+    feedback: 'Gasping is not normal breathing. Call immediately and start CPR.',
+    art: {src: cprHands, alt: 'A rescuer kneels beside an adult on their back, the heel of one hand on the centre of the chest with the other hand on top and fingers interlocked, arms straight and shoulders over the hands.'},
+  },
+  {
+    stem: 'How deep and how fast are adult compressions?',
+    correct: '5 to 6 cm, 100 to 120 a minute',
+    feedback: 'Use 5 to 6 cm and 100 to 120 a minute and let the chest rise fully.',
+    art: {src: cprRate, alt: 'A stopwatch reads 100 to 120 a minute.'},
+  },
+  {
+    stem: 'The 999 call handler asks you to do CPR, but you have not been trained to give rescue breaths. What do you do?',
+    correct: 'Give continuous chest compressions, following the call handler',
+    feedback: 'If you are not trained to give breaths, keep giving chest compressions.',
+    art: {src: cprHands, alt: 'A rescuer kneels beside an adult on their back, the heel of one hand on the centre of the chest with the other hand on top and fingers interlocked, arms straight and shoulders over the hands.'},
+  },
+  {
+    stem: 'The AED says no shock is needed. What next?',
+    correct: 'Restart chest compressions immediately',
+    feedback: 'Whether or not a shock was given, restart chest compressions immediately.',
+    art: {src: cprHands, alt: 'A rescuer kneels beside an adult on their back, the heel of one hand on the centre of the chest with the other hand on top and fingers interlocked, arms straight and shoulders over the hands.'},
   },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);
