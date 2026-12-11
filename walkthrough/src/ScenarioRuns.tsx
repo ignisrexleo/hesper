@@ -28,7 +28,7 @@ const questionsFor = (run: Run,country:string,contexts:TrainingContexts,tags:rea
   if (!base) return [];
   const practice = practiceCheckFor(mod);
   const normal = practiceCases(base,mod,country,contexts,undefined,tags).map(({card,id,setting})=>({ moduleId:mod, card:n, id, setting, topic:card.topic, art:feedbackArt(card.sc), q:rotateQuestion(card.sc,i+Math.floor(Math.random()*card.sc.o.length)), kind:'sc' as const, track:true }));
-  if (mod !== 'diabetic' || !practice) return normal;
+  if (run.cases.length !== 1 || !practice) return normal;
   const {setting,id} = coreCase(base);
   return [
     {...normal[0]!,id,setting,kind:'tap' as const,art:feedbackArt(base.tap),q:rotateQuestion(base.tap,Math.floor(Math.random()*base.tap.o.length))},
