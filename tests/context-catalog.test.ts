@@ -180,3 +180,13 @@ test('seizure variants separate the known first seizure from unknown usual durat
  assert.match(cases[2]!.card.x!.o[0]!,/Start CPR/);
  assert.equal(practiceCases(base,'seizures','France',[],undefined,tags).length,1);
 });
+test('stroke cases distinguish last known well from observed onset and keep escalation after improvement',()=>{
+ const base=CLINICAL_DRAFT['heart-stroke']![1]!;
+ const cases=practiceCases(base,'heart-stroke',gb,[emptyContext('home')],undefined,['Office or desk work']);
+ assert.deepEqual(cases.map(c=>c.id),['core','stroke-office-last-known-well-uk-v1','stroke-home-improving-uk-v1']);
+ assert.equal(cases[0]!.card,base);
+ assert.match(cases[1]!.card.sc.o[0]!,/last known well at 10:05.*first noticed at 10:20/);
+ assert.match(cases[2]!.card.tap.o[0]!,/started at 08:15/);
+ assert.match(cases[2]!.card.sc.o[0]!,/still need urgent assessment/);
+ assert.equal(practiceCases(base,'heart-stroke','France',[emptyContext('home')],undefined,['Office or desk work']).length,1);
+});
