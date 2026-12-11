@@ -2,6 +2,7 @@ import speechDark from './art/c13-sc-dark.png';
 import coughDark from './art/c06-sc-dark.png';
 import directPressureDark from './art/wound-direct-pressure-dark.png';
 import shockCallDark from './art/shock-emergency-call-dark.png';
+import cprHands from './art/cpr-hands.jpg';
 import cprRate from './art/adult-cpr-rate.jpg';
 import seizureMouth from './art/seizure-nothing-mouth.jpg';
 import shockCall from './art/shock-emergency-call.jpg';
@@ -32,6 +33,7 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [13,"Time: call 999 if you suspect a stroke, even if only one sign is present or the symptoms improve.",{src:shockCall,dark:shockCallDark,alt:"A helper calls for an ambulance."}],
  [14,"Do not hold them down or put anything in their mouth. Do not give food or drink until fully recovered.",{src:seizureMouth,alt:"A crossed-out symbol shows that nothing should be put in the person’s mouth."}],
  [22,"Keep any container or information about the substance if safe, but do not delay the call. Do not make them vomit or give them food or drink.",{src:lowSugar,alt:"A symbol for no food or drink by mouth."}],
+ [2,'To start chest compressions, kneel beside the adult. Put the heel of one hand on the lower half of the breastbone, in the centre of the chest. Put the other hand on top and interlock your fingers.',{src:cprHands,alt:'A rescuer kneels beside an adult on their back, the heel of one hand on the centre of the chest with the other hand on top and fingers interlocked, arms straight and shoulders over the hands.'}],
  [2,'Press down 5 to 6 cm at 100 to 120 compressions a minute. Let the chest come all the way back up each time.',{src:cprRate,alt:'A stopwatch reads 100 to 120 a minute.'}],
 ];
 export function lessonArt(card:Card,i:number){return patterns.find(([n,text])=>n===card.n&&card.steps[i]===text)?.[2];}
