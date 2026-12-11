@@ -3,6 +3,7 @@ import { matchFeedbackArt, type FeedbackMatch } from './question-art-registry';
 import standClear from './art/aed-stand-clear.jpg';
 import seizureMouth from './art/seizure-nothing-mouth.jpg';
 import recoveryPose from './art/recovery-final-pose.jpg';
+import tourniquetPlace from './art/tourniquet-placement.jpg';
 
 const matches: readonly FeedbackMatch[] = [
   {
@@ -22,6 +23,12 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Call 999, put them on their side and keep checking breathing',
     feedback: 'With normal breathing and no suspected trauma, use the recovery position and keep checking.',
     art: {src: recoveryPose, alt: 'An adult lies on their side in the recovery position: head tilted back with the cheek resting on the back of the hand, the other arm out in front, and the upper knee bent to brace them.'},
+  },
+  {
+    stem: 'Where do you put a tourniquet?',
+    correct: '5 to 7 cm above the wound, not over a joint',
+    feedback: 'Place it above the injury and never over a joint.',
+    art: {src: tourniquetPlace, alt: 'A leg with a bleeding wound on the shin and a windlass tourniquet wrapped above the wound, clear of the knee joint.'},
   },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);
