@@ -167,3 +167,16 @@ test('anaphylaxis practice uses only explicitly available prescribed devices and
  assert.equal(practiceCases(base,'allergy','France',[],undefined,['Schools or nurseries']).length,1);
  assert.equal(practiceCases(base,'allergy',gb,[emptyContext('land')]).length,1);
 });
+test('seizure variants separate the known first seizure from unknown usual duration',()=>{
+ const base=CLINICAL_DRAFT.seizures![0]!;
+ const tags=['Schools or nurseries','Shops or public places'];
+ const cases=practiceCases(base,'seizures',gb,[],undefined,tags);
+ assert.deepEqual(cases.map(c=>c.id),['core','seizure-school-timing-uk-v1','seizure-station-first-uk-v1']);
+ assert.equal(cases[0]!.card,base);
+ assert.match(cases[1]!.card.sc.q,/six minutes.*do not know how long/);
+ assert.match(cases[1]!.card.sc.o[0]!,/call 999 now/);
+ assert.match(cases[1]!.card.x!.q,/breathing normally/);
+ assert.match(cases[2]!.card.tap.o[0]!,/call 999 immediately/);
+ assert.match(cases[2]!.card.x!.o[0]!,/Start CPR/);
+ assert.equal(practiceCases(base,'seizures','France',[],undefined,tags).length,1);
+});
