@@ -13,6 +13,9 @@ import anaphylaxisPosition from './art/anaphylaxis-position.jpg';
 import asthmaCall from './art/asthma-call.jpg';
 import shockNeckStill from './art/shock-neck-still.jpg';
 import shockPressureCall from './art/shock-pressure-call.jpg';
+import heartRest from './art/heart-rest.jpg';
+import strokeDroopCall from './art/stroke-droop-call.jpg';
+import speech from './art/c13-sc.jpg';
 
 const matches: readonly FeedbackMatch[] = [
   {
@@ -98,6 +101,30 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Have the bystander call 999 while you apply firm direct pressure',
     feedback: 'Get help coming and treat the cause of shock without waiting.',
     art: {src: shockPressureCall, alt: 'A helper kneels and presses both hands firmly on a bleeding forearm wound through a dressing while a bystander behind them makes an emergency phone call.'},
+  },
+  {
+    stem: 'Someone has crushing chest pain, feels sick and is sweating. What next?',
+    correct: 'Call 999 now',
+    feedback: 'Get emergency help straight away for suspected heart attack.',
+    art: {src: heartRest, alt: 'A casualty sits propped half-sitting against a wall with a cushion, knees bent and one hand on their chest, looking sweaty, while a helper kneels beside them with a reassuring hand on their shoulder and makes an emergency phone call.'},
+  },
+  {
+    stem: 'A colleague has chest pressure that spreads to their jaw. They think it is indigestion. What next?',
+    correct: 'Call 999 and help them rest',
+    feedback: 'Do not wait. Chest pressure spreading to the jaw may mean a heart attack.',
+    art: {src: heartRest, alt: 'A casualty sits propped half-sitting against a wall with a cushion, knees bent and one hand on their chest, looking sweaty, while a helper kneels beside them with a reassuring hand on their shoulder and makes an emergency phone call.'},
+  },
+  {
+    stem: 'One side of an adult’s face suddenly droops. What next?',
+    correct: 'Call 999 immediately',
+    feedback: 'One FAST sign is enough to call.',
+    art: {src: strokeDroopCall, alt: 'An adult’s face shows one-sided drooping, with an inset close-up of the uneven mouth, while a helper beside them makes an emergency phone call.'},
+  },
+  {
+    stem: 'Your grandparent’s speech suddenly becomes slurred, then returns to normal. What next?',
+    correct: 'Call 999 and tell the call handler when the speech changes started',
+    feedback: 'Stroke symptoms can improve and still need emergency help.',
+    art: {src: speech, alt: 'A helper notes the time and calls for help.'},
   },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);
