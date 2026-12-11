@@ -24,6 +24,8 @@ import fractureSupport from './art/fracture-support.jpg';
 import sprainColdpack from './art/sprain-coldpack.jpg';
 import headspineCall from './art/headspine-call.jpg';
 import headspineAirway from './art/headspine-airway.jpg';
+import electricMainsOff from './art/electric-mains-off.jpg';
+import electricStayBack from './art/electric-stay-back.jpg';
 
 const matches: readonly FeedbackMatch[] = [
   {
@@ -181,6 +183,18 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Follow the call handler and make sure the airway is open',
     feedback: 'Opening the airway takes priority over limiting neck movement.',
     art: {src: headspineAirway, alt: 'A helper kneels at the head of an unresponsive adult lying on their back and gently opens their airway, fingertips under the chin and one hand at the forehead, moving the head as little as possible.'},
+  },
+  {
+    stem: 'A person is in contact with a faulty household appliance. The mains switch is safely reachable away from the danger. What can you do?',
+    correct: 'Switch it off without touching the person or appliance and get emergency help',
+    feedback: 'Cut household power only if you can reach the switch safely. Do not touch them until safe.',
+    art: {src: electricMainsOff, alt: 'A person is still in contact with a sparking household appliance while a helper stands well away from them and switches off the power at the mains breaker panel.'},
+  },
+  {
+    stem: 'Someone has collapsed next to a fallen power line. What next?',
+    correct: 'Stay clear, keep others back and call 999',
+    feedback: 'Do not approach an active or unknown source. Report the electrical danger to emergency services.',
+    art: {src: electricStayBack, alt: 'A fallen power line lies on the ground while an adult stands well back at a safe distance, one hand raised to keep another person away and a phone held to their ear.'},
   },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);

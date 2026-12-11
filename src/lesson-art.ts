@@ -41,6 +41,9 @@ import sprainColdpack from './art/sprain-coldpack.jpg';
 import headspineCall from './art/headspine-call.jpg';
 import headspineAirway from './art/headspine-airway.jpg';
 import shockNeckStill from './art/shock-neck-still.jpg';
+import electricMainsOff from './art/electric-mains-off.jpg';
+import electricStayBack from './art/electric-stay-back.jpg';
+import electricCheck from './art/electric-check.jpg';
 import type {Card} from './cards';
 import call from './art/call-help.svg';
 import aed from './art/aed-power.svg';
@@ -90,6 +93,10 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [19,'If they are awake and alert, encourage them to keep their neck still in a comfortable, stable position. Do not force a position.',{src:shockNeckStill,alt:'A casualty lies still on their back while a helper kneels at their head and holds it steady with both hands, one on each side, keeping the neck straight. A phone on speaker lies nearby.'}],
  [19,'If they do not respond, follow the call handler and check their breathing. Opening the airway takes priority over keeping the neck still.',{src:headspineAirway,alt:'A helper kneels at the head of an unresponsive adult lying on their back and gently opens their airway, fingertips under the chin and one hand at the forehead, moving the head as little as possible.'}],
  [19,'If they are unresponsive and not breathing normally, start CPR and follow the call handler.',{src:cprHands,alt:'A rescuer kneels beside an adult on their back, the heel of one hand on the centre of the chest with the other hand on top and fingers interlocked, arms straight and shoulders over the hands.'}],
+ [20,'Do not touch anyone still in contact with electricity. Call 999 and report the electrical hazard.',{src:shockCall,dark:shockCallDark,alt:'A helper calls for an ambulance.'}],
+ [20,'For a household electrical source, switch it off only if you can safely reach the mains or switch without approaching the hazard.',{src:electricMainsOff,alt:'A person is still in contact with a sparking household appliance while a helper stands well away from them and switches off the power at the mains breaker panel.'}],
+ [20,'Do not approach an active high-voltage or unknown source, including a fallen power line. Keep others away. If you cannot safely switch off the power, stay back and follow directions from the emergency services.',{src:electricStayBack,alt:'A fallen power line lies on the ground while an adult stands well back at a safe distance, one hand raised to keep another person away and a phone held to their ear.'}],
+ [20,'Only when it is safe, check response and breathing and follow the call handler.',{src:electricCheck,alt:'A helper kneels beside an adult lying on their back, one hand on their shoulder, leaning their head close to the casualty\'s face to look, listen and feel for breathing.'}],
  [6,'If the cough is ineffective or they cannot cough, lean them forward and give up to 5 sharp back blows between the shoulder blades. If the blockage remains and abdominal thrusts are suitable, give up to 5. Stand behind them and lean them forward. Put your fist between the navel and the end of the breastbone, hold it with your other hand, and pull sharply inwards and upwards.',{src:adultBackBlows,alt:'A choking adult leans well forward while a rescuer stands beside them and gives a sharp back blow with the heel of one hand between the shoulder blades, the other hand supporting the casualty’s chest.'}],
  [10,'Kneel beside them and straighten their legs. Place their nearer arm at a right angle to their body, with elbow bent and palm up.',{src:recoveryArm,alt:'A casualty lies on their back while a rescuer kneels beside them, placing the nearer arm out at a right angle with the elbow bent and the palm facing up.'}],
  [10,'Bring their farther arm across their chest. Hold the back of that hand against the cheek nearest you.',{src:recoveryCheek,alt:'A rescuer brings the casualty’s farther arm across their chest and holds the back of that hand against the cheek nearest the rescuer.'}],
