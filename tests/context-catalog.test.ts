@@ -6,8 +6,8 @@ test('seven distinct sourced variants preserve question shape and context bounda
  assert.equal(contextCatalogue.length,7);for(const c of contextCatalogue){assert.equal(typeof c.content.x,'undefined'===typeof (c.card===8?first:next).x?'undefined':'object');for(const q of [c.content.tap,c.content.sc,c.content.x].filter(Boolean)){assert.equal(q?.o.length,3);assert.equal(q?.a,0);}}
  assert.equal(id(gb,emptyContext('home')),undefined);
  const home={...emptyContext('home'),equipment:{'commercial-tourniquet':'unavailable' as const}};
- assert.equal(id('',home),'bleed-home-no-kit-first-v1');assert.equal(contextCase(next,'bleeding',gb,[home])?.id,'bleed-home-no-kit-controlled-v1');
- assert.match(contextCard(first,'bleeding','',[home]).sc.o[0],/direct pressure/);
+ assert.equal(id('',home),undefined);assert.equal(contextCase(next,'bleeding',gb,[home])?.id,'bleed-home-no-kit-controlled-v1');
+ assert.match(contextCard(next,'bleeding','',[home]).sc.o[0],/Keep pressure/);
  assert.equal(id('',emptyContext('airliner-passenger')),'bleed-cabin-passenger-v1');
  const boat={...emptyContext('vessel-operator'),channels:{'marine-radio':'available' as const}};
  assert.equal(id(gb,boat),'bleed-vessel-operator-uk-v1');assert.equal(id('JP',boat),undefined);assert.equal(id(gb,emptyContext('vessel-operator')),undefined);
@@ -16,7 +16,8 @@ test('seven distinct sourced variants preserve question shape and context bounda
 });
 test('practice cases preserve the core and include every matched variant once',()=>{
  const home={...emptyContext('home'),equipment:{'commercial-tourniquet':'unavailable' as const}};
- const profile=[home,emptyContext('airliner-passenger'),emptyContext('vessel-passenger'),emptyContext('vessel-operator')];
+ const noDressings={...home,equipment:{...home.equipment,'standard-dressing':'unavailable' as const,'haemostatic-dressing':'unavailable' as const}};
+ const profile=[noDressings,emptyContext('airliner-passenger'),emptyContext('vessel-passenger'),emptyContext('vessel-operator')];
  const cases=practiceCases(first,'bleeding',gb,profile);
  assert.deepEqual(cases.map(c=>c.id),['core','bleed-home-no-kit-first-v1','bleed-cabin-passenger-v1','bleed-vessel-passenger-uk-v1']);
  assert.equal(cases[0]!.card,first);assert.match(cases[0]!.setting,/On land, with phone service/);
@@ -30,4 +31,14 @@ test('a saved review stays available after settings change, without exposing it 
  assert.deepEqual(due.map(c=>c.id),['core',old]);
  assert.match(due[1]!.setting,/offshore installation/);assert.match(due[1]!.card.sc.o[0]!,/site emergency plan/);
  assert.equal(practiceCases(first,'bleeding','JP',[],id=>id===old).length,1);
+});
+test('home dressing and tourniquet evidence are independent, and unknown does not count as absent',()=>{
+ const home=emptyContext('home');
+ const resolve=(equipment:typeof home.equipment)=>[practiceCases(first,'bleeding',gb,[{...home,equipment}]),practiceCases(next,'bleeding',gb,[{...home,equipment}])];
+ const [noTourniquet,controlled]=resolve({'commercial-tourniquet':'unavailable','standard-dressing':'available'});
+ assert.equal(noTourniquet.length,1);assert.equal(controlled.length,2);assert.match(controlled[1]!.card.tap.q,/Direct pressure is controlling/);
+ const [oneUnknown]=resolve({'standard-dressing':'unavailable','haemostatic-dressing':'unknown'});assert.equal(oneUnknown.length,1);
+ const [noDressings,hasTourniquet]=resolve({'commercial-tourniquet':'available','standard-dressing':'unavailable','haemostatic-dressing':'unavailable'});
+ assert.equal(noDressings.length,2);assert.match(noDressings[1]!.card.sc.q,/no first-aid dressing/);assert.equal(hasTourniquet.length,1);
+ assert.equal(practiceCases(first,'bleeding',gb,[],id=>id==='bleed-home-no-kit-first-v1')[1]?.id,'bleed-home-no-kit-first-v1');
 });

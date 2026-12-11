@@ -14,7 +14,7 @@ export function TrainingContexts({value,onChange}:{value:Contexts;onChange:(valu
  };
  const choices=(label:string,selected:'available'|'unavailable'|'unknown',onSelect:(v:'available'|'unavailable'|'unknown')=>void)=><div className="hs-context-item" key={label}><span>{label}</span><div className="hs-seg" role="group" aria-label={label}>{(['available','unavailable','unknown'] as const).map(v=><button type="button" key={v} aria-pressed={selected===v} onClick={()=>onSelect(v)}>{v==='available'?'Usually':v==='unavailable'?'No':'Not sure'}</button>)}</div></div>;
  return <details className="hs-context"><summary>Equipment and settings</summary>
-  <p className="hs-p">Optional. Tell us what you usually have in each setting. You can leave anything as Not sure.</p>
+  <p className="hs-p">Optional. Tell us what you usually have in each setting. Answer for each item separately. Not having a tourniquet does not mean you lack a first-aid dressing. You can leave anything as Not sure.</p>
   <label className="hs-context-field">Practice setting<select value={environment} onChange={e=>setEnvironment(e.target.value as Environment)}>{environments.map(x=><option key={x} value={x}>{ENV[x]}</option>)}</select></label>
   <h2 className="hs-eyebrow">Equipment you can access</h2>
   {equipment.map(k=>choices(KIT[k], current.equipment[k]??'unknown',v=>save('equipment',k,v)))}
