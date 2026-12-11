@@ -119,3 +119,21 @@ test('infant choking cases preserve explicit infant ages, helper routes and infa
  assert.equal(practiceCases(base,'choking-baby','France',[emptyContext('home')],undefined,['Babies']).length,1);
  assert.equal(practiceCases(base,'choking-baby',gb,[emptyContext('land')]).length,1);
 });
+test('paediatric CPR takes the authored help route and keeps age-specific care separate',()=>{
+ const child=CLINICAL_DRAFT['cpr-child']![0]!;
+ const baby=CLINICAL_DRAFT['cpr-baby']![0]!;
+ const school=practiceCases(child,'cpr-child',gb,[],undefined,['Schools or nurseries']);
+ assert.deepEqual(school.map(c=>c.id),['core','child-cpr-school-helper-uk-v1']);
+ assert.match(school[1]!.card.tap.o[0]!,/call 999 on speaker/);
+ assert.match(school[1]!.card.sc.o[0]!,/five initial rescue breaths/);
+ assert.equal(practiceCases(child,'cpr-child',gb,[emptyContext('land')]).length,1);
+ const infant=practiceCases(baby,'cpr-baby',gb,[],undefined,['Babies','In the air']);
+ assert.deepEqual(infant.map(c=>c.id),['core','infant-cpr-home-solo-uk-v1','infant-cpr-flight-helper-v1']);
+ assert.equal(infant[0]!.card,baby);
+ assert.match(infant[1]!.card.tap.o[0]!,/immediately on speaker and stay/);
+ assert.match(infant[1]!.card.sc.o[0]!,/mouth and nose/);
+ assert.match(infant[2]!.card.tap.o[0]!,/Alert cabin crew immediately/);
+ assert.match(infant[2]!.card.sc.o[0]!,/both thumbs/);
+ assert.doesNotMatch(JSON.stringify(infant[2]),/\b999\b|call handler/);
+ assert.equal(practiceCases(baby,'cpr-baby','France',[emptyContext('home')],undefined,['Babies']).length,1);
+});
