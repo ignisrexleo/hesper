@@ -119,7 +119,7 @@ function StudyArt({card,i,first}:{card:Card;i:number;first:boolean}){
 
 const regionCheck = (id:string,country:string) => country===COMMON ? undefined : country==='US' ? (id==='cpr-child' ? US_CHILD_CHECK : undefined) : practiceCheckFor(id);
 
-function Session({ mod, country, trainingPlace, parts, onDone, onLeave, onResult, onExposure, cue }: { parts:PracticeCase[]; cue:(type:HapticCue)=>void; mod: Mod; country: string; trainingPlace:string; onDone: (score: number) => void; onLeave: () => void; onResult: (k: string) => void; onExposure: Exposure }) {
+function Session({ mod, country, trainingPlace, parts, onDone, onLeave, onResult, onExposure, cue, leaveTo, onCancelSwitch, onConfirmSwitch }: { leaveTo:Tab|null; onCancelSwitch:()=>void; onConfirmSwitch:()=>void; parts:PracticeCase[]; cue:(type:HapticCue)=>void; mod: Mod; country: string; trainingPlace:string; onDone: (score: number) => void; onLeave: () => void; onResult: (k: string) => void; onExposure: Exposure }) {
   const style=useEnglish();
   const wording=(text:string)=>englishText(practiceText(text,country,trainingPlace),style);
   const initial = useMemo(() => moduleItems(parts,regionCheck(mod.id,country)), [parts,mod.id,country]);
@@ -136,6 +136,7 @@ function Session({ mod, country, trainingPlace, parts, onDone, onLeave, onResult
     setMoment(null);
   },[]);
   React.useEffect(()=>{if(!moment&&finishing.current){finishing.current=false;stepBody.current?.focus({preventScroll:true});}},[moment]);
+  React.useEffect(()=>{if(leaveTo && moment)setMoment(null);},[leaveTo,moment]);
   const sessionView=(content:React.ReactNode)=><><span className="hs-part-announcement" role="status" aria-live="polite" aria-atomic="true">{announcement}</span>{content}</>;
   const [pos, setPos] = useState(0);
   const [pick, setPick] = useState<number | null>(null);
@@ -147,7 +148,7 @@ function Session({ mod, country, trainingPlace, parts, onDone, onLeave, onResult
   const firstTry = totalDecisions - missed.length;
   const score = Math.round(100 * firstTry / Math.max(1,totalDecisions));
   const leave = <button className="hs-link hs-exit" onClick={() => moveScreen(() => setConfirmLeave(true))}>Leave session</button>;
-  if (confirmLeave) return <div className="hs-body"><h1 className="hs-h1">Leave this session?</h1><p className="hs-p">Correct answers count towards your progress. Next time, this module starts from the beginning.</p><button className="hs-btn pri" onClick={() => moveScreen(() => setConfirmLeave(false))}>Keep training</button><button className="hs-btn" onClick={() => moveScreen(onLeave)}>Leave session</button></div>;
+  if (confirmLeave || leaveTo) return <div className="hs-body"><h1 className="hs-h1">Leave this session?</h1><p className="hs-p">Correct answers count towards your progress. Next time, this module starts from the beginning.</p><button className="hs-btn pri" onClick={() => moveScreen(() => {setConfirmLeave(false);onCancelSwitch();})}>Keep training</button><button className="hs-btn" onClick={() => moveScreen(leaveTo ? onConfirmSwitch : onLeave)}>{leaveTo ? `Leave and go to ${tabNames[leaveTo]}` : 'Leave session'}</button></div>;
   if (reviewSteps) {
     const cards = [...parts.filter(p=>missedCards.includes(partKey(p))),...parts.filter(p=>!missedCards.includes(partKey(p)))];
     return <div className="hs-body" key="run-review"><h1 className="hs-h1">Review the steps</h1><p className="hs-p">{mod.title}{missedCards.length ? ' · Missed topics first' : ''}</p>
@@ -296,6 +297,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   const GROUPS = ['Foundations', 'Common emergencies', 'Injuries and environment', 'Pets'];
   const [studyGroup, setStudyGroup] = useState(GROUPS[0]);
   const [studyMod, setStudyMod] = useState<Mod | null>(null);
+  const [sessionTabTarget,setSessionTabTarget]=useState<Tab|null>(null);
   const [mtab, setMtab] = useState<'look' | 'safety'>('look');
   const [trainingLocationOpen,setTrainingLocationOpen]=useState(false);
   const [trainingLocation,setTrainingLocation]=useState('');
@@ -358,7 +360,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   const open = PLAYABLE.filter(m => modulePercent(m) < 100);
   const upNext = PLAYABLE.length ? recommendModule(open, displayProfile, PLAYABLE[0]!) : undefined;
   const forYou = availableModules.filter(m => priority(m.id, displayProfile) > 0 || matchedCases(m).length > 0);
-  const go = (t: Tab) => { setTrainingLocationOpen(false); if(t!==tab)cue('navigate'); setUpgrade(false); setLockedActivity(null); setUnavailable(null); setLocked(null); setScenarioRuns(false); setRapid(false); setReviewRun(null); setConfirmReset(false); setAdding(false); setLibrary(false); setTab(t); setActive(null); setSession(null); setStudyMod(null); };
+  const go = (t: Tab) => { setSessionTabTarget(null);setTrainingLocationOpen(false); if(t!==tab)cue('navigate'); setUpgrade(false); setLockedActivity(null); setUnavailable(null); setLocked(null); setScenarioRuns(false); setRapid(false); setReviewRun(null); setConfirmReset(false); setAdding(false); setLibrary(false); setTab(t); setActive(null); setSession(null); setStudyMod(null); };
   // The public walkthrough can change access mid-screen. Close a stale lock
   // after upgrading; on downgrade, leave any Full-only surface before paint.
   const previousAccess = React.useRef(appAccess);
@@ -386,6 +388,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   },[appAccess,active,studyMod,session]);
 
   const changeTab = (t: Tab) => {
+    if(session){if(t!==sessionTabTarget)moveScreen(()=>setSessionTabTarget(t));return;}
     if (t !== tab || active || adding || library || studyMod || locked || lockedActivity || upgrade || unavailable || trainingLocationOpen || confirmReset) go(t);
   };
   const trainHome = setupDone && tab === 'train' && !session && !active && !adding && !library && !rapid && !scenarioRuns && !reviewRun && !locked && !lockedActivity && !upgrade && !unavailable && !trainingLocationOpen && !!country;
@@ -441,7 +444,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   else if (reviewRun) body = <ReviewSession prompts={reviewRun.prompts} sample={reviewRun.sample} onAnswer={(key,correct)=>setReviewHistory(recordDelayedAnswer(reviewHistory,key,correct,Date.now()))} onExit={()=>setReviewRun(null)} returnLabel={tab==='progress'?'Back to Progress':'Back to Train'} cue={value=>cue(value==='continue'?'confirm':value)} />;
   else if (!freeCourse && scenarioRuns) body = <ScenarioRuns onExposure={onExposure} access={appAccess} contexts={contexts} tags={tags} cue={cue} country={country} trainingPlace={trainingPlace} onLeave={() => setScenarioRuns(false)} />;
   else if (!freeCourse && rapid) body = <RapidFire onExposure={onExposure} access={appAccess} contexts={contexts} tags={tags} cue={cue} country={country} trainingPlace={trainingPlace} onLeave={() => setRapid(false)} />;
-  else if (session) body = <Session onExposure={onExposure} parts={session.parts} cue={cue} mod={session.mod} country={country} trainingPlace={trainingPlace} onLeave={() => { setSession(null); }} onDone={completeSession} onResult={(k) => { const now=new Date();if(!savedTrainingDays||!days.includes(localDay(now)))setTrainingDays(recordTrainingDay(days,now));setProg({ ...prog, [k]: now.toISOString() }); }} />;
+  else if (session) body = <Session leaveTo={sessionTabTarget} onCancelSwitch={()=>setSessionTabTarget(null)} onConfirmSwitch={()=>{if(sessionTabTarget)go(sessionTabTarget);}} onExposure={onExposure} parts={session.parts} cue={cue} mod={session.mod} country={country} trainingPlace={trainingPlace} onLeave={() => { setSessionTabTarget(null);setSession(null); }} onDone={completeSession} onResult={(k) => { const now=new Date();if(!savedTrainingDays||!days.includes(localDay(now)))setTrainingDays(recordTrainingDay(days,now));setProg({ ...prog, [k]: now.toISOString() }); }} />;
   else if (tab === 'train' && adding) { const tg = (l: string[], s: (v: string[]) => void, x: string) => s(l.includes(x) ? l.filter(y => y !== x) : [...l, x]); body = <div className="hs-body" key="add">
     <h1 className="hs-h1">Add training</h1><p className="hs-p">Add anything that is part of your life and your training will fit around it.</p>
     <div className="hs-eyebrow">Where you spend time</div>
@@ -515,7 +518,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
       <details className="hs-review-list"><summary>Lessons currently under review</summary><p className="hs-p">These lessons are available as UK drafts. They have not been professionally reviewed.</p><ul>{MODULES.filter(m => HOLD[m.id]).map(m => <li key={m.id}><a href={HOLD[m.id]!.source} target="_blank" rel="noreferrer">{m.title} ↗</a></li>)}</ul></details></>} </>}
   </div>;
 
-  const navVisible = setupDone && !session && !rapid && !scenarioRuns && !reviewRun;
+  const navVisible = setupDone && !rapid && !scenarioRuns && !reviewRun;
   const navigation = useBoundedSelectionPill(TABS.indexOf(tab), navVisible, true);
   return <EnglishContext.Provider value={style}><div className="hs-stage" lang={style}><div className="hs-app" data-session={!!session || rapid || scenarioRuns || !!reviewRun} data-fam={fam} data-mode={dark ? 'dark' : 'light'} data-amoled={amoled} data-black={amoled && black}>
     <div className="hs-tour-shell" ref={node => { node?.toggleAttribute('inert', tourLocked); }} aria-hidden={tourLocked || undefined}>
