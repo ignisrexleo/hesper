@@ -6,13 +6,13 @@ This is a reproduction contract, not a prompt to redesign Hesper. **Use the pinn
 
 | Input or output | Exact reference |
 | --- | --- |
-| Application source | `e63db3fa6b6f71aab8a959538d656ad695d0c195` |
+| Application source | `1622a4acb57016935bdb656da2666e0f62362449` |
 | GitHub Pages deployed tree | `01516f84c9133a9da67020b750d7f9563d27b2f7` |
 | Runtime used to build | Linux x64, Node `22.23.5`, npm `10.9.9` |
 | Packages | Install with the source revision’s `package-lock.json` and `npm ci`; do not substitute versions. |
-| Expected results | 866 verified source files, 160 exact Pages files, 82 exact native web files, 65 passing tests. |
+| Expected results | 866 verified source files, 160 exact Pages files, 81 exact native web files, 65 passing tests. |
 
-This snapshot covers the Pages build through the UK infant choking illustration removal and the native web bundle at the same commit. The live top-level [release log](../../README.md#web-release-log) identifies later changes. The current guide alone is not the artifact: use the exact source, assets and dependency graph it references.
+This snapshot covers the Pages build through the UK infant choking illustration removal and the corrected native web bundle. The live top-level [release log](../../README.md#web-release-log) identifies later changes. The current guide alone is not the artifact: use the exact source, assets and dependency graph it references.
 
 ## Rebuild and prove it
 
@@ -22,7 +22,7 @@ Have Git, Node and npm in the versions above. Install dependencies through the l
 git clone https://github.com/ignisrexleo/hesper.git hesper
 cd hesper
 DOCS="$PWD/docs/reproduction"
-git worktree add --detach ../hesper-exact e63db3fa6b6f71aab8a959538d656ad695d0c195
+git worktree add --detach ../hesper-exact 1622a4acb57016935bdb656da2666e0f62362449
 cd ../hesper-exact
 node --version  # v22.23.5
 npm --version   # 10.9.9

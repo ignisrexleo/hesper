@@ -28,6 +28,7 @@ Record every shipped change here as part of its release. Update the current-beha
 
 | Date | Source / Pages | What shipped |
 | --- | --- | --- |
+| 12 Dec 2026 | `1622a4a` / `01516f8` | Applied the same UK infant choking illustration removal to native source and rebuilt the native web bundle. No store release or Pages redeploy. The separate hosted walkthrough was similarly patched in place (generation 158), with no storage or access changes. |
 | 12 Dec 2026 | `e63db3f` / `01516f8` | Removed a mismatched illustration from the UK infant choking chest-thrust step in Train and Study and its answer feedback. The written instructions, answers and nearby illustrations are unchanged. Pages only. |
 | 12 Dec 2026 | `4de638d` / `57d444d` | Timestamped restore point for the version emailed to Pratham: tags `handoff-2026-12-12-pratham` (full source) and `handoff-2026-12-12-pratham-pages` (deployed preview). No app change. |
 | 12 Dec 2026 | `ecdc26a` / `57d444d` | Kept the four main tabs visible through module training and part transitions. Switching tabs prompts first; cancel keeps the current step or answer. Standalone activities are unchanged. |
