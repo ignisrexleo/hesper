@@ -6,13 +6,13 @@ This is a reproduction contract, not a prompt to redesign Hesper. **Use the pinn
 
 | Input or output | Exact reference |
 | --- | --- |
-| Application source | `fcc3859b9eaf647fe157be0f422a31f6297a0f00` |
-| GitHub Pages deployed tree | `9381726e82e804e3cf635c494c3a1cd4a1a4d483` |
+| Application source | `ecdc26a9066f55aaf233b71c8ae7e93948542580` |
+| GitHub Pages deployed tree | `57d444de1625e7e141b80b99c25e998980acb2fe` |
 | Runtime used to build | Linux x64, Node `22.23.5`, npm `10.9.9` |
 | Packages | Install with the source revision’s `package-lock.json` and `npm ci`; do not substitute versions. |
 | Expected results | 866 verified source files, 162 exact Pages files, 82 exact native web files, 65 passing tests. |
 
-This snapshot covers the Pages build through the Study tab flash fix and the native web bundle at the same commit. The live top-level [release log](../../README.md#web-release-log) identifies later changes. The current guide alone is not the artifact: use the exact source, assets and dependency graph it references.
+This snapshot covers the Pages build through the in-session main tabs and leave confirmation release and the native web bundle at the same commit. The live top-level [release log](../../README.md#web-release-log) identifies later changes. The current guide alone is not the artifact: use the exact source, assets and dependency graph it references.
 
 ## Rebuild and prove it
 
@@ -22,7 +22,7 @@ Have Git, Node and npm in the versions above. Install dependencies through the l
 git clone https://github.com/ignisrexleo/hesper.git hesper
 cd hesper
 DOCS="$PWD/docs/reproduction"
-git worktree add --detach ../hesper-exact fcc3859b9eaf647fe157be0f422a31f6297a0f00
+git worktree add --detach ../hesper-exact ecdc26a9066f55aaf233b71c8ae7e93948542580
 cd ../hesper-exact
 node --version  # v22.23.5
 npm --version   # 10.9.9
@@ -38,7 +38,7 @@ node "$DOCS/verify.mjs" native dist
 To verify against what was published, not merely the recorded manifest:
 
 ```sh
-git worktree add --detach ../hesper-published 9381726e82e804e3cf635c494c3a1cd4a1a4d483
+git worktree add --detach ../hesper-published 57d444de1625e7e141b80b99c25e998980acb2fe
 node "$DOCS/verify.mjs" pages ../hesper-published
 ```
 

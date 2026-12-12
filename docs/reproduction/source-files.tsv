@@ -1,7 +1,7 @@
 sha256	bytes	path	role
 9a5c62341d0e5c200efc18ad47707cbc658a6c3369123260a614e64d300924bc	52	.gitattributes	Checkout byte-normalization rules
 5c54cfc1a6004ffa85ab8f04c5af2b88adb6b3cc6915044a67bf0d7001dcd494	97	.gitignore	Local/build data exclusions
-ac89674a0feb8bbc620febd6cea1a9475a39b18f7de258f92954b0c9425d8414	10711	README.md	Published overview and release notes at the reference source revision
+dedad543f1a69661cd5b74e8760ebb171a79f2d17896e713ae563975bdeccda3	10925	README.md	Published overview and release notes at the reference source revision
 065e4a92a240fe11a0ea230491ad9dabef143f5fd5a3e6884ad6f0395666a971	1824	android/.gitignore	Exact Android project, wrapper, build or dependency configuration
 99c54e51ee601a60fbde8016b2cbf717483bc2e92773be86c9247d02a7fa6ea4	26	android/app/.gitignore	Exact Android project, wrapper, build or dependency configuration
 c829eef903e1c1b961978ad10d0f708c9a1e65d1a4191c70790168d4883b2b24	2142	android/app/build.gradle	Exact Android project, wrapper, build or dependency configuration
@@ -56,12 +56,12 @@ b187b4c52e749f5760afdd6fadc31b2a98ad35fb249bf0dff03b72650f320409	8733	android/gr
 6ce098d15ebd69b44c4ecd786bca1bdc366340d2459b2af4d7bb0ab317aa9669	208	android/settings.gradle	Exact Android project, wrapper, build or dependency configuration
 83d502c9ed8fcf1dd4791482067abeedbebae49fafe9cd14a8a1f5891deb0d88	498	android/variables.gradle	Exact Android project, wrapper, build or dependency configuration
 cad7631825e4688c075ef81718828982b13b8b744ff8e968b538e9801c110265	161	capacitor.config.json	Native app identity, web directory and WebView settings
-be95ef49a391100086233b711cd459c63c6f9ad7e91f02e3bec6961db792d288	5190	docs/reproduction/README.md	Release reproduction documentation, tool or SHA-256 manifest
-920cd82afe798606e0a5232916a6796d04f2bdda95cb3b8792ad804ed6d37822	13407	docs/reproduction/behaviour.md	Release reproduction documentation, tool or SHA-256 manifest
+7e596caec97305948bd515937b4133c670dfdd247171883fd9558d4719a977d1	5174	docs/reproduction/README.md	Release reproduction documentation, tool or SHA-256 manifest
+367639e5bc7d9ddcd7fdb27346869910725e0160efe9773c337ceae7bb273ac1	13690	docs/reproduction/behaviour.md	Release reproduction documentation, tool or SHA-256 manifest
 276fd6813697f95325a8077f60824015e40809a317e01a2a21fa6d3906672804	8886	docs/reproduction/inventory.py	Release reproduction documentation, tool or SHA-256 manifest
 8747d631f21be4fd301c52332fc9b071f855fcc096e8e26d1fd9dbd7a3fc865d	8834	docs/reproduction/native-web-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
-806c6b69f9b230cb06b749dc407703f3842c3386dabc56602afd3a7d4cdb3f77	18322	docs/reproduction/pages-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
-1148540f4ed84d773439e5eb4b7305363366fe8d638c47e9f44bb7c30d3825f1	160129	docs/reproduction/source-files.tsv	Release reproduction documentation, tool or SHA-256 manifest
+de3d7ecf93a735f60eb1e10e42b25f43a96a680eeb1c0bad0f074db17595094f	18322	docs/reproduction/pages-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
+d3536c2d05d0cc2d2917013488a518a6479e6b377f929eb645e7a13462e17dae	160129	docs/reproduction/source-files.tsv	Release reproduction documentation, tool or SHA-256 manifest
 89353b6dfbd27771573c235b06d31840fa2f07d467e6ae8b54ef1a303617a990	1670	docs/reproduction/verify.mjs	Release reproduction documentation, tool or SHA-256 manifest
 47e02826f57e29bce4e227b535d71bd778be960ef7e30fc393ad62c287fb1aab	534	index.html	Native web entry markup and security policy
 2b7132a9943d2622e51e656897ca5162f56b121b40b423dedce1fbc699dba88a	206	ios/.gitignore	Exact iOS project/target configuration, app metadata, build settings or dependencies
@@ -381,10 +381,10 @@ cb15d450265f3a6ee8b62b56f7250fcc6c6c908b42956d29c20cd7870d552c51	2693	tests/rete
 b0f5b97444bdec7762b8291b0ed646ed4c628efb0f4e36f064281a1acb705e96	1836	tests/review-invite.test.ts	Executable regression or bundle contract: review invite
 ccf8d60bb3f281715825382f07e0ea86794a2cf07e96858f00b11fdada6e2a52	537	tests/review-order.test.ts	Executable regression or bundle contract: review order
 20038e216b1f9e9a8ab44f072c02a507dda5718c9fd651555d9bf4bc7e50d309	79	vite.config.mjs	Native Vite configuration
-e3ded16748a14cfe5d8aaa1e2ce0669ee3b2d111c34bf8a851ab03f2f737d06f	4690	walkthrough/README.md	Web client usage and release procedure at the reference source revision
+ca523c8ac9144fab49cc593374722204e16e747958e99ea2cad4b30be2407b1a	4848	walkthrough/README.md	Web client usage and release procedure at the reference source revision
 65c6ad47183840a894efca14d883af812c2c9d4bca5c9f9e86b550bf63b24ba9	493	walkthrough/index.html	Exact Pages entry HTML, metadata, favicon and app mount
 8e04abd7946a308de3671f2ee83f7d2dfa18c15927ab84a7ba643161b3fd8b46	1085	walkthrough/src/AnswerFeedback.tsx	Correct and incorrect feedback copy, retry display, exact image and accessibility status
-a4ed6bdd80a49a33a1d65ca945b00588a65208388f5ef5baa5ffd56c9c62c1f6	55925	walkthrough/src/App.tsx	State transitions, view text and markup, questionnaire, navigation, Train, Study, Menu, Safety, themes, Progress and session controls
+56a711713728d840757b9928ebb48051c693f29331b14f2ce25a72f94dd09ce5	56572	walkthrough/src/App.tsx	State transitions, view text and markup, questionnaire, navigation, Train, Study, Menu, Safety, themes, Progress and session controls
 b7d4ff27f83e1586e757d9e2825ed8d5f78b81b2e8212f92bf641172700ebce5	7910	walkthrough/src/CourseAccess.tsx	Included and locked rows, lock icon, locked overviews, benefit lists and no-charge unlock UI
 91117fddec30725fdc5ea425d469674605749c86ffa7611571f3404c2c838297	3045	walkthrough/src/EmergencyPanel.tsx	Safety contact display, routing notes, source links and area-specific prompts
 beac2d619c72a5ca86c90cc4fc2fdcce0fb8cb9f393fa786dcd749871918f20b	584	walkthrough/src/EnglishLanguage.tsx	English style context, labels and question rendering

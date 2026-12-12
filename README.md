@@ -16,7 +16,7 @@ Use the **Access view** switch to try Free and Full in either order. Both use th
 
 - Train, Study and answer feedback use smaller browser-selected artwork. The CPR speakerphone, cabin and vessel alerts, and AED practice illustrations appear where the exact authored actions match. Steps and feedback without a matched drawing still use text.
 
-- At forward part boundaries, the next part name appears briefly inside the lesson area only. The same theme, header and progress bar stay in place. The arrow can skip the 1.75-second pause; Reduced Motion bypasses it.
+- At forward part boundaries, the next part name appears briefly inside the lesson area only. The same theme, header and progress bar stay in place. The arrow can skip the 1.75-second pause; Reduced Motion bypasses it. The main tabs stay visible through module training; choosing one asks before leaving.
 
 ### Rebuild Hesper exactly
 
@@ -28,6 +28,7 @@ Record every shipped change here as part of its release. Update the current-beha
 
 | Date | Source / Pages | What shipped |
 | --- | --- | --- |
+| 12 Dec 2026 | `ecdc26a` / `57d444d` | Kept the four main tabs visible through module training and part transitions. Switching tabs prompts first; cancel keeps the current step or answer. Standalone activities are unchanged. |
 | 12 Dec 2026 | `fcc3859` / `9381726` | Removed Safari’s duplicate grey tap highlight from Study categories and added a keyboard focus outline. The existing bounded spring, track and labels are unchanged. |
 | 12 Dec 2026 | `1b0c143` / `c51cc75` | Extended the native transition to forward part boundaries in scenario-first module sessions without changing the rotated opener, review or separate practice-case flows. The deployed Pages files are unchanged. |
 | 12 Dec 2026 | `e057e63` / `c51cc75` | Added the theme-responsive lesson-only part transition in Pages (core and matched parts) and native standard module runs. A forward arrow skips the 1.75-second transition. The on-screen skip caption is omitted; Reduced Motion bypasses the visual. |
