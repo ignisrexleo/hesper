@@ -65,6 +65,7 @@ const lastPractised = (p: Prog) => Math.max(0, ...Object.values(p).map(v => (typ
 const TABS = ['train', 'study', 'progress', 'menu'] as const;
 type Tab = typeof TABS[number];
 type Activity = 'scenarios' | 'quiz';
+const tabNames = {train:'Train',study:'Study',progress:'Progress',menu:'Menu'} as const;
 const activityTitles = {scenarios:'Scenario runs',quiz:'Rapid-fire quiz'} as const;
 
 function Logo({ size = 46 }: { size?: number }) {
@@ -413,12 +414,12 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   if (!setupDone) body = <Setup contexts={contexts} setContexts={setContexts} places={lsPlaces} setPlaces={setLsPlaces} around={lsAround} setAround={setLsAround} place={place} setPlace={setSetupPlace} area={area} setArea={setArea} finish={finishSetup} skip={finishSetup} />;
   else if(trainingLocationOpen) body=<div className="hs-body" key="training-location"><h1 className="hs-h1">Training location</h1><p className="hs-p">Optional. Set the country where you want to learn first-aid. This won’t change your Safety lookup.</p><PlacePicker value={trainingLocation} onChange={setTrainingLocation}/><button className="hs-btn pri" disabled={!trainingLocation} onClick={()=>{setGuidance(guidanceForPlace(trainingLocation));go('train');}}>Use this location</button><button className="hs-link" onClick={()=>go('train')}>Continue without changing the location</button><button className="hs-link" onClick={()=>moveScreen(()=>setTrainingLocationOpen(false))}>Cancel</button></div>;
   else if (unavailable) body=<div className="hs-body hs-access-body"><h1 className="hs-h1">{unavailable.title}</h1><p className="hs-p">This module isn’t available right now.</p><button className="hs-btn" onClick={()=>setUnavailable(null)}>Back</button></div>;
-  else if (upgrade && (locked || lockedActivity)) body=<UnlockCourse country={country} onBack={()=>setUpgrade(false)} onKeep={()=>go('train')} onUnlock={onUnlockCourse} />;
+  else if (upgrade && (locked || lockedActivity)) body=<UnlockCourse country={country} onBack={()=>setUpgrade(false)} onKeep={()=>go(tab)} returnLabel={`Back to ${tabNames[tab]}`} overviewLabel={lockedActivity ? 'Back to activity overview' : 'Back to module overview'} onUnlock={onUnlockCourse} />;
   else if (freeCourse && lockedActivity) body = <div className="hs-body hs-access-body" key={lockedActivity}>
     <div className="hs-access-heading"><AccessBadge/><h1 className="hs-h1">{activityTitles[lockedActivity]}</h1><p className="hs-p">This activity is part of the full Hesper course.</p></div>
-    <div className="hs-access-actions"><button className="hs-btn pri" onClick={()=>moveScreen(()=>setUpgrade(true))}>See full course</button><button className="hs-btn" onClick={()=>moveScreen(()=>setLockedActivity(null))}>Back</button></div>
+    <div className="hs-access-actions"><button className="hs-btn pri" onClick={()=>moveScreen(()=>setUpgrade(true))}>See full course</button><button className="hs-btn" onClick={()=>moveScreen(()=>setLockedActivity(null))}>{`Back to ${tabNames[tab]}`}</button></div>
   </div>;
-  else if (locked) body=<LockedModule country={country} mod={locked} onBack={()=>setLocked(null)} onUnlock={()=>setUpgrade(true)} />;
+  else if (locked) body=<LockedModule country={country} mod={locked} backLabel={tab === 'train' && library ? 'Back to training library' : `Back to ${tabNames[tab]}`} onBack={()=>setLocked(null)} onUnlock={()=>setUpgrade(true)} />;
   else if (reviewRun) body = <ReviewSession prompts={reviewRun.prompts} sample={reviewRun.sample} onAnswer={(key,correct)=>setReviewHistory(recordDelayedAnswer(reviewHistory,key,correct,Date.now()))} onExit={()=>setReviewRun(null)} returnLabel={tab==='progress'?'Back to Progress':'Back to Train'} cue={value=>cue(value==='continue'?'confirm':value)} />;
   else if (!freeCourse && scenarioRuns) body = <ScenarioRuns onExposure={onExposure} access={appAccess} contexts={contexts} tags={tags} cue={cue} country={country} onLeave={() => setScenarioRuns(false)} />;
   else if (!freeCourse && rapid) body = <RapidFire onExposure={onExposure} access={appAccess} contexts={contexts} tags={tags} cue={cue} country={country} onLeave={() => setRapid(false)} />;

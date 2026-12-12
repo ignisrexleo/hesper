@@ -44,22 +44,21 @@ export function AccessBadge({included=false}:{included?:boolean}){return <span c
 
 export function AccessModuleRow({mod,included,onOpen}:{mod:Mod;included:boolean;onOpen:()=>void}) {return <button className="hs-row hs-access-module" onClick={onOpen}><span className="n" aria-hidden="true">{MODULES.indexOf(mod)+1}</span><span className="t">{mod.title}</span><AccessBadge included={included}/><span className="hs-access-chevron" aria-hidden="true">›</span></button>}
 
-export function LockedModule({mod,onBack,onUnlock,country}:{country:string;mod:Mod;onBack:()=>void;onUnlock:()=>void}){
+export function LockedModule({mod,onBack,onUnlock,country,backLabel}:{country:string;mod:Mod;backLabel:string;onBack:()=>void;onUnlock:()=>void}){
  const style=useEnglish();
  const goals = GOALS[mod.id];
  return <div className="hs-body hs-access-body" key={mod.id}>
    <div className="hs-access-heading"><AccessBadge/><h1 className="hs-h1">{mod.title}</h1><p className="hs-p">This module is part of the full Hesper course.</p></div>
    <section className="hs-access-panel" aria-label={englishSpelling("What you’ll practise",style)}><h2>{englishSpelling("What you’ll practise",style)}</h2><ul>{goals?.map(goal=><li key={goal}>{englishSpelling(country==='US' && mod.id==='allergy' ? goal.replace('adrenaline','epinephrine') : goal,style)}</li>)}</ul></section>
-   <div className="hs-access-actions"><button className="hs-btn pri" onClick={()=>moveScreen(()=>onUnlock?.())}>See full course</button><button className="hs-btn" onClick={()=>moveScreen(()=>onBack?.())}>Back</button></div>
+   <div className="hs-access-actions"><button className="hs-btn pri" onClick={()=>moveScreen(()=>onUnlock?.())}>See full course</button><button className="hs-btn" onClick={()=>moveScreen(()=>onBack?.())}>{backLabel}</button></div>
  </div>
 }
 
-export function UnlockCourse({onBack,onKeep,country,onUnlock}:{country:string;onBack:()=>void;onKeep:()=>void;onUnlock?:()=>void}){
- const style=useEnglish();
+export function UnlockCourse({onBack,onKeep,country,onUnlock,returnLabel,overviewLabel}:{country:string;returnLabel:string;overviewLabel:string;onBack:()=>void;onKeep:()=>void;onUnlock?:()=>void}){
  const [notice,setNotice]=useState('');
  return <div className="hs-body hs-access-body">
    <div className="hs-access-heading"><AccessBadge/><h1 className="hs-h1">Unlock the full course</h1><p className="hs-p">{onUnlock?'Every module, scenario and quiz.':'One purchase. No subscription.'}</p></div>
    <section className="hs-access-panel" aria-label="What’s included"><h2>What’s included</h2><ul><li>{MODULES.filter(m=>m.id!==FREE_MODULE&&supportedModule(m.id,country)).length} more first-aid modules{', including child and baby CPR'}</li><li>More scenarios for different settings</li><li>Rapid-fire quiz and scheduled review across the course</li></ul></section>
-   <div className="hs-access-actions"><button className="hs-btn pri" onClick={()=>onUnlock?moveScreen(onUnlock):setNotice('Purchases are turned off. No charge was made.')}>Unlock full course</button>{onUnlock&&<p className="hs-access-price">No payment is taken.</p>}<button className="hs-btn hs-access-back" onClick={()=>moveScreen(()=>onKeep?.())}>{englishSpelling('Keep practising Adult CPR',style)}</button><button className="hs-link hs-access-prev" onClick={()=>moveScreen(()=>onBack?.())}>Back to module overview</button><p className="hs-access-notice" role="status">{notice}</p></div>
+   <div className="hs-access-actions"><button className="hs-btn pri" onClick={()=>onUnlock?moveScreen(onUnlock):setNotice('Purchases are turned off. No charge was made.')}>Unlock full course</button>{onUnlock&&<p className="hs-access-price">No payment is taken.</p>}<button className="hs-btn hs-access-back" onClick={()=>moveScreen(()=>onKeep?.())}>{returnLabel}</button><button className="hs-link hs-access-prev" onClick={()=>moveScreen(()=>onBack?.())}>{overviewLabel}</button><p className="hs-access-notice" role="status">{notice}</p></div>
  </div>
 }
