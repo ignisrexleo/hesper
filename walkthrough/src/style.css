@@ -237,7 +237,7 @@ input.hs-btn{font-weight:400;text-align:center}
 [data-mode='dark'] .hs-prompt-art img{filter:invert(1) hue-rotate(185deg) saturate(.55)}
 
 .hs-case-setting{margin:8px 0 10px;color:var(--mut);font:600 13px/1.45 system-ui,sans-serif;}
-.hs-for-you .t{display:flex;flex-direction:column;gap:2px;text-align:left;}
+.hs-for-you .t{display:flex;flex-direction:column;gap:2px;text-align:left;min-width:0;overflow-wrap:anywhere}
 /* Keep critical transparent line art legible over the light Train session gradient. */
 .hs-app[data-mode=light] .hs-paged .hs-lesson-art:is([src*='baby-breaths'],[src*='injector-outer-thigh']){background:#f2f5fa;border-radius:14px;padding:7px}
 
@@ -280,6 +280,7 @@ input.hs-btn{font-weight:400;text-align:center}
 .hs-app .hs-progress-review .hs-review-go-train{border:2px solid var(--acc)}
 .hs-app .hs-study-library{scrollbar-gutter:stable}
 .hs-study-groups{position:relative;isolation:isolate;--nav-pad:4px;gap:2px;overflow:hidden;overflow:clip}
+.hs-study-groups::after{content:"";position:absolute;inset:0;border:1px solid var(--line);border-radius:inherit;pointer-events:none}
 .hs-study-groups button{position:relative;flex:1 0 auto;min-height:44px;padding-inline:4px;white-space:nowrap;font-size:clamp(11px,3.6vw,12.5px);font-weight:650;transition:none}
 .hs-app .hs-study-groups button[aria-pressed=true]{background:transparent;color:var(--onacc);font-weight:650}
 .hs-app[data-mode=dark][data-fam=navy] .hs-study-groups button[aria-pressed=true],.hs-app[data-mode=dark][data-fam=sage] .hs-study-groups button[aria-pressed=true],.hs-app[data-amoled=true] .hs-study-groups button[aria-pressed=true]{color:var(--acc)}

@@ -331,7 +331,8 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   const pickFam = (id: string) => { cue('navigate'); setFam(id); setAmoled(false); setRemember(false); setBlack(false); };
   const pickAmoled = () => { setMode('dark'); setAmoled(true); setBlack(false); setRemember(true); };
   const startOver = () => { setTrainingLocationOpen(false); setGuidance(''); setOnboardingCountry(''); setUnavailable(null); setLocked(null); setUpgrade(false); setScenarioRuns(false); setRapid(false); setConfirmReset(false); setProg({}); setTrainingDays(null); setReviewHistory({}); setReviewRun(null); setInviteOpen(false); setInviteState(EMPTY_INVITE); setStats({}); setScenarioVisits({}); setLsPlaces([]); setLsAround([]); setContexts([]); setLegacyCountry(''); setSavedPlace(''); setArea(''); setSetupDone(false); setTourDone(false); setReplayingTour(false); setTab('train'); setActive(null); setSession(null); setLibrary(false); };
-  const PLAYABLE = MODULES.filter(m=>canOpen(m.id,appAccess) && supportedModule(m.id,country));
+  const availableModules = MODULES.filter(m => supportedModule(m.id, country));
+  const PLAYABLE = availableModules.filter(m => canOpen(m.id, appAccess));
   const { course, byModule } = courseProgress(PLAYABLE, m => decisionsOf(m, country), prog);
   const modulePercent = (m: Mod) => byModule.get(m.id)?.percent ?? 0;
   const streak=currentStreak(days,new Date());
@@ -361,7 +362,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   const settingPick=lsPlaces.includes('In the air')||contexts.some(c=>c.environment==='airliner-passenger') ?
     PLAYABLE.flatMap(mod=>availableCases(mod).filter(v=>v.id==='adult-cpr-cabin-alert-v1').map(variant=>({mod,variant})))[0]:undefined;
   const settingAction=settingPick && <button className="hs-row hs-rapid-entry hs-access-row" onClick={()=>moveScreen(()=>playVariant(settingPick.mod,settingPick.variant))}><span className="t"><strong>{local('Practise in your setting')}</strong><small>{local(settingPick.variant.card.title)}</small></span><span className="hs-access-chevron" aria-hidden="true">›</span></button>;
-  const forYou = PLAYABLE.filter(m => priority(m.id, displayProfile) > 0 || matchedCases(m).length > 0).sort((a, b) => MODULES.indexOf(a) - MODULES.indexOf(b));
+  const forYou = availableModules.filter(m => priority(m.id, displayProfile) > 0 || matchedCases(m).length > 0);
   const go = (t: Tab) => { setTrainingLocationOpen(false); if(t!==tab)cue('navigate'); setUpgrade(false); setUnavailable(null); setLocked(null); setScenarioRuns(false); setRapid(false); setReviewRun(null); setConfirmReset(false); setAdding(false); setLibrary(false); setTab(t); setActive(null); setSession(null); setStudyMod(null); };
   // The public walkthrough can change access mid-screen. Close a stale lock
   // after upgrading; on downgrade, leave any Full-only surface before paint.
@@ -428,7 +429,6 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
     setSession(null);setActive(null);if(openScenarios)setScenarioRuns(true);
   };
   const common = country===COMMON;
-  const availableModules=MODULES.filter(m=>supportedModule(m.id,country));
   const studyGroups=GROUPS.filter(g=>availableModules.some(m=>m.group===g));
   const studyIndex=Math.max(0,studyGroups.indexOf(studyGroup));
   const selectedStudyGroup=studyGroups[studyIndex];
@@ -480,7 +480,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
     {duePrompts.length>0 ? <button className="hs-row hs-rapid-entry" onClick={()=>moveScreen(()=>setReviewRun({prompts:duePrompts,sample:false}))}><span className="t"><strong>Due review</strong><small>{duePrompts.length} {duePrompts.length===1?'question':'questions'} to recall</small></span><span className="p" aria-hidden="true">›</span></button> : inviteOpen && completedForReview.length >= 3 ? <section className="hs-row hs-review-invite" aria-label="Optional sample review"><div className="hs-review-invite-copy"><strong>Try a sample review</strong><small>Two questions from modules you've finished. No change to your progress.</small></div><div className="hs-review-invite-actions"><button type="button" className="hs-btn" onClick={()=>{setInviteOpen(false);setReviewRun({prompts:samplePrompts(),sample:true});}}>Try it</button><button type="button" className="hs-link" onClick={dismissInvite}>Not now</button></div></section> : null}
     <div className="hs-eyebrow">Personalised for you</div>
     {forYou.length === 0 && <p className="hs-p">{lsPlaces.length || lsAround.length ? 'No recommendations for those choices yet. Start with the essentials or browse the library.' : 'Start with the essentials, or add training to get recommendations for your settings.'}</p>}
-    {(forYou.length > 0 ? forYou : PLAYABLE.filter(m=>m.group==='Foundations')).map(m => <button key={m.id} className="hs-row hs-for-you" onClick={()=>moveScreen(()=>openModule(m))}><span className="n">{MODULES.indexOf(m) + 1}</span><span className="t"><strong>{m.title}</strong></span><span className="p">{modulePercent(m)}%</span></button>)}
+    {(forYou.length > 0 ? forYou : PLAYABLE.filter(m => m.group === 'Foundations')).map(m => <button key={m.id} className="hs-row hs-for-you" onClick={()=>moveScreen(()=>openModule(m))}><span className="n">{MODULES.indexOf(m) + 1}</span><span className="t"><strong>{m.title}</strong></span>{canOpen(m.id, appAccess) ? <span className="p">{modulePercent(m)}%</span> : <AccessBadge />}</button>)}
     <button className="hs-row" data-tour-target="add" style={{ borderStyle: 'dashed', color: 'var(--mut)' }} onClick={()=>moveScreen(()=>setAdding(true))}><span className="n">+</span><span className="t">Add training</span></button>
     </div>
   </div>;
