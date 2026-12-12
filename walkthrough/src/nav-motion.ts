@@ -61,7 +61,9 @@ export function useBoundedSelectionPill(index:number, visible=true, topLevel=fal
           left=Math.max(1,left);right=Math.min(track.clientWidth-1,right);
           return {transform:transform({left,width:right-left},end.width)};
         });
-        animation.current=mark.animate(frames,{duration:480});
+        // Keep the end frame through WebKit's animation handoff. Otherwise
+        // a pre-finish frame can briefly paint the original position.
+        animation.current=mark.animate(frames,{duration:480,fill:'both'});
         return;
       }
       // A small, continuous flex as the pill travels. Its centre never overshoots,

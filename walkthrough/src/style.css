@@ -151,7 +151,9 @@ input.hs-btn{font-weight:400;text-align:center}
 .hs-nav{position:relative;isolation:isolate;--nav-gap:2px;--nav-pad:4px;gap:var(--nav-gap);padding:var(--nav-pad)}
 .hs-nav{overflow:hidden}
 .hs-nav-pill{position:absolute;inset-block:var(--nav-pad);left:0;width:0;border-radius:14px;background:var(--acc);box-sizing:border-box;pointer-events:none;transition:background-color .2s}
-.hs-nav button{position:relative;min-width:0;flex:1 1 0;transition:none}
+/* The spring pill is the touch feedback. Do not paint a second Safari tap highlight. */
+.hs-nav button{position:relative;min-width:0;flex:1 1 0;transition:none;-webkit-tap-highlight-color:transparent}
+.hs-nav button:focus-visible{outline:2px solid var(--acc2);outline-offset:-3px}
 .hs-app .hs-nav button[aria-current=true]{font-weight:650!important}
 .hs-nav button:nth-of-type(3){flex-grow:1.44}
 @media(max-width:350px){.hs-nav button:nth-of-type(3){flex-grow:1.85}}
