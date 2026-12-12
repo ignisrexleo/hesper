@@ -8,6 +8,8 @@ roles={
 'App.tsx':'State transitions, view text and markup, questionnaire, navigation, Train, Study, Menu, Safety, themes, Progress and session controls',
 'CourseAccess.tsx':'Included and locked rows, lock icon, locked overviews, benefit lists and no-charge unlock UI',
 'EmergencyPanel.tsx':'Safety contact display, routing notes, source links and area-specific prompts',
+'LessonArtwork.tsx':'Shared accessible responsive Train, Study and feedback illustration renderer and loading priority',
+'art-web.ts':'Exact content-hashed web illustration variant mapping',
 'EnglishLanguage.tsx':'English style context, labels and question rendering',
 'PlacePicker.tsx':'Country search, browse, disambiguation and selected contact controls',
 'QuickTour.tsx':'Seven-stop tour, exact copy, spotlight layout, controls, keyboard behaviour and card animation',
@@ -69,7 +71,7 @@ def role(p):
  if p in fixed:return fixed[p]
  x=Path(p);b=x.name
  if p.startswith(('src/','walkthrough/src/')):
-  if any(part in {'art','fonts','photos'} for part in x.parts[:-1]):return 'Exact tracked asset bytes; referenced by the adjacent client assets or catalogs'
+  if any(part in {'art','art-web','fonts','photos'} for part in x.parts[:-1]):return 'Exact tracked asset bytes; referenced by the adjacent client assets or catalogs'
   if b in roles:return roles[b]
   if b.endswith('-training.ts'):return f'Authored {b[:-12].replace("-"," ")} content; exact steps, choices, answer indices, scenarios and feedback where present'
   raise SystemExit('Unclassified application source: '+p)

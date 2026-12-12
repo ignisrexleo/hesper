@@ -1,5 +1,5 @@
 type Question = { q: string; o: readonly string[]; a: number; why: string };
-export type QuestionArt = { src: string; dark?: string; alt: string };
+export type QuestionArt = { src: string; dark?: string; high?: string; alt: string };
 export type FeedbackMatch = { stem: string; correct: string; feedback: string; art: QuestionArt };
 
 // Call with the exact asked question, before localisation. Option rotation is harmless;

@@ -1,0 +1,44 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createServer} from 'vite';
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+
+test('Pages: exact step and feedback art resolve to decodable-format web assets across the catalog', async()=>{
+ const root=fileURLToPath(new URL('../walkthrough/',import.meta.url));
+ const server=await createServer({root,server:{middlewareMode:true},appType:'custom',logLevel:'error'});
+ try {
+  const {MODULES}=await server.ssrLoadModule('/src/cards.ts');
+  const {regionalCards}=await server.ssrLoadModule('/src/regional-training.ts');
+  const {browsablePracticeCases,coreCase}=await server.ssrLoadModule('/src/context-catalog.ts');
+  const {lessonArt}=await server.ssrLoadModule('/src/lesson-art.ts');
+  const {feedbackArt}=await server.ssrLoadModule('/src/question-art.ts');
+  const local=new Set<string>();
+  const visit=(art:{src:string;high?:string;alt:string}|undefined)=>{
+   if(!art)return;
+   assert.ok(art.alt.trim());
+   for(const url of [art.src,art.high]){
+    if(!url||url.startsWith('data:image/svg+xml,'))continue;
+    assert.match(url,/^\/src\/art-web\/.+-(?:440|880)\.webp$/);
+    if(local.has(url))continue;
+    local.add(url);
+    assert.equal(readFileSync(root+url.slice(1)).subarray(8,12).toString(),'WEBP');
+   }
+  };
+  for(const locale of ['United Kingdom','US'])for(const mod of MODULES)for(const base of regionalCards(mod.id,locale)){
+   const parts=[coreCase(base),...browsablePracticeCases(base,mod.id,locale,[])];
+   for(const {card} of parts){card.steps.forEach((_:string,i:number)=>visit(lessonArt(card,i)));for(const q of [card.tap,card.sc,card.x])if(q)visit(feedbackArt(q));}
+   if(mod.id==='cpr-adult'&&base.n===1){
+    const cabin=parts.find(p=>p.id==='adult-cpr-cabin-alert-v1')!.card;
+    assert.match(lessonArt(cabin,0)?.src??'',/alert-cabin-crew/);
+    assert.equal(lessonArt({...cabin,steps:cabin.steps.map((x:string,i:number)=>i===0?x+' Changed.':x)},0),undefined);
+   }
+   if(mod.id==='cpr-adult'&&base.n===3){
+    const cabin=parts.find(p=>p.id==='aed-cabin-confirmed-v1')!.card;
+    assert.match(feedbackArt(cabin.sc)?.src??'',/aed-stand-clear/);
+    assert.equal(feedbackArt({...cabin.sc,why:cabin.sc.why+' Changed.'}),undefined);
+   }
+  }
+  assert(local.size>=130);
+ } finally {await server.close();}
+});
