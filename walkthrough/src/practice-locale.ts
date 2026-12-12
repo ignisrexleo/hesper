@@ -1,4 +1,5 @@
 import type { Q } from './cards';
+import { localDispatchCopy } from './lesson-dispatch.ts';
 
 // Remove narrator labels without changing the selected case, sourced clinical
 // instructions, emergency numbers, or the names of services such as Poison Control.
@@ -13,7 +14,8 @@ export function lessonCopy(text:string):string {
 }
 
 // The older common path still uses its original emergency-routing adjustment.
-export function practiceText(text: string, country: string): string {
+export function practiceText(text: string, country: string, trainingPlace?: string): string {
+  if (trainingPlace !== undefined) return localDispatchCopy(lessonCopy(text), trainingPlace);
   if (country === 'United Kingdom' || country === 'US') return lessonCopy(text);
   return lessonCopy(text)
     .replace(' Call NHS 111 if you are unsure whether the substance is harmful.', '')
@@ -28,6 +30,6 @@ export function practiceText(text: string, country: string): string {
     .replace(/\burgent NHS advice\b/g, 'urgent medical advice');
 }
 
-export const practiceQuestion = (q: Q, country: string): Q => ({
-  ...q, q: practiceText(q.q, country), o: q.o.map(o => practiceText(o, country)), why: practiceText(q.why, country),
+export const practiceQuestion = (q: Q, country: string, trainingPlace?: string): Q => ({
+  ...q, q: practiceText(q.q, country, trainingPlace), o: q.o.map(o => practiceText(o, country, trainingPlace)), why: practiceText(q.why, country, trainingPlace),
 });

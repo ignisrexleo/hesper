@@ -48,7 +48,7 @@ const questionsFor = (run: Run,country:string,contexts:TrainingContexts,tags:rea
   ];
 });
 
-export function ScenarioRuns({ onExposure,access,contexts,tags,onLeave, country, cue }: { onExposure:Exposure; access:Access; contexts:TrainingContexts; tags:readonly string[]; cue:(type:HapticCue)=>void; onLeave: () => void; country: string }) {
+export function ScenarioRuns({ onExposure,access,contexts,tags,onLeave, country, trainingPlace, cue }: { onExposure:Exposure; access:Access; contexts:TrainingContexts; tags:readonly string[]; cue:(type:HapticCue)=>void; onLeave: () => void; country: string; trainingPlace:string }) {
   const style=useEnglish();
   const [run, setRun] = useState<Run | null>(null);
   const [questions, setQuestions] = useState<ReturnType<typeof questionsFor>>([]);
@@ -65,11 +65,11 @@ export function ScenarioRuns({ onExposure,access,contexts,tags,onLeave, country,
   if (!current) return <div className="hs-body"><div className="hs-eyebrow">Run complete</div><h1 className="hs-h1">{run.title}</h1>
     <p className="hs-score hs-run-score"><b>{correct} / {total}</b></p><p className="hs-p">Correct on the first try.</p>
     <button className="hs-btn pri" onClick={() => moveScreen(()=>setRun(null))}>Choose another run</button><button className="hs-link" onClick={()=>moveScreen(onLeave)}>Back to Train</button></div>;
-  const q = englishQuestion(practiceQuestion(current.q, country),style);
+  const q = englishQuestion(practiceQuestion(current.q, country, trainingPlace),style);
   return <div className="hs-body hs-paged" key={index}>
     <div className="hs-prog" role="progressbar" aria-label="Run progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index}><i style={{ width: `${index / total * 100}%` }} /></div>
     <div className="hs-eyebrow">Case {index + 1} of {total}</div>
-    <p className="hs-case-setting">Practice setting: {englishText(practiceText(current.setting,country),style)}.</p>
+    <p className="hs-case-setting">Practice setting: {englishText(practiceText(current.setting,country,trainingPlace),style)}.</p>
     <div className="hs-step" style={{ fontSize: 19, margin: '4px 0 12px' }}>{q.q}</div>
     {q.o.map((o, i) => <button key={i} className={'hs-btn' + (picked === null ? '' : i === q.a ? ' ok' : i === picked ? ' bad' : '')} aria-disabled={picked !== null}
       onClick={() => { if (picked === null) { if (current.track) onExposure(current.moduleId,current.card,current.kind,current.id); setPicked(i); cue(i===q.a?'correct':'incorrect'); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}

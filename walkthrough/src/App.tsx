@@ -122,9 +122,9 @@ function StudyArt({card,i,country}:{card:Card;i:number;country:string}){
 
 const regionCheck = (id:string,country:string) => country===COMMON ? undefined : country==='US' ? (id==='cpr-child' ? US_CHILD_CHECK : undefined) : practiceCheckFor(id);
 
-function Session({ mod, country, parts, onDone, onLeave, onResult, onExposure, cue }: { parts:PracticeCase[]; cue:(type:HapticCue)=>void; mod: Mod; country: string; onDone: (score: number) => void; onLeave: () => void; onResult: (k: string) => void; onExposure: Exposure }) {
+function Session({ mod, country, trainingPlace, parts, onDone, onLeave, onResult, onExposure, cue }: { parts:PracticeCase[]; cue:(type:HapticCue)=>void; mod: Mod; country: string; trainingPlace:string; onDone: (score: number) => void; onLeave: () => void; onResult: (k: string) => void; onExposure: Exposure }) {
   const style=useEnglish();
-  const wording=(text:string)=>englishText(practiceText(text,country),style);
+  const wording=(text:string)=>englishText(practiceText(text,country,trainingPlace),style);
   const initial = useMemo(() => moduleItems(parts,regionCheck(mod.id,country)), [parts,mod.id,country]);
   const [places] = useLocalState<string[]>('hs.places.v1', []);
   const [around] = useLocalState<string[]>('hs.around.v1', []);
@@ -170,7 +170,7 @@ function Session({ mod, country, parts, onDone, onLeave, onResult, onExposure, c
   const core = questionFor(item);
   const pz = item.practice || item.part.id!==CORE_CASE || isDraft(mod, country) ? {q: core, w: null} : personaliseDecision(item.card.n, item.kind, core, profile);
   const offset = isDraft(mod, country) ? (item.card.n + (item.kind === 'tap' ? 0 : item.kind === 'sc' ? 1 : 2)) % 3 : 0;
-  const q = rotateQuestion(englishQuestion(practiceQuestion(pz.q, country),style), offset + (pos >= initial.length ? pos - initial.length + 1 : 0));
+  const q = rotateQuestion(englishQuestion(practiceQuestion(pz.q, country, trainingPlace),style), offset + (pos >= initial.length ? pos - initial.length + 1 : 0));
   const key = item.practice?.id ?? answerKey(editionVersion(country),item.part,item.kind);
   const answered = pick !== null;
   const choose = (i: number) => {
@@ -247,6 +247,8 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   const country = trainingCountry(courseChoice);
   // Store only the optional onboarding answer; Safety can later change place independently.
   const [onboardingCountry,setOnboardingCountry]=useLocalState(deviceKeys.onboardingCountry,'');
+  const [trainingOverride,setTrainingOverride]=useLocalState(deviceKeys.trainingPlace,'');
+  const trainingPlace=trainingOverride || onboardingCountry;
   const style=englishDefault(onboardingCountry).locale;
   const setSetupPlace=(code:string)=>{setPlace(code);setOnboardingCountry(code);};
   const local = (text:string)=>englishText(text,style);
@@ -315,7 +317,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   const toggle = () => { cue('navigate'); if (amoled) { setAmoled(false); setMode('light'); setRemember(true); } else if (mode === 'light') { setMode('dark'); setAmoled(remember); setBlack(remember); } else { setMode('light'); } };
   const pickFam = (id: string) => { cue('navigate'); setFam(id); setAmoled(false); setRemember(false); setBlack(false); };
   const pickAmoled = () => { setMode('dark'); setAmoled(true); setBlack(false); setRemember(true); };
-  const startOver = () => { setTrainingLocationOpen(false); setGuidance(''); setOnboardingCountry(''); setUnavailable(null); setLocked(null); setUpgrade(false); setScenarioRuns(false); setRapid(false); setConfirmReset(false); setProg({}); setTrainingDays(null); setReviewHistory({}); setReviewRun(null); setInviteOpen(false); setInviteState(EMPTY_INVITE); setStats({}); setLsPlaces([]); setLsAround([]); setContexts([]); setLegacyCountry(''); setSavedPlace(''); setArea(''); setSetupDone(false); setTourDone(false); setReplayingTour(false); setTab('train'); setActive(null); setSession(null); setLibrary(false); };
+  const startOver = () => { setTrainingLocationOpen(false); setGuidance(''); setOnboardingCountry(''); setTrainingOverride(''); setUnavailable(null); setLocked(null); setUpgrade(false); setScenarioRuns(false); setRapid(false); setConfirmReset(false); setProg({}); setTrainingDays(null); setReviewHistory({}); setReviewRun(null); setInviteOpen(false); setInviteState(EMPTY_INVITE); setStats({}); setLsPlaces([]); setLsAround([]); setContexts([]); setLegacyCountry(''); setSavedPlace(''); setArea(''); setSetupDone(false); setTourDone(false); setReplayingTour(false); setTab('train'); setActive(null); setSession(null); setLibrary(false); };
   const availableModules = MODULES.filter(m => supportedModule(m.id, country));
   const PLAYABLE = availableModules.filter(m => canOpen(m.id, appAccess));
   const { course, byModule } = courseProgress(PLAYABLE, m => moduleAnswerKeys(editionVersion(country),modulePlan(m)), prog);
@@ -329,7 +331,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   const matchedCases = (mod:Mod) => modulePlan(mod).filter(c=>c.id!==CORE_CASE);
   const reviewPrompts: ReviewPrompt[] = PLAYABLE.flatMap(mod => cardsOf(mod,country).flatMap(base=>
     practiceCases(base,mod.id,country,contexts,id=>['tap','sc'].some(kind=>!!reviewHistory[keyFor(mod.id,base.n,kind,id)]),tags)
-    .flatMap(({card,id,setting})=>(['tap','sc'] as const).map(kind=>({ key:keyFor(mod.id,card.n,kind,id), moduleId:mod.id, setting:practiceText(setting,country), priority:['cpr-adult','choking','bleeding','cpr-child','cpr-baby','choking-baby'].includes(mod.id), topic:card.title, q:englishQuestion(practiceQuestion(card[kind],country),style), art:feedbackArt(card[kind]) })))));
+    .flatMap(({card,id,setting})=>(['tap','sc'] as const).map(kind=>({ key:keyFor(mod.id,card.n,kind,id), moduleId:mod.id, setting:practiceText(setting,country,trainingPlace), priority:['cpr-adult','choking','bleeding','cpr-child','cpr-baby','choking-baby'].includes(mod.id), topic:card.title, q:englishQuestion(practiceQuestion(card[kind],country,trainingPlace),style), art:feedbackArt(card[kind]) })))));
   const now=Date.now();
   const duePrompts = reviewDue(reviewPrompts,reviewHistory,now);
   const nextReviewAt=reviewPrompts.reduce((soon,p)=>{const r=reviewHistory[p.key];return r&&r.due>now?Math.min(soon,r.due):soon;},Infinity);
@@ -407,12 +409,12 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   const studyGroups=GROUPS.filter(g=>availableModules.some(m=>m.group===g));
   const studyIndex=Math.max(0,studyGroups.indexOf(studyGroup));
   const selectedStudyGroup=studyGroups[studyIndex];
-  const openTrainingLocation=()=>{go('menu');setTrainingLocation(editionVersion(country)===US_VERSION?'US':editionVersion(country)===DRAFT_VERSION?'GB':'');setTrainingLocationOpen(true);};
+  const openTrainingLocation=()=>{go('menu');setTrainingLocation(trainingPlace);setTrainingLocationOpen(true);};
   const locationLink=<button className="hs-link hs-course-location-link" onClick={()=>moveScreen(openTrainingLocation)}>Update training location</button>;
   const pastModules=MODULES.flatMap(m=>[DRAFT_VERSION,US_VERSION,COMMON_VERSION].filter(v=>v!==editionVersion(country)).flatMap(v=>{const scores=Object.keys(prog).filter(k=>regionalCards(m.id,v===DRAFT_VERSION?'United Kingdom':v===US_VERSION?'US':COMMON).some(c=>['tap','sc','x'].some(q=>k===`${v}:${c.n}-${q}`||k.startsWith(`${v}:${c.n}-${q}:`)))).length;const record=stats[`${v}:${m.id}`];return scores||record?[{m,v,scores,record}]:[];}));
   let body: React.ReactNode;
   if (!setupDone) body = <Setup contexts={contexts} setContexts={setContexts} places={lsPlaces} setPlaces={setLsPlaces} around={lsAround} setAround={setLsAround} place={place} setPlace={setSetupPlace} area={area} setArea={setArea} finish={finishSetup} skip={finishSetup} />;
-  else if(trainingLocationOpen) body=<div className="hs-body" key="training-location"><h1 className="hs-h1">Training location</h1><p className="hs-p">Optional. Set the country where you want to learn first-aid. This won’t change your Safety lookup.</p><PlacePicker value={trainingLocation} onChange={setTrainingLocation}/><button className="hs-btn pri" disabled={!trainingLocation} onClick={()=>{setGuidance(guidanceForPlace(trainingLocation));go('train');}}>Use this location</button><button className="hs-link" onClick={()=>go('train')}>Continue without changing the location</button><button className="hs-link" onClick={()=>moveScreen(()=>setTrainingLocationOpen(false))}>Cancel</button></div>;
+  else if(trainingLocationOpen) body=<div className="hs-body" key="training-location"><h1 className="hs-h1">Training location</h1><p className="hs-p">Optional. Set the country where you want to learn first-aid. This won’t change your Safety lookup.</p><PlacePicker value={trainingLocation} onChange={setTrainingLocation}/><button className="hs-btn pri" disabled={!trainingLocation} onClick={()=>{setTrainingOverride(trainingLocation);setGuidance(guidanceForPlace(trainingLocation));go('train');}}>Use this location</button><button className="hs-link" onClick={()=>go('train')}>Continue without changing the location</button><button className="hs-link" onClick={()=>moveScreen(()=>setTrainingLocationOpen(false))}>Cancel</button></div>;
   else if (unavailable) body=<div className="hs-body hs-access-body"><h1 className="hs-h1">{unavailable.title}</h1><p className="hs-p">This module isn’t available right now.</p><button className="hs-btn" onClick={()=>setUnavailable(null)}>Back</button></div>;
   else if (upgrade && (locked || lockedActivity)) body=<UnlockCourse country={country} onBack={()=>setUpgrade(false)} onKeep={()=>go(tab)} returnLabel={`Back to ${tabNames[tab]}`} overviewLabel={lockedActivity ? 'Back to activity overview' : 'Back to module overview'} onUnlock={onUnlockCourse} />;
   else if (freeCourse && lockedActivity) body = <div className="hs-body hs-access-body" key={lockedActivity}>
@@ -421,9 +423,9 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   </div>;
   else if (locked) body=<LockedModule country={country} mod={locked} backLabel={tab === 'train' && library ? 'Back to training library' : `Back to ${tabNames[tab]}`} onBack={()=>setLocked(null)} onUnlock={()=>setUpgrade(true)} />;
   else if (reviewRun) body = <ReviewSession prompts={reviewRun.prompts} sample={reviewRun.sample} onAnswer={(key,correct)=>setReviewHistory(recordDelayedAnswer(reviewHistory,key,correct,Date.now()))} onExit={()=>setReviewRun(null)} returnLabel={tab==='progress'?'Back to Progress':'Back to Train'} cue={value=>cue(value==='continue'?'confirm':value)} />;
-  else if (!freeCourse && scenarioRuns) body = <ScenarioRuns onExposure={onExposure} access={appAccess} contexts={contexts} tags={tags} cue={cue} country={country} onLeave={() => setScenarioRuns(false)} />;
-  else if (!freeCourse && rapid) body = <RapidFire onExposure={onExposure} access={appAccess} contexts={contexts} tags={tags} cue={cue} country={country} onLeave={() => setRapid(false)} />;
-  else if (session) body = <Session onExposure={onExposure} parts={session.parts} cue={cue} mod={session.mod} country={country} onLeave={() => { setSession(null); }} onDone={completeSession} onResult={(k) => { const now=new Date();if(!savedTrainingDays||!days.includes(localDay(now)))setTrainingDays(recordTrainingDay(days,now));setProg({ ...prog, [k]: now.toISOString() }); }} />;
+  else if (!freeCourse && scenarioRuns) body = <ScenarioRuns onExposure={onExposure} access={appAccess} contexts={contexts} tags={tags} cue={cue} country={country} trainingPlace={trainingPlace} onLeave={() => setScenarioRuns(false)} />;
+  else if (!freeCourse && rapid) body = <RapidFire onExposure={onExposure} access={appAccess} contexts={contexts} tags={tags} cue={cue} country={country} trainingPlace={trainingPlace} onLeave={() => setRapid(false)} />;
+  else if (session) body = <Session onExposure={onExposure} parts={session.parts} cue={cue} mod={session.mod} country={country} trainingPlace={trainingPlace} onLeave={() => { setSession(null); }} onDone={completeSession} onResult={(k) => { const now=new Date();if(!savedTrainingDays||!days.includes(localDay(now)))setTrainingDays(recordTrainingDay(days,now));setProg({ ...prog, [k]: now.toISOString() }); }} />;
   else if (tab === 'train' && adding) { const tg = (l: string[], s: (v: string[]) => void, x: string) => s(l.includes(x) ? l.filter(y => y !== x) : [...l, x]); body = <div className="hs-body" key="add">
     <h1 className="hs-h1">Add training</h1><p className="hs-p">Add anything that is part of your life and your training will fit around it.</p>
     <div className="hs-eyebrow">Where you spend time</div>
@@ -435,7 +437,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   else if (tab === 'train' && active) body = <div className="hs-body" key={active.id}>
     <h1 className="hs-h1">{active.title}</h1>{(!isDraft(active, country) || SHOW_REVIEW_CHROME) && <p className="hs-p">{isDraft(active, country) ? "Training sources" : active.blurb}</p>}<DraftLabel mod={active} country={country} />{!isDraft(active, country) && WHY[active.id] && <><div className="hs-eyebrow">Why it matters</div><p className="hs-p">{WHY[active.id]}</p></>}
     <div className="hs-eyebrow">Parts</div>
-    {modulePlan(active).map((part,i) => <div className="hs-row" key={partKey(part)} style={{ cursor:'default' }}><span className="n">{i + 1}</span><span className="t">{local(practiceText(part.card.title,country))}</span></div>)}
+    {modulePlan(active).map((part,i) => <div className="hs-row" key={partKey(part)} style={{ cursor:'default' }}><span className="n">{i + 1}</span><span className="t">{local(practiceText(part.card.title,country,trainingPlace))}</span></div>)}
     <button className="hs-btn pri" style={{ marginTop: 14 }} onClick={()=>moveScreen(()=>startSession(active))}>Start training</button>
     <button className="hs-btn" onClick={()=>moveScreen(()=>setActive(null))}>Back</button></div>;
   else if (tab === 'train' && library && freeCourse) body = <div className="hs-body hs-access-body" key="free-library">
@@ -462,7 +464,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   else if (tab === 'study' && studyMod) { const m = studyMod; body = <div className="hs-body" key={'study-' + m.id}>
     <h1 className="hs-h1">{m.title}</h1>
     <DraftLabel mod={m} country={country} />{!isDraft(m, country) && WHY[m.id] && <p className="hs-p">{WHY[m.id]}</p>}
-    {modulePlan(m).map(({ card:c, id }, i) => <div key={`${c.n}:${id}`} className="hs-row hs-part"><p className="hs-case-setting">Part {i+1}</p><b>{local(practiceText(c.title,country))}</b><ol>{c.steps.map((s, i) => <li key={i}>{local(practiceText(s,country))}<StudyArt card={c} i={i} country={country} /></li>)}</ol></div>)}
+    {modulePlan(m).map(({ card:c, id }, i) => <div key={`${c.n}:${id}`} className="hs-row hs-part"><p className="hs-case-setting">Part {i+1}</p><b>{local(practiceText(c.title,country,trainingPlace))}</b><ol>{c.steps.map((s, i) => <li key={i}>{local(practiceText(s,country,trainingPlace))}<StudyArt card={c} i={i} country={country} /></li>)}</ol></div>)}
     <button className="hs-btn pri" onClick={() => moveScreen(() => { setTab('train'); startSession(m); })}>Start training</button>
     <button className="hs-btn" onClick={()=>moveScreen(()=>setStudyMod(null))}>Back to Study</button></div>; }
   else if (tab === 'study') body = <div className="hs-body hs-study-library" key="study"><h1 className="hs-h1">Study</h1><p className="hs-p">Choose a topic to read through.</p>

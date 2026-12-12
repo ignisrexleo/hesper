@@ -1,6 +1,6 @@
 import React from 'react';
 import {countryLabel} from './territory';
-import contacts from './dispatch.json';
+import contacts from './dispatch.json' with { type: 'json' };
 
 type Dispatch={heading?:string;number?:string;note?:string;source:string;authority:string};
 export const dispatch:Record<string,Dispatch>=contacts;
