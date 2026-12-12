@@ -1,7 +1,7 @@
 sha256	bytes	path	role
 9a5c62341d0e5c200efc18ad47707cbc658a6c3369123260a614e64d300924bc	52	.gitattributes	Checkout byte-normalization rules
 5c54cfc1a6004ffa85ab8f04c5af2b88adb6b3cc6915044a67bf0d7001dcd494	97	.gitignore	Local/build data exclusions
-97b8be78c53e252e8042dc9de5989b9e84858c541c116de481f6fd8f37673760	9951	README.md	Published overview and release notes at the reference source revision
+27f7632d6889c42e9df0bbec6d977dc0bc1ea6d704a51ff5f75783f9a751a0ef	10460	README.md	Published overview and release notes at the reference source revision
 065e4a92a240fe11a0ea230491ad9dabef143f5fd5a3e6884ad6f0395666a971	1824	android/.gitignore	Exact Android project, wrapper, build or dependency configuration
 99c54e51ee601a60fbde8016b2cbf717483bc2e92773be86c9247d02a7fa6ea4	26	android/app/.gitignore	Exact Android project, wrapper, build or dependency configuration
 c829eef903e1c1b961978ad10d0f708c9a1e65d1a4191c70790168d4883b2b24	2142	android/app/build.gradle	Exact Android project, wrapper, build or dependency configuration
@@ -56,12 +56,12 @@ b187b4c52e749f5760afdd6fadc31b2a98ad35fb249bf0dff03b72650f320409	8733	android/gr
 6ce098d15ebd69b44c4ecd786bca1bdc366340d2459b2af4d7bb0ab317aa9669	208	android/settings.gradle	Exact Android project, wrapper, build or dependency configuration
 83d502c9ed8fcf1dd4791482067abeedbebae49fafe9cd14a8a1f5891deb0d88	498	android/variables.gradle	Exact Android project, wrapper, build or dependency configuration
 cad7631825e4688c075ef81718828982b13b8b744ff8e968b538e9801c110265	161	capacitor.config.json	Native app identity, web directory and WebView settings
-b011b5dfd0d3ee0a840d0f3e6a8087e7761b1d81ea34abc52770937ee4824859	5202	docs/reproduction/README.md	Release reproduction documentation, tool or SHA-256 manifest
-b4a56e6483d7c4aaad2d5ab962933d12c59b8db757c29181b4f633a165d77073	13218	docs/reproduction/behaviour.md	Release reproduction documentation, tool or SHA-256 manifest
+43bfdce1f31168d19a80c629b358e8c77c813606a5f74a71f4b17935ab8835ec	5190	docs/reproduction/README.md	Release reproduction documentation, tool or SHA-256 manifest
+52be225ddc2bc032ce885486f9cc5a4ecfcfef99f6b8cc81a3eca7025aca2ba9	13279	docs/reproduction/behaviour.md	Release reproduction documentation, tool or SHA-256 manifest
 276fd6813697f95325a8077f60824015e40809a317e01a2a21fa6d3906672804	8886	docs/reproduction/inventory.py	Release reproduction documentation, tool or SHA-256 manifest
-670bd17a6c09d1406ac8a518c538bd189b983ccf75870758781159654a35931e	8834	docs/reproduction/native-web-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
-faedfebfa084c2f580f179f7d1f5913f8095b3f4aedcbcbf22975b25978876a3	18322	docs/reproduction/pages-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
-f61d5d3c0e6a74d1bea3f6a9be74d5163d1e39ffb53eed84e99b464072f49fd7	159795	docs/reproduction/source-files.tsv	Release reproduction documentation, tool or SHA-256 manifest
+5960ed2a7d553a4ba1c7e48f23d9f315bb568cf9f379375897ad1e0aafe2e297	8834	docs/reproduction/native-web-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
+806c6b69f9b230cb06b749dc407703f3842c3386dabc56602afd3a7d4cdb3f77	18322	docs/reproduction/pages-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
+e4eabc98ca65f382854637bddd0dfa091bbe96a4760084219d0e795322fd75db	160128	docs/reproduction/source-files.tsv	Release reproduction documentation, tool or SHA-256 manifest
 89353b6dfbd27771573c235b06d31840fa2f07d467e6ae8b54ef1a303617a990	1670	docs/reproduction/verify.mjs	Release reproduction documentation, tool or SHA-256 manifest
 47e02826f57e29bce4e227b535d71bd778be960ef7e30fc393ad62c287fb1aab	534	index.html	Native web entry markup and security policy
 2b7132a9943d2622e51e656897ca5162f56b121b40b423dedce1fbc699dba88a	206	ios/.gitignore	Exact iOS project/target configuration, app metadata, build settings or dependencies
@@ -88,7 +88,7 @@ fe98452f161dbfd0917c2e4df46164d17df3bab538261de4ec66cc2715ce3f5c	2259	ios/App/Ap
 35a8e86ed4e362346de9755d3de50e136dffd00d71a56250790e8bb643f3fd4d	82038	package-lock.json	Complete locked npm dependency resolution and integrity
 4be8accd1c0480c5b0f7d852e4e25533ccc0ee4b0d81500687b59f464de9abcc	829	package.json	Build/test entrypoints and dependency constraints
 cb096a0210cfd77e1c413f8cd98e9c884cac67e1506a5147fcfc2b4f75e6236c	911	src/AnswerFeedback.tsx	Correct and incorrect feedback copy, retry display, exact image and accessibility status
-2545782e50a47a6389752ec92041628efef96f77896f95aa6c38b35a1b5347b9	46395	src/App.tsx	State transitions, view text and markup, questionnaire, navigation, Train, Study, Menu, Safety, themes, Progress and session controls
+29d1b05ea4814360df58adcd9af0c419e1dd39cefb59b02ac302e71f988dab60	46394	src/App.tsx	State transitions, view text and markup, questionnaire, navigation, Train, Study, Menu, Safety, themes, Progress and session controls
 304c9e7fd6ff87185e17543293fe69ba134ce71b48bccbc5ec8379e0b110d058	3023	src/EmergencyPanel.tsx	Safety contact display, routing notes, source links and area-specific prompts
 cb670abe8b74e2f9c240db9336dce3994bbc16655692f7d5783d869bcc7a1976	1159	src/PartTransition.tsx	Theme-aware timed lesson-only interlude and accessible skip button
 0da5d2a07f1ba0a3a1514ad76d297a4cb8c287978755a7b7056eb4e04b0afb93	1335	src/PlacePicker.tsx	Country search, browse, disambiguation and selected contact controls
@@ -360,7 +360,7 @@ c8dc0fbfabcdbee0fb1e391a3d5dd904d1d24b7b578b99127412d90160ab752b	2154	src/privat
 b2ccb32e0c7ea985c7e29c8c170f2093c4199cb812b90d1717d5f73d23cee7ca	3091	src/retention.ts	Delayed review keys, gaps, due selection, counts and history validation
 b918d832df140397eb0310e9c86b30be0d38daaa8e2ecddb1b0558c098a21bbd	1131	src/review-invite.ts	Sample review eligibility, counters, dismissal and timing rules
 c6b135d3401e27dd817ea9b5d6e1f91644e3bc6d1a10306b19d74be0e029370e	4223	src/review.ts	Clinical source links, source titles, review gates and draft metadata
-582aad5c9bc0329c3ccfccc90361b614516492d27c38523cc5fa4b5c92ea7d88	2988	src/session-plan.ts	Exact decision ordering, starts, prompts, option rotation and shuffle rules
+a62e3d9c88ebaebc827a3304717cb410b1635804135f62b9191ed1364f2e1c1d	3256	src/session-plan.ts	Exact decision ordering, starts, prompts, option rotation and shuffle rules
 1e974674e6e95939d90dc510c535bfb6af35889d5f5b3707991a65f3a323aac3	24611	src/style.css	All themes, color tokens, component layout, fonts, spacing, breakpoints and visual states
 04081909a49dc23631c8cc34cacb8e8a5b8bf7e870ac63c68fcf4842b9c7e474	17763	src/territories.json	Verbatim territory labels, codes, aliases and lookup input data
 855f6f3a66990356fbbbdb6082095054f4572511450a2fadceb84067baba9e41	2664	src/territory.ts	Territory match, list filtering, aliases and country selection rules
@@ -373,7 +373,7 @@ cec3cc9108afde4cf141a955a08fda1bc98deced23c2dc2b71f31910632dc38c	4718	tests/loca
 e0af4a99c732b4aab36a62f1512a1918fe92a7538c86a18ff76c2c59eb4a79a8	1139	tests/ordering.test.ts	Executable regression or bundle contract: ordering
 5995fb00ac1ffe28f91713e8d3d392e195f724fc22e12ab5df8f48d05dd95d25	2341	tests/pages-artwork.test.ts	Executable regression or bundle contract: pages artwork
 1f99097d7f8074865aafbf64fa1fb5a5a37d2e0e051294518f9eb82bef59800b	2461	tests/pages-dispatch.test.ts	Executable regression or bundle contract: pages dispatch
-b00a6c4537f10cba444eaab96eaf6b68f43df5dbbf430570f74bb4b3144d1f52	4199	tests/pages-module-plan.test.ts	Executable regression or bundle contract: pages module plan
+c9d8d0200c97149f98ed81e86154c7687b984665eaeecee104259abc4aad7263	4450	tests/pages-module-plan.test.ts	Executable regression or bundle contract: pages module plan
 cb26aff8becec40eff6dd142b9b2b347c073c0db7eb23b742fa679e8faa4c42a	2066	tests/practice-depth.test.ts	Executable regression or bundle contract: practice depth
 3a3e522d22f2cb0efbe938e9edc15004975339069185a49b1feec36afae26ed5	2879	tests/profile.test.ts	Executable regression or bundle contract: profile
 6176463cdd08500c4a2e81b315fc358792e5e8a5f11e1738246b99413a77b342	1652	tests/question-art.test.ts	Executable regression or bundle contract: question art

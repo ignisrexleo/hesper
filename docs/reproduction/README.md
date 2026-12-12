@@ -6,7 +6,7 @@ This is a reproduction contract, not a prompt to redesign Hesper. **Use the pinn
 
 | Input or output | Exact reference |
 | --- | --- |
-| Application source | `e057e630fda4edd4689bae0aa1b250c9e62ca4d6` |
+| Application source | `1b0c143ca33829144510baf8129cacc69de33771` |
 | GitHub Pages deployed tree | `c51cc757810cb2078ce28e97083cabf00fd675f5` |
 | Runtime used to build | Linux x64, Node `22.23.5`, npm `10.9.9` |
 | Packages | Install with the source revision’s `package-lock.json` and `npm ci`; do not substitute versions. |
@@ -22,7 +22,7 @@ Have Git, Node and npm in the versions above. Install dependencies through the l
 git clone https://github.com/ignisrexleo/hesper.git hesper
 cd hesper
 DOCS="$PWD/docs/reproduction"
-git worktree add --detach ../hesper-exact e057e630fda4edd4689bae0aa1b250c9e62ca4d6
+git worktree add --detach ../hesper-exact 1b0c143ca33829144510baf8129cacc69de33771
 cd ../hesper-exact
 node --version  # v22.23.5
 npm --version   # 10.9.9

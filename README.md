@@ -28,6 +28,7 @@ Record every shipped change here as part of its release. Update the current-beha
 
 | Date | Source / Pages | What shipped |
 | --- | --- | --- |
+| 12 Dec 2026 | `1b0c143` / `c51cc75` | Extended the native transition to forward part boundaries in scenario-first module sessions without changing the rotated opener, review or separate practice-case flows. The deployed Pages files are unchanged. |
 | 12 Dec 2026 | `e057e63` / `c51cc75` | Added the theme-responsive lesson-only part transition in Pages (core and matched parts) and native standard module runs. A forward arrow skips the 1.75-second transition. The on-screen skip caption is omitted; Reduced Motion bypasses the visual. |
 | 12 Dec 2026 | `cbf538b` / `707f7a3` | Switched to responsive lossless web illustrations and prioritized visible images. Restored five exact step bindings and one AED feedback binding where matching art already existed. Native bundle unchanged. |
 | 12 Dec 2026 | `799df71` / `25436ae` | Localised emergency instructions throughout training, study, scenario runs, quiz and review. India uses 112; when a single country-level number cannot be confirmed, lessons use local emergency wording. |
