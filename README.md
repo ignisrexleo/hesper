@@ -14,12 +14,17 @@ Use the **Access view** switch to try Free and Full in either order. Both use th
 - Each module has one Start training path. Its Parts list shows the core first and then the scenarios that match the questionnaire. Train and Study use the same list. Correct answers to matched scenarios count toward progress; changing the questionnaire changes which questions count, without erasing answers. Country selects the underlying material and emergency instructions without adding labels like “US warehouse”.
 - The seven-stop Quick Tour uses fade and scale. Main tabs and Study categories use bounded spring motion; main tabs suppress Safari’s duplicate tap highlight and keep keyboard focus visible. Reduced Motion switches instantly. The Study track has an outline in both themes, and Progress has an outlined Go to Train button.
 
+### Rebuild Hesper exactly
+
+Use the [1:1 regeneration spec](docs/reproduction/README.md). It pins the exact source, assets and toolchain, maps every tracked file, and verifies the compiled web preview and native web bundle byte for byte. Keep this spec with each release.
+
 ### Web release log
 
 Record every shipped change here as part of its release. Update the current-behaviour summary and [maintainer guide](walkthrough/README.md) as needed. Include the source and Pages commits so the next maintainer can reproduce what testers saw.
 
 | Date | Source / Pages | What shipped |
 | --- | --- | --- |
+| 12 Dec 2026 | Docs only | Added the 1:1 regeneration spec, complete source inventory, and byte verification for both web bundles. The live preview did not change. |
 | 12 Dec 2026 | `2f3f42c` / `a0edd6b` | Removed the second iOS Safari tap highlight on the main tabs and prevented an occasional last-frame snap-back. Kept the bounded spring and keyboard focus. |
 | 12 Dec 2026 | `c444546` / `110de22` | Locked Scenario runs and Rapid-fire quiz in Free without hiding them. Switching to Free closes either activity, and the tour explains the lock. |
 | 12 Dec 2026 | `cd8b947` / `7fdd98c` | Combined core and questionnaire-matched scenarios in one Parts list and one Start training flow. Study mirrors that list, matched answers count toward completion, and country-specific material no longer gets unnecessary location labels. |
