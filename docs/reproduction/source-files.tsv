@@ -1,7 +1,7 @@
 sha256	bytes	path	role
 9a5c62341d0e5c200efc18ad47707cbc658a6c3369123260a614e64d300924bc	52	.gitattributes	Checkout byte-normalization rules
 5c54cfc1a6004ffa85ab8f04c5af2b88adb6b3cc6915044a67bf0d7001dcd494	97	.gitignore	Local/build data exclusions
-b76a3137a014e0c9cec50633608184792d3a44f9889610bc0db3afc88458d59e	9443	README.md	Published overview and release notes at the reference source revision
+97b8be78c53e252e8042dc9de5989b9e84858c541c116de481f6fd8f37673760	9951	README.md	Published overview and release notes at the reference source revision
 065e4a92a240fe11a0ea230491ad9dabef143f5fd5a3e6884ad6f0395666a971	1824	android/.gitignore	Exact Android project, wrapper, build or dependency configuration
 99c54e51ee601a60fbde8016b2cbf717483bc2e92773be86c9247d02a7fa6ea4	26	android/app/.gitignore	Exact Android project, wrapper, build or dependency configuration
 c829eef903e1c1b961978ad10d0f708c9a1e65d1a4191c70790168d4883b2b24	2142	android/app/build.gradle	Exact Android project, wrapper, build or dependency configuration
@@ -56,12 +56,12 @@ b187b4c52e749f5760afdd6fadc31b2a98ad35fb249bf0dff03b72650f320409	8733	android/gr
 6ce098d15ebd69b44c4ecd786bca1bdc366340d2459b2af4d7bb0ab317aa9669	208	android/settings.gradle	Exact Android project, wrapper, build or dependency configuration
 83d502c9ed8fcf1dd4791482067abeedbebae49fafe9cd14a8a1f5891deb0d88	498	android/variables.gradle	Exact Android project, wrapper, build or dependency configuration
 cad7631825e4688c075ef81718828982b13b8b744ff8e968b538e9801c110265	161	capacitor.config.json	Native app identity, web directory and WebView settings
-28893193f53499318209ca45698579e28fac4488397b73373583455adb3e7d5c	5187	docs/reproduction/README.md	Release reproduction documentation, tool or SHA-256 manifest
-ad2993bcaefd578c894c794a5e0897c39280615c4dcfaa64bb1334bf2eca552a	12724	docs/reproduction/behaviour.md	Release reproduction documentation, tool or SHA-256 manifest
-e82be4d3984e44596d41fde415115d9d1ab8af08232fc5369aa756d2b27a5e51	8795	docs/reproduction/inventory.py	Release reproduction documentation, tool or SHA-256 manifest
+b011b5dfd0d3ee0a840d0f3e6a8087e7761b1d81ea34abc52770937ee4824859	5202	docs/reproduction/README.md	Release reproduction documentation, tool or SHA-256 manifest
+b4a56e6483d7c4aaad2d5ab962933d12c59b8db757c29181b4f633a165d77073	13218	docs/reproduction/behaviour.md	Release reproduction documentation, tool or SHA-256 manifest
+276fd6813697f95325a8077f60824015e40809a317e01a2a21fa6d3906672804	8886	docs/reproduction/inventory.py	Release reproduction documentation, tool or SHA-256 manifest
 670bd17a6c09d1406ac8a518c538bd189b983ccf75870758781159654a35931e	8834	docs/reproduction/native-web-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
-a18297ce4bb3c0011d4f903b78e5325ebb07a4fe6a7e87493215edc6a69cf001	9202	docs/reproduction/pages-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
-67550d1b29acbcb029f45f85173a91a1ba25e88c548fb4af056129f94c6c100f	127640	docs/reproduction/source-files.tsv	Release reproduction documentation, tool or SHA-256 manifest
+faedfebfa084c2f580f179f7d1f5913f8095b3f4aedcbcbf22975b25978876a3	18322	docs/reproduction/pages-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
+f61d5d3c0e6a74d1bea3f6a9be74d5163d1e39ffb53eed84e99b464072f49fd7	159795	docs/reproduction/source-files.tsv	Release reproduction documentation, tool or SHA-256 manifest
 89353b6dfbd27771573c235b06d31840fa2f07d467e6ae8b54ef1a303617a990	1670	docs/reproduction/verify.mjs	Release reproduction documentation, tool or SHA-256 manifest
 47e02826f57e29bce4e227b535d71bd778be960ef7e30fc393ad62c287fb1aab	534	index.html	Native web entry markup and security policy
 2b7132a9943d2622e51e656897ca5162f56b121b40b423dedce1fbc699dba88a	206	ios/.gitignore	Exact iOS project/target configuration, app metadata, build settings or dependencies
@@ -88,8 +88,9 @@ fe98452f161dbfd0917c2e4df46164d17df3bab538261de4ec66cc2715ce3f5c	2259	ios/App/Ap
 35a8e86ed4e362346de9755d3de50e136dffd00d71a56250790e8bb643f3fd4d	82038	package-lock.json	Complete locked npm dependency resolution and integrity
 4be8accd1c0480c5b0f7d852e4e25533ccc0ee4b0d81500687b59f464de9abcc	829	package.json	Build/test entrypoints and dependency constraints
 cb096a0210cfd77e1c413f8cd98e9c884cac67e1506a5147fcfc2b4f75e6236c	911	src/AnswerFeedback.tsx	Correct and incorrect feedback copy, retry display, exact image and accessibility status
-3cf738f24d470ec04b05c1808f5fdec1f21bc444825f5a4565a15182b817ef62	44957	src/App.tsx	State transitions, view text and markup, questionnaire, navigation, Train, Study, Menu, Safety, themes, Progress and session controls
+2545782e50a47a6389752ec92041628efef96f77896f95aa6c38b35a1b5347b9	46395	src/App.tsx	State transitions, view text and markup, questionnaire, navigation, Train, Study, Menu, Safety, themes, Progress and session controls
 304c9e7fd6ff87185e17543293fe69ba134ce71b48bccbc5ec8379e0b110d058	3023	src/EmergencyPanel.tsx	Safety contact display, routing notes, source links and area-specific prompts
+cb670abe8b74e2f9c240db9336dce3994bbc16655692f7d5783d869bcc7a1976	1159	src/PartTransition.tsx	Theme-aware timed lesson-only interlude and accessible skip button
 0da5d2a07f1ba0a3a1514ad76d297a4cb8c287978755a7b7056eb4e04b0afb93	1335	src/PlacePicker.tsx	Country search, browse, disambiguation and selected contact controls
 05fc44a4fed1972a094dd0c5bb12e86e1e44423b232e3e2d090c584632314e97	8436	src/QuickTour.tsx	Seven-stop tour, exact copy, spotlight layout, controls, keyboard behaviour and card animation
 518a01142c04d3f3418c66e758d689a95d0510d96307d2c51b617e83ecc63efc	4134	src/RapidFire.tsx	Full quiz UI, card selection, shuffling, scoring and question transitions
@@ -359,8 +360,8 @@ c8dc0fbfabcdbee0fb1e391a3d5dd904d1d24b7b578b99127412d90160ab752b	2154	src/privat
 b2ccb32e0c7ea985c7e29c8c170f2093c4199cb812b90d1717d5f73d23cee7ca	3091	src/retention.ts	Delayed review keys, gaps, due selection, counts and history validation
 b918d832df140397eb0310e9c86b30be0d38daaa8e2ecddb1b0558c098a21bbd	1131	src/review-invite.ts	Sample review eligibility, counters, dismissal and timing rules
 c6b135d3401e27dd817ea9b5d6e1f91644e3bc6d1a10306b19d74be0e029370e	4223	src/review.ts	Clinical source links, source titles, review gates and draft metadata
-016630bc682ef67a35bf21c176e600458f30cd59ed9c90694fcefbc6c1ab2e9d	2572	src/session-plan.ts	Exact decision ordering, starts, prompts, option rotation and shuffle rules
-957389bc4a2a132324ca05db6120dcc646b33f247440b58aa434dada459e7cc2	23144	src/style.css	All themes, color tokens, component layout, fonts, spacing, breakpoints and visual states
+582aad5c9bc0329c3ccfccc90361b614516492d27c38523cc5fa4b5c92ea7d88	2988	src/session-plan.ts	Exact decision ordering, starts, prompts, option rotation and shuffle rules
+1e974674e6e95939d90dc510c535bfb6af35889d5f5b3707991a65f3a323aac3	24611	src/style.css	All themes, color tokens, component layout, fonts, spacing, breakpoints and visual states
 04081909a49dc23631c8cc34cacb8e8a5b8bf7e870ac63c68fcf4842b9c7e474	17763	src/territories.json	Verbatim territory labels, codes, aliases and lookup input data
 855f6f3a66990356fbbbdb6082095054f4572511450a2fadceb84067baba9e41	2664	src/territory.ts	Territory match, list filtering, aliases and country selection rules
 52e3185d8af249233f79b9f07165bc35ae1cf1b2e3697dd7eb23063b64c07c4a	5548	src/training-context.ts	Structured-context types, equipment/channel state and validation
@@ -372,7 +373,7 @@ cec3cc9108afde4cf141a955a08fda1bc98deced23c2dc2b71f31910632dc38c	4718	tests/loca
 e0af4a99c732b4aab36a62f1512a1918fe92a7538c86a18ff76c2c59eb4a79a8	1139	tests/ordering.test.ts	Executable regression or bundle contract: ordering
 5995fb00ac1ffe28f91713e8d3d392e195f724fc22e12ab5df8f48d05dd95d25	2341	tests/pages-artwork.test.ts	Executable regression or bundle contract: pages artwork
 1f99097d7f8074865aafbf64fa1fb5a5a37d2e0e051294518f9eb82bef59800b	2461	tests/pages-dispatch.test.ts	Executable regression or bundle contract: pages dispatch
-3e72e610eaaf193e3383eed30a01e75f4f1e87a55cd0dce8e6b4f9a8935bbee2	2974	tests/pages-module-plan.test.ts	Executable regression or bundle contract: pages module plan
+b00a6c4537f10cba444eaab96eaf6b68f43df5dbbf430570f74bb4b3144d1f52	4199	tests/pages-module-plan.test.ts	Executable regression or bundle contract: pages module plan
 cb26aff8becec40eff6dd142b9b2b347c073c0db7eb23b742fa679e8faa4c42a	2066	tests/practice-depth.test.ts	Executable regression or bundle contract: practice depth
 3a3e522d22f2cb0efbe938e9edc15004975339069185a49b1feec36afae26ed5	2879	tests/profile.test.ts	Executable regression or bundle contract: profile
 6176463cdd08500c4a2e81b315fc358792e5e8a5f11e1738246b99413a77b342	1652	tests/question-art.test.ts	Executable regression or bundle contract: question art
@@ -380,14 +381,15 @@ cb15d450265f3a6ee8b62b56f7250fcc6c6c908b42956d29c20cd7870d552c51	2693	tests/rete
 b0f5b97444bdec7762b8291b0ed646ed4c628efb0f4e36f064281a1acb705e96	1836	tests/review-invite.test.ts	Executable regression or bundle contract: review invite
 ccf8d60bb3f281715825382f07e0ea86794a2cf07e96858f00b11fdada6e2a52	537	tests/review-order.test.ts	Executable regression or bundle contract: review order
 20038e216b1f9e9a8ab44f072c02a507dda5718c9fd651555d9bf4bc7e50d309	79	vite.config.mjs	Native Vite configuration
-9c83dcdae3f077e00a508afa00f3f5299d3860153ccdf2bc704ad7702ac6c775	4345	walkthrough/README.md	Web client usage and release procedure at the reference source revision
+e3ded16748a14cfe5d8aaa1e2ce0669ee3b2d111c34bf8a851ab03f2f737d06f	4690	walkthrough/README.md	Web client usage and release procedure at the reference source revision
 65c6ad47183840a894efca14d883af812c2c9d4bca5c9f9e86b550bf63b24ba9	493	walkthrough/index.html	Exact Pages entry HTML, metadata, favicon and app mount
 8e04abd7946a308de3671f2ee83f7d2dfa18c15927ab84a7ba643161b3fd8b46	1085	walkthrough/src/AnswerFeedback.tsx	Correct and incorrect feedback copy, retry display, exact image and accessibility status
-1a259367c694f73ceeccbe21bff0bffd0c46026b2d3ec3c2d1556a5fa3d50951	54539	walkthrough/src/App.tsx	State transitions, view text and markup, questionnaire, navigation, Train, Study, Menu, Safety, themes, Progress and session controls
+a4ed6bdd80a49a33a1d65ca945b00588a65208388f5ef5baa5ffd56c9c62c1f6	55925	walkthrough/src/App.tsx	State transitions, view text and markup, questionnaire, navigation, Train, Study, Menu, Safety, themes, Progress and session controls
 b7d4ff27f83e1586e757d9e2825ed8d5f78b81b2e8212f92bf641172700ebce5	7910	walkthrough/src/CourseAccess.tsx	Included and locked rows, lock icon, locked overviews, benefit lists and no-charge unlock UI
 91117fddec30725fdc5ea425d469674605749c86ffa7611571f3404c2c838297	3045	walkthrough/src/EmergencyPanel.tsx	Safety contact display, routing notes, source links and area-specific prompts
 beac2d619c72a5ca86c90cc4fc2fdcce0fb8cb9f393fa786dcd749871918f20b	584	walkthrough/src/EnglishLanguage.tsx	English style context, labels and question rendering
 eeacbe6f11e9c0415b6e7e29052881ade81d6f3283787ccb79b676b3a8c8907e	665	walkthrough/src/LessonArtwork.tsx	Shared accessible responsive Train, Study and feedback illustration renderer and loading priority
+cb670abe8b74e2f9c240db9336dce3994bbc16655692f7d5783d869bcc7a1976	1159	walkthrough/src/PartTransition.tsx	Theme-aware timed lesson-only interlude and accessible skip button
 0da5d2a07f1ba0a3a1514ad76d297a4cb8c287978755a7b7056eb4e04b0afb93	1335	walkthrough/src/PlacePicker.tsx	Country search, browse, disambiguation and selected contact controls
 cadf5b7d7c93f1af886b64225ae90c346ed81e43ceb2bec8433ec74f293a71d4	8916	walkthrough/src/QuickTour.tsx	Seven-stop tour, exact copy, spotlight layout, controls, keyboard behaviour and card animation
 72386f37ffe400caac12168d0a3a0a1d74587bb80e05178b8f1aeaac0333a232	4697	walkthrough/src/RapidFire.tsx	Full quiz UI, card selection, shuffling, scoring and question transitions
@@ -826,7 +828,7 @@ e2a348d63afb5a6d9ea98fac6066f13a68de6a131de3fdcf28842baff1d8f76b	1044	walkthroug
 a4d76ecb229404611c32bb969be71f4086bc587e12908280ffe087aff1ea61ed	4042	walkthrough/src/major-injury-training.ts	Authored major injury content; exact steps, choices, answer indices, scenarios and feedback where present
 836df5c3b56a914fc4edcb8a35704565d98e888c2b35e2a3b5a65033f3d6785b	2491	walkthrough/src/marine-sting-training.ts	Authored marine sting content; exact steps, choices, answer indices, scenarios and feedback where present
 0fe7c66812a5063550796154dfdd1f4c55ed8f9c60f3adf327e4695a36171f35	5977	walkthrough/src/minor-injuries-training.ts	Authored minor injuries content; exact steps, choices, answer indices, scenarios and feedback where present
-8b689ad4ad9246d131203ffd149adba2b5a3a11a15c7336afd7e42285331e017	1618	walkthrough/src/module-plan.ts	Core then matched Parts order, session item plan, answer and part identities
+f6cd4acaf9578049bf2017815beb92028a414bbc308c13b59f81a5b85b219685	2075	walkthrough/src/module-plan.ts	Core then matched Parts order, session item plan, answer and part identities
 a9af9cfeb4d1321ffbc4a7435fc4bf79aa3caa15a3eb979ecaaf67aaf54676e4	240	walkthrough/src/motion.css	Reduced Motion and native view-transition handling in app CSS
 ecbb431916e7d97539b3746526d2131d66617e878c2d7ce99e5f0d21d9891648	1298	walkthrough/src/motion.ts	Screen motion commit order, duration, easing and interruption
 254c010aeb6068b9a0faae88f170e1557d9bce86784e567ce7ff4b4053e0748e	2782	walkthrough/src/mouth-bleeding-training.ts	Authored mouth bleeding content; exact steps, choices, answer indices, scenarios and feedback where present
@@ -854,7 +856,7 @@ ebb703c387a40e2a73ed3d3e42088a1c7cd18ce01a6e0c672f4617544669ea05	7957	walkthroug
 05e5ad6001db0c9b57ce2b241ef326268815bd03abf216eb8a4f0cc6b7b18e9a	2646	walkthrough/src/snakebite-training.ts	Authored snakebite content; exact steps, choices, answer indices, scenarios and feedback where present
 77e71d41bde40ca4326d13b987b33c5060251fa8c21e3835744ad70129461f6b	1281	walkthrough/src/streak.ts	Local-day ledger, legacy recovery and consecutive-day streak calculation
 389308e30aea6f1940b08d58e369d78686284d5a5a54ecc2b2e3cde10c0cf693	2224	walkthrough/src/stroke-depth-training.ts	Authored stroke depth content; exact steps, choices, answer indices, scenarios and feedback where present
-a40246b43d81ddcc51047c0ef861c415909f1b3ba79f4591214ef0218a269c20	27074	walkthrough/src/style.css	All themes, color tokens, component layout, fonts, spacing, breakpoints and visual states
+62ba4b9c6537d13f44a8ac77513a667d98e01c63316134cf6d383b9f96f68737	28542	walkthrough/src/style.css	All themes, color tokens, component layout, fonts, spacing, breakpoints and visual states
 04081909a49dc23631c8cc34cacb8e8a5b8bf7e870ac63c68fcf4842b9c7e474	17763	walkthrough/src/territories.json	Verbatim territory labels, codes, aliases and lookup input data
 855f6f3a66990356fbbbdb6082095054f4572511450a2fadceb84067baba9e41	2664	walkthrough/src/territory.ts	Territory match, list filtering, aliases and country selection rules
 52e3185d8af249233f79b9f07165bc35ae1cf1b2e3697dd7eb23063b64c07c4a	5548	walkthrough/src/training-context.ts	Structured-context types, equipment/channel state and validation

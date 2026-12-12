@@ -16,6 +16,8 @@ Use the **Access view** switch to try Free and Full in either order. Both use th
 
 - Train, Study and answer feedback use smaller browser-selected artwork. The CPR speakerphone, cabin and vessel alerts, and AED practice illustrations appear where the exact authored actions match. Steps and feedback without a matched drawing still use text.
 
+- At forward part boundaries, the next part name appears briefly inside the lesson area only. The same theme, header and progress bar stay in place. The arrow can skip the 1.75-second pause; Reduced Motion bypasses it.
+
 ### Rebuild Hesper exactly
 
 Use the [1:1 regeneration spec](docs/reproduction/README.md). It pins the exact source, assets and toolchain, maps every tracked file, and verifies the compiled web preview and native web bundle byte for byte. Keep this spec with each release.
@@ -26,6 +28,7 @@ Record every shipped change here as part of its release. Update the current-beha
 
 | Date | Source / Pages | What shipped |
 | --- | --- | --- |
+| 12 Dec 2026 | `e057e63` / `c51cc75` | Added the theme-responsive lesson-only part transition in Pages (core and matched parts) and native standard module runs. A forward arrow skips the 1.75-second transition. The on-screen skip caption is omitted; Reduced Motion bypasses the visual. |
 | 12 Dec 2026 | `cbf538b` / `707f7a3` | Switched to responsive lossless web illustrations and prioritized visible images. Restored five exact step bindings and one AED feedback binding where matching art already existed. Native bundle unchanged. |
 | 12 Dec 2026 | `799df71` / `25436ae` | Localised emergency instructions throughout training, study, scenario runs, quiz and review. India uses 112; when a single country-level number cannot be confirmed, lessons use local emergency wording. |
 | 12 Dec 2026 | `313dcc6` / `c56d485` | Named the actual return destination on locked module and activity screens and the unlock page. Preserved direct Train/Study return and module/activity overview links. |
