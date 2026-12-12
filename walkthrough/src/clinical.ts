@@ -1,8 +1,35 @@
+import {petBasics} from './pets-training.ts';
+import {ukChemicalBurn} from './chemical-burn-training.ts';
+import {ukStrokeDepth} from './stroke-depth-training.ts';
+import {ukCarePlan} from './care-plan-training.ts';
+import {ukChildFracture} from './child-fracture-training.ts';
+import {ukHeatColdAge} from './heat-cold-age-training.ts';
+import {ukFractureDepth} from './fracture-depth-training.ts';
+import {ukMarineSting} from './marine-sting-training.ts';
+import {ukCarbonMonoxide,ukButtonBattery} from './poisoning-depth-training.ts';
+import {ukSnakebite} from './snakebite-training.ts';
+import {ukHipFracture} from './hip-fracture-training.ts';
+import {ukChildConcussion} from './child-concussion-training.ts';
+import {ukMouthBleeding} from './mouth-bleeding-training.ts';
+import {ukFrostbite} from './frostbite-training.ts';
+import {ukMajorInjury} from './major-injury-training.ts';
+import {ukEyeInjury} from './eye-injury-training.ts';
+import {ukFaceInjury} from './face-injury-training.ts';
+import {ukHumanAnimalBite} from './human-animal-bite-training.ts';
+import {ukChildIllness} from './child-illness-training.ts';
+import {ukOlderAdultHeadInjury} from './older-adult-head-injury-training.ts';
+import {ukChildSeizure} from './child-seizure-training.ts';
+import {ukBitesStings} from './bites-stings-training.ts';
+import {ukMinorInjuries} from './minor-injuries-training.ts';
+import {ukFainting} from './fainting-training.ts';
+import {ukOverdose} from './overdose-training.ts';
+import {ukFoundations} from './foundations-training.ts';
+import {ukBurns} from './burns-training.ts';
 import type { Card, Q } from './cards';
 export const DRAFT_VERSION = 'uk-draft-v1';
 const q = (q: string, right: string, wrong1: string, wrong2: string, why: string): Q => ({ q, o: [right, wrong1, wrong2], a: 0, why });
 const card = (n: number, title: string, topic: string, who: string, steps: string[], tap: Q, sc: Q, x?: Q): Card => ({ n, title, topic, who, steps, tap, sc, ...(x ? {x} : {}) });
-export const CLINICAL_DRAFT: Partial<Record<string, Card[]>> = {seizures: [
+export const CLINICAL_DRAFT: Partial<Record<string, Card[]>> = {pets:petBasics,'major-injury':ukMajorInjury,'eye-injury':ukEyeInjury,'face-injury':[...ukFaceInjury,ukMouthBleeding],'child-illness':ukChildIllness,burns:[...ukBurns,ukChemicalBurn],'opioid-overdose':ukOverdose,fainting:ukFainting,'minor-injuries':ukMinorInjuries,'bites-stings':[...ukBitesStings,ukHumanAnimalBite,ukSnakebite,ukMarineSting],'first-aider':[...ukFoundations,ukCarePlan],seizures: [
   {
     n: 14, title: 'Seizure: Protect, time and check breathing', topic: 'Seizures', who: 'Adult',
     steps: [
@@ -16,7 +43,7 @@ export const CLINICAL_DRAFT: Partial<Record<string, Card[]>> = {seizures: [
     sc: {q:'An adult has been having a seizure for more than five minutes. You do not know how long their seizures usually last. What next?',o:['Call 999, keep them safe and follow the call handler','Hold their arms and legs still','Give them a drink'],a:0,why:'When their usual seizure length is unknown, a seizure lasting more than five minutes needs emergency help.'},
     x: {q:'A person’s seizure stops. They do not respond and are only gasping. 999 is on speaker. What now?',o:['Start CPR and follow the call handler','Put them on their side and wait','Give them a drink'],a:0,why:'Gasping is not normal breathing. Start CPR.'},
   },
-
+  ukChildSeizure,
 ],
 'head-spine': [
 card(19, 'Head and spine: Keep still and prioritise the airway', 'Head and spine', 'Adult', [
@@ -24,7 +51,9 @@ card(19, 'Head and spine: Keep still and prioritise the airway', 'Head and spine
   'If they are awake and alert, encourage them to keep their neck still in a comfortable, stable position. Do not force a position.',
   'If they do not respond, follow the call handler and check their breathing. Opening the airway takes priority over keeping the neck still.',
   'If they are unresponsive and not breathing normally, start CPR and follow the call handler.',
-], q('A cyclist is fully awake after a fall but has neck pain. What next?', 'Encourage them to stay still in a comfortable position and call 999', 'Turn their head to check the pain', 'Help them sit up straight', 'Minimise neck movement. Never force the person into a position.'), q('A person is unresponsive after a crash. You suspect a neck injury and 999 is on the line. What takes priority?', 'Follow the call handler and make sure the airway is open', 'Keep their head motionless even if their airway is blocked', 'Give them a drink', 'Opening the airway takes priority over limiting neck movement.'))
+], q('A cyclist is fully awake after a fall but has neck pain. What next?', 'Encourage them to stay still in a comfortable position and call 999', 'Turn their head to check the pain', 'Help them sit up straight', 'Minimise neck movement. Never force the person into a position.'), q('A person is unresponsive after a crash. You suspect a neck injury and 999 is on the line. What takes priority?', 'Follow the call handler and make sure the airway is open', 'Keep their head motionless even if their airway is blocked', 'Give them a drink', 'Opening the airway takes priority over limiting neck movement.')),
+ukOlderAdultHeadInjury,
+ukChildConcussion
 ],
 'electric': [
 card(20, 'Electric shock: Keep back until safe', 'Electric shock', 'Adult', [
@@ -40,7 +69,8 @@ card(21, 'Heat and cold: Recognise when to call', 'Heat and cold', 'Adult', [
   'Call 999 for suspected heatstroke, such as overheating with confusion and poor coordination, or if they are still unwell after 30 minutes of active cooling. Keep cooling and follow the call handler.',
   'If someone may have hypothermia, call 999. Get that person to shelter if possible, remove wet clothing and insulate them with dry layers or blankets, including their head.',
   'Offer a warm non-alcoholic drink only if they are fully awake and can swallow. Do not rub their limbs or use direct heat.',
-], q('A runner is very hot, confused and stumbling. What next?', 'Call 999 now and start cooling', 'Give them a hot drink', 'Wait 30 minutes before calling', 'Confusion with overheating can mean heatstroke. Call now and cool them.'), q('A hiker has wet clothes, is shivering and slurring their words. What next?', 'Call for emergency help, shelter them and wrap them in dry layers', 'Wait until they stop shivering before calling', 'Rub their arms and legs or give alcohol', 'Suspected hypothermia needs immediate medical help. Keep them warm while help is on the way.'))
+], q('A runner is very hot, confused and stumbling. What next?', 'Call 999 now and start cooling', 'Give them a hot drink', 'Wait 30 minutes before calling', 'Confusion with overheating can mean heatstroke. Call now and cool them.'), q('A hiker has wet clothes, is shivering and slurring their words. What next?', 'Call for emergency help, shelter them and wrap them in dry layers', 'Wait until they stop shivering before calling', 'Rub their arms and legs or give alcohol', 'Suspected hypothermia needs immediate medical help. Keep them warm while help is on the way.')),
+ukFrostbite,ukHeatColdAge
 ],
 'cpr-adult': [
 card(1, 'Check, call, check breathing', 'CPR', 'Adult', [
@@ -169,7 +199,8 @@ card(22, 'Poisoning and chemicals: Get the right help', 'Poisoning and chemicals
   'For a strong chemical in the eye, get emergency help and rinse immediately with plenty of clean water. NHS eye guidance says at least 20 minutes and to keep rinsing while waiting for help.',
   'For suspected chemical burns on the skin, call 999 and follow the call handler. NHS chemical-burn guidance covers protecting yourself, removing contamination and prolonged rinsing.',
 ], q('A toddler has swallowed a household cleaning chemical that may be harmful. What next?', 'Call 999 and do not make them vomit or give them anything to drink', 'Give them milk and wait for symptoms', 'Make them vomit immediately', 'Get emergency help for a suspected harmful substance. Do not make them sick or give them food or drink.'), q('A strong cleaning chemical splashes straight into someone’s eye. What next?', 'Get emergency help and start rinsing the eye with plenty of clean water', 'Wait for symptoms before rinsing', 'Put eye drops in and go back to work', 'Rinse immediately and keep rinsing while waiting for emergency help.'))
-],
+,
+ukCarbonMonoxide,ukButtonBattery],
 'heart-stroke': [
   {
     n: 12,title:'Heart attack: Call and help them rest',topic:'Heart attack and stroke',who:'Adult',
@@ -193,7 +224,8 @@ card(22, 'Poisoning and chemicals: Get the right help', 'Poisoning and chemicals
     ],
     tap:q('One side of an adult’s face suddenly droops. What next?','Call 999 immediately','Wait for an arm symptom as well','Give them water and see if it improves','One FAST sign is enough to call.'),
     sc:q('Your grandparent’s speech suddenly becomes slurred, then returns to normal. What next?','Call 999 and tell the call handler when the speech changes started','Wait until it happens again','Let them sleep it off','Stroke symptoms can improve and still need emergency help.'),
-  }
+  },
+ukStrokeDepth
 ],
 'diabetic': [
   {
@@ -220,7 +252,8 @@ card(22, 'Poisoning and chemicals: Get the right help', 'Poisoning and chemicals
     ],
     tap:q('A wrist is visibly bent after a fall. What next?','Support it as it is and get immediate medical help','Pull it straight','Rub it hard until it feels warmer','Do not straighten an injured limb. An odd angle needs immediate medical care.'),
     sc:q('A runner hurts their ankle and cannot put weight on it. There is no visible deformity. What next?','Protect it from further injury and get urgent NHS advice','Tell them to try running it off','Use a hot water bottle','Being unable to bear weight after the injury is a reason to get urgent advice.'),
-  }
+  },
+ ukHipFracture,ukFractureDepth,ukChildFracture
 ],
 'drowning': [
   {

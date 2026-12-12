@@ -35,3 +35,29 @@ export function validReviewHistory(value: unknown): value is ReviewHistory {
     return [seen, due, level, attempts, correct].every(n => Number.isSafeInteger(n) && n >= 0) && due >= seen + REVIEW_DAY && level < GAPS.length && correct <= attempts;
   });
 }
+
+/** The old course keyed reviews to Safety, not clinical guidance. Other locales cannot be imported into either edition. */
+export function archivedLocaleReviews(history:ReviewHistory,legacyVersion:string) {
+ const prefix=`${legacyVersion}:`;
+ const excluded={questions:0,attempts:0,correct:0};
+ for(const [key,row] of Object.entries(history)){
+  if(!key.startsWith(prefix))continue;
+  const parts=key.split(':');
+  if(parts.length!==6 || (parts[1]!=='default' && !/^[A-Z]{2}$/.test(parts[1]??''))) continue;
+  excluded.questions++;
+  excluded.attempts+=row.attempts;
+  excluded.correct+=row.correct;
+ }
+ return excluded;
+}
+
+/** Inactive authored editions remain available when the learner deliberately returns to that edition. */
+export function otherEditionReviews(history:ReviewHistory,activeVersion:string,versions:readonly string[]) {
+ const results={questions:0,attempts:0,correct:0};
+ for(const [key,row] of Object.entries(history)){
+  const [version,locale]=key.split(':');
+  if(version===activeVersion||!versions.includes(version)||!['US','United Kingdom','Common'].includes(locale))continue;
+  results.questions++;results.attempts+=row.attempts;results.correct+=row.correct;
+ }
+ return results;
+}

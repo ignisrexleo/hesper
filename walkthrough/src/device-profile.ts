@@ -1,9 +1,12 @@
 import { REVIEW_INVITE_KEY, validReviewInvite } from './review-invite.ts';
 import { RETENTION_KEY, validReviewHistory } from './retention.ts';
+import {validTrainingDays} from './streak.ts';
+import {validEnglishStyle} from './english-profile.ts';
 import {validTrainingContexts} from './training-context.ts';
 export const deviceKeys = {
- contexts:'hs.training-contexts.v1',haptics:'hs.haptics.v1', family:'hs.fam.v2', theme:'hs.mode.v2', place:'hs.place.v2', legacyPlace:'hs.country.v1', area:'hs.dispatch-area.v1',
- progress:'hs.prog.v1', setup:'hs.setup.v1', places:'hs.places.v1', around:'hs.around.v1', tour:'hs.tour.v1', quickTour:'hs.quick-tour.v2',
+ // Legacy wording keys remain valid for older backups, but no longer drive wording.
+ languageTerritory:'hs.language-territory.v1',englishOverride:'hs.english-override.v1',onboardingCountry:'hs.onboarding-country.v1',guidance:'hs.training-guidance.v1',contexts:'hs.training-contexts.v1',haptics:'hs.haptics.v1', family:'hs.fam.v2', theme:'hs.mode.v2', place:'hs.place.v2', legacyPlace:'hs.country.v1', area:'hs.dispatch-area.v1',
+ streakDays:'hs.streak-days.v1',progress:'hs.prog.v1', setup:'hs.setup.v1', places:'hs.places.v1', around:'hs.around.v1', tour:'hs.tour.v1', quickTour:'hs.quick-tour.v2',
  scenarioVisits:'hs.scenario-visits.v1', stats:'hs.stats.v1', retention:RETENTION_KEY, reviewInvite:REVIEW_INVITE_KEY
 } as const;
 export const allowedKeys = Object.values(deviceKeys) as string[];
@@ -17,6 +20,10 @@ const count=(v:unknown)=>Number.isSafeInteger(v) && Number(v)>=0 && Number(v)<=1
 const check=(k:string,v:unknown):boolean=>{
  switch(k){
  case deviceKeys.places: case deviceKeys.around:return list(v);
+ case deviceKeys.streakDays:return v===null||validTrainingDays(v);
+ case deviceKeys.onboardingCountry: case deviceKeys.languageTerritory:return v===''||(typeof v==='string'&&/^[A-Z]{2}$/.test(v));
+ case deviceKeys.englishOverride:return v===''||validEnglishStyle(v);
+ case deviceKeys.guidance:return v===''||v==='US'||v==='GB'||v==='COMMON';
  case deviceKeys.contexts:return validTrainingContexts(v);
  case deviceKeys.haptics: case deviceKeys.setup: case deviceKeys.tour: case deviceKeys.quickTour:return typeof v==='boolean';
  case deviceKeys.family:return ['navy','delft','sage','plum'].includes(String(v));

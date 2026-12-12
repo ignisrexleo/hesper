@@ -165,6 +165,8 @@ const RISK: Record<string, string[]> = {
   'Young children': ['cpr-child', 'choking', 'poisoning', 'allergy'],
   'Babies': ['cpr-baby', 'choking-baby'],
   'Older people': ['heart-stroke', 'fractures', 'diabetic'],
+  'Dogs': ['pets'],
+  'Cats': ['pets'],
 };
 export const priority = (id: string, p: Profile): number => [...p.places, ...p.around].reduce((a, t) => a + (RISK[t]?.includes(id) ? 1 : 0), 0);
 export function reasonFor(id: string, p: Profile): string | null {

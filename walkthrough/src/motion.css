@@ -1,0 +1,3 @@
+/* A single, opaque panel moves on the app's steady background. No overlapping
+   clones or view-transition masks, including on mobile WebKit. */
+@media (prefers-reduced-motion:reduce){.hs-app .hs-answer-feedback{animation:none!important}}

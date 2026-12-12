@@ -1,10 +1,17 @@
-# Hosted testing walkthrough
+# Hesper web preview
 
-This directory holds the source of the hosted Hesper walkthrough. It is separate from the iOS and Android project at the repository root. The walkthrough uses the host's page and device-local state components; it is not a standalone web release.
+This directory is the standalone React/Vite preview for GitHub Pages. It is separate from the native Capacitor app at the repository root.
 
-## Last published revision
+- `src/main.tsx` starts the preview in Free and shows the reversible Free/Full switch to everyone. Switching modes is for testing and does not represent a purchase. The normal no-charge unlock still works.
+- `src/private-store.ts` keeps one profile in memory for both views. Switching modes does not reset progress; reloading or closing the page does. There are no accounts or profile uploads. Do not import data from another host or put real tester data, access keys, or credentials in the repository.
+- `src/App.tsx`, `QuickTour.tsx`, `nav-motion.ts` and their styles contain the screen flow and motion. `cards.ts`, `*-training.ts`, `regional-training.ts` and `review.ts` contain the learning content, regional choices and source references. `territory.ts`, `territories.json`, `dispatch.json` and `EmergencyPanel.tsx` are the Safety lookup. Review wording and sourcing before changing first-aid guidance or images.
 
-- Generation: 134
-- Testing link: https://files.instinct.com/uqa5vr8vyzt2-hesper-first-aid-training-rebuilt
+## Run and verify
 
-When a new walkthrough revision ships, update this source snapshot, the generation above, and any corresponding native source changes in the same GitHub update. Verify the published revision and the pushed `main` commit before marking the change shipped.
+From the repository root with Node 22+: `npm ci`, `npm test`, `npm run dev:pages`. Build with `npm run build:pages`, and serve that build locally with `npm run preview:pages`. The built preview is `walkthrough/dist/`; relative asset paths are required for the `/hesper/` project URL.
+
+Before publishing, check a narrow phone browser and desktop. Start in Free (only adult CPR open, Safety available), finish the tour, record a practice result, switch Full then Free and confirm the same progress. Open a Full-only topic, switch back to Free, and confirm the locked path. Try the no-charge unlock. Verify that a reload starts over, that Study motion and label fit work at 320px and 390px, and that reduced motion is instant. Test the deployed project URL in a signed-out browser, including its image and font loads.
+
+## Publish
+
+`main` is the source branch; `gh-pages` holds only the generated site. In repository Settings → Pages, the publishing source is `gh-pages` / `(root)`. Build from the exact reviewed `main` commit, copy only the contents of `walkthrough/dist/` into a separate checkout of `gh-pages`, keep `.nojekyll`, remove obsolete generated assets, and commit and push normally. Do not force-push or publish profile exports. Verify the GitHub Pages deployment and the site before sharing the Pages URL, not the repository or a localhost link. If a deployment fails, check Actions and Settings → Pages, then use a new commit on `gh-pages` to restore the last verified build.

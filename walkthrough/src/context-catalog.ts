@@ -1,4 +1,5 @@
 import type { Card,Q } from './cards';
+import {usExtraCases} from './us-extra-cases.ts';
 import { type TrainingContext,type TrainingContexts } from './training-context.ts';
 const q=(q:string,correct:string,a:string,b:string,why:string):Q=>({q,o:[correct,a,b],a:0,why});
 const patch=(title:string,steps:string[],tap:Q,sc:Q,x?:Q)=>({title,steps,tap,sc,...(x?{x}:{})});
@@ -253,8 +254,21 @@ const compressHome=patch('Adult CPR: Start on the bed',[
  'Start chest compressions on the bed rather than delaying to move the person to the floor. Follow the call handler.',
  'Keep giving chest compressions with as few interruptions as possible. If an AED arrives, follow its instructions and the call handler.',
 ],q('At home in the UK, an adult is unresponsive and not breathing normally on a bed. Another person has called 999. What should you do now?','Start chest compressions on the bed and follow the call handler','Wait until you can carry them to the floor before starting','Wait without doing CPR until the ambulance arrives','Do not delay compressions to move an adult from a bed to the floor. Start where they are.'),q('At home, CPR is underway and you are not trained to give rescue breaths. What should you do while waiting for help?','Continue chest compressions with as few interruptions as possible and follow the call handler','Stop compressions regularly while you try to learn rescue breaths','Pause CPR until a trained person is there','If you are not trained to give breaths, give continuous chest compressions and follow the call handler.'));
+const burnOlderUs=patch('A scald in a US care home',[
+ 'You are visiting a US care home. An older resident spills a full bowl of hot soup across their lap. A member of staff is nearby with a working phone, and the resident’s clothing is stuck in places.',
+ 'Ask the staff member to call 911 and report the large scald. Begin cooling the affected skin with clean, cool running water if you can without delaying help. Do not pull off stuck clothing.',
+ 'Watch for changes and respond to the dispatcher. Keep parts of the body that are not being cooled covered to avoid chilling.',
+],q('An older resident has a large scald across their lap. Staff are there with a working phone. What can staff do now?','Call 911 and report the large scald','Wait to see how much it hurts','Pull off the clothing before calling','A large scald can be serious, especially in an older adult. Get emergency help while cooling begins.'),q('Cooling has started and the dispatcher asks for an update. What matters?','Report the area affected and that some clothing is stuck; leave it in place','Pull the fabric away to check underneath','Report only that the soup was hot','Tell the dispatcher what you can see and what you have done. Stuck clothing stays in place.'));
+const burnOlderUk=patch('A scald in a UK care home',[
+ 'You are visiting a UK care home. An older resident spills a full bowl of hot soup across their lap. A member of staff is nearby with a working phone, and the resident’s clothing is stuck in places.',
+ 'Ask the staff member to call 999 and report the extensive scald while you begin cooling only the burned area with cool running water if available. Do not pull off stuck clothing.',
+ 'Keep the rest of the person warm. Follow the call handler and report changes; do not delay the call to finish cooling.',
+],q('An older resident has a very large scald across their lap. Staff are there with a working phone. What can they do now?','Call 999 while cooling begins','Wait twenty minutes to call','Pull off everything before calling','A very large scald needs emergency help. Calling and cooling can happen together.'),q('Their clothes are stuck to part of the scald. What should you do?','Leave the stuck material in place and update the call handler','Peel the cloth away to assess the skin','Wrap cling film tightly over the whole lap','Do not remove stuck clothing. Follow the call handler while keeping the rest of the person warm.'));
 type Entry={id:string; card:number; when:TrainingContext; regions?:readonly string[]; contextLabel?:string; tags?:readonly string[]; tagOnly?:boolean; content:ReturnType<typeof patch>};
 export const contextCatalogue:readonly Entry[]=[
+ ...usExtraCases,
+ {id:'burn-older-care-home-us-v1',card:25,when:{environment:'land',equipment:{},channels:{}},tags:['Healthcare or care homes'],tagOnly:true,regions:['US'],contextLabel:'In a US care home with staff, a working phone and a large scald',content:burnOlderUs},
+ {id:'burn-older-care-home-uk-v1',card:25,when:{environment:'land',equipment:{},channels:{}},tags:['Healthcare or care homes'],tagOnly:true,regions:['United Kingdom'],contextLabel:'In a UK care home with staff, a working phone and a large scald',content:burnOlderUk},
  {id:'drowning-coast-shore-flotation-uk-v1',card:23,when:{environment:'land',equipment:{},channels:{}},tags:['On or near water'],tagOnly:true,regions:['United Kingdom'],contextLabel:'On a UK beach with a working phone and flotation available from shore',content:drowningCoast},
  {id:'drowning-pool-post-rescue-uk-v1',card:23,when:{environment:'land',equipment:{},channels:{}},tags:['Sport, gyms or events','On or near water'],tagOnly:true,regions:['United Kingdom'],contextLabel:'At a UK poolside after the person has been brought out by a lifeguard',content:drowningPool},
  {id:'adult-cpr-gym-recoil-uk-v1',card:2,when:{environment:'land',equipment:{},channels:{}},tags:['Sport, gyms or events'],tagOnly:true,regions:['United Kingdom'],contextLabel:'In a UK gym with a firm floor and 999 already called',content:compressGym},
@@ -321,7 +335,7 @@ export function chosenBleedingSettings(country:string,saved:TrainingContexts){
 }
 export function contextCard(base:Card,moduleId:string,country:string,saved:TrainingContexts,session?:TrainingContext):Card{
  const choice=contextCase(base,moduleId,country,saved,session);
- return choice ? {...base,...choice.content}:base;
+ return choice ? {...base,...choice.content,x:choice.content.x}:base;
 }
 export type PracticeCase = { id:string; card:Card; setting:string };
 export const CORE_CASE = 'core';
@@ -331,11 +345,13 @@ const setting: Record<TrainingContext['environment'],string> = {
  'vessel-passenger':'On a crewed vessel at sea', 'vessel-operator':'Operating a boat in UK waters with a working marine radio',
  'offshore-installation':'On a UK offshore installation with a site emergency plan', 'remote-land':'In a remote area on land with no phone signal and a working group emergency plan',
 };
-const asCase=(base:Card, entry:Entry):PracticeCase => ({id:entry.id,card:{...base,...entry.content},setting:entry.contextLabel ?? setting[entry.when.environment]});
+const asCase=(base:Card, entry:Entry):PracticeCase => ({id:entry.id,card:{...base,...entry.content,x:entry.content.x},setting:entry.contextLabel ?? setting[entry.when.environment]});
 export const coreCase = (card:Card):PracticeCase => ({id:CORE_CASE, card, setting:land});
-const moduleByCard: Readonly<Partial<Record<number,string>>> = {1:'cpr-adult',2:'cpr-adult',3:'cpr-adult',4:'cpr-child',5:'cpr-baby',6:'choking',7:'choking-baby',8:'bleeding',9:'bleeding',10:'recovery',11:'shock',12:'heart-stroke',13:'heart-stroke',14:'seizures',15:'asthma',16:'fractures',17:'allergy',18:'diabetic',19:'head-spine',20:'electric',21:'heat-cold',22:'poisoning',23:'drowning'};
+const moduleByCard: Readonly<Partial<Record<number,string>>> = {1:'cpr-adult',2:'cpr-adult',3:'cpr-adult',4:'cpr-child',5:'cpr-baby',6:'choking',7:'choking-baby',8:'bleeding',9:'bleeding',10:'recovery',11:'shock',12:'heart-stroke',13:'heart-stroke',14:'seizures',15:'asthma',16:'fractures',17:'allergy',18:'diabetic',19:'head-spine',20:'electric',21:'heat-cold',22:'poisoning',23:'drowning',24:'burns',25:'burns'};
 // Tags rank recommendations. A case always states its own incident facts.
-const eligible=(base:Card,moduleId:string,country:string)=>moduleByCard[base.n]===moduleId?contextCatalogue.filter(e=>e.card===base.n&&(!e.regions||e.regions.includes(country))):[];
+// Only explicitly reviewed, setting-neutral cases can be shared with the US curriculum.
+const usSharedCases = new Set(['adult-cpr-cabin-alert-v1','adult-cpr-vessel-alert-v1','adult-cpr-remote-alert-v1','adult-cpr-unknown-signal-v1','recovery-vessel-v1','recovery-remote-plan-v1','aed-cabin-confirmed-v1','aed-remote-absent-v1']);
+const eligible=(base:Card,moduleId:string,country:string)=>moduleByCard[base.n]===moduleId?contextCatalogue.filter(e=>e.card===base.n&&(country==='Common' ? usSharedCases.has(e.id) : country==='US' ? (usSharedCases.has(e.id)||!!e.regions?.includes('US')) : !e.regions||e.regions.includes(country))):[];
 const recommended=(e:Entry,saved:TrainingContexts,tags:readonly string[])=> (!e.tagOnly && saved.some(c=>matches(c,e.when))) || !!e.tags?.some(tag=>tags.includes(tag));
 export function practiceCases(base:Card,moduleId:string,country:string,saved:TrainingContexts,seen:(id:string)=>boolean=()=>false,tags:readonly string[]=[]):PracticeCase[]{
  return [coreCase(base), ...eligible(base,moduleId,country).filter(e=>seen(e.id) || recommended(e,saved,tags)).map(e=>asCase(base,e))];

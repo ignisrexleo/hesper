@@ -3,8 +3,8 @@
 .hs-tour-shell[inert] .hs-body{overflow:hidden;animation:none}
 .hs-tour{position:absolute;inset:0;z-index:15;touch-action:none;overscroll-behavior:contain}
 .hs-tour-shade{position:absolute;inset:0;width:100%;height:100%;background:rgba(11,22,36,.71);pointer-events:none}
-.hs-app .hs-tour-ring{position:absolute;pointer-events:none;border:2px solid var(--acc);box-shadow:0 0 0 1100px rgba(11,22,36,.71)!important;transition:left .34s cubic-bezier(.22,.82,.26,1),top .34s cubic-bezier(.22,.82,.26,1),width .34s cubic-bezier(.22,.82,.26,1),height .34s cubic-bezier(.22,.82,.26,1),border-radius .34s ease}
-.hs-app .hs-tour-card{position:absolute;transition:top .34s cubic-bezier(.22,.82,.26,1);left:13px;right:13px;width:auto;max-width:364px;margin:0 auto;padding:15px 16px 12px;border:2px solid var(--acc);border-radius:21px;background:var(--s1);color:var(--ink);text-align:left}
+.hs-app .hs-tour-ring{position:absolute;pointer-events:none;border:2px solid var(--acc);box-shadow:0 0 0 1100px rgba(11,22,36,.71)!important}
+.hs-app .hs-tour-card{position:absolute;left:13px;right:13px;width:auto;max-width:364px;margin:0 auto;padding:15px 16px 12px;border:2px solid var(--acc);border-radius:21px;background:var(--s1);color:var(--ink);text-align:left}
 .hs-tour-meta{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font:650 11px/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .hs-tour-progress{display:flex;gap:4px;margin:9px 0 12px}
 .hs-tour-progress i{flex:1 1 0;height:3px;background:var(--line);border-radius:2px}
@@ -22,14 +22,15 @@
 .hs-tour-menu.hs-link{margin:9px auto 12px;min-height:44px;padding:0 12px}
 .hs-tour-status{font:400 12px/1.35 system-ui,sans-serif;color:var(--mut);margin:0 0 10px}
 
-.hs-tour-copy{animation:hs-tour-copy-in .29s cubic-bezier(.22,.82,.26,1) both}
-@keyframes hs-tour-copy-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.hs-tour-copy{animation:none}}
 
 .hs-app .hs-tour-shade{opacity:0;transition:opacity .18s ease}
 .hs-app .hs-tour-shade[data-visible=true]{opacity:1}
-.hs-app .hs-tour[data-panning=true] .hs-tour-ring{opacity:0}
-.hs-app .hs-tour-card{transition:top .34s cubic-bezier(.22,.82,.26,1),opacity .18s ease}
-.hs-app .hs-tour[data-panning=true] .hs-tour-card{opacity:.16}
 
 .hs-tour-reveal{position:absolute;left:0;width:1px;pointer-events:none;scroll-margin-block:68px 12px}
+
+.hs-tour-target-action{position:absolute;z-index:1;cursor:pointer;background:transparent;border:0;touch-action:manipulation}
+.hs-tour-target-action:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.hs-tour-controls .hs-tour-skip{margin-right:auto;padding-inline:7px}
+
+/* Keep the last Train row reachable near the pane start while the tour is open. */
+.hs-app:has(.hs-tour) .hs-tour-shell .hs-body{padding-bottom:max(320px,60%)}

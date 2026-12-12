@@ -868,7 +868,8 @@ export const MODULES:Mod[]=[
   "group": "Common emergencies",
   "parts": [
    12,
-   13
+   13,
+   61
   ]
  },
  {
@@ -877,7 +878,8 @@ export const MODULES:Mod[]=[
   "blurb": "Protect, time it and do not restrain",
   "group": "Common emergencies",
   "parts": [
-   14
+   14,
+   37
   ]
  },
  {
@@ -913,16 +915,21 @@ export const MODULES:Mod[]=[
   "blurb": "Support the injury and get help",
   "group": "Injuries and environment",
   "parts": [
-   16
+   16,
+   52,
+   57,
+   59
   ]
  },
  {
   "id": "head-spine",
   "title": "Head and spine",
-  "blurb": "Keep still and call",
+  "blurb": "Keep still, spot risks after a fall and get help",
   "group": "Injuries and environment",
   "parts": [
-   19
+   19,
+   38,
+   51
   ]
  },
  {
@@ -937,10 +944,12 @@ export const MODULES:Mod[]=[
  {
   "id": "heat-cold",
   "title": "Heat and cold",
-  "blurb": "Cool or warm gently, and know when to call",
+  "blurb": "Recognise heatstroke, hypothermia and frostbite",
   "group": "Injuries and environment",
   "parts": [
-   21
+   21,
+   48,
+   58
   ]
  },
  {
@@ -949,7 +958,9 @@ export const MODULES:Mod[]=[
   "blurb": "Get advice, do not make them sick",
   "group": "Injuries and environment",
   "parts": [
-   22
+   22,
+   54,
+   55
   ]
  },
  {
@@ -960,5 +971,16 @@ export const MODULES:Mod[]=[
   "parts": [
    23
   ]
- }
+ },
+ {id:'burns',title:'Burns and scalds',blurb:'Cool the burn and know when to get help',group:'Injuries and environment',parts:[24,25,62]},
+ {id:'first-aider',title:'First-aider basics',blurb:'Approach safely, check for urgent needs and tell responders what happened',group:'Foundations',parts:[26,27,28,49,60]},
+ {id:'opioid-overdose',title:'Suspected opioid overdose',blurb:'Recognise dangerous breathing changes, get help and keep checking',group:'Common emergencies',parts:[29,30]},
+ {id:'fainting',title:'Fainting',blurb:'Help someone before and after a faint, and know when to call',group:'Common emergencies',parts:[31,32]},
+ {id:'minor-injuries',title:'Cuts, grazes and bruises',blurb:'Clean and cover small wounds, and spot the ones that need help',group:'Injuries and environment',parts:[33,34]},
+ {id:'bites-stings',title:'Bites and stings',blurb:'Remove stingers and ticks safely, treat bites and spot a serious reaction',group:'Injuries and environment',parts:[35,36,41,53,56]},
+ {id:'child-illness',title:'Unwell baby or young child',blurb:'Spot serious illness, fever and dehydration, and know when to get help',group:'Common emergencies',parts:[39,40]},
+ {id:'face-injury',title:'Nosebleeds and knocked-out teeth',blurb:'Stop an ordinary nosebleed and protect a knocked-out tooth',group:'Injuries and environment',parts:[42,43,50]},
+ {id:'eye-injury',title:'Eye injuries',blurb:'Tell loose grit from an eye injury that needs emergency help',group:'Injuries and environment',parts:[44,45]},
+ {id:'major-injury',title:'Major injuries',blurb:'Spot internal bleeding and prioritise care after an amputation',group:'Injuries and environment',parts:[46,47]},
+ {id:'pets',title:'Pet first-aid',blurb:'Keep yourself safe, recognise an emergency and get them to a vet',group:'Pets',parts:[63,64,65,66,67,68]}
 ];

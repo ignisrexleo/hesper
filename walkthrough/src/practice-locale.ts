@@ -1,8 +1,8 @@
 import type { Q } from './cards';
 
-// Shared UK-based practice curriculum. The actual local contact is only shown in Safety.
+// Only the legacy no-region path needs emergency-routing adjustment. App wording is independent.
 export function practiceText(text: string, country: string): string {
-  if (country === 'United Kingdom') return text;
+  if (country === 'United Kingdom' || country === 'US') return text;
   return text
     .replace(' Call NHS 111 if you are unsure whether the substance is harmful.', '')
     .replace(/\b999 is on speaker\b/g, 'the emergency call is on speaker')
@@ -16,6 +16,6 @@ export function practiceText(text: string, country: string): string {
     .replace(/\burgent NHS advice\b/g, 'urgent medical advice');
 }
 
-export const practiceQuestion = (q: Q, country: string): Q => country === 'United Kingdom' ? q : ({
+export const practiceQuestion = (q: Q, country: string): Q => country === 'United Kingdom' || country === 'US' ? q : ({
   ...q, q: practiceText(q.q, country), o: q.o.map(o => practiceText(o, country)), why: practiceText(q.why, country),
 });

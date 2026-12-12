@@ -1,0 +1,39 @@
+import {CLINICAL_DRAFT as uk} from './clinical.ts';
+import type {Card,Q} from './cards.ts';
+import type {PracticeCheck} from './practice-depth.ts';
+const q=(q:string,right:string,wrong1:string,wrong2:string,why:string):Q=>({q,o:[right,wrong1,wrong2],a:0,why});
+const make=(id:string,title:string,steps:string[],tap:Q,sc:Q,x:Q):Card[]=>[{...uk[id]![0]!,title,steps,tap,sc,x}];
+export const usCritical:Readonly<Record<string,Card[]>>={
+ 'cpr-baby':make('cpr-baby','Infant CPR: Start with chest compressions',[
+ 'Check that the scene is safe. Speak loudly and gently tap the bottom of the infant’s foot. Check breathing. If the infant does not respond and is not breathing or is only gasping, call 911 and ask someone to get an AED.',
+ 'Put the infant on their back on a firm, flat surface. Give 30 chest compressions at 100 to 120 per minute, about 1½ inches deep. Let the chest rise fully each time.',
+ 'Use two thumbs side by side just below the nipple line and wrap your fingers around the chest for support. If you cannot encircle the chest or reach the depth, use the heel-of-one-hand technique.',
+ 'After the first 30 compressions, bring the head to a neutral position. Cover the infant’s mouth and nose with your mouth and give 2 breaths, about 1 second each, enough to make the chest rise.',
+ 'Continue cycles of 30 compressions and 2 breaths. If you cannot give breaths, keep giving chest compressions and follow the dispatcher. Use the AED as soon as it is ready and follow its prompts.'
+ ],q('A helper has called 911. An infant is unresponsive and is only gasping. What starts CPR?','30 chest compressions','Five initial rescue breaths','A pulse check','For the US lay-rescuer sequence, start with compressions and add breaths after the first 30.'),q('You are giving infant compressions and cannot encircle the chest. What can you use?','The heel-of-one-hand technique','Abdominal thrusts','Press on the ribs under the armpit','When you cannot encircle the chest, use the heel of one hand on the breastbone.'),q('After 30 infant chest compressions, how should you give breaths?','Keep the head neutral and cover the mouth and nose with your mouth','Tilt the head as far back as it goes','Blow as hard as you can','Use a neutral head position and give each breath only until the chest starts to rise.')),
+ 'choking-baby':make('choking-baby','Infant choking: Back blows and chest thrusts',[
+ 'If an infant cannot cry, breathe or cough effectively, call 911 or have someone else call.',
+ 'Support the infant face down along your forearm or thigh, with the head lower than the chest. Support the head and neck. Give up to 5 firm back blows between the shoulder blades with the heel of your hand.',
+ 'If they are still choking, turn them face up with the head supported and lower than the chest. Give up to 5 quick chest thrusts on the breastbone with the heel of one hand. Never give an infant abdominal thrusts.',
+ 'Alternate back blows and chest thrusts until they can breathe, cry or cough effectively, or become unresponsive.',
+ 'If the infant becomes unresponsive, lower them to a firm, flat surface and begin CPR with chest compressions. When opening the airway for breaths, remove an object only if you can see it. Do not sweep blindly.'
+ ],q('An infant can no longer breathe, cry or cough effectively. What care should you start after getting help?','Back blows, then chest thrusts if needed','Abdominal thrusts','A blind finger sweep','For a choking infant alternate back blows with chest thrusts, never abdominal thrusts.'),q('An infant becomes unresponsive while you are helping them. What should you do?','Begin CPR with chest compressions on a firm, flat surface','Hold them upright and wait','Continue with abdominal thrusts','Once unresponsive, start CPR with chest compressions. Only remove an object you can see.'),q('A choking infant now cries loudly and coughs strongly. What should you do?','Stop the blows and thrusts, keep watching and update the dispatcher','Continue until you finish all five thrusts','Sweep inside their mouth to be sure','Effective coughing or loud crying means the airway is no longer severely blocked. Keep watching.')),
+ 'drowning':make('drowning','Drowning: Help safely and act after rescue',[
+ 'If someone is in trouble in the water, call 911. Do not go into the water unless you are trained in water rescue. From a safe place, reach with an object or throw flotation if you can.',
+ 'After rescue, check response and breathing. If they do not respond and are not breathing normally, give 2 rescue breaths, then begin chest compressions and continue CPR with breaths.',
+ 'If you cannot give rescue breaths, start chest compressions. Do not wait for the AED to start CPR. When it arrives, dry the chest quickly where the pads will go and follow its prompts.',
+ 'If they are breathing normally, keep them warm, monitor breathing and follow emergency responders’ instructions.'
+ ],q('An adult rescued from the water is unresponsive and not breathing normally. What starts CPR after drowning in this lesson?','Two rescue breaths, followed by compressions','Five initial rescue breaths','Waiting for an AED','The American Red Cross drowning sequence starts CPR with two rescue breaths followed by compressions.'),q('Someone is struggling in the water. You are not a trained water rescuer. What can you do?','Call 911 and throw flotation from a safe place','Swim out to them without flotation','Enter first, then call from the water','Keep yourself safe. Get trained rescue help and help from shore if you can.'),q('An AED is on its way after a water rescue and the person is unresponsive and not breathing normally. What should you do now?','Start CPR with breaths without waiting for the AED','Wait until the AED arrives to begin CPR','Stop care to dry their entire body','Do not wait for a device to start CPR. Dry the pad areas when the AED is ready.')),
+ 'poisoning':make('poisoning','Poisoning: Get the right help',[
+ 'Keep yourself safe. If the person collapses, has a seizure, has trouble breathing or cannot be awakened, call 911 immediately.',
+ 'For other suspected poison exposures, call US Poison Control at 1-800-222-1222 promptly, even before symptoms appear. Have the container or product name ready if you can get it safely.',
+ 'Do not make the person vomit. Follow Poison Control or the emergency dispatcher’s instructions.',
+ 'For a chemical splash in an eye, start rinsing immediately with room-temperature running water for 15 to 20 minutes. Remove contact lenses while rinsing if you can, and get Poison Control advice.',
+ 'For a chemical on skin, take off contaminated clothing and rinse with room-temperature running water for at least 15 minutes. Avoid exposing yourself and follow Poison Control guidance.'
+ ],q('A child may have swallowed an unknown product but is awake and breathing normally. Who should you call for guidance now?','US Poison Control at 1-800-222-1222','Wait until symptoms start','An ordinary store help line','Call Poison Control promptly for advice specific to the substance, even without symptoms.'),q('After a suspected poison exposure, the person collapses and cannot be awakened. What now?','Call 911 immediately','Wait for symptoms to pass','Make the person vomit','Collapse or inability to wake the person calls for immediate emergency response.'),q('A cleaner splashes into an eye. What should you do first?','Start rinsing with room-temperature running water','Wait to look up the product before rinsing','Put a different chemical into the eye','Remove the chemical by rinsing right away, then follow Poison Control guidance.')),
+};
+export const usCriticalArt=(card:Card,i:number)=>{
+ if(card===usCritical['drowning']![0]&&i===0)return uk.drowning![0]!.steps[0];
+ return undefined;
+};
+export const usCriticalChecks:Readonly<Partial<Record<string,PracticeCheck>>>={};

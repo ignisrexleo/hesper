@@ -1,6 +1,12 @@
 # Hesper
 
-10 December 2026 · Internal, unreviewed app development build. Not a store release or clinical approval. The app targets iOS and Android. The separate hosted testing walkthrough is for feedback and does not have native features.
+Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
+
+## GitHub Pages preview
+
+Use the **Access view** switch to try Free and Full in either order. Both use the same training progress while the page is open. Refreshing or closing the page starts a fresh test session. There is no sign-in, payment or transfer of old progress.
+
+Start with [`walkthrough/README.md`](walkthrough/README.md) for the preview source map, local build, QA checklist, and GitHub Pages release steps. The repository root is the native app; changes to one client do not automatically update the other.
 
 ## Getting started
 
@@ -26,7 +32,3 @@ Use Node 22 or newer. Run `npm ci`, `npm test`, `npm run build`, and `npx cap sy
 ## Reproduce
 
 Use Node 22+, run `npm ci`, `npm test`, `npm run build`, and `npx cap sync`. Then open the native shells with the appropriate platform tools. Sources are included; the bundle is regenerated before copying to the platform shells. Changes to Android backup and sharing configuration should be kept when regenerating shells. Provider documentation: https://developer.apple.com/documentation/cloudkit/enabling-cloudkit-in-your-app.md and https://developers.google.com/workspace/drive/api/guides/appdata .
-
-## Testing walkthrough
-
-The source for the hosted walkthrough is in [`walkthrough/`](walkthrough/README.md). The repository root is the native app.

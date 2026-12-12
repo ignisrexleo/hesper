@@ -1,3 +1,6 @@
+import foundationsHandover from './art/foundations-handover.png';
+import burnAdultCooling from './art/burn-adult-cooling.png';
+import burnChildCooling from './art/burn-child-cooling.png';
 import cprHands from './art/cpr-hands.png';
 import cprRate from './art/adult-cpr-rate.png';
 import seizureMouth from './art/seizure-nothing-mouth.png';
@@ -50,6 +53,7 @@ import drowningAftercare from './art/drowning-aftercare.png';
 import cprCheckResponse from './art/cpr-check-response.png';
 import cprArmsStraight from './art/cpr-arms-straight.png';
 import type {Card} from './cards';
+import {originalUSArtStep} from './regional-training';
 import call from './art/call-help.svg';
 import aed from './art/aed-power.svg';
 import cough from './art/c06-sc.png';
@@ -72,9 +76,21 @@ import alertVesselCrew from './art/alert-vessel-crew.png';
 import vhfDistress from './art/vhf-distress-call.png';
 import siteEmergency from './art/site-emergency-call.png';
 import remotePlan from './art/remote-plan-activation.png';
+import petNoseBreaths from './art/pet-nose-breaths.png';
+import petMuzzle from './art/pet-muzzle.png';
 type Art={src:string;dark?:string;alt:string};
 // Exact current action, not old step position; revised steps fall back to text unless mapped again.
+const burnAdultArt={src:burnAdultCooling,alt:'Cool running water from a tap lands on a small burned patch of an adult’s bare forearm and drains into the sink.'};
+const burnChildArt={src:burnChildCooling,alt:'An adult steadies a seated child. Running water cools the injured arm over the sink while a dry blanket covers the child’s body and lap.'};
+const foundationsHandoverArt={src:foundationsHandover,alt:'A first-aider points to a watch while explaining what happened to an arriving responder. The person who needs help is seated nearby.'};
 const patterns:ReadonlyArray<[number,string,Art]>=[
+ [28,'Tell the dispatcher or arriving responders exactly where you are, what happened, what changed, and what care you gave. Give times you actually know, and say if a time is an estimate or unknown.',foundationsHandoverArt],
+ [28,'Tell the call handler or arriving responders exactly where you are, what happened, what changed, and what care you gave. Give times you actually know, and say if a time is an estimate or unknown.',foundationsHandoverArt],
+
+ [24,'Cool the burn promptly under clean, cool running water for 5 to 20 minutes. If clean running water is not available, use a clean, cool compress. Do not use ice.',burnAdultArt],
+ [24,'Cool the burn under cool running water for 20 minutes. Start as soon as possible. If running water is not available, use cool bottled water or a wet towel. Do not use ice.',burnAdultArt],
+ [25,'With a child, cool only the affected skin and keep the rest of their body warm. Watch for signs that they are getting too cold. Do not put the child in a cold bath.',burnChildArt],
+ [25,'Cool only the injured area on a baby or child. Keep the rest of their body warm. Do not put the whole child into a cold shower or bath.',burnChildArt],
  [1,'If they do not respond, call 999 immediately. Put the phone on speaker. If someone else is with you, ask them to call.',{src:call,alt:'A phone with the speaker on.'}],
  [3,'Use an AED as soon as one is available. Turn it on and follow its prompts.',{src:aed,alt:'An AED with the power button highlighted.'}],
  [6,'If someone is choking but can cough effectively, encourage them to cough. Stay with them and watch for the cough becoming ineffective.',{src:cough,alt:'An adult stays beside a child who is able to cough.'}],
@@ -183,6 +199,8 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [7,'If the blockage remains, turn the baby onto their back on your knees. Encircle their chest with your hands and use both thumbs to give up to 5 sharp chest thrusts over the lower half of the breastbone.',{src:infantChestThrusts,alt:'A baby lies on its back across a carer’s knees while both hands encircle its chest and both thumbs press the lower half of the breastbone.'}],
  [9,'Place the tourniquet 5 to 7 cm above the wound, not over a joint.',{src:tourniquetPlace,alt:'A leg with a bleeding wound on the shin and a windlass tourniquet wrapped above the wound, clear of the knee joint.'}],
  [3,'Put the pads on the bare chest in the positions shown on the pads or device. If another rescuer is present, they can continue compressions while you attach the pads.',{src:aedPads,alt:'An adult bare chest with one AED pad below the right collarbone and the other pad on the left side of the chest below the armpit.'}],
+ [65,'If they are not breathing normally, start CPR now. Lay them on their side, or on their back if they are barrel-chested. Give 30 chest compressions at 100 to 120 a minute, then 2 gentle breaths into their nose with their mouth held closed and their head and neck in line with the spine. Keep cycling 30 compressions to 2 breaths without stopping to look for a heartbeat.',{src:petNoseBreaths,alt:'A person kneels beside a dog lying on its side, one hand holding the dog’s mouth closed at the muzzle while their mouth seals over the dog’s nose to give a breath, the other hand resting on the dog’s chest to feel it rise.'}],
+ [63,'If a dog may bite, put on a soft muzzle before you touch them. Loop a strip of cloth, gauze or a lead around their muzzle, tie it under the chin, then behind the ears. Never muzzle a pet that is vomiting, struggling to breathe or having a seizure.',{src:petMuzzle,alt:'A person kneels beside a seated dog and ties a soft cloth strip around the dog’s muzzle: the cloth loops around the snout with a knot under the chin, and the ends tie behind the dog’s ears.'}],
  [2,'Press down 5 to 6 cm at 100 to 120 compressions a minute. Let the chest come all the way back up each time.',{src:cprRate,alt:'A stopwatch reads 100 to 120 a minute.'}],
 ];
-export function lessonArt(card:Card,i:number){return patterns.find(([n,text])=>n===card.n&&card.steps[i]===text)?.[2];}
+export function lessonArt(card:Card,i:number){return patterns.find(([n,text])=>n===card.n&&(originalUSArtStep(card,i)??card.steps[i])===text)?.[2];}
