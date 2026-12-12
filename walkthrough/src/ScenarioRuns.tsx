@@ -9,9 +9,9 @@ import type {HapticCue} from './haptics';
 import { AnswerFeedback } from './AnswerFeedback';
 import {englishQuestion,useEnglish} from './EnglishLanguage';
 import {englishText} from './us-language';
-import { practiceQuestion } from './practice-locale';
+import { practiceQuestion, practiceText } from './practice-locale';
 import React, { useState } from 'react';
-import {guidanceLabel,regionalCards,US_CHILD_CHECK,supportedModule} from './regional-training';
+import {regionalCards,US_CHILD_CHECK,supportedModule} from './regional-training';
 import { rotateQuestion } from './session-plan';
 
 const FREE_RUN = {title:'Adult CPR situations', description:'Recognise a collapse, get help and practise the Adult CPR decisions', cases:[['cpr-adult',1],['cpr-adult',2],['cpr-adult',3]]} as const;
@@ -69,7 +69,7 @@ export function ScenarioRuns({ onExposure,access,contexts,tags,onLeave, country,
   return <div className="hs-body hs-paged" key={index}>
     <div className="hs-prog" role="progressbar" aria-label="Run progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index}><i style={{ width: `${index / total * 100}%` }} /></div>
     <div className="hs-eyebrow">Case {index + 1} of {total}</div>
-    <p className="hs-case-setting">Practice setting: {englishText(current.setting,style)}{country!=='Common'&&` · ${guidanceLabel(country)}`}.</p>
+    <p className="hs-case-setting">Practice setting: {englishText(practiceText(current.setting,country),style)}.</p>
     <div className="hs-step" style={{ fontSize: 19, margin: '4px 0 12px' }}>{q.q}</div>
     {q.o.map((o, i) => <button key={i} className={'hs-btn' + (picked === null ? '' : i === q.a ? ' ok' : i === picked ? ' bad' : '')} aria-disabled={picked !== null}
       onClick={() => { if (picked === null) { if (current.track) onExposure(current.moduleId,current.card,current.kind,current.id); setPicked(i); cue(i===q.a?'correct':'incorrect'); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}

@@ -4,6 +4,7 @@ This directory is the standalone React/Vite preview for GitHub Pages. It is sepa
 
 - `src/main.tsx` starts the preview in Free and shows the reversible Free/Full switch to everyone. Switching modes is for testing and does not represent a purchase. The normal no-charge unlock still works.
 - `src/private-store.ts` keeps one profile in memory for both views. Switching modes does not reset progress; reloading or closing the page does. There are no accounts or profile uploads. Do not import data from another host or put real tester data, access keys, or credentials in the repository.
+- `src/module-plan.ts` uses the same ordered Parts for Train, Study, and completion. It keeps the core parts first and then adds the authored cases that match the questionnaire and selected country. Correct answers to matched cases count toward the current module without replacing any core answers. Editing a profile can change the current completion percentage without deleting saved answers.
 - `src/App.tsx`, `QuickTour.tsx`, `nav-motion.ts` and their styles contain the screen flow and motion. `cards.ts`, `*-training.ts`, `regional-training.ts` and `review.ts` contain the learning content, regional choices and source references. `territory.ts`, `territories.json`, `dispatch.json` and `EmergencyPanel.tsx` are the Safety lookup. Review wording and sourcing before changing first-aid guidance or images.
 
 ## Run and verify

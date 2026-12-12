@@ -8,10 +8,10 @@ import type {HapticCue} from './haptics';
 import { AnswerFeedback } from './AnswerFeedback';
 import {englishQuestion,useEnglish} from './EnglishLanguage';
 import {englishText} from './us-language';
-import { practiceQuestion } from './practice-locale';
+import { practiceQuestion, practiceText } from './practice-locale';
 import React, { useState } from 'react';
 import { MODULES } from './cards';
-import {guidanceLabel,regionalCards,US_CHILD_CHECK,supportedModule} from './regional-training';
+import {regionalCards,US_CHILD_CHECK,supportedModule} from './regional-training';
 import { cardDecisions, questionFor, rotateQuestion, shuffled } from './session-plan';
 
 const ROUND_SIZE = 10;
@@ -47,7 +47,7 @@ export function RapidFire({ onExposure,access,contexts,tags,onLeave, country, cu
       <i style={{ width: `${index / size * 100}%` }} />
     </div>
     <div className="hs-eyebrow">Rapid-fire quiz · Question {index + 1} of {size}</div>
-    <p className="hs-case-setting">Practice setting: {englishText(current.setting,style)}{country!=='Common'&&` · ${guidanceLabel(country)}`}.</p>
+    <p className="hs-case-setting">Practice setting: {englishText(practiceText(current.setting,country),style)}.</p>
     <div className="hs-step" style={{ fontSize: 19, margin: '4px 0 12px' }}>{q.q}</div>
     {q.o.map((o, i) => <button key={i} className={'hs-btn' + (picked === null ? '' : i === q.a ? ' ok' : i === picked ? ' bad' : '')}
       aria-disabled={picked !== null} onClick={() => { if (picked === null) { onExposure(current.moduleId,current.decision.card.n,current.decision.kind,current.id); setPicked(i); cue(i===q.a?'correct':'incorrect'); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}
