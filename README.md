@@ -14,7 +14,7 @@ Use the **Access view** switch to try Free and Full in either order. Both use th
 - Each module has one Start training path. Its Parts list shows the core first and then the scenarios that match the questionnaire. Train and Study use the same list. Correct answers to matched scenarios count toward progress; changing the questionnaire changes which questions count, without erasing answers. Country selects the underlying material without adding labels like “US warehouse”; emergency numbers use the selected training location, not the origin of the lesson material.
 - The seven-stop Quick Tour uses fade and scale. Main tabs and Study categories use bounded spring motion; both selectors suppress Safari’s duplicate tap highlight and keep keyboard focus visible. Reduced Motion switches instantly. The Study track has an outline in both themes, and Progress has an outlined Go to Train button.
 
-- Train, Study and answer feedback use smaller browser-selected artwork. The CPR speakerphone, cabin and vessel alerts, and AED practice illustrations appear where the exact authored actions match. Steps and feedback without a matched drawing still use text.
+- Train, Study and answer feedback use smaller browser-selected artwork. The CPR speakerphone, cabin and vessel alerts, and AED practice illustrations appear where the exact authored actions match. Steps and feedback without a matched drawing still use text, including the UK infant choking chest-thrust step and its answer feedback.
 
 - At forward part boundaries, the next part name appears briefly inside the lesson area only. The same theme, header and progress bar stay in place. The arrow can skip the 1.75-second pause; Reduced Motion bypasses it. The main tabs stay visible through module training; choosing one asks before leaving.
 
@@ -28,6 +28,7 @@ Record every shipped change here as part of its release. Update the current-beha
 
 | Date | Source / Pages | What shipped |
 | --- | --- | --- |
+| 12 Dec 2026 | `e63db3f` / `01516f8` | Removed a mismatched illustration from the UK infant choking chest-thrust step in Train and Study and its answer feedback. The written instructions, answers and nearby illustrations are unchanged. Pages only. |
 | 12 Dec 2026 | `4de638d` / `57d444d` | Timestamped restore point for the version emailed to Pratham: tags `handoff-2026-12-12-pratham` (full source) and `handoff-2026-12-12-pratham-pages` (deployed preview). No app change. |
 | 12 Dec 2026 | `ecdc26a` / `57d444d` | Kept the four main tabs visible through module training and part transitions. Switching tabs prompts first; cancel keeps the current step or answer. Standalone activities are unchanged. |
 | 12 Dec 2026 | `fcc3859` / `9381726` | Removed Safari’s duplicate grey tap highlight from Study categories and added a keyboard focus outline. The existing bounded spring, track and labels are unchanged. |
