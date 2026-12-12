@@ -136,12 +136,6 @@ const matches: readonly FeedbackMatch[] = [
     art: {...webArt("tourniquet-placement.png"), alt: 'A leg with a bleeding wound on the shin and a windlass tourniquet wrapped above the wound, clear of the knee joint.'},
   },
   {
-    stem: 'A choking baby still cannot breathe, cry or cough effectively after back blows. What next?',
-    correct: 'Up to five chest thrusts with two thumbs and your hands around the chest',
-    feedback: 'In babies, use two-thumb encircling chest thrusts instead of abdominal thrusts.',
-    art: {...webArt("infant-chest-thrusts.png"), alt: 'A baby lies on its back across a carer’s knees while both hands encircle its chest and both thumbs press the lower half of the breastbone.'},
-  },
-  {
     stem: 'A baby suddenly cannot cry or cough effectively after taking a bite. Another adult is there. What next?',
     correct: 'Ask the other adult to call 999 while you support the baby for up to five back blows',
     feedback: 'Call as soon as possible. Give back blows with the baby supported, head lower than the chest.',

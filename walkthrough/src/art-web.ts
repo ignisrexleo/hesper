@@ -88,8 +88,6 @@ import a43 from './art-web/hypothermia-wrap-440.webp';
 import b43 from './art-web/hypothermia-wrap-880.webp';
 import a44 from './art-web/infant-back-blows-440.webp';
 import b44 from './art-web/infant-back-blows-880.webp';
-import a45 from './art-web/infant-chest-thrusts-440.webp';
-import b45 from './art-web/infant-chest-thrusts-880.webp';
 import a46 from './art-web/infant-recovers-440.webp';
 import b46 from './art-web/infant-recovers-880.webp';
 import a47 from './art-web/injector-outer-thigh-440.webp';
@@ -203,7 +201,6 @@ const images={
  "heatstroke-cool.png":{src:a42, high:b42},
  "hypothermia-wrap.png":{src:a43, high:b43},
  "infant-back-blows.png":{src:a44, high:b44},
- "infant-chest-thrusts.png":{src:a45, high:b45},
  "infant-recovers.png":{src:a46, high:b46},
  "injector-outer-thigh.png":{src:a47, high:b47},
  "no-food-drink.png":{src:a48},

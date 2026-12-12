@@ -28,6 +28,15 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
   for(const locale of ['United Kingdom','US'])for(const mod of MODULES)for(const base of regionalCards(mod.id,locale)){
    const parts=[coreCase(base),...browsablePracticeCases(base,mod.id,locale,[])];
    for(const {card} of parts){card.steps.forEach((_:string,i:number)=>visit(lessonArt(card,i)));for(const q of [card.tap,card.sc,card.x])if(q)visit(feedbackArt(q));}
+   if(locale==='United Kingdom'&&mod.id==='choking-baby'&&base.n===7){
+    const index=base.steps.findIndex((step:string)=>step.includes('use both thumbs to give up to 5 sharp chest thrusts'));
+    assert.notEqual(index,-1);
+    assert.equal(lessonArt(base,index),undefined);
+    assert.match(lessonArt(base,index-1)?.src??'',/infant-back-blows/);
+    assert.match(base.tap.why,/two-thumb encircling chest thrusts/);
+    assert.equal(feedbackArt(base.tap),undefined);
+    assert.match(feedbackArt(base.sc)?.src??'',/infant-back-blows/);
+   }
    if(mod.id==='cpr-adult'&&base.n===1){
     const cabin=parts.find(p=>p.id==='adult-cpr-cabin-alert-v1')!.card;
     assert.match(lessonArt(cabin,0)?.src??'',/alert-cabin-crew/);
