@@ -144,7 +144,7 @@ function Session({ mod, country, variant, scenarioRun, onDone, onLeave, onResult
   if (!item) return <div className="hs-body"><div className="hs-eyebrow">{variant ? 'Practice case complete' : isScenario ? 'Scenario complete' : 'Module complete'}</div><h1 className="hs-h1">{mod.title}</h1><DraftLabel mod={mod} country={country} /><p className="hs-score hs-run-score"><b>{firstTry} / {totalDecisions}</b></p><p className="hs-p">{missed.length ? 'Correct on the first try. You got every question right by the end.' : 'Every question right on the first try.'}</p><button className="hs-btn pri" onClick={()=>{cue('navigate');setReviewSteps(true);}}>{missedCards.length ? 'Review missed steps' : 'Review the steps'}</button><button className="hs-btn" onClick={() => onDone(score)}>Back to Train</button></div>;
   const bar = <div className="hs-prog" role="progressbar" aria-label="Session progress" aria-valuemin={0} aria-valuemax={initial.length} aria-valuenow={Math.min(pos, initial.length)}><i style={{ width: `${Math.min(pos / initial.length, 1) * 100}%` }} /></div>;
   const next = () => {
-    const part=isScenario || variant ? undefined : nextTrainingPartIndex(trainingCards,initial,pos);
+    const part=variant ? undefined : nextTrainingPartIndex(trainingCards,queue,pos,initial.length);
     const advance=()=>{cue(pos+1>=queue.length ? 'complete' : 'confirm');setPick(null);setPos(pos+1);};
     if(part===undefined){advance();return;}
     const title=trainingCards[part]!.title;

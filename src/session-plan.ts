@@ -54,9 +54,12 @@ export function orderReviewCards(cards: readonly Card[], missed: readonly number
 }
 
 // Regular native training keeps the authored card order. Added retries aren't in this plan.
-export function nextTrainingPartIndex(cards: readonly Card[], initial: readonly SessionItem[], pos: number): number | undefined {
- const current=initial[pos], upcoming=initial[pos+1];
- if(!current || !upcoming || current.card===upcoming.card)return;
+export function nextTrainingPartIndex(cards: readonly Card[], queue: readonly SessionItem[], pos: number, originalLength = queue.length): number | undefined {
+ if(pos<0 || pos+1>=originalLength)return;
+ const current=queue[pos], upcoming=queue[pos+1];
+ if(!current || upcoming?.kind!=='step' || upcoming.i!==0)return;
  const index=cards.indexOf(upcoming.card);
- if(index>=0)return index;
+ // A rotating scenario opener can belong to a later card. Its return to the first
+ // authored card is not a forward boundary. Reordered decisions are not starts.
+ if(index>0 && index>cards.indexOf(current.card))return index;
 }

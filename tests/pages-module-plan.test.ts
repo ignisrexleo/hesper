@@ -55,6 +55,10 @@ test('native standard training uses authored card boundaries without counting a 
  const {sessionPlan,nextTrainingPartIndex}=await import('../src/session-plan.ts');
  const original=sessionPlan(core);
  assert.deepEqual(original.flatMap((_,pos)=>{const i=nextTrainingPartIndex(core,original,pos);return i===undefined?[]:[i];}),[1,2]);
- assert.equal(nextTrainingPartIndex(core,original,original.length),undefined);
+ assert.equal(nextTrainingPartIndex(core,[...original,...original],original.length-1,original.length),undefined);
+ for(let run=0;run<core.length;run++){
+  const scenario=sessionPlan(core,run);
+  assert.deepEqual(scenario.flatMap((_,pos)=>{const i=nextTrainingPartIndex(core,scenario,pos);return i===undefined?[]:[i];}),[1,2]);
+ }
  assert(sessionPlan([core[0]!]).every((_,pos,items)=>nextTrainingPartIndex([core[0]!],items,pos)===undefined));
 });
