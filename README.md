@@ -28,6 +28,7 @@ Record every shipped change here as part of its release. Update the current-beha
 
 | Date | Source / Pages | What shipped |
 | --- | --- | --- |
+| 12 Dec 2026 | `4de638d` / `57d444d` | Timestamped restore point for the version emailed to Pratham: tags `handoff-2026-12-12-pratham` (full source) and `handoff-2026-12-12-pratham-pages` (deployed preview). No app change. |
 | 12 Dec 2026 | `ecdc26a` / `57d444d` | Kept the four main tabs visible through module training and part transitions. Switching tabs prompts first; cancel keeps the current step or answer. Standalone activities are unchanged. |
 | 12 Dec 2026 | `fcc3859` / `9381726` | Removed Safari’s duplicate grey tap highlight from Study categories and added a keyboard focus outline. The existing bounded spring, track and labels are unchanged. |
 | 12 Dec 2026 | `1b0c143` / `c51cc75` | Extended the native transition to forward part boundaries in scenario-first module sessions without changing the rotated opener, review or separate practice-case flows. The deployed Pages files are unchanged. |
