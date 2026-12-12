@@ -15,7 +15,7 @@ function Walkthrough() {
       <button type="button" aria-pressed={access === 'free'} onClick={() => choose('free')}>Free</button>
       <button type="button" aria-pressed={access === 'full'} onClick={() => choose('full')}>Full</button>
     </div>
-    <App key={unlock} access={access} unlockReveal={reveal} storageNotice="Progress and access are kept only while this page is open."
+    <App key={unlock} access={access} unlockReveal={reveal}
       onUnlockCourse={() => { setReveal(true); setAccess('full'); setUnlock(n => n + 1); }} />
   </div>;
 }
