@@ -64,6 +64,8 @@ const todayISO = () => new Date().toISOString().slice(0, 10);
 const lastPractised = (p: Prog) => Math.max(0, ...Object.values(p).map(v => (typeof v === 'string' ? Date.parse(v) : 0)).filter(Boolean));
 const TABS = ['train', 'study', 'progress', 'menu'] as const;
 type Tab = typeof TABS[number];
+type Activity = 'scenarios' | 'quiz';
+const activityTitles = {scenarios:'Scenario runs',quiz:'Rapid-fire quiz'} as const;
 
 function Logo({ size = 46 }: { size?: number }) {
   const shine = React.useId();
@@ -280,11 +282,16 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   const [trainingLocation,setTrainingLocation]=useState('');
   const [unavailable,setUnavailable] = useState<Mod|null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [lockedActivity,setLockedActivity] = useState<Activity|null>(null);
   const [rapid, setRapid] = useState(false);
   const [scenarioRuns, setScenarioRuns] = useState(false);
   const [upgrade, setUpgrade] = useState(false);
   const [locked, setLocked] = useState<Mod | null>(null);
   const freeCourse = appAccess === 'free';
+  const openActivity = (activity:Activity) => {
+    if (freeCourse) { setLockedActivity(activity); return; }
+    if (activity === 'quiz') setRapid(true); else setScenarioRuns(true);
+  };
   const [active, setActive] = useState<Mod | null>(null);
   const [session, setSession] = useState<{ mod: Mod; parts:PracticeCase[] } | null>(null);
   const tags = useMemo(() => [...lsPlaces,...lsAround], [lsPlaces,lsAround]);
@@ -332,7 +339,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   const open = PLAYABLE.filter(m => modulePercent(m) < 100);
   const upNext = PLAYABLE.length ? recommendModule(open, displayProfile, PLAYABLE[0]!) : undefined;
   const forYou = availableModules.filter(m => priority(m.id, displayProfile) > 0 || matchedCases(m).length > 0);
-  const go = (t: Tab) => { setTrainingLocationOpen(false); if(t!==tab)cue('navigate'); setUpgrade(false); setUnavailable(null); setLocked(null); setScenarioRuns(false); setRapid(false); setReviewRun(null); setConfirmReset(false); setAdding(false); setLibrary(false); setTab(t); setActive(null); setSession(null); setStudyMod(null); };
+  const go = (t: Tab) => { setTrainingLocationOpen(false); if(t!==tab)cue('navigate'); setUpgrade(false); setLockedActivity(null); setUnavailable(null); setLocked(null); setScenarioRuns(false); setRapid(false); setReviewRun(null); setConfirmReset(false); setAdding(false); setLibrary(false); setTab(t); setActive(null); setSession(null); setStudyMod(null); };
   // The public walkthrough can change access mid-screen. Close a stale lock
   // after upgrading; on downgrade, leave any Full-only surface before paint.
   const previousAccess = React.useRef(appAccess);
@@ -352,7 +359,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
     const changed=previousView.current!==appAccess;
     previousView.current=appAccess;
     if(!changed)return;
-    setLocked(null);setUpgrade(false);
+    setLocked(null);setLockedActivity(null);setUpgrade(false);
     if(active && !canOpen(active.id,appAccess))setActive(null);
     if(studyMod && !canOpen(studyMod.id,appAccess))setStudyMod(null);
     if(session && !canOpen(session.mod.id,appAccess))setSession(null);
@@ -360,9 +367,9 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   },[appAccess,active,studyMod,session]);
 
   const changeTab = (t: Tab) => {
-    if (t !== tab || active || adding || library || studyMod || locked || upgrade || unavailable || trainingLocationOpen || confirmReset) go(t);
+    if (t !== tab || active || adding || library || studyMod || locked || lockedActivity || upgrade || unavailable || trainingLocationOpen || confirmReset) go(t);
   };
-  const trainHome = setupDone && tab === 'train' && !session && !active && !adding && !library && !rapid && !scenarioRuns && !reviewRun && !locked && !upgrade && !unavailable && !trainingLocationOpen && !!country;
+  const trainHome = setupDone && tab === 'train' && !session && !active && !adding && !library && !rapid && !scenarioRuns && !reviewRun && !locked && !lockedActivity && !upgrade && !unavailable && !trainingLocationOpen && !!country;
   const tourOpen = trainHome && (!tourDone || replayingTour);
   const tourLocked = tourOpen;
   const completedForReview = PLAYABLE.filter(m => (stats[statsKey(m,country)]?.runs ?? 0) > 0 && reviewPrompts.some(p=>p.moduleId===m.id));
@@ -406,11 +413,15 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   if (!setupDone) body = <Setup contexts={contexts} setContexts={setContexts} places={lsPlaces} setPlaces={setLsPlaces} around={lsAround} setAround={setLsAround} place={place} setPlace={setSetupPlace} area={area} setArea={setArea} finish={finishSetup} skip={finishSetup} />;
   else if(trainingLocationOpen) body=<div className="hs-body" key="training-location"><h1 className="hs-h1">Training location</h1><p className="hs-p">Optional. Set the country where you want to learn first-aid. This won’t change your Safety lookup.</p><PlacePicker value={trainingLocation} onChange={setTrainingLocation}/><button className="hs-btn pri" disabled={!trainingLocation} onClick={()=>{setGuidance(guidanceForPlace(trainingLocation));go('train');}}>Use this location</button><button className="hs-link" onClick={()=>go('train')}>Continue without changing the location</button><button className="hs-link" onClick={()=>moveScreen(()=>setTrainingLocationOpen(false))}>Cancel</button></div>;
   else if (unavailable) body=<div className="hs-body hs-access-body"><h1 className="hs-h1">{unavailable.title}</h1><p className="hs-p">This module isn’t available right now.</p><button className="hs-btn" onClick={()=>setUnavailable(null)}>Back</button></div>;
-  else if (upgrade && locked) body=<UnlockCourse country={country} onBack={()=>setUpgrade(false)} onKeep={()=>go('train')} onUnlock={onUnlockCourse} />;
+  else if (upgrade && (locked || lockedActivity)) body=<UnlockCourse country={country} onBack={()=>setUpgrade(false)} onKeep={()=>go('train')} onUnlock={onUnlockCourse} />;
+  else if (freeCourse && lockedActivity) body = <div className="hs-body hs-access-body" key={lockedActivity}>
+    <div className="hs-access-heading"><AccessBadge/><h1 className="hs-h1">{activityTitles[lockedActivity]}</h1><p className="hs-p">This activity is part of the full Hesper course.</p></div>
+    <div className="hs-access-actions"><button className="hs-btn pri" onClick={()=>moveScreen(()=>setUpgrade(true))}>See full course</button><button className="hs-btn" onClick={()=>moveScreen(()=>setLockedActivity(null))}>Back</button></div>
+  </div>;
   else if (locked) body=<LockedModule country={country} mod={locked} onBack={()=>setLocked(null)} onUnlock={()=>setUpgrade(true)} />;
   else if (reviewRun) body = <ReviewSession prompts={reviewRun.prompts} sample={reviewRun.sample} onAnswer={(key,correct)=>setReviewHistory(recordDelayedAnswer(reviewHistory,key,correct,Date.now()))} onExit={()=>setReviewRun(null)} returnLabel={tab==='progress'?'Back to Progress':'Back to Train'} cue={value=>cue(value==='continue'?'confirm':value)} />;
-  else if (scenarioRuns) body = <ScenarioRuns onExposure={onExposure} access={appAccess} contexts={contexts} tags={tags} cue={cue} country={country} onLeave={() => setScenarioRuns(false)} />;
-  else if (rapid) body = <RapidFire onExposure={onExposure} access={appAccess} contexts={contexts} tags={tags} cue={cue} country={country} onLeave={() => setRapid(false)} />;
+  else if (!freeCourse && scenarioRuns) body = <ScenarioRuns onExposure={onExposure} access={appAccess} contexts={contexts} tags={tags} cue={cue} country={country} onLeave={() => setScenarioRuns(false)} />;
+  else if (!freeCourse && rapid) body = <RapidFire onExposure={onExposure} access={appAccess} contexts={contexts} tags={tags} cue={cue} country={country} onLeave={() => setRapid(false)} />;
   else if (session) body = <Session onExposure={onExposure} parts={session.parts} cue={cue} mod={session.mod} country={country} onLeave={() => { setSession(null); }} onDone={completeSession} onResult={(k) => { const now=new Date();if(!savedTrainingDays||!days.includes(localDay(now)))setTrainingDays(recordTrainingDay(days,now));setProg({ ...prog, [k]: now.toISOString() }); }} />;
   else if (tab === 'train' && adding) { const tg = (l: string[], s: (v: string[]) => void, x: string) => s(l.includes(x) ? l.filter(y => y !== x) : [...l, x]); body = <div className="hs-body" key="add">
     <h1 className="hs-h1">Add training</h1><p className="hs-p">Add anything that is part of your life and your training will fit around it.</p>
@@ -438,8 +449,8 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
     <CourseScore percent={course.percent} streak={streak} tour />
     {(()=>{const heroMod=freeCourse?PLAYABLE.find(m=>m.id===FREE_MODULE)!:upNext!;return <button className="hs-hero" data-tour-target="next" onClick={()=>moveScreen(()=>openModule(heroMod))}><div className="hs-eyebrow">{freeCourse?(modulePercent(heroMod)>0?local('Keep practising'):local('Start here')):Object.values(prog).some(v => v) ? 'Up next' : 'Up first'}{!freeCourse&&` · Stage ${stageOf(heroMod.id)} of 4`}{freeCourse&&' · Included'}</div><h2>{heroMod.title}</h2>{(!isDraft(heroMod, country) || SHOW_REVIEW_CHROME) && <p>{isDraft(heroMod, country) ? "Training sources" : heroMod.blurb}</p>}</button>;})()}
     <button className="hs-row hs-rapid-entry" data-tour-target="lessons" onClick={()=>moveScreen(()=>{cue('navigate');setLibrary(true);})}><span className="t"><strong>Browse all training</strong><small>Open the lesson library</small></span><span className="p" aria-hidden="true">›</span></button>
-    <button className="hs-row hs-rapid-entry" data-tour-target="scenarios" onClick={()=>moveScreen(()=>setScenarioRuns(true))}><span className="t"><strong>Scenario runs</strong><small>{local('Practise realistic first-aid situations')}</small></span><span className="p" aria-hidden="true">›</span></button>
-    <button ref={rapidEntry} className="hs-row hs-rapid-entry" data-tour-target="quiz" onClick={()=>moveScreen(()=>setRapid(true))}><span className="t"><strong>Rapid-fire quiz</strong><small>{local('Ten first-aid questions')}</small></span><span className="p" aria-hidden="true">›</span></button>
+    <button className="hs-row hs-rapid-entry" data-tour-target="scenarios" onClick={()=>moveScreen(()=>openActivity('scenarios'))}><span className="t"><strong>Scenario runs</strong><small>{local('Practise realistic first-aid situations')}</small></span>{freeCourse ? <AccessBadge /> : <span className="p" aria-hidden="true">›</span>}</button>
+    <button ref={rapidEntry} className="hs-row hs-rapid-entry" data-tour-target="quiz" onClick={()=>moveScreen(()=>openActivity('quiz'))}><span className="t"><strong>Rapid-fire quiz</strong><small>{local('Ten first-aid questions')}</small></span>{freeCourse ? <AccessBadge /> : <span className="p" aria-hidden="true">›</span>}</button>
     {duePrompts.length>0 ? <button className="hs-row hs-rapid-entry" onClick={()=>moveScreen(()=>setReviewRun({prompts:duePrompts,sample:false}))}><span className="t"><strong>Due review</strong><small>{duePrompts.length} {duePrompts.length===1?'question':'questions'} to recall</small></span><span className="p" aria-hidden="true">›</span></button> : inviteOpen && completedForReview.length >= 3 ? <section className="hs-row hs-review-invite" aria-label="Optional sample review"><div className="hs-review-invite-copy"><strong>Try a sample review</strong><small>Two questions from modules you've finished. No change to your progress.</small></div><div className="hs-review-invite-actions"><button type="button" className="hs-btn" onClick={()=>{setInviteOpen(false);setReviewRun({prompts:samplePrompts(),sample:true});}}>Try it</button><button type="button" className="hs-link" onClick={dismissInvite}>Not now</button></div></section> : null}
     <div className="hs-eyebrow">Personalised for you</div>
     {forYou.length === 0 && <p className="hs-p">{lsPlaces.length || lsAround.length ? 'No recommendations for those choices yet. Start with the essentials or browse the library.' : 'Start with the essentials, or add training to get recommendations for your settings.'}</p>}
