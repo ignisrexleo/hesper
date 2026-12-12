@@ -6,13 +6,13 @@ This is a reproduction contract, not a prompt to redesign Hesper. **Use the pinn
 
 | Input or output | Exact reference |
 | --- | --- |
-| Application source | `1b0c143ca33829144510baf8129cacc69de33771` |
-| GitHub Pages deployed tree | `c51cc757810cb2078ce28e97083cabf00fd675f5` |
+| Application source | `fcc3859b9eaf647fe157be0f422a31f6297a0f00` |
+| GitHub Pages deployed tree | `9381726e82e804e3cf635c494c3a1cd4a1a4d483` |
 | Runtime used to build | Linux x64, Node `22.23.5`, npm `10.9.9` |
 | Packages | Install with the source revision’s `package-lock.json` and `npm ci`; do not substitute versions. |
 | Expected results | 866 verified source files, 162 exact Pages files, 82 exact native web files, 65 passing tests. |
 
-This snapshot covers the Pages build through the lesson-only part transition release and the native web bundle at the same commit. The live top-level [release log](../../README.md#web-release-log) identifies later changes. The current guide alone is not the artifact: use the exact source, assets and dependency graph it references.
+This snapshot covers the Pages build through the Study tab flash fix and the native web bundle at the same commit. The live top-level [release log](../../README.md#web-release-log) identifies later changes. The current guide alone is not the artifact: use the exact source, assets and dependency graph it references.
 
 ## Rebuild and prove it
 
@@ -22,7 +22,7 @@ Have Git, Node and npm in the versions above. Install dependencies through the l
 git clone https://github.com/ignisrexleo/hesper.git hesper
 cd hesper
 DOCS="$PWD/docs/reproduction"
-git worktree add --detach ../hesper-exact 1b0c143ca33829144510baf8129cacc69de33771
+git worktree add --detach ../hesper-exact fcc3859b9eaf647fe157be0f422a31f6297a0f00
 cd ../hesper-exact
 node --version  # v22.23.5
 npm --version   # 10.9.9
@@ -38,7 +38,7 @@ node "$DOCS/verify.mjs" native dist
 To verify against what was published, not merely the recorded manifest:
 
 ```sh
-git worktree add --detach ../hesper-published c51cc757810cb2078ce28e97083cabf00fd675f5
+git worktree add --detach ../hesper-published 9381726e82e804e3cf635c494c3a1cd4a1a4d483
 node "$DOCS/verify.mjs" pages ../hesper-published
 ```
 

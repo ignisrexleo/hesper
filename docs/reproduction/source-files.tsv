@@ -1,7 +1,7 @@
 sha256	bytes	path	role
 9a5c62341d0e5c200efc18ad47707cbc658a6c3369123260a614e64d300924bc	52	.gitattributes	Checkout byte-normalization rules
 5c54cfc1a6004ffa85ab8f04c5af2b88adb6b3cc6915044a67bf0d7001dcd494	97	.gitignore	Local/build data exclusions
-27f7632d6889c42e9df0bbec6d977dc0bc1ea6d704a51ff5f75783f9a751a0ef	10460	README.md	Published overview and release notes at the reference source revision
+ac89674a0feb8bbc620febd6cea1a9475a39b18f7de258f92954b0c9425d8414	10711	README.md	Published overview and release notes at the reference source revision
 065e4a92a240fe11a0ea230491ad9dabef143f5fd5a3e6884ad6f0395666a971	1824	android/.gitignore	Exact Android project, wrapper, build or dependency configuration
 99c54e51ee601a60fbde8016b2cbf717483bc2e92773be86c9247d02a7fa6ea4	26	android/app/.gitignore	Exact Android project, wrapper, build or dependency configuration
 c829eef903e1c1b961978ad10d0f708c9a1e65d1a4191c70790168d4883b2b24	2142	android/app/build.gradle	Exact Android project, wrapper, build or dependency configuration
@@ -56,12 +56,12 @@ b187b4c52e749f5760afdd6fadc31b2a98ad35fb249bf0dff03b72650f320409	8733	android/gr
 6ce098d15ebd69b44c4ecd786bca1bdc366340d2459b2af4d7bb0ab317aa9669	208	android/settings.gradle	Exact Android project, wrapper, build or dependency configuration
 83d502c9ed8fcf1dd4791482067abeedbebae49fafe9cd14a8a1f5891deb0d88	498	android/variables.gradle	Exact Android project, wrapper, build or dependency configuration
 cad7631825e4688c075ef81718828982b13b8b744ff8e968b538e9801c110265	161	capacitor.config.json	Native app identity, web directory and WebView settings
-43bfdce1f31168d19a80c629b358e8c77c813606a5f74a71f4b17935ab8835ec	5190	docs/reproduction/README.md	Release reproduction documentation, tool or SHA-256 manifest
-52be225ddc2bc032ce885486f9cc5a4ecfcfef99f6b8cc81a3eca7025aca2ba9	13279	docs/reproduction/behaviour.md	Release reproduction documentation, tool or SHA-256 manifest
+be95ef49a391100086233b711cd459c63c6f9ad7e91f02e3bec6961db792d288	5190	docs/reproduction/README.md	Release reproduction documentation, tool or SHA-256 manifest
+920cd82afe798606e0a5232916a6796d04f2bdda95cb3b8792ad804ed6d37822	13407	docs/reproduction/behaviour.md	Release reproduction documentation, tool or SHA-256 manifest
 276fd6813697f95325a8077f60824015e40809a317e01a2a21fa6d3906672804	8886	docs/reproduction/inventory.py	Release reproduction documentation, tool or SHA-256 manifest
-5960ed2a7d553a4ba1c7e48f23d9f315bb568cf9f379375897ad1e0aafe2e297	8834	docs/reproduction/native-web-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
+8747d631f21be4fd301c52332fc9b071f855fcc096e8e26d1fd9dbd7a3fc865d	8834	docs/reproduction/native-web-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
 806c6b69f9b230cb06b749dc407703f3842c3386dabc56602afd3a7d4cdb3f77	18322	docs/reproduction/pages-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
-e4eabc98ca65f382854637bddd0dfa091bbe96a4760084219d0e795322fd75db	160128	docs/reproduction/source-files.tsv	Release reproduction documentation, tool or SHA-256 manifest
+1148540f4ed84d773439e5eb4b7305363366fe8d638c47e9f44bb7c30d3825f1	160129	docs/reproduction/source-files.tsv	Release reproduction documentation, tool or SHA-256 manifest
 89353b6dfbd27771573c235b06d31840fa2f07d467e6ae8b54ef1a303617a990	1670	docs/reproduction/verify.mjs	Release reproduction documentation, tool or SHA-256 manifest
 47e02826f57e29bce4e227b535d71bd778be960ef7e30fc393ad62c287fb1aab	534	index.html	Native web entry markup and security policy
 2b7132a9943d2622e51e656897ca5162f56b121b40b423dedce1fbc699dba88a	206	ios/.gitignore	Exact iOS project/target configuration, app metadata, build settings or dependencies
@@ -856,7 +856,7 @@ ebb703c387a40e2a73ed3d3e42088a1c7cd18ce01a6e0c672f4617544669ea05	7957	walkthroug
 05e5ad6001db0c9b57ce2b241ef326268815bd03abf216eb8a4f0cc6b7b18e9a	2646	walkthrough/src/snakebite-training.ts	Authored snakebite content; exact steps, choices, answer indices, scenarios and feedback where present
 77e71d41bde40ca4326d13b987b33c5060251fa8c21e3835744ad70129461f6b	1281	walkthrough/src/streak.ts	Local-day ledger, legacy recovery and consecutive-day streak calculation
 389308e30aea6f1940b08d58e369d78686284d5a5a54ecc2b2e3cde10c0cf693	2224	walkthrough/src/stroke-depth-training.ts	Authored stroke depth content; exact steps, choices, answer indices, scenarios and feedback where present
-62ba4b9c6537d13f44a8ac77513a667d98e01c63316134cf6d383b9f96f68737	28542	walkthrough/src/style.css	All themes, color tokens, component layout, fonts, spacing, breakpoints and visual states
+9fb25dfa0365fc29df80e5b625fe99e59463bc8424cb7db673e63ae1ca116a4f	28671	walkthrough/src/style.css	All themes, color tokens, component layout, fonts, spacing, breakpoints and visual states
 04081909a49dc23631c8cc34cacb8e8a5b8bf7e870ac63c68fcf4842b9c7e474	17763	walkthrough/src/territories.json	Verbatim territory labels, codes, aliases and lookup input data
 855f6f3a66990356fbbbdb6082095054f4572511450a2fadceb84067baba9e41	2664	walkthrough/src/territory.ts	Territory match, list filtering, aliases and country selection rules
 52e3185d8af249233f79b9f07165bc35ae1cf1b2e3697dd7eb23063b64c07c4a	5548	walkthrough/src/training-context.ts	Structured-context types, equipment/channel state and validation

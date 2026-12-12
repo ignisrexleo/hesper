@@ -12,7 +12,7 @@ Use the **Access view** switch to try Free and Full in either order. Both use th
 
 - Free includes Adult CPR and Safety. Scenario runs and Rapid-fire quiz are visible but locked until Full. Personalised for you shows the same questionnaire picks in number order in both views, with a lock on everything except Adult CPR in Free. The test unlock does not charge. Lock and upgrade screens name the actual destination: Back to Train, Back to Study, or the training library as appropriate.
 - Each module has one Start training path. Its Parts list shows the core first and then the scenarios that match the questionnaire. Train and Study use the same list. Correct answers to matched scenarios count toward progress; changing the questionnaire changes which questions count, without erasing answers. Country selects the underlying material without adding labels like “US warehouse”; emergency numbers use the selected training location, not the origin of the lesson material.
-- The seven-stop Quick Tour uses fade and scale. Main tabs and Study categories use bounded spring motion; main tabs suppress Safari’s duplicate tap highlight and keep keyboard focus visible. Reduced Motion switches instantly. The Study track has an outline in both themes, and Progress has an outlined Go to Train button.
+- The seven-stop Quick Tour uses fade and scale. Main tabs and Study categories use bounded spring motion; both selectors suppress Safari’s duplicate tap highlight and keep keyboard focus visible. Reduced Motion switches instantly. The Study track has an outline in both themes, and Progress has an outlined Go to Train button.
 
 - Train, Study and answer feedback use smaller browser-selected artwork. The CPR speakerphone, cabin and vessel alerts, and AED practice illustrations appear where the exact authored actions match. Steps and feedback without a matched drawing still use text.
 
@@ -28,6 +28,7 @@ Record every shipped change here as part of its release. Update the current-beha
 
 | Date | Source / Pages | What shipped |
 | --- | --- | --- |
+| 12 Dec 2026 | `fcc3859` / `9381726` | Removed Safari’s duplicate grey tap highlight from Study categories and added a keyboard focus outline. The existing bounded spring, track and labels are unchanged. |
 | 12 Dec 2026 | `1b0c143` / `c51cc75` | Extended the native transition to forward part boundaries in scenario-first module sessions without changing the rotated opener, review or separate practice-case flows. The deployed Pages files are unchanged. |
 | 12 Dec 2026 | `e057e63` / `c51cc75` | Added the theme-responsive lesson-only part transition in Pages (core and matched parts) and native standard module runs. A forward arrow skips the 1.75-second transition. The on-screen skip caption is omitted; Reduced Motion bypasses the visual. |
 | 12 Dec 2026 | `cbf538b` / `707f7a3` | Switched to responsive lossless web illustrations and prioritized visible images. Restored five exact step bindings and one AED feedback binding where matching art already existed. Native bundle unchanged. |
