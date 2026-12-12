@@ -6,6 +6,27 @@ Hesper is a first-aid training prototype for iOS, Android and the web. It is not
 
 Use the **Access view** switch to try Free and Full in either order. Both use the same training progress while the page is open. Refreshing or closing the page starts a fresh test session. There is no sign-in, payment or transfer of old progress.
 
+**[Open the current preview](https://ignisrexleo.github.io/hesper/)**
+
+### Current web behaviour
+
+- Free includes Adult CPR and Safety. Scenario runs and Rapid-fire quiz are visible but locked until Full. Personalised for you shows the same questionnaire picks in number order in both views, with a lock on everything except Adult CPR in Free. The test unlock does not charge.
+- Each module has one Start training path. Its Parts list shows the core first and then the scenarios that match the questionnaire. Train and Study use the same list. Correct answers to matched scenarios count toward progress; changing the questionnaire changes which questions count, without erasing answers. Country selects the underlying material and emergency instructions without adding labels like “US warehouse”.
+- The seven-stop Quick Tour uses fade and scale. Main tabs and Study categories use bounded spring motion; main tabs suppress Safari’s duplicate tap highlight and keep keyboard focus visible. Reduced Motion switches instantly. The Study track has an outline in both themes, and Progress has an outlined Go to Train button.
+
+### Web release log
+
+Record every shipped change here as part of its release. Update the current-behaviour summary and [maintainer guide](walkthrough/README.md) as needed. Include the source and Pages commits so the next maintainer can reproduce what testers saw.
+
+| Date | Source / Pages | What shipped |
+| --- | --- | --- |
+| 12 Dec 2026 | `2f3f42c` / `a0edd6b` | Removed the second iOS Safari tap highlight on the main tabs and prevented an occasional last-frame snap-back. Kept the bounded spring and keyboard focus. |
+| 12 Dec 2026 | `c444546` / `110de22` | Locked Scenario runs and Rapid-fire quiz in Free without hiding them. Switching to Free closes either activity, and the tour explains the lock. |
+| 12 Dec 2026 | `cd8b947` / `7fdd98c` | Combined core and questionnaire-matched scenarios in one Parts list and one Start training flow. Study mirrors that list, matched answers count toward completion, and country-specific material no longer gets unnecessary location labels. |
+| 12 Dec 2026 | `a9d6a8a` / `89e7a09` | Added the Study category track outline. Fixed Free so questionnaire picks remain visible in number order, with only Adult CPR open. |
+| 12 Dec 2026 | `6bf1ae6` / `697e8f6` | Removed the session-only storage notice strip without changing how progress is kept. |
+| 12 Dec 2026 | `039ed0f` / `1ecb9bf` | Moved the tester preview to GitHub Pages. Added the reversible Free/Full switch with shared session progress, and carried over the Quick Tour, Study spring and rounded cards, Progress outline, and sorted recommendations without explanation lines. Added the maintainer guide. |
+
 Start with [`walkthrough/README.md`](walkthrough/README.md) for the preview source map, local build, QA checklist, and GitHub Pages release steps. The repository root is the native app; changes to one client do not automatically update the other.
 
 ## Getting started
