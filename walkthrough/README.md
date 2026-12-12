@@ -23,3 +23,5 @@ Before publishing, check a narrow phone browser and desktop. Start in Free (only
 Update the root README with each shipped change. Include what testers see, anything that affects progress or access, and the source and Pages revisions. Keep this guide in sync when setup, architecture, testing or release steps change.
 
 `main` is the source branch; `gh-pages` holds only the generated site. In repository Settings → Pages, the publishing source is `gh-pages` / `(root)`. Build from the exact reviewed `main` commit, copy only the contents of `walkthrough/dist/` into a separate checkout of `gh-pages`, keep `.nojekyll`, remove obsolete generated assets, and commit and push normally. Do not force-push or publish profile exports. Verify the GitHub Pages deployment and the site before sharing the Pages URL, not the repository or a localhost link. If a deployment fails, check Actions and Settings → Pages, then use a new commit on `gh-pages` to restore the last verified build.
+
+Pets heatstroke instructions and linked feedback teach immediate cooling followed by prompt vet advice and urgent transport, not a fixed cooling period.

@@ -43,3 +43,5 @@ The root `src/`, `index.html`, `vite.config.mjs`, `capacitor.config.json`, iOS a
 The 60 existing tests are in `tests/`. They cover core/profile validation, cloud reconciliation, context selection, completion, ordering, matched module parts, practice depth, exact art bindings, delayed review and review order. The hashes cover every source and built file, not only behaviour observed in tests. For visual QA use matching phone-browser conditions and record moving frames as well as settled views. For interactive QA fix the locale, theme, route inputs, clock and random seed where used; never patch runtime behaviour merely to reproduce a fixture.
 
 - UK infant choking chest thrusts retain the exact authored two-thumb instructions and answer feedback, with no illustration on that specific step or question in Pages and native. The old drawing read as two fingers. Other choking art is unchanged.
+
+- In both web editions, Pets heatstroke teaches immediate cooling and calling the vet as soon as cooling starts, then urgent transport. It does not ask the learner to wait for a fixed cooling period.
