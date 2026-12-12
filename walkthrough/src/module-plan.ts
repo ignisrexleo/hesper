@@ -20,3 +20,11 @@ export function answerKey(edition: string, part: PracticeCase, kind: DecisionKin
   return part.id === CORE_CASE ? coreKey : `${coreKey}:${part.id}`;
 }
 export const moduleAnswerKeys = (edition: string, parts: readonly PracticeCase[]) => parts.flatMap(part => cardDecisions(part.card).map(({kind}) => answerKey(edition, part, kind)));
+
+// Compare only original plan entries. Any appended review attempts are outside the plan.
+export function nextPartIndex(parts:readonly PracticeCase[], initial:readonly ModuleItem[], pos:number):number|undefined {
+ const current=initial[pos], upcoming=initial[pos+1];
+ if(!current || !upcoming || partKey(current.part)===partKey(upcoming.part))return;
+ const index=parts.findIndex(part=>partKey(part)===partKey(upcoming.part));
+ if(index>=0)return index;
+}

@@ -11,6 +11,7 @@ roles={
 'LessonArtwork.tsx':'Shared accessible responsive Train, Study and feedback illustration renderer and loading priority',
 'art-web.ts':'Exact content-hashed web illustration variant mapping',
 'EnglishLanguage.tsx':'English style context, labels and question rendering',
+'PartTransition.tsx':'Theme-aware timed lesson-only interlude and accessible skip button',
 'PlacePicker.tsx':'Country search, browse, disambiguation and selected contact controls',
 'QuickTour.tsx':'Seven-stop tour, exact copy, spotlight layout, controls, keyboard behaviour and card animation',
 'RapidFire.tsx':'Full quiz UI, card selection, shuffling, scoring and question transitions',

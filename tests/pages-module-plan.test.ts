@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {courseProgress} from '../walkthrough/src/course-progress.ts';
 import {lessonCopy,practiceQuestion} from '../walkthrough/src/practice-locale.ts';
-import {answerKey,moduleAnswerKeys,moduleItems,moduleParts,partKey} from '../walkthrough/src/module-plan.ts';
+import {answerKey,moduleAnswerKeys,moduleItems,nextPartIndex,moduleParts,partKey} from '../walkthrough/src/module-plan.ts';
 import {CORE_CASE} from '../walkthrough/src/context-catalog.ts';
 import type {Card} from '../walkthrough/src/cards.ts';
 
@@ -38,4 +38,23 @@ test('narrator regions drop without changing emergency routing or answers',()=>{
  assert.equal(lessonCopy('Call US Poison Control.'),'Call US Poison Control.');
  const q=practiceQuestion({q:'At a UK school, what next?',o:['Call 999','Wait'],a:0,why:'Call 999.'},'United Kingdom');
  assert.deepEqual(q,{q:'At a school, what next?',o:['Call 999','Wait'],a:0,why:'Call 999.'});
+});
+
+test('part transitions use authored part order and never fire within a part or on retries',()=>{
+ const parts=plan('US',['Factories or warehouses']);
+ const items=moduleItems(parts);
+ assert.deepEqual(items.flatMap((_,pos)=>{const n=nextPartIndex(parts,items,pos);return n===undefined?[]:[n];}),[1,2,3]);
+ assert.equal(nextPartIndex(parts,items,-1),undefined);
+ assert.equal(nextPartIndex(parts,items,items.length-1),undefined);
+ assert.equal(nextPartIndex(parts,items,items.length),undefined);
+ const onePart=parts.slice(0,1), onePlan=moduleItems(onePart);
+ assert(onePlan.every((_,pos)=>nextPartIndex(onePart,onePlan,pos)===undefined));
+});
+
+test('native standard training uses authored card boundaries without counting a retry or a standalone case', async()=>{
+ const {sessionPlan,nextTrainingPartIndex}=await import('../src/session-plan.ts');
+ const original=sessionPlan(core);
+ assert.deepEqual(original.flatMap((_,pos)=>{const i=nextTrainingPartIndex(core,original,pos);return i===undefined?[]:[i];}),[1,2]);
+ assert.equal(nextTrainingPartIndex(core,original,original.length),undefined);
+ assert(sessionPlan([core[0]!]).every((_,pos,items)=>nextTrainingPartIndex([core[0]!],items,pos)===undefined));
 });

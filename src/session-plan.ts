@@ -52,3 +52,11 @@ export function orderReviewCards(cards: readonly Card[], missed: readonly number
   const misses = new Set(missed);
   return [...cards.filter(card=>misses.has(card.n)),...cards.filter(card=>!misses.has(card.n))];
 }
+
+// Regular native training keeps the authored card order. Added retries aren't in this plan.
+export function nextTrainingPartIndex(cards: readonly Card[], initial: readonly SessionItem[], pos: number): number | undefined {
+ const current=initial[pos], upcoming=initial[pos+1];
+ if(!current || !upcoming || current.card===upcoming.card)return;
+ const index=cards.indexOf(upcoming.card);
+ if(index>=0)return index;
+}
