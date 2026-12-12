@@ -31,6 +31,7 @@ roles={
 'english-profile.ts':'Onboarding territory to English style, neutral fallback and style IDs',
 'export-file.ts':'Browser download or native sharing adapter, depending on tree',
 'haptics.ts':'Web no-op or native haptic adapter and cue mapping, depending on tree',
+'lesson-dispatch.ts':'Country-qualified emergency number lookup, safe fallback and service-specific localisation',
 'lesson-art.ts':'Exact authored step and card art mapping, alt text and regional aliases',
 'main.tsx':'Web preview mount and reversible access switch, or native startup by source tree',
 'module-plan.ts':'Core then matched Parts order, session item plan, answer and part identities',

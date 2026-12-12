@@ -1,7 +1,7 @@
 sha256	bytes	path	role
 9a5c62341d0e5c200efc18ad47707cbc658a6c3369123260a614e64d300924bc	52	.gitattributes	Checkout byte-normalization rules
 5c54cfc1a6004ffa85ab8f04c5af2b88adb6b3cc6915044a67bf0d7001dcd494	97	.gitignore	Local/build data exclusions
-c56a3241267efa59378d90f38931f735147410061ff6deb68df0bebe31b32597	8800	README.md	Published overview and release notes at the reference source revision
+85eba60df718900ada97300b36adaede499ec9b630a9b4f760496decec1eb02f	9133	README.md	Published overview and release notes at the reference source revision
 065e4a92a240fe11a0ea230491ad9dabef143f5fd5a3e6884ad6f0395666a971	1824	android/.gitignore	Exact Android project, wrapper, build or dependency configuration
 99c54e51ee601a60fbde8016b2cbf717483bc2e92773be86c9247d02a7fa6ea4	26	android/app/.gitignore	Exact Android project, wrapper, build or dependency configuration
 c829eef903e1c1b961978ad10d0f708c9a1e65d1a4191c70790168d4883b2b24	2142	android/app/build.gradle	Exact Android project, wrapper, build or dependency configuration
@@ -56,12 +56,12 @@ b187b4c52e749f5760afdd6fadc31b2a98ad35fb249bf0dff03b72650f320409	8733	android/gr
 6ce098d15ebd69b44c4ecd786bca1bdc366340d2459b2af4d7bb0ab317aa9669	208	android/settings.gradle	Exact Android project, wrapper, build or dependency configuration
 83d502c9ed8fcf1dd4791482067abeedbebae49fafe9cd14a8a1f5891deb0d88	498	android/variables.gradle	Exact Android project, wrapper, build or dependency configuration
 cad7631825e4688c075ef81718828982b13b8b744ff8e968b538e9801c110265	161	capacitor.config.json	Native app identity, web directory and WebView settings
-71c71a68bf136a8a26d77cc1a09b4b0b9d6d39569c94ffb9c3fe3352d76eeed3	5173	docs/reproduction/README.md	Release reproduction documentation, tool or SHA-256 manifest
-47ab23ad8af0cdd339166f468bc8e6ed8dca4ab7c0a4787c48348bc5c757f87e	11647	docs/reproduction/behaviour.md	Release reproduction documentation, tool or SHA-256 manifest
+8168ac6d142cbc45bba5c72cd0741a61f01015df5b3d587baab94c2c0b7159b9	5180	docs/reproduction/README.md	Release reproduction documentation, tool or SHA-256 manifest
+c4929b8e3838689dc5678d1c23bda24b1f93f7055056b202c808debe1717ab38	12003	docs/reproduction/behaviour.md	Release reproduction documentation, tool or SHA-256 manifest
 aa0dde9ad858649876c5f1e688705a68819e57d91fe1a3e2fb5d2a24fef73ae4	8479	docs/reproduction/inventory.py	Release reproduction documentation, tool or SHA-256 manifest
 670bd17a6c09d1406ac8a518c538bd189b983ccf75870758781159654a35931e	8834	docs/reproduction/native-web-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
-83a21a7f6c436d43b6f552613c8376190efa3e390ee27c2ff70cc893d5b5c5db	9202	docs/reproduction/pages-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
-79b4575eb13b00b53009e56d27a17dc87c974f13c263537f4ff062a42464f563	126139	docs/reproduction/source-files.tsv	Release reproduction documentation, tool or SHA-256 manifest
+acce7566c07f5cffd16d8fb7762336f9709b09615ea47f704673ef2b3761fb73	9202	docs/reproduction/pages-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
+c0666620c52d865e16bc3476528cf467eb342fa9f80f99fc0c9fd0304451267f	127288	docs/reproduction/source-files.tsv	Release reproduction documentation, tool or SHA-256 manifest
 89353b6dfbd27771573c235b06d31840fa2f07d467e6ae8b54ef1a303617a990	1670	docs/reproduction/verify.mjs	Release reproduction documentation, tool or SHA-256 manifest
 47e02826f57e29bce4e227b535d71bd778be960ef7e30fc393ad62c287fb1aab	534	index.html	Native web entry markup and security policy
 2b7132a9943d2622e51e656897ca5162f56b121b40b423dedce1fbc699dba88a	206	ios/.gitignore	Exact iOS project/target configuration, app metadata, build settings or dependencies
@@ -370,6 +370,7 @@ c6b135d3401e27dd817ea9b5d6e1f91644e3bc6d1a10306b19d74be0e029370e	4223	src/review
 020c826f14c1cc4dcbd34df936f94eb65bc54ea038a1fa9274822845be3eb013	1875	tests/course-progress.test.ts	Executable regression or bundle contract: course progress
 cec3cc9108afde4cf141a955a08fda1bc98deced23c2dc2b71f31910632dc38c	4718	tests/local-bundle-check.mjs	Executable regression or bundle contract: local bundle check
 e0af4a99c732b4aab36a62f1512a1918fe92a7538c86a18ff76c2c59eb4a79a8	1139	tests/ordering.test.ts	Executable regression or bundle contract: ordering
+1f99097d7f8074865aafbf64fa1fb5a5a37d2e0e051294518f9eb82bef59800b	2461	tests/pages-dispatch.test.ts	Executable regression or bundle contract: pages dispatch
 3e72e610eaaf193e3383eed30a01e75f4f1e87a55cd0dce8e6b4f9a8935bbee2	2974	tests/pages-module-plan.test.ts	Executable regression or bundle contract: pages module plan
 cb26aff8becec40eff6dd142b9b2b347c073c0db7eb23b742fa679e8faa4c42a	2066	tests/practice-depth.test.ts	Executable regression or bundle contract: practice depth
 3a3e522d22f2cb0efbe938e9edc15004975339069185a49b1feec36afae26ed5	2879	tests/profile.test.ts	Executable regression or bundle contract: profile
@@ -381,15 +382,15 @@ ccf8d60bb3f281715825382f07e0ea86794a2cf07e96858f00b11fdada6e2a52	537	tests/revie
 4eef8783ba0e087519c00fcbb03ef1cb8ae1d4feaf327f7b54ffa3f447e10bfd	3829	walkthrough/README.md	Web client usage and release procedure at the reference source revision
 65c6ad47183840a894efca14d883af812c2c9d4bca5c9f9e86b550bf63b24ba9	493	walkthrough/index.html	Exact Pages entry HTML, metadata, favicon and app mount
 a65ad241c6f49506f2472c602224b907134c2d8c90380cc736f8321bb166720a	1065	walkthrough/src/AnswerFeedback.tsx	Correct and incorrect feedback copy, retry display, exact image and accessibility status
-2e4a0ee371c854c8194ba3bf39bf3a1a10872d5b184bab0a9a2d77f42a2dfbd5	54301	walkthrough/src/App.tsx	State transitions, view text and markup, questionnaire, navigation, Train, Study, Menu, Safety, themes, Progress and session controls
+8095a7596059b494f9414a6b4e7046e5fd8f32dc784e49def69d2de9842166cc	54666	walkthrough/src/App.tsx	State transitions, view text and markup, questionnaire, navigation, Train, Study, Menu, Safety, themes, Progress and session controls
 b7d4ff27f83e1586e757d9e2825ed8d5f78b81b2e8212f92bf641172700ebce5	7910	walkthrough/src/CourseAccess.tsx	Included and locked rows, lock icon, locked overviews, benefit lists and no-charge unlock UI
-304c9e7fd6ff87185e17543293fe69ba134ce71b48bccbc5ec8379e0b110d058	3023	walkthrough/src/EmergencyPanel.tsx	Safety contact display, routing notes, source links and area-specific prompts
+91117fddec30725fdc5ea425d469674605749c86ffa7611571f3404c2c838297	3045	walkthrough/src/EmergencyPanel.tsx	Safety contact display, routing notes, source links and area-specific prompts
 beac2d619c72a5ca86c90cc4fc2fdcce0fb8cb9f393fa786dcd749871918f20b	584	walkthrough/src/EnglishLanguage.tsx	English style context, labels and question rendering
 0da5d2a07f1ba0a3a1514ad76d297a4cb8c287978755a7b7056eb4e04b0afb93	1335	walkthrough/src/PlacePicker.tsx	Country search, browse, disambiguation and selected contact controls
 cadf5b7d7c93f1af886b64225ae90c346ed81e43ceb2bec8433ec74f293a71d4	8916	walkthrough/src/QuickTour.tsx	Seven-stop tour, exact copy, spotlight layout, controls, keyboard behaviour and card animation
-d57f74536d1a119e81d744d79ee1704b6fbe8d61cdb7cddf7ea8b68d2a329195	4631	walkthrough/src/RapidFire.tsx	Full quiz UI, card selection, shuffling, scoring and question transitions
+72386f37ffe400caac12168d0a3a0a1d74587bb80e05178b8f1aeaac0333a232	4697	walkthrough/src/RapidFire.tsx	Full quiz UI, card selection, shuffling, scoring and question transitions
 94e3237fc2c375ca2d75021407894c88212a3f34f37c15fe0eab018b3f82c501	2892	walkthrough/src/ReviewSession.tsx	Due/sample review UI, choice rotation, feedback and schedule update hooks
-f824a9526fc0ebf4680e703ad1f0a3b851c1be2116e9e7f889b3541a0820a69a	8251	walkthrough/src/ScenarioRuns.tsx	Themed runs, eligible cases, randomized questions, feedback and scoring
+e73ba9061326e7fd193cde3089789be442fa010e4d21180575227751052b4062	8317	walkthrough/src/ScenarioRuns.tsx	Themed runs, eligible cases, randomized questions, feedback and scoring
 8364f3825fb1fe999d88c9a5ecb4c3432b5b9862b92206bd51676bc411ae278e	4423	walkthrough/src/TrainingContexts.tsx	Optional structured situations, equipment and communication availability controls
 fa31fecd4c2927f56ddd40051320ed070a6a3049115b44512f80a04714766086	341	walkthrough/src/Transfer.tsx	Web storage explanation or native encrypted backup/restore surface, depending on tree
 f44811981fc2cd5799c18a2a89fa0735a90111bb4f6e306a9b7e89d65e1fb86f	293	walkthrough/src/access.ts	Access types, entitlement baseline and Adult CPR exception
@@ -643,7 +644,7 @@ b3736a1bf4d2aa4a6edacb19945f9a9fd02444cd00395625cb03915209d5a5fe	36995	walkthrou
 d2ddf278e3e6f5aa24f03b6561611970151dfb37193a018c029d2b5c1a836422	89063	walkthrough/src/context-catalog.ts	Authored context cases, compatibility rules, case identities and selection logic
 ff3ddb4fc0ad0d28f9c5c1c62da1ab040f23bfc14c42cb6dec73c564a0ff131e	3436	walkthrough/src/course-access.css	Access card geometry, labels, colors and compact-phone behaviour
 34eb444b366f62a3a48ecccfa53cddce2ad113501764e7a68a4efd2e0c7805bd	1246	walkthrough/src/course-progress.ts	Unique answer accounting, completion denominators and rounded percentages
-3d32d6cc3a6fc8258a2d825c7b2acac4a10bced65ba59fde87da7dab454bafec	4416	walkthrough/src/device-profile.ts	Versioned storage keys, validation, import eligible fields and snapshot rules
+04982d57b7b40735880748bb0ec43c19c52bfdef8a2df8e05227273ab4136404	4484	walkthrough/src/device-profile.ts	Versioned storage keys, validation, import eligible fields and snapshot rules
 06536e3a2b8f39456d074049e07ba57941977a00b392152294cb334e78955dcd	44128	walkthrough/src/dispatch.json	Verbatim emergency contact dataset and source metadata
 b5ddcb605db2903fc27ec6d962b6f62ce6b45ad461db4d6b0be426dc058dad3b	2583	walkthrough/src/emergency.ts	Emergency lookup defaults and fallback source routing
 b4d37b2ca1057ff16db47d76972eb8cc1adc63f7c5dc58fa764156a39224ada1	3405	walkthrough/src/english-profile.ts	Onboarding territory to English style, neutral fallback and style IDs
@@ -660,6 +661,7 @@ a5333e020283b592e1f5b707c98458b2a0df32384bf4c6e9cb057166dd6c5027	2641	walkthroug
 071da6bc6dd6e346512302c793844c4bb4e3bb0f393c1bcd9f3b16ceca90f276	2045	walkthrough/src/hip-fracture-training.ts	Authored hip fracture content; exact steps, choices, answer indices, scenarios and feedback where present
 6ed97d7f3531c8f888f57432eaa10885cf45efd9dd735a47af7bbd22bcd33b90	2856	walkthrough/src/human-animal-bite-training.ts	Authored human animal bite content; exact steps, choices, answer indices, scenarios and feedback where present
 df9ce950f717a8bccd7896004c29b35da881807d5e69d6fdef8334abf758019b	40864	walkthrough/src/lesson-art.ts	Exact authored step and card art mapping, alt text and regional aliases
+3d2714ea2916a8cd351681bab8f3c0fa0a151a0bdcb6c0f47a98f6bd20bd1ac0	2608	walkthrough/src/lesson-dispatch.ts	Country-qualified emergency number lookup, safe fallback and service-specific localisation
 e2a348d63afb5a6d9ea98fac6066f13a68de6a131de3fdcf28842baff1d8f76b	1044	walkthrough/src/main.tsx	Web preview mount and reversible access switch, or native startup by source tree
 a4d76ecb229404611c32bb969be71f4086bc587e12908280ffe087aff1ea61ed	4042	walkthrough/src/major-injury-training.ts	Authored major injury content; exact steps, choices, answer indices, scenarios and feedback where present
 836df5c3b56a914fc4edcb8a35704565d98e888c2b35e2a3b5a65033f3d6785b	2491	walkthrough/src/marine-sting-training.ts	Authored marine sting content; exact steps, choices, answer indices, scenarios and feedback where present
@@ -678,7 +680,7 @@ c6674d8adb55bfe0ac16ce00fb1efa777e56eb192edbae380d76112f0b51bafa	10167	walkthrou
 737ec7bd24e380a5b371dea3809008c8dad1ee78b2ba058e4183006965bfa2be	45673	walkthrough/src/photos/icon.png	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
 64b8c5eeec351a55fc0d1e6b55390e8b2dc0e1383e0d621e12c4b9467aec594c	4820	walkthrough/src/poisoning-depth-training.ts	Authored poisoning depth content; exact steps, choices, answer indices, scenarios and feedback where present
 9bc308f636181a4a7c645db310905e6d9ebcfdd0acead1c6721133ffae9a6eec	9358	walkthrough/src/practice-depth.ts	Named follow-up checks, authored choices and feedback
-e29927c54a3c594b8ffdc96c459cc544f4bfdec0eb2e296d964b65c9b0d1a810	2199	walkthrough/src/practice-locale.ts	Display copy cleanup, neutral setting language and common-course emergency wording
+bbf8adf8a4054b393b43a7fa7900c684418cbfb9f9b49d5d761594fface5c28d	2444	walkthrough/src/practice-locale.ts	Display copy cleanup, neutral setting language and common-course emergency wording
 c8dc0fbfabcdbee0fb1e391a3d5dd904d1d24b7b578b99127412d90160ab752b	2154	walkthrough/src/private-cloud.ts	Cloud provider design contract and conflict policy, not live cloud account integration
 6fbd19cd503bb1586d100a9877e7ee5df7aadb0553411992eb288fa4933e091a	430	walkthrough/src/private-store.ts	Web memory store or native private/on-device persistence, depending on tree
 478056c9f23087dc7fa8d8e363b2d8df636626bff3815ddd8760d214c5959738	644	walkthrough/src/question-art-registry.ts	Feedback art identity and exact-match rules

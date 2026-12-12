@@ -6,13 +6,13 @@ This is a reproduction contract, not a prompt to redesign Hesper. **Use the pinn
 
 | Input or output | Exact reference |
 | --- | --- |
-| Application source | `313dcc676cf98fa51bc89c5acd238ef11d4f5301` |
-| GitHub Pages deployed tree | `c56d485c48583f069cb8ae13083344c992aefa3a` |
+| Application source | `799df71ef3ed34d73885ce9aa8dc61f3dea57ee7` |
+| GitHub Pages deployed tree | `25436aefdc66ae9956a495194148225428b6f0b4` |
 | Runtime used to build | Linux x64, Node `22.23.5`, npm `10.9.9` |
 | Packages | Install with the source revision’s `package-lock.json` and `npm ci`; do not substitute versions. |
-| Expected results | 702 verified source files, 85 exact Pages files, 82 exact native web files, 60 passing tests. |
+| Expected results | 704 verified source files, 85 exact Pages files, 82 exact native web files, 62 passing tests. |
 
-This snapshot covers the Pages build through the paid-feature return labels and the native web bundle at the same commit. The live top-level [release log](../../README.md#web-release-log) identifies later changes. The current guide alone is not the artifact: use the exact source, assets and dependency graph it references.
+This snapshot covers the Pages build through the emergency-number localisation fix and the native web bundle at the same commit. The live top-level [release log](../../README.md#web-release-log) identifies later changes. The current guide alone is not the artifact: use the exact source, assets and dependency graph it references.
 
 ## Rebuild and prove it
 
@@ -22,7 +22,7 @@ Have Git, Node and npm in the versions above. Install dependencies through the l
 git clone https://github.com/ignisrexleo/hesper.git hesper
 cd hesper
 DOCS="$PWD/docs/reproduction"
-git worktree add --detach ../hesper-exact 313dcc676cf98fa51bc89c5acd238ef11d4f5301
+git worktree add --detach ../hesper-exact 799df71ef3ed34d73885ce9aa8dc61f3dea57ee7
 cd ../hesper-exact
 node --version  # v22.23.5
 npm --version   # 10.9.9
@@ -38,7 +38,7 @@ node "$DOCS/verify.mjs" native dist
 To verify against what was published, not merely the recorded manifest:
 
 ```sh
-git worktree add --detach ../hesper-published c56d485c48583f069cb8ae13083344c992aefa3a
+git worktree add --detach ../hesper-published 25436aefdc66ae9956a495194148225428b6f0b4
 node "$DOCS/verify.mjs" pages ../hesper-published
 ```
 
