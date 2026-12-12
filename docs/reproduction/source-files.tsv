@@ -1,7 +1,7 @@
 sha256	bytes	path	role
 9a5c62341d0e5c200efc18ad47707cbc658a6c3369123260a614e64d300924bc	52	.gitattributes	Checkout byte-normalization rules
 5c54cfc1a6004ffa85ab8f04c5af2b88adb6b3cc6915044a67bf0d7001dcd494	97	.gitignore	Local/build data exclusions
-85eba60df718900ada97300b36adaede499ec9b630a9b4f760496decec1eb02f	9133	README.md	Published overview and release notes at the reference source revision
+b76a3137a014e0c9cec50633608184792d3a44f9889610bc0db3afc88458d59e	9443	README.md	Published overview and release notes at the reference source revision
 065e4a92a240fe11a0ea230491ad9dabef143f5fd5a3e6884ad6f0395666a971	1824	android/.gitignore	Exact Android project, wrapper, build or dependency configuration
 99c54e51ee601a60fbde8016b2cbf717483bc2e92773be86c9247d02a7fa6ea4	26	android/app/.gitignore	Exact Android project, wrapper, build or dependency configuration
 c829eef903e1c1b961978ad10d0f708c9a1e65d1a4191c70790168d4883b2b24	2142	android/app/build.gradle	Exact Android project, wrapper, build or dependency configuration
@@ -56,12 +56,12 @@ b187b4c52e749f5760afdd6fadc31b2a98ad35fb249bf0dff03b72650f320409	8733	android/gr
 6ce098d15ebd69b44c4ecd786bca1bdc366340d2459b2af4d7bb0ab317aa9669	208	android/settings.gradle	Exact Android project, wrapper, build or dependency configuration
 83d502c9ed8fcf1dd4791482067abeedbebae49fafe9cd14a8a1f5891deb0d88	498	android/variables.gradle	Exact Android project, wrapper, build or dependency configuration
 cad7631825e4688c075ef81718828982b13b8b744ff8e968b538e9801c110265	161	capacitor.config.json	Native app identity, web directory and WebView settings
-8168ac6d142cbc45bba5c72cd0741a61f01015df5b3d587baab94c2c0b7159b9	5180	docs/reproduction/README.md	Release reproduction documentation, tool or SHA-256 manifest
-c4929b8e3838689dc5678d1c23bda24b1f93f7055056b202c808debe1717ab38	12003	docs/reproduction/behaviour.md	Release reproduction documentation, tool or SHA-256 manifest
-aa0dde9ad858649876c5f1e688705a68819e57d91fe1a3e2fb5d2a24fef73ae4	8479	docs/reproduction/inventory.py	Release reproduction documentation, tool or SHA-256 manifest
+28893193f53499318209ca45698579e28fac4488397b73373583455adb3e7d5c	5187	docs/reproduction/README.md	Release reproduction documentation, tool or SHA-256 manifest
+ad2993bcaefd578c894c794a5e0897c39280615c4dcfaa64bb1334bf2eca552a	12724	docs/reproduction/behaviour.md	Release reproduction documentation, tool or SHA-256 manifest
+e82be4d3984e44596d41fde415115d9d1ab8af08232fc5369aa756d2b27a5e51	8795	docs/reproduction/inventory.py	Release reproduction documentation, tool or SHA-256 manifest
 670bd17a6c09d1406ac8a518c538bd189b983ccf75870758781159654a35931e	8834	docs/reproduction/native-web-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
-acce7566c07f5cffd16d8fb7762336f9709b09615ea47f704673ef2b3761fb73	9202	docs/reproduction/pages-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
-c0666620c52d865e16bc3476528cf467eb342fa9f80f99fc0c9fd0304451267f	127288	docs/reproduction/source-files.tsv	Release reproduction documentation, tool or SHA-256 manifest
+a18297ce4bb3c0011d4f903b78e5325ebb07a4fe6a7e87493215edc6a69cf001	9202	docs/reproduction/pages-sha256.tsv	Release reproduction documentation, tool or SHA-256 manifest
+67550d1b29acbcb029f45f85173a91a1ba25e88c548fb4af056129f94c6c100f	127640	docs/reproduction/source-files.tsv	Release reproduction documentation, tool or SHA-256 manifest
 89353b6dfbd27771573c235b06d31840fa2f07d467e6ae8b54ef1a303617a990	1670	docs/reproduction/verify.mjs	Release reproduction documentation, tool or SHA-256 manifest
 47e02826f57e29bce4e227b535d71bd778be960ef7e30fc393ad62c287fb1aab	534	index.html	Native web entry markup and security policy
 2b7132a9943d2622e51e656897ca5162f56b121b40b423dedce1fbc699dba88a	206	ios/.gitignore	Exact iOS project/target configuration, app metadata, build settings or dependencies
@@ -370,22 +370,24 @@ c6b135d3401e27dd817ea9b5d6e1f91644e3bc6d1a10306b19d74be0e029370e	4223	src/review
 020c826f14c1cc4dcbd34df936f94eb65bc54ea038a1fa9274822845be3eb013	1875	tests/course-progress.test.ts	Executable regression or bundle contract: course progress
 cec3cc9108afde4cf141a955a08fda1bc98deced23c2dc2b71f31910632dc38c	4718	tests/local-bundle-check.mjs	Executable regression or bundle contract: local bundle check
 e0af4a99c732b4aab36a62f1512a1918fe92a7538c86a18ff76c2c59eb4a79a8	1139	tests/ordering.test.ts	Executable regression or bundle contract: ordering
+5995fb00ac1ffe28f91713e8d3d392e195f724fc22e12ab5df8f48d05dd95d25	2341	tests/pages-artwork.test.ts	Executable regression or bundle contract: pages artwork
 1f99097d7f8074865aafbf64fa1fb5a5a37d2e0e051294518f9eb82bef59800b	2461	tests/pages-dispatch.test.ts	Executable regression or bundle contract: pages dispatch
 3e72e610eaaf193e3383eed30a01e75f4f1e87a55cd0dce8e6b4f9a8935bbee2	2974	tests/pages-module-plan.test.ts	Executable regression or bundle contract: pages module plan
 cb26aff8becec40eff6dd142b9b2b347c073c0db7eb23b742fa679e8faa4c42a	2066	tests/practice-depth.test.ts	Executable regression or bundle contract: practice depth
 3a3e522d22f2cb0efbe938e9edc15004975339069185a49b1feec36afae26ed5	2879	tests/profile.test.ts	Executable regression or bundle contract: profile
-83e78a6147a954c106c21f86f86e4df63f8e0dc88b3004ba0e96115d6217b461	1231	tests/question-art.test.ts	Executable regression or bundle contract: question art
+6176463cdd08500c4a2e81b315fc358792e5e8a5f11e1738246b99413a77b342	1652	tests/question-art.test.ts	Executable regression or bundle contract: question art
 cb15d450265f3a6ee8b62b56f7250fcc6c6c908b42956d29c20cd7870d552c51	2693	tests/retention.test.ts	Executable regression or bundle contract: retention
 b0f5b97444bdec7762b8291b0ed646ed4c628efb0f4e36f064281a1acb705e96	1836	tests/review-invite.test.ts	Executable regression or bundle contract: review invite
 ccf8d60bb3f281715825382f07e0ea86794a2cf07e96858f00b11fdada6e2a52	537	tests/review-order.test.ts	Executable regression or bundle contract: review order
 20038e216b1f9e9a8ab44f072c02a507dda5718c9fd651555d9bf4bc7e50d309	79	vite.config.mjs	Native Vite configuration
-4eef8783ba0e087519c00fcbb03ef1cb8ae1d4feaf327f7b54ffa3f447e10bfd	3829	walkthrough/README.md	Web client usage and release procedure at the reference source revision
+9c83dcdae3f077e00a508afa00f3f5299d3860153ccdf2bc704ad7702ac6c775	4345	walkthrough/README.md	Web client usage and release procedure at the reference source revision
 65c6ad47183840a894efca14d883af812c2c9d4bca5c9f9e86b550bf63b24ba9	493	walkthrough/index.html	Exact Pages entry HTML, metadata, favicon and app mount
-a65ad241c6f49506f2472c602224b907134c2d8c90380cc736f8321bb166720a	1065	walkthrough/src/AnswerFeedback.tsx	Correct and incorrect feedback copy, retry display, exact image and accessibility status
-8095a7596059b494f9414a6b4e7046e5fd8f32dc784e49def69d2de9842166cc	54666	walkthrough/src/App.tsx	State transitions, view text and markup, questionnaire, navigation, Train, Study, Menu, Safety, themes, Progress and session controls
+8e04abd7946a308de3671f2ee83f7d2dfa18c15927ab84a7ba643161b3fd8b46	1085	walkthrough/src/AnswerFeedback.tsx	Correct and incorrect feedback copy, retry display, exact image and accessibility status
+1a259367c694f73ceeccbe21bff0bffd0c46026b2d3ec3c2d1556a5fa3d50951	54539	walkthrough/src/App.tsx	State transitions, view text and markup, questionnaire, navigation, Train, Study, Menu, Safety, themes, Progress and session controls
 b7d4ff27f83e1586e757d9e2825ed8d5f78b81b2e8212f92bf641172700ebce5	7910	walkthrough/src/CourseAccess.tsx	Included and locked rows, lock icon, locked overviews, benefit lists and no-charge unlock UI
 91117fddec30725fdc5ea425d469674605749c86ffa7611571f3404c2c838297	3045	walkthrough/src/EmergencyPanel.tsx	Safety contact display, routing notes, source links and area-specific prompts
 beac2d619c72a5ca86c90cc4fc2fdcce0fb8cb9f393fa786dcd749871918f20b	584	walkthrough/src/EnglishLanguage.tsx	English style context, labels and question rendering
+eeacbe6f11e9c0415b6e7e29052881ade81d6f3283787ccb79b676b3a8c8907e	665	walkthrough/src/LessonArtwork.tsx	Shared accessible responsive Train, Study and feedback illustration renderer and loading priority
 0da5d2a07f1ba0a3a1514ad76d297a4cb8c287978755a7b7056eb4e04b0afb93	1335	walkthrough/src/PlacePicker.tsx	Country search, browse, disambiguation and selected contact controls
 cadf5b7d7c93f1af886b64225ae90c346ed81e43ceb2bec8433ec74f293a71d4	8916	walkthrough/src/QuickTour.tsx	Seven-stop tour, exact copy, spotlight layout, controls, keyboard behaviour and card animation
 72386f37ffe400caac12168d0a3a0a1d74587bb80e05178b8f1aeaac0333a232	4697	walkthrough/src/RapidFire.tsx	Full quiz UI, card selection, shuffling, scoring and question transitions
@@ -394,6 +396,164 @@ e73ba9061326e7fd193cde3089789be442fa010e4d21180575227751052b4062	8317	walkthroug
 8364f3825fb1fe999d88c9a5ecb4c3432b5b9862b92206bd51676bc411ae278e	4423	walkthrough/src/TrainingContexts.tsx	Optional structured situations, equipment and communication availability controls
 fa31fecd4c2927f56ddd40051320ed070a6a3049115b44512f80a04714766086	341	walkthrough/src/Transfer.tsx	Web storage explanation or native encrypted backup/restore surface, depending on tree
 f44811981fc2cd5799c18a2a89fa0735a90111bb4f6e306a9b7e89d65e1fb86f	293	walkthrough/src/access.ts	Access types, entitlement baseline and Adult CPR exception
+31df2d9399b20fa0b4aaf5afbe73ad8a911fe8542064092227b55cbfe473038d	12402	walkthrough/src/art-web.ts	Exact content-hashed web illustration variant mapping
+3795a77b1335482ba100ba06b8d6b25df42d567ad75fd9da51d12d4dde8643b6	66266	walkthrough/src/art-web/abdominal-thrusts-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+33328d67a0c0328366894b0d281db26d601836ab7c481a3eae96763880440a3f	236704	walkthrough/src/art-web/abdominal-thrusts-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+e6f2c8690ce974396a9195ba8c7d9463492fad60238296724ad7547a0ae88976	71898	walkthrough/src/art-web/adult-back-blows-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+0d43ba8028beb1f23545cff4b367235f026052f3353563fcfb369d9709b86b73	257176	walkthrough/src/art-web/adult-back-blows-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+233a52895045cdb969eb5087d8d0d0797145980f8ae6a58451e386519dc18784	182834	walkthrough/src/art-web/adult-cpr-rate-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+91fc5a600d006a93e31f95e87fce6709ae18602652d1693f5e05fa7121254908	169864	walkthrough/src/art-web/adult-cpr-rate-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+2dc4446dccc5ee70de22d5f69d5cb453a90644728060bbb32150bd5ffa1fe1f9	67252	walkthrough/src/art-web/aed-pad-placement-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+3883a8b47ac8d8dfbd2f48b7257d123764f5333bdda4d3b19e75ca2bda92a545	232964	walkthrough/src/art-web/aed-pad-placement-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+ba3ee55eb38ef0b85656644c9fe626e311a91dba6fa0cae2f2478ffef5bf31f3	93330	walkthrough/src/art-web/aed-stand-clear-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+816b030025385b2484e2a75e60de8dc195e3c124da4f268a18427ec36d716876	173808	walkthrough/src/art-web/alert-cabin-crew-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+8c7a6a3e2bb59af0c37135a6644ca70ef0256b6bf30b6a7476d3ef66c919b478	656424	walkthrough/src/art-web/alert-cabin-crew-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+fa3e769f36f173764cd792ca029d9beaaf2f298d2a66e897897d0f6c75a9b1a1	136484	walkthrough/src/art-web/alert-vessel-crew-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+541c2e3ff1b1aa483534232d0bcab0b40febad5b022471ec4e03f35e22b68c9c	512786	walkthrough/src/art-web/alert-vessel-crew-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+ed3f222a8b7455b5d61baa26fa1906f10c6df69ef0374c818ec9f2437f3b856e	100580	walkthrough/src/art-web/anaphylaxis-position-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+c9fe3eaa28b05ad3a85bdc7479b785ff07807729da397034d2a992384e8affa6	370696	walkthrough/src/art-web/anaphylaxis-position-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+85eeb8767fa5625ea7659fb5bf8aa31078ace90db8c65d59d6898b22813e40f3	98318	walkthrough/src/art-web/asthma-call-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+60436cd4a67fedd1125d027c332a0398fe2ad47f788e17849b4fc255bc72e393	366844	walkthrough/src/art-web/asthma-call-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+fcbd2ce9a6c0191c56b31b797184e127990ea3d8db8a007f4fa1b55159597d9e	105128	walkthrough/src/art-web/asthma-reliever-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+e56b884693dc597381e5b6596ab1d7d5d1d6838647198646cd5ea1dee95527b9	387522	walkthrough/src/art-web/asthma-reliever-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+238b7015870e031c543030cd4d567b99fe23181074ab2fcfaecca2ec5af856a8	54286	walkthrough/src/art-web/baby-airway-check-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+fe05dc7cba19abc59100c73102fbce368e1b5664855846d08f1a5c7f0ddfe8c7	158016	walkthrough/src/art-web/baby-airway-check-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+b5591dac32ef8ce0e5a6d301817b8dcdc42ae92b41c84b0c202fa4baa10837b0	45584	walkthrough/src/art-web/baby-breaths-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+783f5d79606cfc66f8e3cd3ece47188aa2c39ea624d22a29e49ef3d957fa8819	139286	walkthrough/src/art-web/baby-breaths-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+4030655098208817c76b3fa8586394f40d0b1396a135aad9116ad31271e97937	88060	walkthrough/src/art-web/baby-check-response-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+cf865a62a513f849b58f7c5c5021c87a0423a0f7e9c0c18882116ddf306d28c5	320140	walkthrough/src/art-web/baby-check-response-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+fb2f0c42c2b3470d70f25c90cdc86e2a6d93c6f843fee774e7c9da007aa17fd0	37142	walkthrough/src/art-web/baby-thumb-compressions-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+addfaf41ab60df6aeb3f5a8db87103e66b591a86ea1fc2245659491eb43a3a31	105770	walkthrough/src/art-web/baby-thumb-compressions-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+94d6b6a625a201af7f398051a96a48b406005f7fc397f5cbf8a4590a0f5cb654	36940	walkthrough/src/art-web/burn-adult-cooling-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+457d32c2be27f7fa00e46170981372fc80c90fc70b6d1d5c5e14cfaff5d5dea8	114738	walkthrough/src/art-web/burn-adult-cooling-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+545137ca8eb959da200495501038bae3946bffbcf6af18402f92a0eda542f22e	44088	walkthrough/src/art-web/burn-child-cooling-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+afae88f17176d54d012f279b68d21ad3fd358919af3df051bd3d39d95ff1f500	140188	walkthrough/src/art-web/burn-child-cooling-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+6afdbbf40780125860a0cda31d9a91181d552f45d7d945c71ab665421d992bb4	103330	walkthrough/src/art-web/c06-sc-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+cd2fa7aac50f0317e01fe6824a192e62467ef4c8e67670a373e98ec34ddacb89	381028	walkthrough/src/art-web/c06-sc-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+d96bde36f31a049d8cc47d589b8ff82b295026cf39b6dbfb5d9c93ff7c156d40	120714	walkthrough/src/art-web/c13-sc-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+6c4001cf186d195ec3c642a2a26147fcc63c971e5b6177db42e344db891f9406	440144	walkthrough/src/art-web/c13-sc-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+9a17dfdff9a764077ac2727f9584d72ac144903ef09aa16e9377c3dcab64699a	114040	walkthrough/src/art-web/chemical-eye-rinse-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+adc8452bf5d0e445067643b10732e41b2e9dd6f763f9e417a432d1fb46acfc30	425030	walkthrough/src/art-web/chemical-eye-rinse-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+2a703f7af3d1b892ca7315dcb779fc76ed149c341a0e30b05033b881357cad4f	101354	walkthrough/src/art-web/chemical-rinse-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+3b1897016453b120fb59a9c4de2e06925a858802ddab0d68370b5a3588d9ca89	368604	walkthrough/src/art-web/chemical-rinse-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+2c5c402bafa62b73138b7c055a47d191fa23d11ca5a08f9dd09c28efe0b66155	110938	walkthrough/src/art-web/child-aed-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+170951aefffd8f52a562effbfbb80df7f0006a477e58e835af88e04e56f1469b	413760	walkthrough/src/art-web/child-aed-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+8c7308c4618e922b7953cbbd951dcfe7e3bdb9808bc8b85163411676db6caeb8	82704	walkthrough/src/art-web/child-airway-check-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+8f8c0cdbe769ee2aff46acac719382538c2cab81da08312f3f78e0fbbeba86c4	301016	walkthrough/src/art-web/child-airway-check-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+2d594f599a2c9086a241c5742a2fa6bf062759a6161b243d5c07ed936728fcb9	92256	walkthrough/src/art-web/child-check-response-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+3cf0720e356b560a54ebb7a5105565bf12116d544716790d070505e6369fbc3a	337360	walkthrough/src/art-web/child-check-response-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+703e7765444fc064dfe5864d7a6a837c6cf81029c9a8cd4ad8fa916693a1402a	46532	walkthrough/src/art-web/child-compressions-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+c205eccbc1b598fe7a43dd4816d6eef4a09bf9353002bb9cdd2dd4045f69913c	136462	walkthrough/src/art-web/child-compressions-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+ee77b7f202449a364a0031fcf76b3c2a07bbbc51120636eeb52042251d44bd34	94350	walkthrough/src/art-web/choking-call-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+d05fc0d1e2844fc1d1ffbdc0ab49890ca472f566c8104c1e27468891eb3862cf	343460	walkthrough/src/art-web/choking-call-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+d15c8e7080a2c7dca7a1a4a09918159abf34f480e93ea4253a9407034b246d3d	47830	walkthrough/src/art-web/cpr-arms-straight-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+9bb2645bff97c07dd44a19db7840ccce88a16c6173be64c0fd455a6ea3b01381	138026	walkthrough/src/art-web/cpr-arms-straight-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+72fcb6cecab25a728ecb357b4ef887637c24c379a8f8872b9963f9fe71e7308d	81708	walkthrough/src/art-web/cpr-check-response-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+f082a58c0037e00fc9b8e767b01c0ae2f164ddcc0df9cb18d36257a373ab41d3	299672	walkthrough/src/art-web/cpr-check-response-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+62096fc757127844ccd8e0feb94e6ad8071e63df0a0f35402f5b1553b07b9207	48522	walkthrough/src/art-web/cpr-hands-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+87a1f15fe0cfd64c77bab56ff45bcffa144d77a1e68497c61022600fb8f7e72c	141544	walkthrough/src/art-web/cpr-hands-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+1c29d32ff7441854d4a14921d66051b9c6aa0ee71165d0d869fbeceac4a3a312	122442	walkthrough/src/art-web/diabetic-call-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+6927ae9f693d74939759aa469c72b003fe822cd1cbfb46fb77638eb7c38363b8	446082	walkthrough/src/art-web/diabetic-call-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+54af25b5242a8c49eb4d1058b89b927fbe1c8184d78625c82e330b7a4eb2e091	78988	walkthrough/src/art-web/diabetic-recheck-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+ef3a18a52c6fe7e7bbf6a489ca1e31bb047251a503e2f77563e633e213a813c0	282270	walkthrough/src/art-web/diabetic-recheck-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+95e93e93df99042b70ada3121e2c8de240d0da801bac75b67a45aadbd1d3b526	118558	walkthrough/src/art-web/diabetic-sugar-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+9f57f4c6c92f51987f562ce5e96df12eef9348c4c728cbd4de8fd316a50c1436	443478	walkthrough/src/art-web/diabetic-sugar-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+a6c39aaf4866a09cf6b9d3aab273bf114b1ad99093d8d6675b830c8edc565965	152762	walkthrough/src/art-web/drowning-aftercare-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+4d44fdcc00c4cd1f48164dd14eafe18d90c69fb70e92cc0cb549004f33f1015e	574036	walkthrough/src/art-web/drowning-aftercare-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+7f221ad805dee038571d9d4fabcb3ff84224a931df9e61bb5cb62ae5406c7d2d	84338	walkthrough/src/art-web/drowning-throw-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+62ee21e42bc38a34d49f65d5f0a3585d3edc220d9227eb891ae93ef0ef29e0a7	301028	walkthrough/src/art-web/drowning-throw-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+7993859ec5e741fb087d38ccdca161951f96c7a38f741d499012eb907213765b	73264	walkthrough/src/art-web/electric-check-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+ad43b9360438c7e03681eb321818f3a92c60c05e3058461d5c72a5431883663e	264344	walkthrough/src/art-web/electric-check-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+7627ad4c191bc0df909716c5079b316c7d54c2347184301131e5d3854e3a86a8	102978	walkthrough/src/art-web/electric-mains-off-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+d2d4a26bbc606f60a945e942c24c140e05f568bf8e060bca1ba79b79a604f894	376208	walkthrough/src/art-web/electric-mains-off-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+68a824ec425b5bb241efa1e896b8d5fa32360afbabe99b7a0f9e054830b211d2	61946	walkthrough/src/art-web/electric-stay-back-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+ccf4d2cafa50c15967cea33542189b07754a254acba80893f0ed00a58b447791	217246	walkthrough/src/art-web/electric-stay-back-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+f38945e00efffe06518b8d955e10bc1ad5abdfbc3a786dab8510bd3833a0c737	121732	walkthrough/src/art-web/embedded-object-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+ebc88797f5cf8d6b692945c69fe684be854b4f223a4bc950649c442e081bada4	457808	walkthrough/src/art-web/embedded-object-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+3477a110b418e6807c4a5c46587eebd181fa66386b4da767a941d5d73e22b06e	52720	walkthrough/src/art-web/foundations-handover-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+353e08aca0cdf49bf957701296bca8d8e6de16df922c833203d99f81b06a7932	176532	walkthrough/src/art-web/foundations-handover-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+93259383b9f14ff05712629954e1758438d3ff81643d75eff6e286317b0556df	100216	walkthrough/src/art-web/fracture-support-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+9a594fdc1c616dcd48fbf886e17c258b8f6723088afcc45ebdaa800aea333b19	368960	walkthrough/src/art-web/fracture-support-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+242021e1e7a920c14bab8b03fc9c881e7206efceb439ea30c46103a2b7fca26f	72682	walkthrough/src/art-web/headspine-airway-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+d17037f77815d1791a0efe69792200c222e8509f6796b91dfa6e7be83f89c4e3	258876	walkthrough/src/art-web/headspine-airway-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+84d63457d0b740444fd72dca925464149858ce0a2e8abc21605de4c2bdd5d7e2	104538	walkthrough/src/art-web/headspine-call-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+f9939335bc9d3eac1d7d08c04710a51c7336698ccc65e163a05d4a5eb61a9ec1	389528	walkthrough/src/art-web/headspine-call-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+a2ac0cf9b2c6d4e11b1d7e05d3ef9dc90e781765fcd604d871002e23ba295455	110134	walkthrough/src/art-web/heart-rest-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+7dc99bf506835122503245a52511ed20a675ffff05d3063d1d2111a393d73e51	408426	walkthrough/src/art-web/heart-rest-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+6325303a576ed8c8b5d4d5f62c15f7d299393edda22f1b402755406e8214ca1c	125816	walkthrough/src/art-web/heatstroke-cool-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+7b1bd2eecb0d141fd100be9d7ab908c3b837b5b69a99fa0f961ad95e4e11e936	467640	walkthrough/src/art-web/heatstroke-cool-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+b8ac39ba0fec98c3ac469488ea776778b22a2bb5af47749b7dc4421b66c3316c	115636	walkthrough/src/art-web/hypothermia-wrap-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+b322f7d89751e1e1acef473616427c29182dde919a662452ff83e4a12022e27c	441464	walkthrough/src/art-web/hypothermia-wrap-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+9af1e0462f7bd3e2667e79173ed4ca1398fea37470b11388eb1134c3410bdbc6	72472	walkthrough/src/art-web/infant-back-blows-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+b1ab78825cf04f6180882f3f73e079efa728d7c0c501fefe3ed84dc0d5df0c89	263976	walkthrough/src/art-web/infant-back-blows-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+76790cb1dbb163112a0d38d936dadb126065733ea83c748629d70e63b141787f	89274	walkthrough/src/art-web/infant-chest-thrusts-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+84364ae4b88e0f970c6a243c87081e66b7beb7d1c5bbe62e563fdc683293c22d	326964	walkthrough/src/art-web/infant-chest-thrusts-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+1864e4a55d1b29f9d8513b46f7d08604cc58539bfdca275ec7ee2fb29d0c5a2c	79974	walkthrough/src/art-web/infant-recovers-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+a556ebe1eafe4ce053aed2285ee21df6b23ead614637095d0c599a03d2c73e08	288004	walkthrough/src/art-web/infant-recovers-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+e3496fc1616dfc44d9cfe48d428a4dfc68b2434542d2a0599176ab3c2145d9f8	21026	walkthrough/src/art-web/injector-outer-thigh-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+0fba38ba3f15c25debae5c976de2139d016062d3679199a4f06c6ecf11792018	54886	walkthrough/src/art-web/injector-outer-thigh-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+4e4a42f223195d8887b03130416c6c8fdd26f202d640aead494c2a5ce796e97d	41972	walkthrough/src/art-web/no-food-drink-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+e6bc11dc157681c0f6e367e5bf0f13321e136bdf957170d6544bb3f99cad2ac5	37814	walkthrough/src/art-web/pet-muzzle-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+4a50d1280827a21024c29fa8d1675a8bb0fbcfd4c5810f1694c2500abd680530	127806	walkthrough/src/art-web/pet-muzzle-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+bcfdb4e8830e45cd52708407b47aa594ce9c5df31a6a10ea37d03f3cded4e28a	39802	walkthrough/src/art-web/pet-nose-breaths-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+679374510c8d67c5b8df44f8a5851019a8c639a769344d2450e7f13af66fe553	130500	walkthrough/src/art-web/pet-nose-breaths-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+b1ee87910c9e876992dda24de95615ef5737261749e4977b70a11c68a5829e21	90356	walkthrough/src/art-web/poison-call-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+4b85046bd6b92f0070035ef8ae82347d178c27a25673f799132d892e13d6d7d2	329558	walkthrough/src/art-web/poison-call-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+bfe673bb8893477bf8b64a8e82f8844769932fce37de133fc7740b3485db97db	122976	walkthrough/src/art-web/pressure-dressing-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+e7272bbc4c4d85f3d24049b429764338b7ce4511013edd2558e57cdcfc3e7b45	461272	walkthrough/src/art-web/pressure-dressing-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+968c417fe5dfdfcd8e202ab3dc4d7c2f7739a77f505cad200a02ac099fc58417	76656	walkthrough/src/art-web/recovery-arm-position-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+dd4793d3580ee13eca6aee53026820c8e8ce13fa598b626794a81394c8a1a36d	278698	walkthrough/src/art-web/recovery-arm-position-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+f7c598c7523dcf3ad52e932d31fa98f51599c716c7431470a0edbac1b5fc71fb	57164	walkthrough/src/art-web/recovery-final-pose-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+c001c8828633fb6d2f196807e47f2d12c6ebc624fe878a8274965c64193e90bc	195784	walkthrough/src/art-web/recovery-final-pose-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+362b6346987bfec8e8970e8185b319511e70e015afcc06a022368f93040c6e66	77016	walkthrough/src/art-web/recovery-hand-cheek-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+2e16aebeb67decfa0ae4649b84a5babead44784c1769b7b6c5e15e7b57923ad9	277306	walkthrough/src/art-web/recovery-hand-cheek-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+fb770febac5b64818b0828c55d793552dee93c6a05373a563900d187caed845a	78360	walkthrough/src/art-web/recovery-monitor-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+0a7db23e4f8db476a2a77d90e97c9a9b20bcc4f93f21e57fd9f85b9c7a8cae5a	283930	walkthrough/src/art-web/recovery-monitor-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+8b57ef8c9e6bc7a71726af8ec4bf75beaf4c1d0bc49976dfd815b37a74ea6fde	39046	walkthrough/src/art-web/recovery-roll-knee-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+77876878fb6c10f987c161dd8028334257c99b800257da5c602ac791c8c4b411	144502	walkthrough/src/art-web/recovery-roll-knee-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+2a0792cfd02df745b216a207787d0142e965749758219bf48b7df70c9c0a823a	154320	walkthrough/src/art-web/remote-plan-activation-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+adb0ad54e87c133ebbc1c5912ee928e061c88e568301d935715b4c82d892138a	580350	walkthrough/src/art-web/remote-plan-activation-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+a59010828b39049d4645028a4fd2f5722d705920ea068804e8dfe94677b03568	85630	walkthrough/src/art-web/seizure-call-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+13d03347ed434b962d63b0662a1c9fe68915fb1150c29c5f97e6080d6022562c	317386	walkthrough/src/art-web/seizure-call-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+2114506c14b20232ed51519b6a20fb1f1e8dee811d5a6150e2808b7d1aa7a63b	92206	walkthrough/src/art-web/seizure-cushion-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+48c5007295d12cbbc9329d6d774d2f600aedadf8b7eda5ec125b209a6be5fd93	342138	walkthrough/src/art-web/seizure-cushion-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+4549fd2984b2ebf732fd880942f5e2d6d5a2f2871d1ddcdb588b36709e86052d	119758	walkthrough/src/art-web/seizure-nothing-mouth-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+0c486fafb485eb48567837bd94aaca6cf43d25ff1749b2389c6aed8b2f638130	81220	walkthrough/src/art-web/seizure-stay-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+4a3666df0bfa8e4dfbf319c837a588d227914e439fa50c2d464cc88665878b7c	297746	walkthrough/src/art-web/seizure-stay-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+afe895a1887c73214343990d3835363808ccdaefa08423503a1609e19ba85a88	117688	walkthrough/src/art-web/shock-emergency-call-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+97acb7b63b4c27d249edd2ed21be64b9f88d3ba8e007222c793b56b9f731018e	241488	walkthrough/src/art-web/shock-emergency-call-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+68e9757ba620ef4832880d79f8b1fced435c4b1db35ed89239e962bc299a2fd0	97236	walkthrough/src/art-web/shock-keep-warm-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+6d7265090d4a939a55f09fa5822e7e10c71459c4f1339c574259eaeba1165387	356766	walkthrough/src/art-web/shock-keep-warm-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+80b448508b6bfdc73706e6435af94923d35f40137d44bd23128bd8213398d093	68518	walkthrough/src/art-web/shock-neck-still-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+0dcff6d535db6033323bb788de8eda597c09cb34c88a92734fddcf8e066cde2d	239990	walkthrough/src/art-web/shock-neck-still-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+9ad3f802043bc2e947c89e44fafa717c930692d2910cfb3fadd34cc4506c7825	98476	walkthrough/src/art-web/shock-pressure-call-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+720e5b0d5f88b6f8ca8669836f445ea631a8d1dd937f6301f233f10f8ca58f08	367688	walkthrough/src/art-web/shock-pressure-call-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+b8a1ec3ff449b2360ae36b796e0938c91f9847b3f4a55f6a2b5f63b2304ac80b	150814	walkthrough/src/art-web/site-emergency-call-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+e5924e560ee97f212ec7cff3536af66f0a4453187aaed74e832512a6d0cf97f1	553316	walkthrough/src/art-web/site-emergency-call-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+900e935cb6bee341d9d0bbcc7798e910a0cb71b514b242cf64ce812a99e828a7	102180	walkthrough/src/art-web/sprain-coldpack-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+43481e7b33b0a947c7316a3a32c474ee08eba9ebe60b4db017da3fd915ef2a6d	379346	walkthrough/src/art-web/sprain-coldpack-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+b699c5a5554020e7a7ac49653765ac8be94fa8a2d23ff0862dac6d669dbc992a	93224	walkthrough/src/art-web/stroke-arms-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+85f9c1121a71df7ad88a33b5a9ad4616120f530ddc3ea541f2d0e0587e68d5bf	346032	walkthrough/src/art-web/stroke-arms-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+5c517ff3974f3d98c04ad210df1e88d86e3dca0d17d244d6ad5a9a7753814381	99066	walkthrough/src/art-web/stroke-droop-call-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+9ddb20b3bffdb104a9055cbb2eaf461207925d2d25374886267b964a550292c1	364116	walkthrough/src/art-web/stroke-droop-call-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+7c0987ed0bc7f387123109fae8156e8aa1793e30c1b252a980f5aa636903ba72	104594	walkthrough/src/art-web/stroke-face-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+c586dca64b4582a58fc77d29a1416bc631bc13425cd053472fe90c2c2c5db22e	381850	walkthrough/src/art-web/stroke-face-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+d61f6df4f0077b97b6b0ea09bc828dad35b10f5af4c9467a95723326860c9b87	89204	walkthrough/src/art-web/tourniquet-apply-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+fae7f2b5c95f362a06bf002928cb96886a8a66140833b39a6ad2c410624dd852	331320	walkthrough/src/art-web/tourniquet-apply-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+8ee95eb532cf7a7a2519a540dd793b5056a4ffb782b3b0b86b18c981c9add8ee	140478	walkthrough/src/art-web/tourniquet-handover-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+150421cfb5d714acd4da40d6814d15b20a800c7f58a319906730e4f2c157f841	526032	walkthrough/src/art-web/tourniquet-handover-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+664fb6f272ab426fd76e1d454ceac60d19cc433a7c99d879f471433a3594b394	69870	walkthrough/src/art-web/tourniquet-placement-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+81a078da566ed168a4c4f39641ebb01068d2a35f71967e2adbb8039b6559928f	204828	walkthrough/src/art-web/tourniquet-placement-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+189935520c7fdcf39ab72fd687057491e428cfae3ebde6767fbfa5b822295975	131074	walkthrough/src/art-web/tourniquet-second-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+05eb393a0aabbd13ef3a86e44c9b7294d128c03cd6d3847240508c1f951304fc	486760	walkthrough/src/art-web/tourniquet-second-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+f30f5d8ee9c95ceea174fe774dedaeffc35c488d30e0b3ccc7d5c7c99e3bfa25	119276	walkthrough/src/art-web/tourniquet-tighten-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+7e3b6312ec1e370f543a2e788f676550f23dfa9a02c63dc8c8a72d0b4bd4d01d	439868	walkthrough/src/art-web/tourniquet-tighten-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+4dc200437a86fdfa35131613523eddff1d92bfcf166d17db5940b54afdd400e9	154476	walkthrough/src/art-web/vhf-distress-call-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+7259e6a22e08bdd737238c537c8bc6a34ba40457aa55310da6676382bacb5884	585052	walkthrough/src/art-web/vhf-distress-call-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+a10e1af1b2f0e97a28caf7d81a4cdfc3fb0f13f793c4417fb56ad2973712ed85	117168	walkthrough/src/art-web/warm-drink-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+d593ae9ce21a14ee8d00b49c1fa9a053c24b686cf2cc030cfae0ee4a80c04a23	441574	walkthrough/src/art-web/warm-drink-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+939d017e969426e6a5dd6f4e9d28714602d679488418ffd54002b828a05d21d6	89876	walkthrough/src/art-web/wound-direct-pressure-440.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
+586156fab1ab09bcb37190593bcef02f2baff6d0d244e88cb40c09256c8eb622	333870	walkthrough/src/art-web/wound-direct-pressure-880.webp	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
 0cd48dcc324a6fb20be4fbc56211598cf796f69532a5de28f1dc14d28e2df897	4602	walkthrough/src/art.ts	Card artwork imports and exact art bindings
 e80b4af6a2d96bc6d883d5591867953efd1dedc28b94930f873e55f379a0f031	59137	walkthrough/src/art/abdominal-thrusts.jpg	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
 9179a384102d975613c8c76f6ebffdd218ed44004fb1e9aa8a10c953a326b674	325797	walkthrough/src/art/abdominal-thrusts.png	Exact tracked asset bytes; referenced by the adjacent client assets or catalogs
@@ -660,7 +820,7 @@ f2598d280530e0ae2abad1f415973545116ea633eb877e67bb828eaf2274bec5	139	walkthrough
 a5333e020283b592e1f5b707c98458b2a0df32384bf4c6e9cb057166dd6c5027	2641	walkthrough/src/heat-cold-age-training.ts	Authored heat cold age content; exact steps, choices, answer indices, scenarios and feedback where present
 071da6bc6dd6e346512302c793844c4bb4e3bb0f393c1bcd9f3b16ceca90f276	2045	walkthrough/src/hip-fracture-training.ts	Authored hip fracture content; exact steps, choices, answer indices, scenarios and feedback where present
 6ed97d7f3531c8f888f57432eaa10885cf45efd9dd735a47af7bbd22bcd33b90	2856	walkthrough/src/human-animal-bite-training.ts	Authored human animal bite content; exact steps, choices, answer indices, scenarios and feedback where present
-df9ce950f717a8bccd7896004c29b35da881807d5e69d6fdef8334abf758019b	40864	walkthrough/src/lesson-art.ts	Exact authored step and card art mapping, alt text and regional aliases
+89190d8ea1b23c688316ae2494cb69e74ea5cf5fa4767161969539e80a5da960	39750	walkthrough/src/lesson-art.ts	Exact authored step and card art mapping, alt text and regional aliases
 3d2714ea2916a8cd351681bab8f3c0fa0a151a0bdcb6c0f47a98f6bd20bd1ac0	2608	walkthrough/src/lesson-dispatch.ts	Country-qualified emergency number lookup, safe fallback and service-specific localisation
 e2a348d63afb5a6d9ea98fac6066f13a68de6a131de3fdcf28842baff1d8f76b	1044	walkthrough/src/main.tsx	Web preview mount and reversible access switch, or native startup by source tree
 a4d76ecb229404611c32bb969be71f4086bc587e12908280ffe087aff1ea61ed	4042	walkthrough/src/major-injury-training.ts	Authored major injury content; exact steps, choices, answer indices, scenarios and feedback where present
@@ -683,8 +843,8 @@ c6674d8adb55bfe0ac16ce00fb1efa777e56eb192edbae380d76112f0b51bafa	10167	walkthrou
 bbf8adf8a4054b393b43a7fa7900c684418cbfb9f9b49d5d761594fface5c28d	2444	walkthrough/src/practice-locale.ts	Display copy cleanup, neutral setting language and common-course emergency wording
 c8dc0fbfabcdbee0fb1e391a3d5dd904d1d24b7b578b99127412d90160ab752b	2154	walkthrough/src/private-cloud.ts	Cloud provider design contract and conflict policy, not live cloud account integration
 6fbd19cd503bb1586d100a9877e7ee5df7aadb0553411992eb288fa4933e091a	430	walkthrough/src/private-store.ts	Web memory store or native private/on-device persistence, depending on tree
-478056c9f23087dc7fa8d8e363b2d8df636626bff3815ddd8760d214c5959738	644	walkthrough/src/question-art-registry.ts	Feedback art identity and exact-match rules
-6b5a63f138fc83228aab0920d094130bbb9c54a7b7b91262501c0608da30d3a2	30388	walkthrough/src/question-art.ts	Feedback artwork imports, alt text and exact question bindings
+6aaa6c063234e0867d63af8a4d1212076f5a3111b5071c6eb60baa1e3b2f246e	659	walkthrough/src/question-art-registry.ts	Feedback art identity and exact-match rules
+afdbbdf39d235f9b57a5308718a217cfda04664b5d39de5d25f39669ffe7c6b9	29402	walkthrough/src/question-art.ts	Feedback artwork imports, alt text and exact question bindings
 51aa4931d79edd87ee082820245b69c99dd229c3cded118f14c44ef3fd9b8aef	2779	walkthrough/src/quick-tour.css	Spotlight, mask, card, typography and show/hide/reduced-motion rules
 72eb873342b0110bd84c95e8031d4940a2e313dec04bad62f379c77361933e62	9302	walkthrough/src/regional-training.ts	Course routing, supported modules, regional cards, instructions and source rules
 b7e5cd392a1bbafe3b96cc817b5720a894957c938d350f8cf247c2d8394856ba	4299	walkthrough/src/retention.ts	Delayed review keys, gaps, due selection, counts and history validation

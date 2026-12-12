@@ -14,6 +14,8 @@ Use the **Access view** switch to try Free and Full in either order. Both use th
 - Each module has one Start training path. Its Parts list shows the core first and then the scenarios that match the questionnaire. Train and Study use the same list. Correct answers to matched scenarios count toward progress; changing the questionnaire changes which questions count, without erasing answers. Country selects the underlying material without adding labels like “US warehouse”; emergency numbers use the selected training location, not the origin of the lesson material.
 - The seven-stop Quick Tour uses fade and scale. Main tabs and Study categories use bounded spring motion; main tabs suppress Safari’s duplicate tap highlight and keep keyboard focus visible. Reduced Motion switches instantly. The Study track has an outline in both themes, and Progress has an outlined Go to Train button.
 
+- Train, Study and answer feedback use smaller browser-selected artwork. The CPR speakerphone, cabin and vessel alerts, and AED practice illustrations appear where the exact authored actions match. Steps and feedback without a matched drawing still use text.
+
 ### Rebuild Hesper exactly
 
 Use the [1:1 regeneration spec](docs/reproduction/README.md). It pins the exact source, assets and toolchain, maps every tracked file, and verifies the compiled web preview and native web bundle byte for byte. Keep this spec with each release.
@@ -24,6 +26,7 @@ Record every shipped change here as part of its release. Update the current-beha
 
 | Date | Source / Pages | What shipped |
 | --- | --- | --- |
+| 12 Dec 2026 | `cbf538b` / `707f7a3` | Switched to responsive lossless web illustrations and prioritized visible images. Restored five exact step bindings and one AED feedback binding where matching art already existed. Native bundle unchanged. |
 | 12 Dec 2026 | `799df71` / `25436ae` | Localised emergency instructions throughout training, study, scenario runs, quiz and review. India uses 112; when a single country-level number cannot be confirmed, lessons use local emergency wording. |
 | 12 Dec 2026 | `313dcc6` / `c56d485` | Named the actual return destination on locked module and activity screens and the unlock page. Preserved direct Train/Study return and module/activity overview links. |
 | 12 Dec 2026 | Docs only | Added the 1:1 regeneration spec, complete source inventory, and byte verification for both web bundles. The live preview did not change. |
