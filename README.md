@@ -10,7 +10,7 @@ Use the **Access view** switch to try Free and Full in either order. Both use th
 
 ### Current web behaviour
 
-- Free includes Adult CPR and Safety. Scenario runs and Rapid-fire quiz are visible but locked until Full. Personalised for you shows the same questionnaire picks in number order in both views, with a lock on everything except Adult CPR in Free. The test unlock does not charge.
+- Free includes Adult CPR and Safety. Scenario runs and Rapid-fire quiz are visible but locked until Full. Personalised for you shows the same questionnaire picks in number order in both views, with a lock on everything except Adult CPR in Free. The test unlock does not charge. Lock and upgrade screens name the actual destination: Back to Train, Back to Study, or the training library as appropriate.
 - Each module has one Start training path. Its Parts list shows the core first and then the scenarios that match the questionnaire. Train and Study use the same list. Correct answers to matched scenarios count toward progress; changing the questionnaire changes which questions count, without erasing answers. Country selects the underlying material and emergency instructions without adding labels like “US warehouse”.
 - The seven-stop Quick Tour uses fade and scale. Main tabs and Study categories use bounded spring motion; main tabs suppress Safari’s duplicate tap highlight and keep keyboard focus visible. Reduced Motion switches instantly. The Study track has an outline in both themes, and Progress has an outlined Go to Train button.
 
@@ -24,6 +24,7 @@ Record every shipped change here as part of its release. Update the current-beha
 
 | Date | Source / Pages | What shipped |
 | --- | --- | --- |
+| 12 Dec 2026 | `313dcc6` / `c56d485` | Named the actual return destination on locked module and activity screens and the unlock page. Preserved direct Train/Study return and module/activity overview links. |
 | 12 Dec 2026 | Docs only | Added the 1:1 regeneration spec, complete source inventory, and byte verification for both web bundles. The live preview did not change. |
 | 12 Dec 2026 | `2f3f42c` / `a0edd6b` | Removed the second iOS Safari tap highlight on the main tabs and prevented an occasional last-frame snap-back. Kept the bounded spring and keyboard focus. |
 | 12 Dec 2026 | `c444546` / `110de22` | Locked Scenario runs and Rapid-fire quiz in Free without hiding them. Switching to Free closes either activity, and the tour explains the lock. |
