@@ -22,7 +22,6 @@ import babyBreaths from './art/baby-breaths.png';
 import injectorSite from './art/injector-outer-thigh.png';
 import tourniquetPlace from './art/tourniquet-placement.png';
 import infantBackBlows from './art/infant-back-blows.png';
-import infantChestThrusts from './art/infant-chest-thrusts.png';
 import aedPads from './art/aed-pad-placement.png';
 import heartRest from './art/heart-rest.png';
 import strokeFace from './art/stroke-face.png';
@@ -180,7 +179,6 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [2,'To start chest compressions, kneel beside the adult. Put the heel of one hand on the lower half of the breastbone, in the centre of the chest. Put the other hand on top and interlock your fingers.',{src:cprHands,alt:'A rescuer kneels beside an adult on their back, the heel of one hand on the centre of the chest with the other hand on top and fingers interlocked, arms straight and shoulders over the hands.'}],
  [7,'If the baby suddenly cannot cry, cough effectively or breathe, call 999 or ask someone to call as soon as possible.',{src:shockCall,alt:'A helper calls for an ambulance.'}],
  [7,'Give up to 5 sharp blows between the shoulder blades.',{src:infantBackBlows,alt:'A seated adult supports a baby face down along the forearm with the head held lower than the chest while giving a sharp blow between the shoulder blades.'}],
- [7,'If the blockage remains, turn the baby onto their back on your knees. Encircle their chest with your hands and use both thumbs to give up to 5 sharp chest thrusts over the lower half of the breastbone.',{src:infantChestThrusts,alt:'A baby lies on its back across a carer’s knees while both hands encircle its chest and both thumbs press the lower half of the breastbone.'}],
  [9,'Place the tourniquet 5 to 7 cm above the wound, not over a joint.',{src:tourniquetPlace,alt:'A leg with a bleeding wound on the shin and a windlass tourniquet wrapped above the wound, clear of the knee joint.'}],
  [3,'Put the pads on the bare chest in the positions shown on the pads or device. If another rescuer is present, they can continue compressions while you attach the pads.',{src:aedPads,alt:'An adult bare chest with one AED pad below the right collarbone and the other pad on the left side of the chest below the armpit.'}],
  [2,'Press down 5 to 6 cm at 100 to 120 compressions a minute. Let the chest come all the way back up each time.',{src:cprRate,alt:'A stopwatch reads 100 to 120 a minute.'}],

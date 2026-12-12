@@ -6,7 +6,6 @@ import seizureMouth from './art/seizure-nothing-mouth.png';
 import recoveryPose from './art/recovery-final-pose.png';
 import tourniquetPlace from './art/tourniquet-placement.png';
 import infantBackBlows from './art/infant-back-blows.png';
-import infantChestThrusts from './art/infant-chest-thrusts.png';
 import abdominalThrusts from './art/abdominal-thrusts.png';
 import babyThumbs from './art/baby-thumb-compressions.png';
 import anaphylaxisPosition from './art/anaphylaxis-position.png';
@@ -170,12 +169,6 @@ const matches: readonly FeedbackMatch[] = [
     correct: '5 to 7 cm above the wound, not over a joint',
     feedback: 'Place it above the injury and never over a joint.',
     art: {src: tourniquetPlace, alt: 'A leg with a bleeding wound on the shin and a windlass tourniquet wrapped above the wound, clear of the knee joint.'},
-  },
-  {
-    stem: 'A choking baby still cannot breathe, cry or cough effectively after back blows. What next?',
-    correct: 'Up to five chest thrusts with two thumbs and your hands around the chest',
-    feedback: 'In babies, use two-thumb encircling chest thrusts instead of abdominal thrusts.',
-    art: {src: infantChestThrusts, alt: 'A baby lies on its back across a carer’s knees while both hands encircle its chest and both thumbs press the lower half of the breastbone.'},
   },
   {
     stem: 'A baby suddenly cannot cry or cough effectively after taking a bite. Another adult is there. What next?',
