@@ -2,6 +2,12 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: gentle step/decision/feedback transitions app-wide
+
+- **What**: Lesson steps, quiz decisions, scenario runs, rapid-fire and review sessions no longer snap when content length or artwork changes. Every `.hs-body.hs-paged` panel (the keyed container all training views share, in both the web tester and the native app source) now enters with a quick 240ms fade-and-rise; the post-answer Continue/Next buttons (which appear without a panel remount) get the same motion. Answer-state colour changes and the existing feedback animation are unchanged; `prefers-reduced-motion` still disables all of it. Agni's requirement: quick but gentle, no snapping around the page.
+- **Source commit**: (this commit) — **Pages commit**: (paired below)
+- **Verification**: npm test 69/69 green; both builds clean; frame-by-frame recording inspection shows the fade-rise playing through transitions (no jump cut). Multi-module live recordings follow in the next pass.
+
 ## 2026-12-13 — Release: quiz distractor batch 4 — Call-opener tell cleared (UK + dual lanes, 31 items)
 
 - **What**: Finished the Call-opener class: 31 more questions (UK lane, dual-lane and context-scenario items) gained "Call…"-opening wrong-priority distractors, so no scored question in the bank now has the correct answer as the only option starting with "Call…" (verified by re-scan: 0 remaining). Dual-lane items use the `${number}` / `${us?'911':'999'}` templates; transform-path items (clinical.ts → US via common()) use only wording that converts cleanly (999→911, call handler→dispatcher); UK-only scenario wraps kept UK services (NHS 111). Correct options, keys, stems and feedback verbatim; no new mechanisms, dosages, timing or dangerous procedures.

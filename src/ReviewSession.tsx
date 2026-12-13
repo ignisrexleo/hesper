@@ -24,7 +24,7 @@ export function ReviewSession({ prompts, sample, onAnswer, onExit, cue }: { prom
       const correct = i===q.a;
       setPicked(i); if(correct)setRight(right+1); cue?.(correct?'correct':'incorrect'); if(!sample)onAnswer(item.key,correct);
     }}>{option}</button>)}</div>
-    {picked!==null && <><AnswerFeedback correct={picked===q.a} reason={q.why} topic={item.topic} art={item.art}/><button className="hs-btn pri" onClick={()=>{cue?.('continue');setPicked(null);setIndex(index+1);}}>{index+1===prompts.length?'See results':'Next question'}</button></>}
+    {picked!==null && <><AnswerFeedback correct={picked===q.a} reason={q.why} topic={item.topic} art={item.art}/><button className="hs-btn pri hs-in" onClick={()=>{cue?.('continue');setPicked(null);setIndex(index+1);}}>{index+1===prompts.length?'See results':'Next question'}</button></>}
     <button className="hs-link hs-exit" onClick={onExit}>Leave review</button>
   </div>;
 }

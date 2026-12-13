@@ -190,7 +190,7 @@ function Session({ mod, country, trainingPlace, parts, onDone, onLeave, onResult
     <p className="hs-case-setting">Practice setting: {wording(item.practice?.setting ?? setting)}.</p>
     <div className="hs-step" style={{ fontSize: 19, margin: '4px 0 12px' }}>{q.q}</div>
     <div className="hs-options" role="group" aria-label="Answer options">{q.o.map((o, i) => <button key={i} className={'hs-btn' + (answered ? (i === q.a ? ' ok' : i === pick ? ' bad' : '') : '')} aria-disabled={answered} onClick={() => choose(i)}>{o}</button>)}</div>
-    {answered && <><AnswerFeedback correct={pick===q.a} reason={q.why} art={item.practice ? undefined : feedbackArt(pz.q)} retry={pick!==q.a} /><button className="hs-btn pri" onClick={next}>Continue</button></>}
+    {answered && <><AnswerFeedback correct={pick===q.a} reason={q.why} art={item.practice ? undefined : feedbackArt(pz.q)} retry={pick!==q.a} /><button className="hs-btn pri hs-in" onClick={next}>Continue</button></>}
     {leave}
   </div>);
 }

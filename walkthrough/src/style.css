@@ -305,3 +305,11 @@ input.hs-btn{font-weight:400;text-align:center}
 @media(prefers-reduced-motion:no-preference){.hs-part-transition{animation:hs-part-enter 1750ms both}.hs-part-transition-forward{animation:hs-part-arrow 390ms cubic-bezier(.18,.65,.26,1) both}}
 @keyframes hs-part-enter{0%{opacity:0}11%,89%{opacity:1}100%{opacity:0}}
 @keyframes hs-part-arrow{from{transform:translateX(-14px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* Gentle content transitions: quick fade+rise when a step, decision or feedback swaps in,
+   so layout adjusts around changing text length or artwork read as motion, not a snap. */
+@keyframes hs-step-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+.hs-body.hs-paged{animation:hs-step-in .24s cubic-bezier(.2,.7,.3,1) both}
+.hs-body.hs-paged .hs-btn.pri.hs-in{animation:hs-step-in .24s cubic-bezier(.2,.7,.3,1) both}
+}
