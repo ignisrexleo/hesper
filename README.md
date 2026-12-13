@@ -2,6 +2,14 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: Recovery position step 5 roll-knee panel replaced (cold-audit pass)
+
+- **What**: Replaced the step-5 recovery-position panel (early crude outline: headless rescuer, ambiguous limbs) with the cold-audited redraw. **Binding**: Recovery Position card 10, verbatim step "With your free hand, bend their farther knee until their foot is flat. Keeping their hand against their cheek, pull the knee gently towards you to roll them onto their side. Adjust their top leg to a right angle." No quiz feedback binding. Alt text unchanged; it still describes the new panel accurately.
+- **Cold audit (separate inspection pass, counts every limb/hand)**: casualty on his back, head left, matching the series — right arm extended to lower-left with an open palm; left arm bent across the chest with the hand held at the right cheek; right leg extended straight; left leg bent with foot flat (2 arms / 2 hands / 2 legs). Rescuer kneeling at the casualty's waist, matching the series — left hand holding the casualty's hand to the cheek, right hand gripping the casualty's bent knee mid-pull, legs folded beneath (2 arms / 2 hands / 2 legs). Total 4 arms / 4 legs, no extras; occlusions plausible; style and clothing match the other recovery panels. The pose reads as the authored step: bending the farther knee while keeping the hand at the cheek to roll the casualty.
+- **Why**: The previous panel predated the anatomy QA standard; the redraw brings step 5 to the series standard alongside hand-cheek and final pose.
+- **Source commit**: f201ddd — **Pages commit**: 9023aa5 (this entry landed one commit later)
+- **Verification**: npm test 69/69 green; both builds clean; new panel visually verified in the step-5 lesson view at 390px.
+
 ## 2026-12-13 — Release: purchase screen carries no preview language
 
 - **Source commit**: (this commit) — removes the "Preview only. No payment is taken..." line from the unlock page. The screen is now: What's included panel, "Unlock for [price]" button, "One-time purchase. Lifetime access." No learner-facing copy anywhere references a preview, prototype or incomplete state (audited both src and walkthrough; remaining matches are clinical content, internal identifiers, and input placeholders). The dormant "Purchases are turned off" notice is unreachable in the live build (the tester always passes onUnlock) and the native app has no unlock screen yet. Web payments remain unenabled.
