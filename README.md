@@ -22,9 +22,9 @@ Use the **Access view** switch (Adult CPR only / All training) to try the limite
 
 Use the [1:1 regeneration spec](docs/reproduction/README.md). It pins the exact source, assets and toolchain, maps every tracked file, and verifies the compiled web preview and native web bundle byte for byte. Keep this spec with each release.
 
-### Pending release (private source)
+### Shipped 13 Dec 2026 (web)
 
-Recorded here before any GitHub change, per the release-docs rule. Not shipped: no Pages redeploy, no native bundle rebuild for distribution, and the pinned byte manifests in the regeneration spec stay pinned to the current verified builds until release verification regenerates them.
+The entries below shipped to the Pages tester as source `e95b958` / Pages `a9ae5f9` on 13 Dec 2026. Native bundles for distribution were not rebuilt; the pinned byte manifests in the regeneration spec are regenerated at release verification.
 
 | Date | Source | What changed |
 | --- | --- | --- |
@@ -42,6 +42,7 @@ Record every shipped change here as part of its release. Update the current-beha
 
 | Date | Source / Pages | What shipped |
 | --- | --- | --- |
+| 13 Dec 2026 | `e95b958` / `a9ae5f9` | Consolidated revision live: equal-weight quiz choices on every scored surface with parity regression checks, two distractor batches (43 items, no correct option over 2x distractor length), new optional onboarding equipment page, plain tier-free copy, eight US feedback illustrations, and Recovery Position steps 4 and 6 text-only after the malformed-panel quarantine. Web only; native bundles unchanged. |
 | 12 Dec 2026 | `ff14be7` / `361c1bc` | Removed the fixed wait from dog and cat heatstroke first aid. The Pets lesson and feedback now pair immediate cooling with prompt vet advice and urgent transport. No native change. |
 | 12 Dec 2026 | `1622a4a` / `01516f8` | Applied the same UK infant choking illustration removal to native source and rebuilt the native web bundle. No store release or Pages redeploy. The separate hosted walkthrough was similarly patched in place (generation 158), with no storage or access changes. |
 | 12 Dec 2026 | `e63db3f` / `01516f8` | Removed a mismatched illustration from the UK infant choking chest-thrust step in Train and Study and its answer feedback. The written instructions, answers and nearby illustrations are unchanged. Pages only. |
