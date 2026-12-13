@@ -1,5 +1,4 @@
 import type { Q } from './cards';
-import recoveryPose from './art/recovery-final-pose.png';
 import { matchFeedbackArt, type FeedbackMatch } from './question-art-registry';
 import cough from './art/c06-sc.png';
 import standClear from './art/aed-stand-clear.png';
@@ -44,12 +43,6 @@ import siteEmergency from './art/site-emergency-call.png';
 import remotePlan from './art/remote-plan-activation.png';
 
 const matches: readonly FeedbackMatch[] = [
-  {
-    stem: 'An adult becomes unresponsive without a fall or injury. They are breathing normally. What next?',
-    correct: 'Call 999, put them on their side and keep checking breathing',
-    feedback: 'With normal breathing and no suspected trauma, use the recovery position and keep checking.',
-    art: {src: recoveryPose, alt: 'An adult lies on their side in the recovery position: head tilted back with the cheek resting on the back of the hand, the other arm out in front, and the upper knee bent to brace them.'},
-  },
   {
     stem: 'The AED is about to analyse the heart rhythm. What should you check?',
     correct: 'Nobody is touching the person',

@@ -151,8 +151,6 @@ import b78 from './art-web/warm-drink-880.webp';
 import a79 from './art-web/wound-direct-pressure-440.webp';
 import b79 from './art-web/wound-direct-pressure-880.webp';
 type Variants={src:string;high?:string};
-import a54 from './art-web/recovery-final-pose-440.webp';
-import b54 from './art-web/recovery-final-pose-880.webp';
 import a55 from './art-web/recovery-hand-cheek-440.webp';
 import b55 from './art-web/recovery-hand-cheek-880.webp';
 const images={
@@ -209,7 +207,6 @@ const images={
  "poison-call.png":{src:a51, high:b51},
  "pressure-dressing.png":{src:a52, high:b52},
  "recovery-arm-position.png":{src:a53, high:b53},
- "recovery-final-pose.png":{src:a54, high:b54},
  "recovery-hand-cheek.png":{src:a55, high:b55},
  "recovery-monitor.png":{src:a56, high:b56},
  "recovery-roll-knee.png":{src:a57, high:b57},
