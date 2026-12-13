@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-13: US severe bleeding, application time handover
+
+- Add a device-only clock and speech pictogram on the final US tourniquet step, for telling responders when it was applied. The [Los Angeles Fire Department training page](https://lafd.org/stop-the-bleed-tourniquet) supports sharing the time. The pictogram shows no numeric time, no anatomy and no placement, tightening or removal technique. No learner wording, scoring or native changes.
+
 ## 2026-12-13: Regression check for localized quiz options
 
 - Every test run checks the UK and US web lesson and browsable-context questions through the production emergency-number and English wording transforms. The matrix crosses all current place-picker choices (and no place) with the English styles available through onboarding. That also covers changing Training location independently of onboarding.

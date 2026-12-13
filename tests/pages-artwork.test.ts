@@ -54,7 +54,7 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     const equipment=lessonArt(base,0);
     assert.match(equipment?.alt??'',/manufactured windlass tourniquet/);
     assert.equal(lessonArt(base,1),undefined);
-    assert.equal(lessonArt(base,2),undefined);
+    assert.match(lessonArt(base,2)?.alt??'',/telling emergency responders the tourniquet application time/);
     assert.equal(lessonArt({...base,steps:[base.steps[0]+' Changed.',...base.steps.slice(1)]},0),undefined);
    }
    if(locale==='United Kingdom'&&mod.id==='bleeding'&&base.n===9){
