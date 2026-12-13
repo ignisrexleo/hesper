@@ -45,6 +45,13 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     assert.equal(feedbackArt(base.tap),undefined);
     assert.match(feedbackArt(base.sc)?.src??'',/infant-back-blows/);
    }
+   if(locale==='US'&&mod.id==='bleeding'&&base.n===9){
+    const equipment=lessonArt(base,0);
+    assert.match(equipment?.alt??'',/manufactured windlass tourniquet/);
+    assert.equal(lessonArt(base,1),undefined);
+    assert.equal(lessonArt(base,2),undefined);
+    assert.equal(lessonArt({...base,steps:[base.steps[0]+' Changed.',...base.steps.slice(1)]},0),undefined);
+   }
    if(locale==='United Kingdom'&&mod.id==='bleeding'&&base.n===9){
     const index=base.steps.findIndex((step:string)=>step.startsWith('For life-threatening arm or leg bleeding not controlled by direct pressure'));
     assert.notEqual(index,-1);

@@ -1,5 +1,10 @@
 # Hesper
 
+## 2026-12-13: US severe bleeding, tourniquet identification
+
+- Add a device-only sketch of a manufactured windlass tourniquet to the opening step of the US tourniquet section. It illustrates the equipment, not when to start, where to place it, how to tighten it, or when to use wound packing. No anatomy is depicted. The strap, buckle, windlass rod and retaining clip were checked against the [American Red Cross equipment description](https://www.redcross.org/take-a-class/resources/articles/how-to-apply-a-tourniquet). The silhouettes of the rod, clip and buckle were cross-checked against a [manufacturer detail photo](https://tacmedsolutions.com/products/sof-tourniquet). This is not clinical sign-off.
+- Exact step binding only. The removed UK application image remains unbound. Lesson wording, scoring and native package unchanged.
+
 ## 2026-12-13: US infant choking, CPR step illustration
 
 - Reuse the inspected infant CPR manikin illustration on the exact final step of US infant choking, which calls for starting CPR with compressions if the infant becomes unresponsive. The picture shows only compressions on a flat training mat, not how to move the infant, open the airway, or remove an object. Both infant arms and legs and the two adult forearms are distinct; the adult fingers wrap behind the chest, leaving the face unobstructed.

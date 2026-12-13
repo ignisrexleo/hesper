@@ -3,6 +3,7 @@ import type {Card} from './cards';
 import {originalUSArtStep} from './regional-training';
 import call from './art/call-help.svg';
 import aed from './art/aed-power.svg';
+import tourniquetEquipment from './art/tourniquet-equipment.svg';
 
 import type {LessonArtwork as Art} from './LessonArtwork';
 // Exact current action, not old step position; revised steps fall back to text unless mapped again.
@@ -29,6 +30,7 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [13,'If known, tell the call handler when symptoms started. Stay with them and follow the call handler.',{...webArt("c13-sc.png"),alt:'A helper notes the time and calls for help.'}],
  [18,'If they cannot swallow safely or are unresponsive, give nothing by mouth. If you are a bystander without glucagon or you do not know how to use it, call 999. Follow the call handler and check whether they are breathing normally.',{...webArt("no-food-drink.png"),alt:'A symbol for no food or drink by mouth.'}],
  [3,'Make sure nobody touches the person while the AED analyses the rhythm or delivers a shock. Some AEDs deliver a shock automatically; others tell you to press a button.',{...webArt("aed-stand-clear.png"),alt:'A crossed-out symbol shows hands staying off the person.'}],
+ [9,'Use a manufactured tourniquet for life-threatening arm or leg bleeding when direct pressure does not stop it. Make sure 911 has been called.',{src:tourniquetEquipment,alt:'A manufactured windlass tourniquet with a flat strap, buckle, tightening rod and retaining clip. It is not shown on a person.'}],
  [8,'Press firmly and steadily on the wound with a dressing or clean cloth. If something is embedded, do not remove it. Apply pressure around it rather than on top of it.',{...webArt("wound-direct-pressure.png"),alt:'A gloved helper applies firm pressure with a folded dressing over a thigh wound with no embedded object.'}],
  [8,'Call 911 for life-threatening bleeding. Ask another person to make the call if they can. Use available protective barriers without delaying care.',{...webArt("shock-emergency-call.png"),alt:'A helper calls for an ambulance.'}],
  [8,'Call 999 for life-threatening bleeding. Ask someone else to make the call if they can.',{...webArt("shock-emergency-call.png"),alt:'A helper calls for an ambulance.'}],
