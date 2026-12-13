@@ -2,6 +2,12 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: quiz distractor batch 4 — Call-opener tell cleared (UK + dual lanes, 31 items)
+
+- **What**: Finished the Call-opener class: 31 more questions (UK lane, dual-lane and context-scenario items) gained "Call…"-opening wrong-priority distractors, so no scored question in the bank now has the correct answer as the only option starting with "Call…" (verified by re-scan: 0 remaining). Dual-lane items use the `${number}` / `${us?'911':'999'}` templates; transform-path items (clinical.ts → US via common()) use only wording that converts cleanly (999→911, call handler→dispatcher); UK-only scenario wraps kept UK services (NHS 111). Correct options, keys, stems and feedback verbatim; no new mechanisms, dosages, timing or dangerous procedures.
+- **Source commit**: (this commit) — **Pages commit**: (paired below)
+- **Verification**: npm test 69/69 green (parity ratchet + short-distractor guard); both builds clean; post-edit scan 0 remaining Call-opener tells (was 45 at batch start, 14 fixed in batch 3).
+
 ## 2026-12-13 — Release: quiz distractor batch 3 — Call-opener tell (US lane, 14 items)
 
 - **What**: Added "Call 911 …"-opening distractors to 14 US-lane questions whose correct answer was the only option starting with "Call…", so the opener no longer telegraphs the answer. Correct options, keys, stems and feedback are verbatim; one distractor per item was replaced (usually a "Wait…"-opener or short throwaway) with a plausible wrong-priority "Call…" action (calling a family member, their own doctor, the pharmacy, or calling 911 and then delaying care). No new mechanisms, dosages, timing or dangerous procedures; locale-checked (all US-lane files, no UK strings). Files: us-first-aid.ts (8), us-extra-cases.ts (4), us-critical.ts (2).
