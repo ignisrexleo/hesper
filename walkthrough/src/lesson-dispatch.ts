@@ -24,7 +24,9 @@ export function localDispatchCopy(text: string, code: string): string {
     .replace(/\b(?:NHS 111|111)(?=(?: for urgent advice| for advice|[.;,]))|\bNHS 111\b/g, 'a local urgent medical advice service')
     .replace(/\burgent NHS advice\b/g, 'urgent medical advice');
   const number = lessonEmergencyNumber(code);
-  if (number) return copy.replace(/\b(?:911|999)\b/g, number);
+  // Protect the full specialist number before replacing standalone emergency numbers.
+  const emergencyToken = /\b(0800 111 999)\b|\b(?:911|999)\b/g;
+  if (number) return copy.replace(emergencyToken, (_, specialist) => specialist ?? number);
   return copy
     .replace(/\b(?:911|999) is on speaker\b/g, 'the emergency call is on speaker')
     .replace(/\b(?:911|999) is on the line\b/g, 'emergency services are on the line')
@@ -34,6 +36,6 @@ export function localDispatchCopy(text: string, code: string): string {
     .replace(/\b(?:the )?(?:911|999) dispatcher\b/g, 'the emergency dispatcher')
     .replace(/\b(?:911|999) call handler\b/g, 'emergency call handler')
     .replace(/\b(?:911|999) call\b/g, 'emergency call')
-    .replace(/\b(?:911|999)\b/g, 'the local emergency number')
+    .replace(emergencyToken, (_, specialist) => specialist ?? 'the local emergency number')
     .replace(/(^|[.!?] )(the emergency call|emergency services)\b/g, (_, start, words) => start + words[0].toUpperCase() + words.slice(1));
 }

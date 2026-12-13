@@ -1,5 +1,11 @@
 # Hesper
 
+## 2026-12-13: Quiz wording and specialist number fix
+
+- Restored the previous distractors on the UK blood-thinner head-injury question and the UK/US button-battery question. Answer keys, correct options and feedback are unchanged. Keep both questions in the clinical review queue rather than add numbers to the distractors.
+- Preserve the complete UK National Gas Helpline number when rendering location-specific emergency contacts. Standalone emergency numbers still follow the selected training location.
+- Web tester only. Native app packages have not changed.
+
 ## 2026-12-13: Quiz distractor batch 7 - number tell cleared (28 items)
 
 - **What**: Third number-tell batch: 28 source edits clearing every remaining core question whose correct option was the only one carrying a digit (audit tally now: core 0 UK, 0 US; 38 altered-context variants remain, a separate class). Patterns: real service-number discriminations (NHS 111 wrong-priority on UK lanes, 999/911 delay or conditional-call variants), same-number wrong-dimension (tourniquet below the wound), typography-only conversions ("ten minutes" to "10 minutes", "an hour" to "60 minutes", "one breath" to "1 breath"), and one real threshold discrimination (tetanus 10-year clean-wound form as the wrong answer for a dirty wound). Correct options, keys, stems and feedback verbatim throughout. Lane-checked per item: NHS 111 appears only in UK branches of us? ternaries or UK-only lanes; clinical.ts shared cards use transform-safe 999 forms that render as 911 in US lanes. One length-parity fix inside the batch (gas-helpline distractor lengthened to hold the 2.0x ratchet).

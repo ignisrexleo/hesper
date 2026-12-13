@@ -27,3 +27,12 @@ test('specialist and numberless wording preserves the type of help',()=>{
   assert.equal(localDispatchCopy('999 has been called. 999 is on speaker.','CA'),'Emergency services have been called. The emergency call is on speaker.');
   assert.equal(localDispatchCopy('Use VHF Channel 16 for distress. Cool for 20 minutes.','IN'),'Use VHF Channel 16 for distress. Cool for 20 minutes.');
 });
+
+test('local dispatch leaves the specialist gas helpline intact in quiz copy',()=>{
+  for (const [code,emergency] of [['GB','999'],['US','911'],['AU','000'],['','the local emergency number']]) {
+    const q=practiceQuestion({q:'Who can you call about the appliance?',o:['The free National Gas Helpline on 0800 111 999','Call 999 and ask them to check the appliance'],a:0,why:'The National Gas Helpline on 0800 111 999 can advise.'},'United Kingdom',code);
+    assert.deepEqual(q.o,['The free National Gas Helpline on 0800 111 999',`Call ${emergency} and ask them to check the appliance`],code);
+    assert.equal(q.why,'The National Gas Helpline on 0800 111 999 can advise.',code);
+    assert.equal(q.a,0);
+  }
+});
