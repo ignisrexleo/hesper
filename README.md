@@ -42,6 +42,7 @@ Record every shipped change here as part of its release. Update the current-beha
 
 | Date | Source / Pages | What shipped |
 | --- | --- | --- |
+| 13 Dec 2026 | `9ad509d` / `d9b4d3b` | Urgent: reverted the regenerated Recovery Position finished pose after a three-arm anatomy defect was caught on the live tester; step 6 and its three reuse points are text-only again pending a correct regeneration. Restored the validated step 4 hand-to-cheek replacement (web and native). Web only. |
 | 13 Dec 2026 | `b91f602` / `42ffcbc` | Recovery Position finished pose restored with a regenerated illustration matched to the sequence style and people (unresponsive casualty, eyes closed), validated full-size and at 320px in light and dark. Step 4 stays text-only pending its own replacement; step 5 redraw queued. Web only. |
 | 13 Dec 2026 | `e95b958` / `a9ae5f9` | Consolidated revision live: equal-weight quiz choices on every scored surface with parity regression checks, two distractor batches (43 items, no correct option over 2x distractor length), new optional onboarding equipment page, plain tier-free copy, eight US feedback illustrations, and Recovery Position steps 4 and 6 text-only after the malformed-panel quarantine. Web only; native bundles unchanged. |
 | 12 Dec 2026 | `ff14be7` / `361c1bc` | Removed the fixed wait from dog and cat heatstroke first aid. The Pets lesson and feedback now pair immediate cooling with prompt vet advice and urgent transport. No native change. |
