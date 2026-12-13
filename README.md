@@ -2,6 +2,12 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: unlock flow with price button and lifetime line
+
+- **Source commit**: (this commit) — locked screens now lead with an "Unlock" button (was "See how to unlock"). The unlock page's primary button shows the confirmed storefront price for the training location (£7.99 UK, $9.99 US; other countries fall back to an unpriced "Unlock all training" until their store price is configured), with "One-time purchase. Lifetime access." beneath it. The web tester marks the price as a preview: "Preview only. No payment is taken; the app store confirms the exact price for your country." Native store-localized pricing (StoreKit / Play Billing localizedPrice) is not yet wired; these are the confirmed anchor prices.
+- **Pages commit**: (paired below)
+- **Verification**: 69/69 tests; both builds clean. Visual check at 390px: US lane button $9.99, UK lane button £7.99 (via training location), locked quiz screen, post-unlock content opens as before.
+
 ## 2026-12-13 — Release: locked screens describe the content instead of saying "locked"
 
 - **Source commit**: (this commit) — in the limited view, an opened locked activity or module now shows a brief description of what it contains (quiz: "Ten quick first-aid questions, with a short explanation after each answer."; scenarios: "Realistic first-aid situations to practise, with the decisions you would need to make."; modules: the module's own blurb) in place of "This activity is locked." / "This module is locked." Locked badges and "See how to unlock" are unchanged; post-unlock content opens as before.

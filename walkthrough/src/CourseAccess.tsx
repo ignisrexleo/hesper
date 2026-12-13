@@ -50,15 +50,16 @@ export function LockedModule({mod,onBack,onUnlock,country,backLabel}:{country:st
  return <div className="hs-body hs-access-body" key={mod.id}>
    <div className="hs-access-heading"><AccessBadge/><h1 className="hs-h1">{mod.title}</h1><p className="hs-p">{mod.blurb}.</p></div>
    <section className="hs-access-panel" aria-label={englishSpelling("What you’ll practise",style)}><h2>{englishSpelling("What you’ll practise",style)}</h2><ul>{goals?.map(goal=><li key={goal}>{englishSpelling(country==='US' && mod.id==='allergy' ? goal.replace('adrenaline','epinephrine') : goal,style)}</li>)}</ul></section>
-   <div className="hs-access-actions"><button className="hs-btn pri" onClick={()=>moveScreen(()=>onUnlock?.())}>See how to unlock</button><button className="hs-btn" onClick={()=>moveScreen(()=>onBack?.())}>{backLabel}</button></div>
+   <div className="hs-access-actions"><button className="hs-btn pri" onClick={()=>moveScreen(()=>onUnlock?.())}>Unlock</button><button className="hs-btn" onClick={()=>moveScreen(()=>onBack?.())}>{backLabel}</button></div>
  </div>
 }
 
 export function UnlockCourse({onBack,onKeep,country,onUnlock,returnLabel,overviewLabel}:{country:string;returnLabel:string;overviewLabel:string;onBack:()=>void;onKeep:()=>void;onUnlock?:()=>void}){
  const [notice,setNotice]=useState('');
+ const price=country==='United Kingdom'?'£7.99':country==='US'?'$9.99':null;
  return <div className="hs-body hs-access-body">
    <div className="hs-access-heading"><AccessBadge/><h1 className="hs-h1">Unlock all training</h1><p className="hs-p">{onUnlock?'Every module, scenario and quiz.':'One purchase. No subscription.'}</p></div>
    <section className="hs-access-panel" aria-label="What’s included"><h2>What’s included</h2><ul><li>{MODULES.filter(m=>m.id!==FREE_MODULE&&supportedModule(m.id,country)).length} more first-aid modules{', including child and baby CPR'}</li><li>More scenarios for different settings</li><li>Rapid-fire quiz and scheduled review across the course</li></ul></section>
-   <div className="hs-access-actions"><button className="hs-btn pri" onClick={()=>onUnlock?moveScreen(onUnlock):setNotice('Purchases are turned off. No charge was made.')}>Unlock all training</button>{onUnlock&&<p className="hs-access-price">No payment is taken.</p>}<button className="hs-btn hs-access-back" onClick={()=>moveScreen(()=>onKeep?.())}>{returnLabel}</button><button className="hs-link hs-access-prev" onClick={()=>moveScreen(()=>onBack?.())}>{overviewLabel}</button><p className="hs-access-notice" role="status">{notice}</p></div>
+   <div className="hs-access-actions"><button className="hs-btn pri" onClick={()=>onUnlock?moveScreen(onUnlock):setNotice('Purchases are turned off. No charge was made.')}>{price ?? 'Unlock all training'}</button><p className="hs-p">One-time purchase. Lifetime access.</p>{onUnlock&&<p className="hs-access-price">Preview only. No payment is taken; the app store confirms the exact price for your country.</p>}<button className="hs-btn hs-access-back" onClick={()=>moveScreen(()=>onKeep?.())}>{returnLabel}</button><button className="hs-link hs-access-prev" onClick={()=>moveScreen(()=>onBack?.())}>{overviewLabel}</button><p className="hs-access-notice" role="status">{notice}</p></div>
  </div>
 }
