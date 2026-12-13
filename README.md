@@ -2,6 +2,12 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: Quick Tour no longer directs users to open locked items
+
+- **Source commit**: (this commit) — removes the free-flow Quick Tour suffixes "Open it to see how to unlock it." (Scenario runs, Rapid-fire quiz) and "Open a locked topic to see what it covers." (lesson library). Every tour card now shows only its feature description. The locked screens' own Unlock button and the unlock flow are unchanged.
+- **Pages commit**: (paired below)
+- **Verification**: 69/69 tests; both builds clean. Walked all 7 tour steps in the built app at 390px in the limited view: zero cards carry an unlock instruction (screenshots of steps 2 and 3).
+
 ## 2026-12-13 — Release: Browse all training moves below Personalised for you
 
 - **Source commit**: (this commit) — the Train screen now orders hero, Scenario runs, Rapid-fire quiz, then the full Personalised for you section (list plus Add training), with the Browse all training card at the very bottom so it appears only after scrolling through the personalised picks. Card behaviour unchanged (opens the Training library).

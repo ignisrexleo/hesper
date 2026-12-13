@@ -100,7 +100,7 @@ export function QuickTour({ onFinish, onStartLesson, freeCourse = false }: { onF
 
   const b = position?.box;
   const detail = englishSpelling(
-    step.detail + (freeCourse && step.target === 'lessons' ? ' Open a locked topic to see what it covers.' : freeCourse && (step.target === 'quiz' || step.target === 'scenarios') ? ' Open it to see how to unlock it.' : ''),
+    step.detail,
     style,
   );
 
