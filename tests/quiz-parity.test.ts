@@ -22,11 +22,11 @@ test('every scored option render path uses the shared equal-height options wrapp
 
 test('no question telegraphs its answer by option length (ratchet, tighten as the backlog lands)',()=>{
   // 13 Dec 2026 baseline after batch 1: worst audited ratio was 3.5; batch 1 fixed 23 items.
-  // Limit is 2.5 and must ratchet toward 1.6 as the remaining flagged items are revised.
+  // Limit is 2.0 after batches 1-2; ratchet toward 1.6 as the remaining flagged items are revised.
   for(const root of ['walkthrough/src','src']){
     for(const q of questions(root)){
       const mean=(words(q.d1)+words(q.d2))/2;
-      assert.ok(words(q.correct)/Math.max(mean,0.5)<=2.5,`${q.file}: correct option is ${(words(q.correct)/mean).toFixed(2)}x the mean distractor length: "${q.correct.slice(0,60)}"`);
+      assert.ok(words(q.correct)/Math.max(mean,0.5)<=2,`${q.file}: correct option is ${(words(q.correct)/mean).toFixed(2)}x the mean distractor length: "${q.correct.slice(0,60)}"`);
     }
   }
 });
