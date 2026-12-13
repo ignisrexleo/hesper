@@ -2,6 +2,12 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: quiz distractor batch 6 — number tell (17 items)
+
+- **What**: Second number-tell batch: 17 more questions gained digit-bearing distractors (NHS 111 wrong-priority on UK-only cards, ternary/template number forms on dual-lane cards, 911 delay variants and the real Poison Control number on US cards). Correct options, keys, stems, feedback verbatim. Lane-checked per item: US-only files (911/Poison Control), UK-only cards (NHS 111), common()-path cards (999 wording that transforms to 911), dual-lane templates (${number} / us? ternaries). One stale CSV row turned out already fixed in an earlier batch. Number-tell remaining: ~53 by strict scan. Clarification for the count discrepancy: the "35" figure was the audit CSV's narrow number class (clinical-parameter numbers like "20 minutes"); the strict scan of 83 was wider (any digit in the correct option, including emergency numbers and ${number} templates). The tail did not grow — the ruler changed.
+- **Source commit**: (this commit) — **Pages commit**: (paired below)
+- **Verification**: npm test 69/69 green; both builds clean.
+
 ## 2026-12-13 — Release: quiz distractor batch 5 — number tell (13 items)
 
 - **What**: First number-tell batch: 13 questions whose correct option was the only one containing digits gained digit-bearing distractors. UK-lane items use the real 999-vs-111 discrimination (wrong-priority "Call NHS 111…") where the card is UK-only; items on the build-time common() path into US lanes (heart-stroke, shock, head-spine card 0) got transform-safe digit distractors instead ("Call 999 and wait to see whether the speech changes again" → renders as 911 in the US lane), so no UK-only service leaks. US items use 911 delay variants and the real Poison Control number as wrong-priority where clinically right. Correct options, keys, stems, feedback verbatim. Number-tell items remaining: 70 (strict scan: digit or template number in correct, none in distractors).
