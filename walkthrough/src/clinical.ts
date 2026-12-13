@@ -61,7 +61,7 @@ card(20, 'Electric shock: Keep back until safe', 'Electric shock', 'Adult', [
   'For a household electrical source, switch it off only if you can safely reach the mains or switch without approaching the hazard.',
   'Do not approach an active high-voltage or unknown source, including a fallen power line. Keep others away. If you cannot safely switch off the power, stay back and follow directions from the emergency services.',
   'Only when it is safe, check response and breathing and follow the call handler.',
-], q('A person is in contact with a faulty household appliance. The mains switch is safely reachable away from the danger. What can you do?', 'Switch it off without touching the person or appliance and get emergency help', 'Pull the person away from it by their arm', 'Pour a bucket of water over the appliance', 'Cut household power only if you can reach the switch safely. Do not touch them until safe.'), q('Someone has collapsed next to a fallen power line. What next?', 'Stay clear, keep others back and call 999', 'Move the line with a dry wooden object', 'Touch the person to see if they respond', 'Do not approach an active or unknown source. Report the electrical danger to emergency services.'))
+], q('A person is in contact with a faulty household appliance. The mains switch is safely reachable away from the danger. What can you do?', 'Switch it off without touching the person or appliance and get emergency help', 'Pull the person away from it by their arm', 'Pour a bucket of water over the appliance', 'Cut household power only if you can reach the switch safely. Do not touch them until safe.'), q('Someone has collapsed next to a fallen power line. What next?', 'Stay clear, keep others back and call 999', 'Move the line with a dry wooden object', 'Stay clear and call NHS 111 for advice first', 'Do not approach an active or unknown source. Report the electrical danger to emergency services.'))
 ],
 'heat-cold': [
 card(21, 'Heat and cold: Recognise when to call', 'Heat and cold', 'Adult', [
@@ -114,7 +114,7 @@ card(4, 'Child CPR: Call, check breathing, give five breaths', 'CPR', 'Child age
   'Immediately start compressions with one or two hands over the lower half of the breastbone. Press at least one third of the chest depth at 100 to 120 a minute, allowing full recoil.',
   'Follow the call handler. If giving breaths and not specifically trained in paediatric basic life support, use 30 compressions to 2 breaths. If specifically trained, use 15 to 2. If you cannot give breaths, follow the call handler and give chest compressions.',
   'Ask another person to fetch an AED if available. Turn it on and follow its prompts. If the child weighs under 25 kg (about 8 years), use child mode if available; otherwise use standard mode. If you are alone, calling and starting CPR come first.',
-], q('A child is unresponsive and not breathing normally. 999 is on speaker. What comes before chest compressions?', '5 initial rescue breaths', 'A sip of water', 'A pulse check and one breath', 'Paediatric CPR starts with five rescue breaths, then compressions.'), q('A child collapses in the sitting room and does not respond. You have your phone. What next?', 'Call 999 immediately on speaker, then check breathing while the call connects', 'Call a family member and ask them to come over', 'Leave straight away to look for an AED', 'Call at no response. The call handler can guide you through breathing checks and CPR.'))
+], q('A child is unresponsive and not breathing normally. 999 is on speaker. What comes before chest compressions?', '5 initial rescue breaths', 'A sip of water', 'A pulse check and one breath', 'Paediatric CPR starts with five rescue breaths, then compressions.'), q('A child collapses in the sitting room and does not respond. You have your phone. What next?', 'Call 999 immediately on speaker, then check breathing while the call connects', 'Call NHS 111 and describe what happened', 'Leave straight away to look for an AED', 'Call at no response. The call handler can guide you through breathing checks and CPR.'))
 ],
 'cpr-baby': [
 card(5, 'Baby CPR: Two thumbs and gentle breaths', 'CPR', 'Baby under 1 year', [
@@ -152,7 +152,7 @@ card(8, 'Severe bleeding: Call and apply direct pressure', 'Severe bleeding', 'A
   'Apply firm, direct pressure to the bleeding site. Use a dressing if you have one or clean material if you do not.',
   'If something is stuck in the wound, do not pull it out. Apply pressure either side of it.',
   'Once the bleeding is controlled, apply a pressure dressing. If life-threatening bleeding from an arm or leg is not controlled by direct pressure, follow the call handler and see the tourniquet guidance.',
-], q('A large piece of glass is stuck in a bleeding wound. What should you do?', 'Leave it in place and apply pressure either side', 'Pull it out so you can press directly on the wound', 'Push the glass into the wound', 'Do not pull an embedded object out. Press on either side while arranging emergency help.'), q('A person’s forearm is bleeding heavily. There is no first-aid kit, but someone else is there. What next?', 'Ask the other person to call 999 while you apply firm direct pressure with clean material if available', 'Wait for the first-aid kit before applying pressure', 'Wash the wound first, then apply pressure and call for help', 'Call and apply firm direct pressure right away. Use clean material if there is no dressing.')),
+], q('A large piece of glass is stuck in a bleeding wound. What should you do?', 'Leave it in place and apply pressure either side', 'Pull it out so you can press directly on the wound', 'Push the glass into the wound', 'Do not pull an embedded object out. Press on either side while arranging emergency help.'), q('A person’s forearm is bleeding heavily. There is no first-aid kit, but someone else is there. What next?', 'Ask the other person to call 999 while you apply firm direct pressure with clean material if available', 'Ask the other person to call NHS 111 while you apply pressure', 'Wash the wound first, then apply pressure and call for help', 'Call and apply firm direct pressure right away. Use clean material if there is no dressing.')),
 card(9, 'Tourniquet: Life-threatening limb bleeding', 'Severe bleeding', 'Arm or leg only', [
   'For life-threatening arm or leg bleeding not controlled by direct pressure, use a tourniquet as soon as possible if one is available. Make sure 999 has been called and follow the call handler.',
   'Place the tourniquet 5 to 7 cm above the wound, not over a joint.',
@@ -189,7 +189,7 @@ card(15, 'Asthma attack: Use the reliever and know when to call', 'Asthma attack
   'For AIR or MART, NHS guidance is 1 puff every 1 to 3 minutes up to 6.',
   'Call 999 if they get worse at any time, are no better after the maximum dose, or have no inhaler.',
   'If they are still no better after 10 minutes and the ambulance has not arrived, NHS guidance says to repeat up to the same maximum dose. Follow the call handler.',
-], q('Someone having an asthma attack is getting worse before reaching their inhaler’s maximum dose. What next?', 'Call 999 now', 'Call a family member and ask them to bring a spare inhaler', 'Ask them to lie flat and rest', 'Getting worse at any time is a reason to call 999 immediately.'), q('Someone has an asthma attack and does not have their inhaler. What next?', 'Help them sit up and call 999', 'Wait for someone to bring a drink', 'Wait to see how they feel in 10 minutes', 'An asthma attack with no inhaler needs emergency help.'))
+], q('Someone having an asthma attack is getting worse before reaching their inhaler’s maximum dose. What next?', 'Call 999 now', 'Call a family member and ask them to bring a spare inhaler', 'Call NHS 111 and follow their advice while waiting', 'Getting worse at any time is a reason to call 999 immediately.'), q('Someone has an asthma attack and does not have their inhaler. What next?', 'Help them sit up and call 999', 'Wait for someone to bring a drink', 'Wait to see how they feel in 10 minutes', 'An asthma attack with no inhaler needs emergency help.'))
 ],
 'poisoning': [
 card(22, 'Poisoning and chemicals: Get the right help', 'Poisoning and chemicals', 'Adult or child', [
@@ -198,7 +198,7 @@ card(22, 'Poisoning and chemicals: Get the right help', 'Poisoning and chemicals
   'If they do not respond, follow the call handler and check breathing. Start CPR if they are not breathing normally.',
   'For a strong chemical in the eye, get emergency help and rinse immediately with plenty of clean water. NHS eye guidance says at least 20 minutes and to keep rinsing while waiting for help.',
   'For suspected chemical burns on the skin, call 999 and follow the call handler. NHS chemical-burn guidance covers protecting yourself, removing contamination and prolonged rinsing.',
-], q('A toddler has swallowed a household cleaning chemical that may be harmful. What next?', 'Call 999 and do not make them vomit or give them anything to drink', 'Call a family member to come and watch the toddler', 'Make them vomit straight away', 'Get emergency help for a suspected harmful substance. Do not make them sick or give them food or drink.'), q('A strong cleaning chemical splashes straight into someone’s eye. What next?', 'Get emergency help and start rinsing the eye with plenty of clean water', 'Wait for symptoms before rinsing', 'Put eye drops in and go back to work', 'Rinse immediately and keep rinsing while waiting for emergency help.'))
+], q('A toddler has swallowed a household cleaning chemical that may be harmful. What next?', 'Call 999 and do not make them vomit or give them anything to drink', 'Call NHS 111 and read the label to them', 'Make them vomit straight away', 'Get emergency help for a suspected harmful substance. Do not make them sick or give them food or drink.'), q('A strong cleaning chemical splashes straight into someone’s eye. What next?', 'Get emergency help and start rinsing the eye with plenty of clean water', 'Wait for symptoms before rinsing', 'Put eye drops in and go back to work', 'Rinse immediately and keep rinsing while waiting for emergency help.'))
 ,
 ukCarbonMonoxide,ukButtonBattery],
 'heart-stroke': [
@@ -210,7 +210,7 @@ ukCarbonMonoxide,ukButtonBattery],
       'Follow the call handler, including on whether aspirin is suitable. Never give aspirin if they are allergic to it.',
       'Stay and keep checking whether they respond and breathe normally. If they stop responding and do not breathe normally, start CPR and follow the call handler.',
     ],
-    tap:q('Someone has crushing chest pain, feels sick and is sweating. What next?','Call 999 now','Ask them to walk around','Call a family member and ask them to drive them to hospital','Get emergency help straight away for suspected heart attack.'),
+    tap:q('Someone has crushing chest pain, feels sick and is sweating. What next?','Call 999 now','Call 999 and wait to see if the pain passes','Call a family member and ask them to drive them to hospital','Get emergency help straight away for suspected heart attack.'),
     sc:q('A colleague has chest pressure that spreads to their jaw. They think it is indigestion. What next?','Call 999 and help them rest','Tell them to go back to work','Call 999 and then drive them to the hospital yourself','Do not wait. Chest pressure spreading to the jaw may mean a heart attack.'),
   },
   {
@@ -222,8 +222,8 @@ ukCarbonMonoxide,ukButtonBattery],
       'Time: call 999 if you suspect a stroke, even if only one sign is present or the symptoms improve.',
       'If known, tell the call handler when symptoms started. Stay with them and follow the call handler.',
     ],
-    tap:q('One side of an adult’s face suddenly droops. What next?','Call 999 immediately','Wait for an arm symptom as well','Call a family member and ask if this has happened before','One FAST sign is enough to call.'),
-    sc:q('Your grandparent’s speech suddenly becomes slurred, then returns to normal. What next?','Call 999 and tell the call handler when the speech changes started','Note the time and keep checking them over the next hour','Call their own doctor and describe the speech change','Stroke symptoms can improve and still need emergency help. Waiting, checking at home or a doctor appointment all delay that help.'),
+    tap:q('One side of an adult’s face suddenly droops. What next?','Call 999 immediately','Call 999 only if an arm symptom appears too','Call a family member and ask if this has happened before','One FAST sign is enough to call.'),
+    sc:q('Your grandparent’s speech suddenly becomes slurred, then returns to normal. What next?','Call 999 and tell the call handler when the speech changes started','Call 999 and wait to see whether the speech changes again','Call their own doctor and describe the speech change','Stroke symptoms can improve and still need emergency help. Waiting, checking at home or a doctor appointment all delay that help.'),
   },
 ukStrokeDepth
 ],
@@ -238,7 +238,7 @@ ukStrokeDepth
       'If you have been trained to give their glucagon, follow their care plan and NHS guidance. Do not delay an emergency call if they are not breathing normally.',
     ],
     tap:q('Your friend with diabetes feels shaky and hungry but is fully awake and can swallow. What should you offer?','A fast source of sugar','Insulin','Nothing for at least half an hour','Fast sugar can help someone with low blood sugar who can swallow safely.'),
-    sc:q('A person with diabetes does not respond at a bus stop. There is no glucagon and no one trained in its use. What next?','Call 999 and give nothing by mouth','Pour a sweet drink into their mouth','Call their own doctor and ask for advice first','Without glucagon or training, call 999. Someone who does not respond cannot swallow safely.'),
+    sc:q('A person with diabetes does not respond at a bus stop. There is no glucagon and no one trained in its use. What next?','Call 999 and give nothing by mouth','Pour a sweet drink into their mouth','Call NHS 111 and describe what you see','Without glucagon or training, call 999. Someone who does not respond cannot swallow safely.'),
   }
 ],
 'fractures': [

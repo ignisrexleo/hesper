@@ -2,6 +2,12 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: quiz distractor batch 5 — number tell (13 items)
+
+- **What**: First number-tell batch: 13 questions whose correct option was the only one containing digits gained digit-bearing distractors. UK-lane items use the real 999-vs-111 discrimination (wrong-priority "Call NHS 111…") where the card is UK-only; items on the build-time common() path into US lanes (heart-stroke, shock, head-spine card 0) got transform-safe digit distractors instead ("Call 999 and wait to see whether the speech changes again" → renders as 911 in the US lane), so no UK-only service leaks. US items use 911 delay variants and the real Poison Control number as wrong-priority where clinically right. Correct options, keys, stems, feedback verbatim. Number-tell items remaining: 70 (strict scan: digit or template number in correct, none in distractors).
+- **Source commit**: (this commit) — **Pages commit**: (paired below)
+- **Verification**: npm test 69/69 green (parity ratchet + short-distractor guard); both builds clean; lane check: no NHS 111 on any common() path.
+
 ## 2026-12-13 — Release: fractures circulation-check panel (cold-audit pass)
 
 - **What**: New illustration for Fractures and sprains, card 57 (Open fractures and circulation checks), step 3, bound to the verbatim step: "Check the hand or foot beyond the injury: its colour, warmth, feeling and whether the person can move it. Numbness, tingling, cold skin or a blue or pale colour beyond the injury can mean the blood supply is affected. Tell the emergency call handler what you find." (identical text in both lanes; one binding covers both).
