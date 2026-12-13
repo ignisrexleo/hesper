@@ -11,6 +11,7 @@ import asthmaReliever from './art/asthma-reliever.png';
 import asthmaCall from './art/asthma-call.png';
 import shockKeepWarm from './art/shock-keep-warm.png';
 import recoveryPose from './art/recovery-final-pose.png';
+import recoveryCheek from './art/recovery-hand-cheek.png';
 import recoveryMonitor from './art/recovery-monitor.png';
 import adultBackBlows from './art/adult-back-blows.png';
 import childAirway from './art/child-airway-check.png';
@@ -111,6 +112,7 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [4,'Immediately start compressions with one or two hands over the lower half of the breastbone. Press at least one third of the chest depth at 100 to 120 a minute, allowing full recoil.',{src:childCompressions,alt:'A child lies on their back on a firm floor while a rescuer kneels beside their chest and presses with the heel of one hand on the lower half of the breastbone, arm straight and shoulder over the hand.'}],
  [5,'Encircle the chest with both hands. Press with both thumbs over the lower half of the breastbone. Use a firm surface if immediately available.',{src:babyThumbs,alt:'A baby lies on their back on a firm surface while a rescuer encircles the baby’s chest with both hands and presses with both thumbs side by side on the lower half of the breastbone.'}],
  [5,'Keep their head in a neutral position. Lift the chin gently from the chin bone and check for normal breathing for no more than 10 seconds.',{src:babyAirway,alt:'A baby lies on their back with the head in a neutral position while a rescuer rests one hand lightly on the forehead, lifts the chin gently from the chin bone with two fingertips, and holds their cheek close to the baby’s mouth and nose to look, listen and feel for breathing.'}],
+ [10,'Bring their farther arm across their chest. Hold the back of that hand against the cheek nearest you.',{src:recoveryCheek,alt:'A rescuer brings the casualty’s farther arm across their chest and holds the back of that hand against the cheek nearest the rescuer.'}],
  [10,'Tilt their head gently back and lift the chin to keep the airway open. Use the hand beneath their cheek for support.',{src:recoveryPose,alt:'An adult lies on their side in the recovery position: head tilted back with the cheek resting on the back of the hand, the other arm out in front, and the upper knee bent to brace them.'}],
  [14,'When the convulsions stop, check breathing. If unresponsive but breathing normally and there is no suspected trauma, put them on their side. If they are not breathing normally, call 999 if not already connected, start CPR and follow the call handler.',{src:recoveryPose,alt:'An adult lies on their side in the recovery position: head tilted back with the cheek resting on the back of the hand, the other arm out in front, and the upper knee bent to brace them.'}],
  [10,'If they breathe normally, do not need CPR, and there is no suspected trauma, use the recovery position.',{src:recoveryPose,alt:'An adult lies on their side in the recovery position: head tilted back with the cheek resting on the back of the hand, the other arm out in front, and the upper knee bent to brace them.'}],

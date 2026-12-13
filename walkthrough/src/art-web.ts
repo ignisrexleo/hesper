@@ -153,6 +153,8 @@ import b79 from './art-web/wound-direct-pressure-880.webp';
 type Variants={src:string;high?:string};
 import a54 from './art-web/recovery-final-pose-440.webp';
 import b54 from './art-web/recovery-final-pose-880.webp';
+import a55 from './art-web/recovery-hand-cheek-440.webp';
+import b55 from './art-web/recovery-hand-cheek-880.webp';
 const images={
  "abdominal-thrusts.png":{src:a0, high:b0},
  "adult-back-blows.png":{src:a1, high:b1},
@@ -208,6 +210,7 @@ const images={
  "pressure-dressing.png":{src:a52, high:b52},
  "recovery-arm-position.png":{src:a53, high:b53},
  "recovery-final-pose.png":{src:a54, high:b54},
+ "recovery-hand-cheek.png":{src:a55, high:b55},
  "recovery-monitor.png":{src:a56, high:b56},
  "recovery-roll-knee.png":{src:a57, high:b57},
  "remote-plan-activation.png":{src:a58, high:b58},
