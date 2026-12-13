@@ -1,5 +1,11 @@
 # Hesper
 
+## 2026-12-13: US infant CPR technique artwork and quiz typography
+
+- US infant CPR: a dedicated demonstration diagram is tied to the exact two-thumb step, not to the order or cadence of CPR. Audited separately: one infant manikin on a flat backing, two arms and legs, two adult forearms and hands wrapping around the chest, side-by-side thumb pads below the nipple line. No extra hands; the wrapping fingers are partly occluded by the torso. The previous UK image did not clearly put the thumb pads below that line. The image illustrates only the two-thumb method, not the alternate one-hand option. Checked against the 2025 AHA/AAP Pediatric Basic Life Support guideline and the American Red Cross child and baby CPR page; this is not external clinical sign-off.
+- Held the previous breath and choking art from US reuse. The breath view doesn't clearly show the airway manoeuvre; the available back-blow views don't clearly show the heel-of-hand striking point. US infant choking remains next, then US severe bleeding.
+- Matched numeric typography on two quiz items without changing any values, timing, correct answers, triggers, or explanations. These are three core locale variants because the nosebleed item is shared.
+
 ## 2026-12-13: Child fracture sling illustrated
 
 - Card 59, step 2: draft 2 illustrates supporting an injured arm without pulling it into position. The child’s left forearm is supported by the cloth with the fingers visible and slightly above the elbow. The knot sits to the side above the collarbone. The helper supports the elbow from below, with the other hand at the shoulder. No pressure across the front of the neck.

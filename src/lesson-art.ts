@@ -1,3 +1,4 @@
+import usInfantThumbs from './art/us-infant-cpr-two-thumb.png';
 import fractureChildSling from './art/fracture-child-sling.png';
 import cprHands from './art/cpr-hands.png';
 import cprRate from './art/adult-cpr-rate.png';
@@ -108,6 +109,7 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [11,'Call 999 and describe what happened. If a helper is present, have them call while you treat an obvious cause, such as severe bleeding.',{src:shockCall,alt:'A helper calls for an ambulance.'}],
  [4,'Check it is safe. Speak to the child and gently touch them to check for a response.',{src:childCheckResponse,alt:'A child lies on their back while an adult kneels beside them, leans over and speaks to them, gently touching their shoulder to check for a response.'}],
  [4,'If they do not respond, call 999 immediately on speaker and follow the call handler.',{src:call,alt:'A phone with the speaker on.'}],
+ [5,'Use two thumbs side by side just below the nipple line and wrap your fingers around the chest for support. If you cannot encircle the chest or reach the depth, use the heel-of-one-hand technique.',{src:usInfantThumbs,alt:'Two thumbs side by side on the centre of an infant CPR training manikin’s chest, just below the nipple line, with the remaining fingers wrapped around the chest for support.'}],
  [5,'Check it is safe. Speak to and gently touch the baby to check for a response.',{src:babyCheckResponse,alt:'A baby lies on their back on a firm surface while an adult kneels beside them, leans over and speaks to the baby, gently touching the baby’s shoulder to check for a response.'}],
  [5,'If there is no response, call 999 immediately on speaker and follow the call handler.',{src:call,alt:'A phone with the speaker on.'}],
  [10,'If you find someone who does not respond, call 999 on speaker and check their breathing. Follow the call handler.',{src:call,alt:'A phone with the speaker on.'}],
