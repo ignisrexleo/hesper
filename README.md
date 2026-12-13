@@ -1,5 +1,10 @@
 # Hesper
 
+## 2026-12-13: Context quiz typography
+
+- Converted four already-authored quantities in UK context distractors to digits, without changing the timing, rationale, answer key, or clinical action. The four cases are child CPR at school, seizures at school and at a station, and suspected stroke at home. This removes four cases where only the correct option contains a digit. The other context candidates still need review.
+- The same four text-only changes are in the native source for the matching context cases. This does not bring the older native curriculum into full parity with the regional web editions and is not an iOS or Android release.
+
 ## 2026-12-13: Quiz wording and specialist number fix
 
 - Restored the previous distractors on the UK blood-thinner head-injury question and the UK/US button-battery question. Answer keys, correct options and feedback are unchanged. Keep both questions in the clinical review queue rather than add numbers to the distractors.
