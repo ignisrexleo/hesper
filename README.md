@@ -1,5 +1,14 @@
 # Hesper
 
+## Public release gate: Clinical review of quiz choices
+
+The live web tester is for testing. Before public release, a clinician should review these questions with their stems, all options, scoring and feedback in each applicable edition. Check the rendered local wording, not only the source strings. The native curriculum is older and UK-based; it needs its own review rather than assuming web parity.
+
+- **Held for review:** UK older-adult head injury on blood thinners (avoid making an emergency call categorically wrong); swallowed button battery in both editions (avoid a plausible but wrong dosing instruction).
+- **Changed distractors:** UK and US tourniquet placement, US tetanus timing for a dirty wound, and options that combine the right emergency number with a delay, the wrong service, or an unsafe action. Check that each distractor is unambiguously wrong for the stated case and that feedback corrects the misconception.
+- **Role clarity:** US heavy-bleeding practice case with a coworker and clean cloth. Check the correct option and feedback make clear who calls and who presses on the wound.
+- **Open number cues:** Do not add an emergency number, dosage, threshold, route, or procedure to make a choice look like the correct one. Leave the cue flagged when no safe copy edit preserves the action, timing and service facts. This includes the poison-collapse item where the US poison service becomes a generic service after localization.
+
 ## 2026-12-13: AED illustration in US infant CPR
 
 - Reuse the existing AED power illustration on the exact final US infant CPR step. The image shows a device only, with its power control highlighted. It does not show pad placement, anatomy, CPR technique or when to interrupt compressions. The lesson text is unchanged. No native app package change.
