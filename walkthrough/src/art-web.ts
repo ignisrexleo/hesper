@@ -1,3 +1,5 @@
+import a82 from './art-web/fracture-child-sling-440.webp';
+import b82 from './art-web/fracture-child-sling-880.webp';
 // Static imports keep optimized artwork content-hashed. The lossless variants are checked in.
 import a0 from './art-web/abdominal-thrusts-440.webp';
 import b0 from './art-web/abdominal-thrusts-880.webp';
@@ -200,6 +202,7 @@ const images={
  "foundations-handover.png":{src:a37, high:b37},
  "fracture-support.png":{src:a38, high:b38},
  "fracture-circulation-check.png":{src:a80, high:b80},
+ "fracture-child-sling.png":{src:a82, high:b82},
  "fracture-hip-keep-warm.png":{src:a81, high:b81},
  "headspine-airway.png":{src:a39, high:b39},
  "headspine-call.png":{src:a40, high:b40},

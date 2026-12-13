@@ -1,5 +1,11 @@
 # Hesper
 
+## 2026-12-13: Child fracture sling illustrated
+
+- Card 59, step 2: draft 2 illustrates supporting an injured arm without pulling it into position. The child’s left forearm is supported by the cloth with the fingers visible and slightly above the elbow. The knot sits to the side above the collarbone. The helper supports the elbow from below, with the other hand at the shoulder. No pressure across the front of the neck.
+- Separate visual audit: two arms and two legs per figure. Child’s free hand rests on the bench; the sling hand emerges naturally from the opening. The helper’s lower hand cradles the supported elbow; the other hand is partly occluded by the shoulder and cloth. No duplicated or anatomically implausible digits visible. Style and clothing match the illustrations in this module. Checked against St John Ambulance and MedlinePlus arm sling guidance. This check is not external clinical sign-off on the course.
+- Exact authored step binding, no changes to lesson text or quiz answers.
+
 ## 2026-12-13: Training screen overlay cleanup and quiz localization fix
 
 - Training now removes its outgoing visual layer promptly, excludes it from keyboard and screen-reader navigation, and never creates it in Reduce Motion. The outgoing layer keeps its scroll position during the fade. Applies to shared lesson and quiz panels in both sources.
