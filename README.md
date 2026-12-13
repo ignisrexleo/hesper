@@ -1,5 +1,11 @@
 # Hesper
 
+## 2026-12-13: US infant CPR response-check illustration
+
+- The US web lesson now illustrates a gentle tap to the sole on its exact response-check step, using a training manikin. It does not illustrate the breathing check, the emergency call or compression technique. Source check: [American Red Cross child and baby CPR](https://www.redcross.org/take-a-class/cpr/performing-cpr/child-baby-cpr).
+- Visual audit of draft 3: two separate manikin arms with distinct hands, two legs with separate feet, clear mouth and nose, and a flat mat. The cropped instructor has two traceable arms, one hand resting on a thigh and the other meeting the plantar surface below the toes. The previous draft did not clearly show either that contact or the far arm and remains unpublished. Clinical release review still applies.
+- Web tester only; no lesson wording, native package or store release changed.
+
 ## 2026-12-13: Remove misleading tourniquet artwork
 
 - Removed the UK tourniquet application illustration from the lesson and its matching feedback in the web tester and native source. The image placed the strap on the knee side of the pictured wound, contrary to the lesson, and the alt text misidentified the wound. The step and feedback are text-only; their wording and scoring are unchanged.
