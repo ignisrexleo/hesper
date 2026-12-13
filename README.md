@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-13: US infant CPR compression rate illustration
+
+- Reuse the stopwatch pictogram on the exact US infant CPR compression-rate step. The face reads 100 to 120 a minute, matching the lesson and [AHA pediatric basic life support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-basic-life-support). The pictogram has no anatomy and depicts the rate only, not depth, hand position or breathing. No text, scoring or native changes.
+
 ## 2026-12-13: Native Child CPR quiz typography
 
 - Match the existing web distractor typography in the native Child CPR question by changing the written quantity `one breath` to `1 breath`. The action and number are identical; the stem, correct option, key and feedback are unchanged.

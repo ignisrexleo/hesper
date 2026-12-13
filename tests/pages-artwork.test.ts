@@ -28,6 +28,11 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
   for(const locale of ['United Kingdom','US'])for(const mod of MODULES)for(const base of regionalCards(mod.id,locale)){
    const parts=[coreCase(base),...browsablePracticeCases(base,mod.id,locale,[])];
    for(const {card} of parts){card.steps.forEach((_:string,i:number)=>visit(lessonArt(card,i)));for(const q of [card.tap,card.sc,card.x])if(q)visit(feedbackArt(q));}
+   if(locale==='US'&&mod.id==='cpr-baby'&&base.n===5){
+    assert.match(lessonArt(base,1)?.src??'',/adult-cpr-rate/);
+    assert.match(lessonArt(base,2)?.src??'',/us-infant-cpr-two-thumb/);
+    assert.equal(lessonArt(base,3),undefined);
+   }
    if(locale==='US'&&mod.id==='choking-baby'&&base.n===7){
     const compressions=base.steps.findIndex((step:string)=>step.startsWith('If the infant becomes unresponsive'));
     const thrusts=base.steps.findIndex((step:string)=>step.includes('Give up to 5 quick chest thrusts'));
