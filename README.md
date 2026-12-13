@@ -2,6 +2,13 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: Recovery position final pose art (step 6, draft 2)
+
+- **Source commit**: (this commit) — binds the new recovery-final-pose illustration (draft 2, generated under the limb-by-limb prompt rules) to its three verbatim lesson steps (recovery "Tilt their head gently back...", seizure "When the convulsions stop...", electric "If they breathe normally...") and the exact unresponsive-breathing quiz feedback triple. Alt text rewritten to match draft 2 (free arm across the body, not out in front).
+- **Cold inspection audit (written)**: one person, side-lying recovery position. Two arms (one resting across the body to the hip, fingers visible; one bent beneath the head, supporting fist under the cheek), two hands total, two legs (upper knee bent and drawn up, lower extended), two feet, two trainers. Head tilted back, eyes closed. Occlusions plausible, clothing matches the panel series. No extra limbs. PASS.
+- **Pages commit**: (paired below)
+- **Verification**: 69/69 tests; both builds clean.
+
 ## 2026-12-13 — Release: diagonal glass-plaster icon (store/app split)
 
 - **Source commit**: (this commit) — replaces every icon asset with the approved diagonal glass-plaster masters: iOS AppIcon-512@2x, walkthrough + src photos/icon.png (512) and icon-mark-128.png (transparent), Android ic_launcher/round/foreground per-dpi, launcher background #081338. In-app tile follows the theme: `background:var(--ink)` light, `background:var(--s2)` dark, radius 23%, no added padding (the 256 mark carries its own), no gloss.
