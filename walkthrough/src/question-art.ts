@@ -4,6 +4,12 @@ import { matchFeedbackArt, type FeedbackMatch } from './question-art-registry';
 
 const matches: readonly FeedbackMatch[] = [
   {
+    stem: 'An adult becomes unresponsive without a fall or injury. They are breathing normally. What next?',
+    correct: 'Call 999, put them on their side and keep checking breathing',
+    feedback: 'With normal breathing and no suspected trauma, use the recovery position and keep checking.',
+    art: {...webArt("recovery-final-pose.png"), alt: 'An adult lies on their side in the recovery position: head tilted back with the cheek resting on the back of the hand, the other arm out in front, and the upper knee bent to brace them.'},
+  },
+  {
     stem: 'On a commercial flight, the AED is attached and the crew are helping. It says it is analysing the rhythm. What should everyone do?',
     correct: 'Stand clear so nobody touches the person',
     feedback: 'Stand clear during analysis and any shock, then restart compressions immediately after a shock or a no-shock decision.',
