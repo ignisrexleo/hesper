@@ -23,11 +23,11 @@ export function ReviewSession({ prompts, sample, onAnswer, onExit, returnLabel, 
     {sample && index === 0 && <p className="hs-p">Try the flow now. Sample answers do not count toward delayed recall.</p>}
     <p className="hs-case-setting">Practice setting: {englishText(item.setting,style)}.</p>
     <div className="hs-step" style={{fontSize:19,margin:'8px 0 12px'}}>{q.q}</div>
-    {q.o.map((option,i)=><button key={i} type="button" className={'hs-btn'+(picked===null?'':i===q.a?' ok':i===picked?' bad':'')} aria-disabled={picked!==null} onClick={()=>{
+        <div className="hs-options" role="group" aria-label="Answer options">{q.o.map((option,i)=><button key={i} type="button" className={'hs-btn'+(picked===null?'':i===q.a?' ok':i===picked?' bad':'')} aria-disabled={picked!==null} onClick={()=>{
       if(picked!==null)return;
       const correct = i===q.a;
       setPicked(i); if(correct)setRight(right+1); cue?.(correct?'correct':'incorrect'); if(!sample)onAnswer(item.key,correct);
-    }}>{option}</button>)}
+    }}>{option}</button>)}</div>
     {picked!==null && <><AnswerFeedback correct={picked===q.a} reason={q.why} topic={item.topic} art={item.art}/><button className="hs-btn pri" onClick={()=>moveScreen(()=>{cue?.('continue');setPicked(null);setIndex(index+1);})}>{index+1===prompts.length?'See results':'Next question'}</button></>}
     <button className="hs-link hs-exit" onClick={()=>moveScreen(onExit)}>Leave review</button>
   </div>;

@@ -44,8 +44,8 @@ export function RapidFire({ onExposure,contexts,tags,onLeave, country, cue }: { 
     <div className="hs-eyebrow">Rapid-fire quiz · Question {index + 1} of {size}</div>
     <p className="hs-case-setting">Practice setting: {current.setting}.</p>
     <div className="hs-step" style={{ fontSize: 19, margin: '4px 0 12px' }}>{q.q}</div>
-    {q.o.map((o, i) => <button key={i} className={'hs-btn' + (picked === null ? '' : i === q.a ? ' ok' : i === picked ? ' bad' : '')}
-      aria-disabled={picked !== null} onClick={() => { if (picked === null) { onExposure(current.moduleId,current.decision.card.n,current.decision.kind,current.id); setPicked(i); cue(i===q.a?'correct':'incorrect'); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}
+        <div className="hs-options" role="group" aria-label="Answer options">{q.o.map((o, i) => <button key={i} className={'hs-btn' + (picked === null ? '' : i === q.a ? ' ok' : i === picked ? ' bad' : '')}
+      aria-disabled={picked !== null} onClick={() => { if (picked === null) { onExposure(current.moduleId,current.decision.card.n,current.decision.kind,current.id); setPicked(i); cue(i===q.a?'correct':'incorrect'); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}</div>
     {picked !== null && <><AnswerFeedback correct={picked===q.a} reason={q.why} art={current.art} topic={current.topic} /><button className="hs-btn pri" onClick={() => { cue(index+1===size?'complete':'confirm'); setPicked(null); setIndex(index + 1); }}>{index + 1 === size ? 'See score' : 'Next question'}</button></>}
     <button className="hs-link hs-exit" onClick={onLeave}>Leave quiz</button>
   </div>;
