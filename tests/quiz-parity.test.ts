@@ -38,3 +38,20 @@ test('no throwaway short distractor beside a long correct answer',()=>{
     }
   }
 });
+
+test('native and UK Pages keep the same existing Child CPR answer and feedback after the distractor typography fix', async()=>{
+  const {createServer}=await import('vite');
+  const root=process.cwd();
+  const native=await createServer({root,server:{middlewareMode:true,ws:false},appType:'custom',logLevel:'error'});
+  const pages=await createServer({root:`${root}/walkthrough`,server:{middlewareMode:true,ws:false},appType:'custom',logLevel:'error'});
+  try{
+    const {CLINICAL_DRAFT}=await native.ssrLoadModule('/src/clinical.ts');
+    const {regionalCards}=await pages.ssrLoadModule('/src/regional-training.ts');
+    const {practiceQuestion}=await native.ssrLoadModule('/src/practice-locale.ts');
+    const child=CLINICAL_DRAFT['cpr-child'].find((c:{n:number})=>c.n===4).tap;
+    const web=regionalCards('cpr-child','United Kingdom').find((c:{n:number})=>c.n===4).tap;
+    assert.deepEqual(practiceQuestion(child,'United Kingdom'),web);
+    assert.ok(child.o.includes('A pulse check and 1 breath'));
+    for(const code of ['United Kingdom','US','']) assert.equal(practiceQuestion(child,code).o[child.a],'5 initial rescue breaths');
+  }finally{await Promise.all([native.close(),pages.close()]);}
+});

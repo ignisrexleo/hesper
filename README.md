@@ -1,5 +1,10 @@
 # Hesper
 
+## 2026-12-13: Native Child CPR quiz typography
+
+- Match the existing web distractor typography in the native Child CPR question by changing the written quantity `one breath` to `1 breath`. The action and number are identical; the stem, correct option, key and feedback are unchanged.
+- This narrow source change does not give the native curriculum US-edition parity. No change to the web build, native package or store. Keep emergency-routing, clinical timing and tourniquet distractor rewrites in the public-release review queue.
+
 ## 2026-12-13: US severe bleeding, tourniquet identification
 
 - Add a device-only sketch of a manufactured windlass tourniquet to the opening step of the US tourniquet section. It illustrates the equipment, not when to start, where to place it, how to tighten it, or when to use wound packing. No anatomy is depicted. The strap, buckle, windlass rod and retaining clip were checked against the [American Red Cross equipment description](https://www.redcross.org/take-a-class/resources/articles/how-to-apply-a-tourniquet). The silhouettes of the rod, clip and buckle were cross-checked against a [manufacturer detail photo](https://tacmedsolutions.com/products/sof-tourniquet). This is not clinical sign-off.
