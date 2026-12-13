@@ -22,12 +22,6 @@ const matches: readonly FeedbackMatch[] = [
     art: {...webArt("seizure-nothing-mouth.png"), alt: 'A prohibition symbol shows that nothing should be put in the person’s mouth.'},
   },
   {
-    stem: 'An adult becomes unresponsive without a fall or injury. They are breathing normally. What next?',
-    correct: 'Call 999, put them on their side and keep checking breathing',
-    feedback: 'With normal breathing and no suspected trauma, use the recovery position and keep checking.',
-    art: {...webArt("recovery-final-pose.png"), alt: 'An adult lies on their side in the recovery position: head tilted back with the cheek resting on the back of the hand, the other arm out in front, and the upper knee bent to brace them.'},
-  },
-  {
     stem: 'A large piece of glass is stuck in a bleeding wound. What should you do?',
     correct: 'Leave it in place and apply pressure either side',
     feedback: 'Do not pull an embedded object out. Press on either side while arranging emergency help.',

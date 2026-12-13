@@ -103,10 +103,6 @@ import a52 from './art-web/pressure-dressing-440.webp';
 import b52 from './art-web/pressure-dressing-880.webp';
 import a53 from './art-web/recovery-arm-position-440.webp';
 import b53 from './art-web/recovery-arm-position-880.webp';
-import a54 from './art-web/recovery-final-pose-440.webp';
-import b54 from './art-web/recovery-final-pose-880.webp';
-import a55 from './art-web/recovery-hand-cheek-440.webp';
-import b55 from './art-web/recovery-hand-cheek-880.webp';
 import a56 from './art-web/recovery-monitor-440.webp';
 import b56 from './art-web/recovery-monitor-880.webp';
 import a57 from './art-web/recovery-roll-knee-440.webp';
@@ -209,8 +205,6 @@ const images={
  "poison-call.png":{src:a51, high:b51},
  "pressure-dressing.png":{src:a52, high:b52},
  "recovery-arm-position.png":{src:a53, high:b53},
- "recovery-final-pose.png":{src:a54, high:b54},
- "recovery-hand-cheek.png":{src:a55, high:b55},
  "recovery-monitor.png":{src:a56, high:b56},
  "recovery-roll-knee.png":{src:a57, high:b57},
  "remote-plan-activation.png":{src:a58, high:b58},

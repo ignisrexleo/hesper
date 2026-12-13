@@ -3,7 +3,6 @@ import { matchFeedbackArt, type FeedbackMatch } from './question-art-registry';
 import cough from './art/c06-sc.png';
 import standClear from './art/aed-stand-clear.png';
 import seizureMouth from './art/seizure-nothing-mouth.png';
-import recoveryPose from './art/recovery-final-pose.png';
 import tourniquetPlace from './art/tourniquet-placement.png';
 import infantBackBlows from './art/infant-back-blows.png';
 import abdominalThrusts from './art/abdominal-thrusts.png';
@@ -55,12 +54,6 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Putting anything in their mouth',
     feedback: 'Do not put anything in their mouth or try to restrain them.',
     art: {src: seizureMouth, alt: 'A prohibition symbol shows that nothing should be put in the person’s mouth.'},
-  },
-  {
-    stem: 'An adult becomes unresponsive without a fall or injury. They are breathing normally. What next?',
-    correct: 'Call 999, put them on their side and keep checking breathing',
-    feedback: 'With normal breathing and no suspected trauma, use the recovery position and keep checking.',
-    art: {src: recoveryPose, alt: 'An adult lies on their side in the recovery position: head tilted back with the cheek resting on the back of the hand, the other arm out in front, and the upper knee bent to brace them.'},
   },
   {
     stem: 'A large piece of glass is stuck in a bleeding wound. What should you do?',
