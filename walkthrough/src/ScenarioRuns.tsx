@@ -13,6 +13,7 @@ import { practiceQuestion, practiceText } from './practice-locale';
 import React, { useState } from 'react';
 import {regionalCards,US_CHILD_CHECK,supportedModule} from './regional-training';
 import { rotateQuestion } from './session-plan';
+import {Paged} from './Paged';
 
 const FREE_RUN = {title:'Adult CPR situations', description:'Recognise a collapse, get help and practise the Adult CPR decisions', cases:[['cpr-adult',1],['cpr-adult',2],['cpr-adult',3]]} as const;
 const US_CHILD_RUN = {title:'Child CPR situations',description:'Recognize a child in cardiac arrest and practice decisions with a helper',cases:[['cpr-child',4]]} as const;
@@ -66,7 +67,7 @@ export function ScenarioRuns({ onExposure,access,contexts,tags,onLeave, country,
     <p className="hs-score hs-run-score"><b>{correct} / {total}</b></p><p className="hs-p">Correct on the first try.</p>
     <button className="hs-btn pri" onClick={() => moveScreen(()=>setRun(null))}>Choose another run</button><button className="hs-link" onClick={()=>moveScreen(onLeave)}>Back to Train</button></div>;
   const q = englishQuestion(practiceQuestion(current.q, country, trainingPlace),style);
-  return <div className="hs-body hs-paged" key={index}>
+  return <Paged k={index}>
     <div className="hs-prog" role="progressbar" aria-label="Run progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index}><i style={{ width: `${index / total * 100}%` }} /></div>
     <div className="hs-eyebrow">Case {index + 1} of {total}</div>
     <p className="hs-case-setting">Practice setting: {englishText(practiceText(current.setting,country,trainingPlace),style)}.</p>
@@ -76,5 +77,5 @@ export function ScenarioRuns({ onExposure,access,contexts,tags,onLeave, country,
     {picked !== null && <><AnswerFeedback correct={picked===q.a} reason={q.why} art={current.art} topic={current.topic} />
       <button className="hs-btn pri hs-in" onClick={() => moveScreen(() => { cue(index+1===total?'complete':'confirm'); setPicked(null); setIndex(index + 1); })}>{index + 1 === total ? 'See score' : 'Next situation'}</button></>}
     <button className="hs-link hs-exit" onClick={()=>moveScreen(onLeave)}>Leave run</button>
-  </div>;
+  </Paged>;
 }

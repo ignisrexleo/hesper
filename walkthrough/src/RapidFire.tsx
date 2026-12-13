@@ -13,6 +13,7 @@ import React, { useState } from 'react';
 import { MODULES } from './cards';
 import {regionalCards,US_CHILD_CHECK,supportedModule} from './regional-training';
 import { cardDecisions, questionFor, rotateQuestion, shuffled } from './session-plan';
+import {Paged} from './Paged';
 
 const ROUND_SIZE = 10;
 const questions = (country:string,contexts:TrainingContexts,tags:readonly string[],access:Access) => MODULES.filter(mod=>canOpen(mod.id,access)).flatMap(mod => regionalCards(mod.id,country).flatMap(card =>
@@ -42,7 +43,7 @@ export function RapidFire({ onExposure,access,contexts,tags,onLeave, country, tr
     }}>Play another round</button><button className="hs-link" onClick={()=>moveScreen(onLeave)}>Back to Train</button>
   </div>;
   const q = englishQuestion(practiceQuestion(current.q, country, trainingPlace),style);
-  return <div className="hs-body hs-paged" key={start + index}>
+  return <Paged k={start + index}>
     <div className="hs-prog" role="progressbar" aria-label="Quiz progress" aria-valuemin={0} aria-valuemax={size} aria-valuenow={index}>
       <i style={{ width: `${index / size * 100}%` }} />
     </div>
@@ -53,5 +54,5 @@ export function RapidFire({ onExposure,access,contexts,tags,onLeave, country, tr
       aria-disabled={picked !== null} onClick={() => { if (picked === null) { onExposure(current.moduleId,current.decision.card.n,current.decision.kind,current.id); setPicked(i); cue(i===q.a?'correct':'incorrect'); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}</div>
     {picked !== null && <><AnswerFeedback correct={picked===q.a} reason={q.why} art={current.art} topic={current.topic} /><button className="hs-btn pri hs-in" onClick={() => moveScreen(() => { cue(index+1===size?'complete':'confirm'); setPicked(null); setIndex(index + 1); })}>{index + 1 === size ? 'See score' : 'Next question'}</button></>}
     <button className="hs-link hs-exit" onClick={()=>moveScreen(onLeave)}>Leave quiz</button>
-  </div>;
+  </Paged>;
 }

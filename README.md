@@ -2,6 +2,12 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: cross-fade between training panels (snapping fix v2)
+
+- **What**: Step, decision, scenario, rapid-fire and review panels now cross-fade: the outgoing panel stays mounted for one render and fades out (160ms) over the incoming one (240ms fade-rise), so content never jump-cuts when text length or artwork changes. Implemented as a shared `Paged` wrapper used by every training session surface (module lessons, decisions, scenario runs, rapid-fire quiz, review sessions) in both the web tester and native app source. Post-answer Continue buttons keep their own enter animation; `prefers-reduced-motion` disables all of it. Follows the first transitions release (240ms fade-in only), which removed layout jank but kept a jump-cut as the old panel vanished instantly — the residual snapping Agni reported in adult CPR.
+- **Source commit**: (this commit) — **Pages commit**: (paired below)
+- **Verification**: npm test 69/69 green; both builds clean; frame-by-frame recording of a full module walk shows blended cross-fade frames with no content-vanish frames; per-frame pixel-diff analysis shows no spikes through the training segment. Live recordings across every module follow before this is called done.
+
 ## 2026-12-13 — Release: gentle step/decision/feedback transitions app-wide
 
 - **What**: Lesson steps, quiz decisions, scenario runs, rapid-fire and review sessions no longer snap when content length or artwork changes. Every `.hs-body.hs-paged` panel (the keyed container all training views share, in both the web tester and the native app source) now enters with a quick 240ms fade-and-rise; the post-answer Continue/Next buttons (which appear without a panel remount) get the same motion. Answer-state colour changes and the existing feedback animation are unchanged; `prefers-reduced-motion` still disables all of it. Agni's requirement: quick but gentle, no snapping around the page.

@@ -9,6 +9,7 @@ import { practiceQuestion } from './practice-locale';
 import React, { useState } from 'react';
 import { CLINICAL_DRAFT } from './clinical';
 import { rotateQuestion } from './session-plan';
+import {Paged} from './Paged';
 
 const RUNS = [
   { title: 'When someone collapses', description: 'Recognition, adult CPR, AED and recovery position', cases: [['cpr-adult', 1], ['cpr-adult', 2], ['cpr-adult', 3], ['recovery', 10]] },
@@ -55,7 +56,7 @@ export function ScenarioRuns({ onExposure,contexts,tags,onLeave, country, cue }:
     <p className="hs-score hs-run-score"><b>{correct} / {total}</b></p><p className="hs-p">Correct on the first try.</p>
     <button className="hs-btn pri" onClick={() => setRun(null)}>Choose another run</button><button className="hs-link" onClick={onLeave}>Back to Train</button></div>;
   const q = practiceQuestion(current.q, country);
-  return <div className="hs-body hs-paged" key={index}>
+  return <Paged k={index}>
     <div className="hs-prog" role="progressbar" aria-label="Run progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index}><i style={{ width: `${index / total * 100}%` }} /></div>
     <div className="hs-eyebrow">Case {index + 1} of {total}</div>
     <p className="hs-case-setting">Practice setting: {current.setting}.</p>
@@ -65,5 +66,5 @@ export function ScenarioRuns({ onExposure,contexts,tags,onLeave, country, cue }:
     {picked !== null && <><AnswerFeedback correct={picked===q.a} reason={q.why} art={current.art} topic={current.topic} />
       <button className="hs-btn pri hs-in" onClick={() => { cue(index+1===total?'complete':'confirm'); setPicked(null); setIndex(index + 1); }}>{index + 1 === total ? 'See score' : 'Next situation'}</button></>}
     <button className="hs-link hs-exit" onClick={onLeave}>Leave run</button>
-  </div>;
+  </Paged>;
 }

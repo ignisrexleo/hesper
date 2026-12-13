@@ -313,3 +313,12 @@ input.hs-btn{font-weight:400;text-align:center}
 .hs-body.hs-paged{animation:hs-step-in .24s cubic-bezier(.2,.7,.3,1) both}
 .hs-body.hs-paged .hs-btn.pri.hs-in{animation:hs-step-in .24s cubic-bezier(.2,.7,.3,1) both}
 }
+
+/* Cross-fade between training panels: outgoing panel fades over the incoming one. */
+.hs-swap{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
+.hs-swap>.hs-body.hs-paged{flex:1}
+.hs-swap>.hs-body.hs-paged.hs-swap-out{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+@keyframes hs-swap-out{to{opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+.hs-swap>.hs-body.hs-paged.hs-swap-out{animation:hs-swap-out .16s ease-out both}
+}

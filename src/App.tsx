@@ -1,4 +1,5 @@
 import iconMark from './photos/icon-mark-128.png';
+import {Paged} from './Paged';
 import { PartTransition, type PartMoment } from './PartTransition';
 import { feedbackArt } from './question-art';
 import { courseProgress } from './course-progress';
@@ -141,7 +142,7 @@ function Session({ mod, country, variant, scenarioRun, onDone, onLeave, onResult
   if (item.kind === 'step') {
     const c = item.card, total = c.steps.length;
     const art = lessonArt(c,item.i!);
-    return sessionView(<div className="hs-body hs-paged" key={pos} ref={stepBody} tabIndex={-1}>
+    return sessionView(<Paged k={pos} ref={stepBody} tabIndex={-1}>
     {bar}<DraftLabel mod={mod} country={country} />
       <div className="hs-eyebrow">{c.title}</div>
       <div className="hs-dots">{c.steps.map((_, j) => <i key={j} className={j <= item.i! ? 'on' : ''} />)}</div>
@@ -151,7 +152,7 @@ function Session({ mod, country, variant, scenarioRun, onDone, onLeave, onResult
       {art && <LessonImage art={art}/>}
       <button className="hs-btn pri" onClick={next}>{item.i! + 1 < total ? 'Next step' : 'Continue to decision'}</button>
       {leave}
-    </div>);
+    </Paged>);
   }
   const core = questionFor(item);
   const pz = item.practice || isDraft(mod, country) ? {q: core, w: null} : personaliseDecision(item.card.n, item.kind, core, profile);
@@ -177,7 +178,7 @@ function Session({ mod, country, variant, scenarioRun, onDone, onLeave, onResult
       return rest;
     });
   };
-  return sessionView(<div className="hs-body hs-paged" key={pos} ref={stepBody} tabIndex={-1}>
+  return sessionView(<Paged k={pos} ref={stepBody} tabIndex={-1}>
     {bar}<DraftLabel mod={mod} country={country} />
     <div className="hs-eyebrow">{pos >= initial.length ? 'Try again' : item.practice || item.followup ? 'Related practice' : isScenario && pos === 0 ? 'Start with a scenario' : item.card.title} · {item.kind === 'tap' ? 'What next?' : item.kind === 'x' ? 'Keep going' : 'Scenario'}</div>
     <p className="hs-case-setting">Practice setting: {item.practice?.setting ?? setting}.</p>
@@ -185,7 +186,7 @@ function Session({ mod, country, variant, scenarioRun, onDone, onLeave, onResult
     <div className="hs-options" role="group" aria-label="Answer options">{q.o.map((o, i) => <button key={i} className={'hs-btn' + (answered ? (i === q.a ? ' ok' : i === pick ? ' bad' : '') : '')} aria-disabled={answered} onClick={() => choose(i)}>{o}</button>)}</div>
     {answered && <><AnswerFeedback correct={pick===q.a} reason={q.why} art={item.practice ? undefined : feedbackArt(pz.q)} retry={pick!==q.a} /><button className="hs-btn pri hs-in" onClick={next}>{isScenario && pos === 0 && queue[pos + 1]?.kind === 'step' ? 'See the steps' : 'Continue'}</button></>}
     {leave}
-  </div>);
+  </Paged>);
 }
 
 const WHY: Record<string, string> = {"cpr-adult": "Cardiac arrest is the emergency where minutes decide the outcome, and bystander CPR can double survival.", "recovery": "It keeps the airway clear for someone who is breathing but not responding.", "choking": "Back blows and thrusts clear a blocked airway before it becomes cardiac arrest.", "bleeding": "Severe bleeding can be fatal quickly and pressure is the first thing that works.", "cpr-child": "Children usually arrest from breathing problems, so breaths matter more.", "cpr-baby": "Babies need a gentler technique and the order of steps differs.", "choking-baby": "Infant choking is common and needs different back blows and chest thrusts.", "shock": "Spotting shock early gives you time to act before it worsens.", "heart-stroke": "Both are time critical, so the fast signs and a quick call matter.", "seizures": "Most seizures end alone, and knowing what not to do prevents harm.", "asthma": "Quick use of a reliever and calm support can stop an attack escalating.", "allergy": "Anaphylaxis can progress in minutes and the auto-injector needs to be used early.", "diabetic": "Low blood sugar looks like confusion and needs sugar quickly.", "fractures": "Good support limits pain and further damage until help arrives.", "head-spine": "Moving the wrong way can make a spinal injury worse.", "electric": "Your own safety comes first, so you must cut the power before you touch anyone.", "heat-cold": "Heat stroke and hypothermia both worsen fast without action.", "poisoning": "Knowing what to do and who to call matters more than guessing a cure.", "drowning": "Rescue breaths come first, and your own safety around water comes before any rescue."};

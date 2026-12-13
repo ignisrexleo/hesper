@@ -9,6 +9,7 @@ import React, { useState } from 'react';
 import { MODULES } from './cards';
 import { CLINICAL_DRAFT } from './clinical';
 import { cardDecisions, questionFor, rotateQuestion, shuffled } from './session-plan';
+import {Paged} from './Paged';
 
 const ROUND_SIZE = 10;
 const questions = (country:string,contexts:TrainingContexts,tags:readonly string[]) => MODULES.flatMap(mod => (CLINICAL_DRAFT[mod.id] ?? []).flatMap(card =>
@@ -37,7 +38,7 @@ export function RapidFire({ onExposure,contexts,tags,onLeave, country, cue }: { 
     }}>Play another round</button><button className="hs-link" onClick={onLeave}>Back to Train</button>
   </div>;
   const q = practiceQuestion(current.q, country);
-  return <div className="hs-body hs-paged" key={start + index}>
+  return <Paged k={start + index}>
     <div className="hs-prog" role="progressbar" aria-label="Quiz progress" aria-valuemin={0} aria-valuemax={size} aria-valuenow={index}>
       <i style={{ width: `${index / size * 100}%` }} />
     </div>
@@ -48,5 +49,5 @@ export function RapidFire({ onExposure,contexts,tags,onLeave, country, cue }: { 
       aria-disabled={picked !== null} onClick={() => { if (picked === null) { onExposure(current.moduleId,current.decision.card.n,current.decision.kind,current.id); setPicked(i); cue(i===q.a?'correct':'incorrect'); if (i === q.a) setCorrect(correct + 1); } }}>{o}</button>)}</div>
     {picked !== null && <><AnswerFeedback correct={picked===q.a} reason={q.why} art={current.art} topic={current.topic} /><button className="hs-btn pri hs-in" onClick={() => { cue(index+1===size?'complete':'confirm'); setPicked(null); setIndex(index + 1); }}>{index + 1 === size ? 'See score' : 'Next question'}</button></>}
     <button className="hs-link hs-exit" onClick={onLeave}>Leave quiz</button>
-  </div>;
+  </Paged>;
 }
