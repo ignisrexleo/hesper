@@ -2,6 +2,12 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: Train helper sentence removed under Personalised for you
+
+- **What**: Removed the "Start with the essentials, or add training to get recommendations for your settings." helper sentence beneath the Personalised for you heading (Agni's 02:01 note). Heading and training list unchanged. The separate "No recommendations for those choices yet..." line, shown only after the user picks places/activities that have no matches, is kept — it is state feedback, not helper copy.
+- **Source commit**: (this commit) — **Pages commit**: (paired below)
+- **Verification**: npm test 69/69 green; both builds clean; removed sentence absent from both built bundles; Train screen visually verified at 390px (heading directly above the list).
+
 ## 2026-12-13 — Release: Recovery position step 5 roll-knee panel replaced (cold-audit pass)
 
 - **What**: Replaced the step-5 recovery-position panel (early crude outline: headless rescuer, ambiguous limbs) with the cold-audited redraw. **Binding**: Recovery Position card 10, verbatim step "With your free hand, bend their farther knee until their foot is flat. Keeping their hand against their cheek, pull the knee gently towards you to roll them onto their side. Adjust their top leg to a right angle." No quiz feedback binding. Alt text unchanged; it still describes the new panel accurately.
