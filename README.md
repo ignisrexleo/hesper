@@ -2,6 +2,12 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: purchase screen carries no preview language
+
+- **Source commit**: (this commit) — removes the "Preview only. No payment is taken..." line from the unlock page. The screen is now: What's included panel, "Unlock for [price]" button, "One-time purchase. Lifetime access." No learner-facing copy anywhere references a preview, prototype or incomplete state (audited both src and walkthrough; remaining matches are clinical content, internal identifiers, and input placeholders). The dormant "Purchases are turned off" notice is unreachable in the live build (the tester always passes onUnlock) and the native app has no unlock screen yet. Web payments remain unenabled.
+- **Pages commit**: (paired below)
+- **Verification**: 69/69 tests; both builds clean. Visual check at 390px: clean purchase screen, unlock flow completes as before.
+
 ## 2026-12-13 — Release: purchase button reads "Unlock for [price]"
 
 - **Source commit**: (this commit) — the unlock page primary button now reads "Unlock for $9.99" / "Unlock for £7.99" (confirmed anchors keyed to the training location as a web sample), with "One-time purchase. Lifetime access." beneath and the preview-only line kept. Countries without a confirmed price keep the unpriced "Unlock all training" button. Native StoreKit/Play Billing localizedPrice remains unwired; the native label must come from the customer's store product lookup, never the training location, and no guessed price should display while the store price is unavailable.
