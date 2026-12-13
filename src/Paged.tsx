@@ -1,23 +1,50 @@
-import React, { useRef } from 'react';
+import React, { useLayoutEffect, useRef, useState, type ComponentPropsWithRef } from 'react';
 
-/**
- * Cross-fades training panels. The outgoing panel stays mounted for one render,
- * fading out over the incoming one, so step/decision changes never jump-cut.
- * Reduced motion is handled in CSS (animations disabled there).
- */
-export function Paged({ k, className, children, ...rest }: { k: string | number; className?: string; children: React.ReactNode } & Record<string, unknown>) {
-  const last = useRef<{ k: string | number; node: React.ReactElement } | null>(null);
-  const prev = last.current;
-  const swapping = prev !== null && prev.k !== k;
-  const cls = 'hs-body hs-paged' + (className ? ' ' + className : '') + (swapping ? ' hs-swap-in' : '');
-  const node = <div className={cls} key={k} {...rest}>{children}</div>;
-  last.current = { k, node };
-  if (!swapping) return node;
-  const oldNode = React.cloneElement(prev!.node, {
-    key: 'old-' + String(prev!.k),
-    className: (prev!.node.props.className || '') + ' hs-swap-out',
-    ref: undefined,
-    tabIndex: undefined,
+type Props = ComponentPropsWithRef<'div'> & { k: string | number };
+type Panel = Pick<Props, 'k' | 'className' | 'children'>;
+
+/** Keep the current panel mounted while a short, inert visual overlay fades out. */
+export function Paged({ k, className, children, onScroll, ...rest }: Props) {
+  const committed = useRef<Panel | null>(null);
+  const scroll = useRef(0);
+  const overlay = useRef<HTMLDivElement>(null);
+  const [outgoing, setOutgoing] = useState<(Panel & { top: number }) | null>(null);
+
+  useLayoutEffect(() => {
+    const previous = committed.current;
+    committed.current = { k, className, children };
+    if (!previous || previous.k === k) return;
+    const top = scroll.current;
+    scroll.current = 0;
+    setOutgoing(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? null : { ...previous, top });
   });
-  return <div className="hs-swap">{oldNode}{node}</div>;
+
+  useLayoutEffect(() => {
+    if (!outgoing) return;
+    if (overlay.current) overlay.current.scrollTop = outgoing.top;
+    const clear = () => setOutgoing(current => current === outgoing ? null : current);
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handlePreference = (event: MediaQueryListEvent) => { if (event.matches) clear(); };
+    preference.addEventListener('change', handlePreference);
+    const timeout = window.setTimeout(clear, 240);
+    return () => {
+      preference.removeEventListener('change', handlePreference);
+      window.clearTimeout(timeout);
+    };
+  }, [outgoing]);
+
+  const panelClass = 'hs-body hs-paged';
+  return <div className="hs-swap">
+    <div key={k} {...rest} className={`${panelClass}${className ? ' ' + className : ''}`} onScroll={event => {
+      scroll.current = event.currentTarget.scrollTop;
+      onScroll?.(event);
+    }}>{children}</div>
+    {outgoing && <div key={`out-${outgoing.k}`} ref={overlay} inert aria-hidden="true"
+      className={`${panelClass} hs-swap-out${outgoing.className ? ' ' + outgoing.className : ''}`}
+      onAnimationEnd={event => {
+        if (event.target === event.currentTarget && event.animationName === 'hs-swap-out') {
+          setOutgoing(current => current === outgoing ? null : current);
+        }
+      }}>{outgoing.children}</div>}
+  </div>;
 }

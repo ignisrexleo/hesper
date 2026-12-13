@@ -317,8 +317,9 @@ input.hs-btn{font-weight:400;text-align:center}
 /* Cross-fade between training panels: outgoing panel fades over the incoming one. */
 .hs-swap{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
 .hs-swap>.hs-body.hs-paged{flex:1}
-.hs-swap>.hs-body.hs-paged.hs-swap-out{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-@keyframes hs-swap-out{to{opacity:0}}
+.hs-swap>.hs-body.hs-paged.hs-swap-out{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;background:var(--bg)}
+@media(prefers-reduced-motion:reduce){.hs-swap>.hs-swap-out{display:none}}
+@keyframes hs-swap-out{from{opacity:1}to{opacity:0}}
 @media(prefers-reduced-motion:no-preference){
 .hs-swap>.hs-body.hs-paged.hs-swap-out{animation:hs-swap-out .16s ease-out both}
 }

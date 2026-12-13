@@ -1,5 +1,11 @@
 # Hesper
 
+## 2026-12-13: Training screen overlay cleanup and quiz localization fix
+
+- Training now removes its outgoing visual layer promptly, excludes it from keyboard and screen-reader navigation, and never creates it in Reduce Motion. The outgoing layer keeps its scroll position during the fade. Applies to shared lesson and quiz panels in both sources.
+- Fixed four quiz distractors that could show a literal number placeholder instead of the configured emergency number. Stems, answer keys, correct options and feedback are unchanged.
+- Artwork audit: child sling draft 1 held. The knot appeared too close to the throat and the injured fingertips were not clearly exposed. No artwork change in this build.
+
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
 ## 2026-12-13 — Release: fractures hip keep-warm panel (cold-audit pass)
