@@ -55,3 +55,41 @@ test('native and UK Pages keep the same existing Child CPR answer and feedback a
     for(const code of ['United Kingdom','US','']) assert.equal(practiceQuestion(child,code).o[child.a],'5 initial rescue breaths');
   }finally{await Promise.all([native.close(),pages.close()]);}
 });
+
+test('native quiz unique-digit cues: core is clean in every edition, remaining UK context cues are the pinned flagged set', async()=>{
+  const {createServer}=await import('vite');
+  const root=process.cwd();
+  const native=await createServer({root,server:{middlewareMode:true,ws:false},appType:'custom',logLevel:'error'});
+  try{
+    const {MODULES,CARDS}=await native.ssrLoadModule('/src/cards.ts');
+    const {CLINICAL_DRAFT}=await native.ssrLoadModule('/src/clinical.ts');
+    const {browsablePracticeCases}=await native.ssrLoadModule('/src/context-catalog.ts');
+    const {practiceQuestion}=await native.ssrLoadModule('/src/practice-locale.ts');
+    const isNum=(s:string)=>/\d/.test(s);
+    const cue=(q:{o:readonly string[];a:number},country:string)=>{const r=practiceQuestion(q,country);return isNum(r.o[r.a])&&r.o.every((s:string,j:number)=>j===r.a||!isNum(s));};
+    const keys=['tap','sc','x'] as const;
+    const flagged=new Set<string>();
+    for(const m of MODULES) for(const c of (CLINICAL_DRAFT as any)[m.id]??m.parts.map((n:number)=>(CARDS as any[]).find(x=>x.n===n))) {
+      for(const k of keys){const q=(c as any)[k];if(q)for(const country of ['United Kingdom','US','']) assert.equal(cue(q,country),false,`core unique-digit cue: ${m.id} card ${(c as any).n} ${k} (${country||'unset'})`);}
+      for(const v of browsablePracticeCases(c,m.id,'United Kingdom',[])) for(const k of keys){const q=(v.card as any)[k];if(q&&cue(q,'United Kingdom'))flagged.add(`${v.id}|${k}`);}
+    }
+    // Flagged because native and web wording are already identical; a fix needs new reviewed wording, not an invented number.
+    const pinned=[
+      'adult-cpr-radio-alert-uk-v1|tap',
+      'bleed-vessel-operator-uk-v1|tap','bleed-vessel-operator-uk-v1|sc',
+      'choking-cafe-v1|sc',
+      'infant-choking-home-helper-uk-v1|tap',
+      'shock-kitchen-ongoing-bleed-uk-v1|tap','shock-shop-controlled-bleed-uk-v1|tap',
+      'stroke-office-last-known-well-uk-v1|tap',
+      'asthma-pitch-no-reliever-uk-v1|tap',
+      'anaphylaxis-school-own-device-uk-v1|tap',
+      'hypo-care-home-no-swallow-uk-v1|tap',
+      'fracture-pitch-bent-leg-uk-v1|tap','ankle-home-urgent-advice-uk-v1|tap',
+      'spine-workshop-fall-uk-v1|tap','head-sport-drowsy-uk-v1|tap',
+      'electrical-workshop-isolated-uk-v1|tap','electrical-warehouse-unconfirmed-uk-v1|tap',
+      'cold-trail-shelter-phone-uk-v1|tap',
+      'chemical-eye-workplace-water-uk-v1|tap','chemical-eye-workplace-water-uk-v1|sc',
+    ];
+    assert.deepEqual([...flagged].sort(),pinned.sort());
+  }finally{await native.close();}
+});

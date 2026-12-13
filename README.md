@@ -1,5 +1,11 @@
 # Hesper
 
+## 2026-12-13: Native quiz distractor parity removes unique-digit answer cues
+
+- In the native source, 27 practice questions had a correct option that was the only choice containing a digit, so the answer could be pattern-matched without reading. Each now adopts the existing Pages distractors verbatim at the same positions: stems, answer keys, correct options and feedback are untouched, and no new wording or numbers were invented. UK core unique-digit cues drop from 22 to 0 (US and unset core from 1 to 0), with no duplicate or empty options after locale rendering.
+- Exact native-to-web question parity rises from 25/49 to 47/49 UK core and from 109/114 to 114/114 UK context variants.
+- The 20 remaining UK context cues (for example marine VHF Channel 16 alerts and 999-cued workplace variants) are identical between native and web, so they have no safe copy fix. They stay flagged in this release gate rather than gaining a plausible emergency number; `tests/quiz-parity.test.ts` pins the flagged set so any new cue fails the suite.
+
 ## 2026-12-13: US infant choking, unresponsive feedback illustration
 
 - Reuse the already-inspected two-thumb infant CPR manikin illustration after the exact US question “An infant becomes unresponsive while you are helping them.” The feedback says to start CPR with chest compressions, which is what the picture shows. The “only remove an object you can see” clause is not depicted; the image illustrates the primary action, consistent with the existing lesson binding on the same step text. This is not clinical sign-off.
