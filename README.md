@@ -2,6 +2,12 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: purchase button reads "Unlock for [price]"
+
+- **Source commit**: (this commit) — the unlock page primary button now reads "Unlock for $9.99" / "Unlock for £7.99" (confirmed anchors keyed to the training location as a web sample), with "One-time purchase. Lifetime access." beneath and the preview-only line kept. Countries without a confirmed price keep the unpriced "Unlock all training" button. Native StoreKit/Play Billing localizedPrice remains unwired; the native label must come from the customer's store product lookup, never the training location, and no guessed price should display while the store price is unavailable.
+- **Pages commit**: (paired below)
+- **Verification**: 69/69 tests; both builds clean. Visual check at 390px: US lane "Unlock for $9.99", UK lane "Unlock for £7.99" (via training location), unlock flow completes as before.
+
 ## 2026-12-13 — Release: Quick Tour no longer directs users to open locked items
 
 - **Source commit**: (this commit) — removes the free-flow Quick Tour suffixes "Open it to see how to unlock it." (Scenario runs, Rapid-fire quiz) and "Open a locked topic to see what it covers." (lesson library). Every tour card now shows only its feature description. The locked screens' own Unlock button and the unlock flow are unchanged.
