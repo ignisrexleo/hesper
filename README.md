@@ -4,13 +4,13 @@ Hesper is a first-aid training prototype for iOS, Android and the web. It is not
 
 ## GitHub Pages preview
 
-Use the **Access view** switch to try Free and Full in either order. Both use the same training progress while the page is open. Refreshing or closing the page starts a fresh test session. There is no sign-in, payment or transfer of old progress.
+Use the **Access view** switch (Adult CPR only / All training) to try the limited and full views in either order. Both use the same training progress while the page is open. Refreshing or closing the page starts a fresh test session. There is no sign-in, payment or transfer of old progress.
 
 **[Open the current preview](https://ignisrexleo.github.io/hesper/)**
 
 ### Current web behaviour
 
-- Free includes Adult CPR and Safety. Scenario runs and Rapid-fire quiz are visible but locked until Full. Personalised for you shows the same questionnaire picks in number order in both views, with a lock on everything except Adult CPR in Free. The test unlock does not charge. Lock and upgrade screens name the actual destination: Back to Train, Back to Study, or the training library as appropriate.
+- The limited view includes Adult CPR and Safety. Scenario runs and Rapid-fire quiz are visible but marked Locked until the course is unlocked. Personalised for you shows the same questionnaire picks in number order in both views, with a Locked badge on everything except Adult CPR in the limited view. The test unlock does not charge. Lock and upgrade screens name the actual destination: Back to Train, Back to Study, or the training library as appropriate. Learner-facing copy never names the internal Free/Full access tiers: locked items say Locked, locked overviews offer "See how to unlock", and the unlock flow is "Unlock all training".
 - Each module has one Start training path. Its Parts list shows the core first and then the scenarios that match the questionnaire. Train and Study use the same list. Correct answers to matched scenarios count toward progress; changing the questionnaire changes which questions count, without erasing answers. Country selects the underlying material without adding labels like “US warehouse”; emergency numbers use the selected training location, not the origin of the lesson material.
 - The seven-stop Quick Tour uses fade and scale. Main tabs and Study categories use bounded spring motion; both selectors suppress Safari’s duplicate tap highlight and keep keyboard focus visible. Reduced Motion switches instantly. The Study track has an outline in both themes, and Progress has an outlined Go to Train button.
 
@@ -21,6 +21,15 @@ Use the **Access view** switch to try Free and Full in either order. Both use th
 ### Rebuild Hesper exactly
 
 Use the [1:1 regeneration spec](docs/reproduction/README.md). It pins the exact source, assets and toolchain, maps every tracked file, and verifies the compiled web preview and native web bundle byte for byte. Keep this spec with each release.
+
+### Pending release (private source)
+
+Recorded here before any GitHub change, per the release-docs rule. Not shipped: no Pages redeploy, no native bundle rebuild for distribution, and the pinned byte manifests in the regeneration spec stay pinned to the current verified builds until release verification regenerates them.
+
+| Date | Source | What changed |
+| --- | --- | --- |
+| 13 Dec 2026 | `ad788e6` | Onboarding: the tourniquet question left the time-spent page; a new optional page, "What do you usually have?", carries the existing equipment and help-access controls with the practice-setting picker. The three-option selectors use the established sliding pill in both clients, and Add training's equipment section shares the same rows. Reduced Motion stays instant. |
+| 13 Dec 2026 | `962d68b` | Learner-facing copy no longer names the internal Free/Full tiers: the tester switch is Adult CPR only / All training, badges read Locked/Included, locked overviews and activities say the item is locked with "See how to unlock", and the unlock flow is "Unlock all training". Access rules are unchanged: the limited web view still opens only Adult CPR, and the native demo still opens adult CPR and choking. |
 
 ### Web release log
 
