@@ -146,7 +146,7 @@ input.hs-btn{font-weight:400;text-align:center}
 .hs-tog {margin-inline-start:auto;}
 .hs-skip {min-height:44px;padding:0 14px;margin-top:4px;}
 
-.hs-nav-pill,.hs-home-kit-pill{transform-origin:left center}
+.hs-nav-pill,.hs-choice-pill{transform-origin:left center}
 /* One indicator stays mounted while the active tab changes, including across non-adjacent tabs. */
 .hs-nav{position:relative;isolation:isolate;--nav-gap:2px;--nav-pad:4px;gap:var(--nav-gap);padding:var(--nav-pad)}
 .hs-nav{overflow:hidden}
@@ -243,11 +243,11 @@ input.hs-btn{font-weight:400;text-align:center}
 /* Keep critical transparent line art legible over the light Train session gradient. */
 .hs-app[data-mode=light] .hs-paged .hs-lesson-art:is([src*='baby-breaths'],[src*='injector-outer-thigh']){background:#f2f5fa;border-radius:14px;padding:7px}
 
-/* A single pill follows the home-kit answer without moving any controls. */
-.hs-home-kit-options{position:relative;isolation:isolate;overflow:hidden}
-.hs-home-kit-pill{position:absolute;inset:4px auto 4px 0;width:0;border-radius:18px;background:var(--s1);pointer-events:none}
-.hs-app .hs-home-kit-pill{transition:background-color .2s}
-.hs-home-kit-options button,.hs-home-kit-options button[aria-pressed=true]{position:relative;flex:1 1 0;min-width:0;background:none;font-weight:600}
+/* A single pill follows the selected answer without moving any controls. */
+.hs-choice-options{position:relative;isolation:isolate;overflow:hidden}
+.hs-choice-pill{position:absolute;inset:4px auto 4px 0;width:0;border-radius:18px;background:var(--s1);pointer-events:none}
+.hs-app .hs-choice-pill{transition:background-color .2s}
+.hs-choice-options button,.hs-choice-options button[aria-pressed=true]{position:relative;flex:1 1 0;min-width:0;background:none;font-weight:600}
 
 .hs-regional-test-controls{display:flex;align-items:center;justify-content:center;gap:7px;padding:4px;color:#303d51;font:600 12px/1.2 system-ui,sans-serif}
 .hs-regional-test-controls button{min-height:38px;border:1px solid #ccd2dc;border-radius:10px;background:#fff;color:#27364a;padding:5px 9px;font:inherit;cursor:pointer}

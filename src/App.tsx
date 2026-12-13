@@ -4,7 +4,7 @@ import { courseProgress } from './course-progress';
 import { practiceCheckFor } from './practice-depth';
 import { lessonArt } from './lesson-art';
 import { CORE_CASE, coreCase, practiceCases, browsablePracticeCases, type PracticeCase } from './context-catalog';
-import { HomeKitPrompt, TrainingContexts } from './TrainingContexts';
+import { ContextFields, TrainingContexts } from './TrainingContexts';
 import type { TrainingContexts as Contexts } from './training-context';
 import { playHaptic, type HapticCue } from './haptics';
 import { deviceKeys } from './device-profile';
@@ -208,10 +208,10 @@ function Setup({ contexts,setContexts, place, setPlace, area, setArea, finish, s
   const [step, setStep] = useState(0);
   const toggle = (list: string[], set: (v: string[]) => void, x: string) => set(list.includes(x) ? list.filter(y => y !== x) : [...list, x]);
   const sel = step === 1 ? places : around;
-  const next = () => step === 3 ? finish() : setStep(step + 1);
-  const titles = ['', 'Where do you spend your time?', 'Who is around you?', 'Where are you?'];
+  const next = () => step === 4 ? finish() : setStep(step + 1);
+  const titles = ['', 'Where do you spend your time?', 'What do you usually have?', 'Who is around you?', 'Where are you?'];
   return <div className="hs-body" key={step}>
-    {step > 0 && <div className="hs-prog"><i style={{ width: `${step * 33.3}%` }} /></div>}
+    {step > 0 && <div className="hs-prog"><i style={{ width: `${step * 25}%` }} /></div>}
     {step === 0 ? <>
       <div style={{ display: 'grid', placeItems: 'center', margin: '28px 0 8px' }}><Logo size={84} /></div>
       <h1 className="hs-h1">Welcome to Hesper</h1>
@@ -220,14 +220,13 @@ function Setup({ contexts,setContexts, place, setPlace, area, setArea, finish, s
       <button className="hs-link hs-skip" onClick={skip}>Skip for now</button>
     </> : <>
       <h1 className="hs-h1">{titles[step]}</h1>
-      <p className="hs-p">{step < 3 ? 'Pick any that fit. Skip if you like.' : 'Choose the place you are in for emergency contacts. You can change your location under Safety.'}</p>
-      {step < 3 ? <div className="hs-grid">{(step === 1 ? PLACES : AROUND).map(x => <button key={x} className="hs-row" aria-pressed={sel.includes(x)} onClick={() => step === 1 ? toggle(places, setPlaces, x) : toggle(around, setAround, x)}><span className="t" style={{ textAlign: 'center' }}>{x}</span></button>)}</div> : <>
+      <p className="hs-p">{step === 2 ? 'Optional. Tell us what you usually have in each setting. You can leave anything as Not sure.' : step < 4 ? 'Pick any that fit. Skip if you like.' : 'Choose the place you are in for emergency contacts. You can change your location under Safety.'}</p>
+      {step === 2 ? <ContextFields value={contexts} onChange={setContexts} /> : step < 4 ? <div className="hs-grid">{(step === 1 ? PLACES : AROUND).map(x => <button key={x} className="hs-row" aria-pressed={sel.includes(x)} onClick={() => step === 1 ? toggle(places, setPlaces, x) : toggle(around, setAround, x)}><span className="t" style={{ textAlign: 'center' }}>{x}</span></button>)}</div> : <>
         <PlacePicker value={place} onChange={setPlace} />
         {place && <EmergencyPanel code={place} area={area} setArea={setArea} clear={()=>setPlace('')}/>}
         <button className="hs-btn pri" onClick={next}>{place ? 'Start training' : 'Start training without a location'}</button>
       </>}
-      {step === 1 && places.includes('At home') && <HomeKitPrompt value={contexts} onChange={setContexts} />}
-      {step < 3 && <button className="hs-btn pri" onClick={next}>{sel.length ? 'Continue' : 'Skip'}</button>}
+      {step < 4 && <button className="hs-btn pri" onClick={next}>{step === 2 || sel.length ? 'Continue' : 'Skip'}</button>}
       <button className="hs-link" onClick={() => setStep(step - 1)}>Back</button>
     </>}
   </div>;
