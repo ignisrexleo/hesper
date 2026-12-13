@@ -2,6 +2,12 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: diagonal glass-plaster icon (store/app split)
+
+- **Source commit**: (this commit) — replaces every icon asset with the approved diagonal glass-plaster masters: iOS AppIcon-512@2x, walkthrough + src photos/icon.png (512) and icon-mark-128.png (transparent), Android ic_launcher/round/foreground per-dpi, launcher background #081338. In-app tile follows the theme: `background:var(--ink)` light, `background:var(--s2)` dark, radius 23%, no added padding (the 256 mark carries its own), no gloss.
+- **Pages commit**: (paired below)
+- **Verification**: 69/69 tests; both builds clean. Visual check of welcome, home (light+dark), menu (light+dark) at 390px: mark renders at correct size in the header tile, welcome tile and menu masthead after theme switches.
+
 ## GitHub Pages preview
 
 Use the **Access view** switch (Adult CPR only / All training) to try the limited and full views in either order. Both use the same training progress while the page is open. Refreshing or closing the page starts a fresh test session. There is no sign-in, payment or transfer of old progress.
