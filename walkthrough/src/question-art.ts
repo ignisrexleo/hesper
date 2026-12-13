@@ -357,5 +357,55 @@ const matches: readonly FeedbackMatch[] = [
     feedback: 'Call at no response. If they are not breathing normally, begin with five breaths before compressions.',
     art: {...webArt("shock-emergency-call.png"), alt: 'A helper calls for an ambulance.'},
   },
+  // US variants of exact matches above, produced by the same 999→911 and call handler→dispatcher
+  // locale substitution as the US cards. The drawings show no numbers, services or other locale text.
+  {
+    stem: 'After a crash, someone is pale and clammy but alert. They say their neck hurts. What next?',
+    correct: 'Call 911, encourage them to keep their neck still and check for severe bleeding',
+    feedback: 'Suspect a neck injury. Avoid unnecessary movement, call 911 and treat an obvious cause such as severe bleeding.',
+    art: {...webArt("shock-neck-still.png"), alt: 'A casualty lies still on their back while a helper kneels at their head and holds it steady with both hands, one on each side, keeping the neck straight. A phone on speaker lies nearby.'},
+  },
+  {
+    stem: 'An adult loses a lot of blood from a cut and feels faint. There is a bystander with a phone. What next?',
+    correct: 'Have the bystander call 911 while you apply firm direct pressure',
+    feedback: 'Get help coming and treat the cause of shock without waiting.',
+    art: {...webArt("shock-pressure-call.png"), alt: 'A helper kneels and presses both hands firmly on a bleeding forearm wound through a dressing while a bystander behind them makes an emergency phone call.'},
+  },
+  {
+    stem: 'Someone has crushing chest pain, feels sick and is sweating. What next?',
+    correct: 'Call 911 now',
+    feedback: 'Get emergency help straight away for suspected heart attack.',
+    art: {...webArt("heart-rest.png"), alt: 'A casualty sits propped half-sitting against a wall with a cushion, knees bent and one hand on their chest, looking sweaty, while a helper kneels beside them with a reassuring hand on their shoulder and makes an emergency phone call.'},
+  },
+  {
+    stem: 'A colleague has chest pressure that spreads to their jaw. They think it is indigestion. What next?',
+    correct: 'Call 911 and help them rest',
+    feedback: 'Do not wait. Chest pressure spreading to the jaw may mean a heart attack.',
+    art: {...webArt("heart-rest.png"), alt: 'A casualty sits propped half-sitting against a wall with a cushion, knees bent and one hand on their chest, looking sweaty, while a helper kneels beside them with a reassuring hand on their shoulder and makes an emergency phone call.'},
+  },
+  {
+    stem: 'One side of an adult’s face suddenly droops. What next?',
+    correct: 'Call 911 immediately',
+    feedback: 'One FAST sign is enough to call.',
+    art: {...webArt("stroke-droop-call.png"), alt: 'An adult’s face shows one-sided drooping, with an inset close-up of the uneven mouth, while a helper beside them makes an emergency phone call.'},
+  },
+  {
+    stem: 'Your grandparent’s speech suddenly becomes slurred, then returns to normal. What next?',
+    correct: 'Call 911 and tell the dispatcher when the speech changes started',
+    feedback: 'Stroke symptoms can improve and still need emergency help.',
+    art: {...webArt("c13-sc.png"), alt: 'A helper notes the time and calls for help.'},
+  },
+  {
+    stem: 'A cyclist is fully awake after a fall but has neck pain. What next?',
+    correct: 'Encourage them to stay still in a comfortable position and call 911',
+    feedback: 'Minimise neck movement. Never force the person into a position.',
+    art: {...webArt("headspine-call.png"), alt: 'A cyclist wearing a helmet lies still after a fall, their bicycle on the ground nearby, while a helper kneels at their head, keeps it steady and calls for an ambulance.'},
+  },
+  {
+    stem: 'A person is unresponsive after a crash. You suspect a neck injury and 911 is on the line. What takes priority?',
+    correct: 'Follow the dispatcher and make sure the airway is open',
+    feedback: 'Opening the airway takes priority over limiting neck movement.',
+    art: {...webArt("headspine-airway.png"), alt: 'A helper kneels at the head of an unresponsive adult lying on their back and gently opens their airway, fingertips under the chin and one hand at the forehead, moving the head as little as possible.'},
+  },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);
