@@ -2,6 +2,13 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: fractures circulation-check panel (cold-audit pass)
+
+- **What**: New illustration for Fractures and sprains, card 57 (Open fractures and circulation checks), step 3, bound to the verbatim step: "Check the hand or foot beyond the injury: its colour, warmth, feeling and whether the person can move it. Numbness, tingling, cold skin or a blue or pale colour beyond the injury can mean the blood supply is affected. Tell the emergency call handler what you find." (identical text in both lanes; one binding covers both).
+- **Cold audit (separate inspection pass after generation)**: casualty seated, exactly 2 arms (right resting on lap, left extended with forearm wrapped in a clean dressing, hand palm-up), 2 legs on the chair. Helper kneeling on one knee, exactly 2 arms/2 hands: left cradling the casualty's bandaged hand palm-up, right touching a fingertip with one finger. 4 arms / 4 hands / 4 legs total; digits normal where visible; occlusions plausible; style and muted palette match the series; recurring helper/casualty figures consistent. Medical check: depicts exactly the taught action — inspecting and touching the hand BEYOND the dressed injury for colour/warmth/feeling/movement; no pressure on the injury, no straightening, no gore. PASS.
+- **Source commit**: (this commit) — **Pages commit**: (paired below)
+- **Verification**: npm test 69/69 green; both builds clean; live step screenshot in the fractures lesson at 390px.
+
 ## 2026-12-13 — Release: cross-fade between training panels (snapping fix v2)
 
 - **What**: Step, decision, scenario, rapid-fire and review panels now cross-fade: the outgoing panel stays mounted for one render and fades out (160ms) over the incoming one (240ms fade-rise), so content never jump-cuts when text length or artwork changes. Implemented as a shared `Paged` wrapper used by every training session surface (module lessons, decisions, scenario runs, rapid-fire quiz, review sessions) in both the web tester and native app source. Post-answer Continue buttons keep their own enter animation; `prefers-reduced-motion` disables all of it. Follows the first transitions release (240ms fade-in only), which removed layout jank but kept a jump-cut as the old panel vanished instantly — the residual snapping Agni reported in adult CPR.

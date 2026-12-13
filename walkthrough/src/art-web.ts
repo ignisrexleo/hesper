@@ -105,6 +105,8 @@ import a54 from './art-web/recovery-final-pose-440.webp';
 import b54 from './art-web/recovery-final-pose-880.webp';
 import a53 from './art-web/recovery-arm-position-440.webp';
 import b53 from './art-web/recovery-arm-position-880.webp';
+import a80 from './art-web/fracture-circulation-check-440.webp';
+import b80 from './art-web/fracture-circulation-check-880.webp';
 import a56 from './art-web/recovery-monitor-440.webp';
 import b56 from './art-web/recovery-monitor-880.webp';
 import a57 from './art-web/recovery-roll-knee-440.webp';
@@ -195,6 +197,7 @@ const images={
  "embedded-object.png":{src:a36, high:b36},
  "foundations-handover.png":{src:a37, high:b37},
  "fracture-support.png":{src:a38, high:b38},
+ "fracture-circulation-check.png":{src:a80, high:b80},
  "headspine-airway.png":{src:a39, high:b39},
  "headspine-call.png":{src:a40, high:b40},
  "heart-rest.png":{src:a41, high:b41},

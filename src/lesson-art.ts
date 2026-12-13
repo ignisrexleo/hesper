@@ -6,6 +6,7 @@ import directPressure from './art/wound-direct-pressure.png';
 import standClear from './art/aed-stand-clear.png';
 import recoveryArm from './art/recovery-arm-position.png';
 import recoveryRoll from './art/recovery-roll-knee.png';
+import fractureCirculation from './art/fracture-circulation-check.png';
 import anaphylaxisPosition from './art/anaphylaxis-position.png';
 import asthmaReliever from './art/asthma-reliever.png';
 import asthmaCall from './art/asthma-call.png';
@@ -133,6 +134,7 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [14,'Stay with them and note when it ends. If they have a known care plan and you are trained to follow it, follow that plan.',{src:seizureStay,alt:'An adult lies on their side recovering after a seizure while a helper kneels beside them with a reassuring hand near their shoulder, checking their wristwatch to note the time.'}],
  [18,'If they are fully awake and can swallow safely, give a fast source of sugar, such as a small glass of fruit juice, and follow their usual treatment plan.',{src:diabeticSugar,alt:'A sweaty, trembling man sits looking confused while a woman beside him offers fast sugar, holding out glucose tablets with a small glass of juice on the table.'}],
  [18,'If they can test their blood sugar, recheck it after 10 to 15 minutes. If it is still below 4 mmol/L, follow the plan or NHS guidance to repeat treatment. Once it is above 4 mmol/L and they feel better, give a longer-lasting carbohydrate or a meal if due.',{src:diabeticRecheck,alt:'A seated adult, awake and calm, checks their blood sugar with a small glucose meter and a test strip on their fingertip, a small glass of juice on the table beside them.'}],
+ [57,'Check the hand or foot beyond the injury: its colour, warmth, feeling and whether the person can move it. Numbness, tingling, cold skin or a blue or pale colour beyond the injury can mean the blood supply is affected. Tell the emergency call handler what you find.',{src:fractureCirculation,alt:'A helper kneels beside a seated casualty and gently holds their bandaged hand, checking the fingers beyond the wrapped forearm for colour, warmth and movement.'}],
  [16,'If someone may have a fracture or sprain, keep the injured part still and support it in the position you found it. Do not try to straighten it.',{src:fractureSupport,alt:'A seated casualty holds their injured wrist still while a helper crouches beside them, gently supporting their hand and calling for medical help on the phone.'}],
  [16,'Call 999 for a bone through the skin, suspected long-bone, back, neck or pelvis fracture, heavy bleeding, or if the injured person cannot be moved safely.',{src:shockCall,alt:'A helper calls for an ambulance.'}],
  [16,'For a milder sprain, protect and rest the area. If suitable, wrap a cold pack in a cloth and use it for up to 20 minutes. Seek urgent NHS advice if pain is severe or they cannot bear weight.',{src:sprainColdpack,alt:'A seated runner with one shoe off rests while a helper kneels and holds a cloth-wrapped cold pack against their ankle.'}],
