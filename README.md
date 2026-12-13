@@ -2,6 +2,13 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: quiz distractor batch 3 — Call-opener tell (US lane, 14 items)
+
+- **What**: Added "Call 911 …"-opening distractors to 14 US-lane questions whose correct answer was the only option starting with "Call…", so the opener no longer telegraphs the answer. Correct options, keys, stems and feedback are verbatim; one distractor per item was replaced (usually a "Wait…"-opener or short throwaway) with a plausible wrong-priority "Call…" action (calling a family member, their own doctor, the pharmacy, or calling 911 and then delaying care). No new mechanisms, dosages, timing or dangerous procedures; locale-checked (all US-lane files, no UK strings). Files: us-first-aid.ts (8), us-extra-cases.ts (4), us-critical.ts (2).
+- **Why**: Audit found options starting "Call…" are correct 97% of the time — a learnable tell. UK-lane and dual-lane items follow in later batches.
+- **Source commit**: (this commit) — **Pages commit**: (paired below)
+- **Verification**: npm test 69/69 green (incl. the 2x length-parity ratchet and the short-distractor guard); both builds clean.
+
 ## 2026-12-13 — Release: Train helper sentence removed under Personalised for you
 
 - **What**: Removed the "Start with the essentials, or add training to get recommendations for your settings." helper sentence beneath the Personalised for you heading (Agni's 02:01 note). Heading and training list unchanged. The separate "No recommendations for those choices yet..." line, shown only after the user picks places/activities that have no matches, is kept — it is state feedback, not helper copy.
