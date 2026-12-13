@@ -358,7 +358,7 @@ export function App() {
 
   let body: React.ReactNode;
   if (!setupDone) body = <Setup contexts={contexts} setContexts={setContexts} places={lsPlaces} setPlaces={setLsPlaces} around={lsAround} setAround={setLsAround} place={place} setPlace={setPlace} area={area} setArea={setArea} finish={() => setSetupDone(true)} skip={() => setSetupDone(true)} />;
-  else if (upgrade) body=<div className="hs-body"><h1 className="hs-h1">Full training</h1><p className="hs-p">The demo includes adult CPR and choking. The remaining lessons and practice modes are part of the full subscription. Store purchases are not enabled in this build.</p><button className="hs-btn pri" onClick={()=>setUpgrade(false)}>Back to demo</button></div>;
+  else if (upgrade) body=<div className="hs-body"><h1 className="hs-h1">All training</h1><p className="hs-p">This preview includes adult CPR and choking. The remaining lessons and practice modes are part of the complete course. Purchases are not enabled in this build.</p><button className="hs-btn pri" onClick={()=>setUpgrade(false)}>Back</button></div>;
   else if (reviewRun) body = <ReviewSession prompts={reviewRun.prompts} sample={reviewRun.sample} onAnswer={(key,correct)=>setReviewHistory(recordDelayedAnswer(reviewHistory,key,correct,Date.now()))} onExit={()=>setReviewRun(null)} cue={value=>cue(value==='continue'?'confirm':value)} />;
   else if (scenarioRuns) body = <ScenarioRuns onExposure={onExposure} contexts={contexts} tags={lsPlaces} cue={cue} country={country} onLeave={() => setScenarioRuns(false)} />;
   else if (rapid) body = <RapidFire onExposure={onExposure} contexts={contexts} tags={lsPlaces} cue={cue} country={country} onLeave={() => setRapid(false)} />;
@@ -380,8 +380,8 @@ export function App() {
     {availableCases(active).length > 0 && <div className="hs-eyebrow">Extra practice</div>}
     {availableCases(active).map(v=><button key={v.id} className="hs-row hs-rapid-entry" onClick={()=>playVariant(active,v)}><span className="t"><strong>{v.card.title}</strong><small>{v.setting}</small></span><span className="p" aria-hidden="true">›</span></button>)}
     <button className="hs-btn" onClick={() => setActive(null)}>Back</button></div>;
-  else if (tab === 'train' && library) body = <div className="hs-body" key="train-library"><h1 className="hs-h1">Training library</h1><p className="hs-p">Browse the full course without changing your training profile.</p>
-    {GROUPS.map(g=><div key={g}><div className="hs-eyebrow">{g}</div>{MODULES.filter(m=>m.group===g).map(m=><button key={m.id} className="hs-row" onClick={()=>openModule(m)}><span className="n">{MODULES.indexOf(m)+1}</span><span className="t">{m.title}</span><span className="p">{canOpen(m.id,appAccess)?modulePercent(m)+'%':'Full training'}</span></button>)}</div>)}
+  else if (tab === 'train' && library) body = <div className="hs-body" key="train-library"><h1 className="hs-h1">Training library</h1><p className="hs-p">Browse every lesson without changing your training profile.</p>
+    {GROUPS.map(g=><div key={g}><div className="hs-eyebrow">{g}</div>{MODULES.filter(m=>m.group===g).map(m=><button key={m.id} className="hs-row" onClick={()=>openModule(m)}><span className="n">{MODULES.indexOf(m)+1}</span><span className="t">{m.title}</span><span className="p">{canOpen(m.id,appAccess)?modulePercent(m)+'%':'Locked'}</span></button>)}</div>)}
     <button className="hs-btn" onClick={()=>setLibrary(false)}>Back to Train</button></div>;
   else if (tab === 'train') body = <div className="hs-body" key="train">
     <CourseScore percent={course.percent} streak={streak} tour />
@@ -392,7 +392,7 @@ export function App() {
     <div className="hs-eyebrow">For you</div>
     {forYou.length === 0 && <p className="hs-p">{lsPlaces.length || lsAround.length ? 'No recommendations for those choices yet. Start with the essentials or browse the library.' : 'Start with the essentials, or add training to get recommendations for your settings.'}</p>}
     {(forYou.length > 0 ? forYou : PLAYABLE.filter(m=>m.group==='Foundations')).map(m => <button key={m.id} className="hs-row hs-for-you" onClick={() => openModule(m)}><span className="n">{MODULES.indexOf(m) + 1}</span><span className="t"><strong>{m.title}</strong>{reasonFor(m.id, displayProfile) && <small className="hs-rec-note">{reasonFor(m.id, displayProfile)}</small>}</span><span className="p">{modulePercent(m)}%</span></button>)}
-    <button className="hs-row hs-rapid-entry" data-tour-target="lessons" onClick={()=>{cue('navigate');setLibrary(true);}}><span className="t"><strong>Browse all training</strong><small>Open the full lesson library</small></span><span className="p" aria-hidden="true">›</span></button>
+    <button className="hs-row hs-rapid-entry" data-tour-target="lessons" onClick={()=>{cue('navigate');setLibrary(true);}}><span className="t"><strong>Browse all training</strong><small>Open the lesson library</small></span><span className="p" aria-hidden="true">›</span></button>
     <button className="hs-row" data-tour-target="add" style={{ borderStyle: 'dashed', color: 'var(--mut)' }} onClick={() => setAdding(true)}><span className="n">+</span><span className="t">Add training</span></button>
     
   </div>;

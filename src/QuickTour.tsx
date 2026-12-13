@@ -5,7 +5,7 @@ const STEPS = [
   { target: 'next', title: 'Start with this lesson', detail: 'The large card picks up where you are in your training.' },
   { target: 'scenarios', title: 'Scenario runs', detail: 'Practise situations around one theme, with extra cases for your settings.' },
   { target: 'quiz', title: 'Rapid-fire quiz', detail: 'Try ten random questions to see what you remember.' },
-  { target: 'lessons', title: 'Browse all lessons', detail: 'Your recommendations are above. Browse all training opens the full lesson library.' },
+  { target: 'lessons', title: 'Browse all lessons', detail: 'Your recommendations are above. Browse all training opens the lesson library.' },
   { target: 'add', title: 'Add to your training', detail: 'Use Add training to tailor your course to the situations you want to practise.' },
   { target: 'score', title: 'Track your practice', detail: 'See completion and streak here. Progress keeps delayed recall separate from completed questions.' },
   { target: 'navigation', title: 'Find your way around', detail: 'Read lessons in Study. Find Safety, settings and this tour in Menu.' },
@@ -102,7 +102,7 @@ export function QuickTour({ onFinish, demo = false }: { onFinish: () => void; de
   }, [index, position, panning]);
 
   const b = position?.box;
-  const detail = demo && (step.target === 'scenarios' || step.target === 'quiz') ? `${step.detail} Part of full training.` : step.detail;
+  const detail = demo && (step.target === 'scenarios' || step.target === 'quiz') ? `${step.detail} Locked in this preview.` : step.detail;
 
   return <div className="hs-tour" ref={overlay} data-panning={panning} role="dialog" aria-modal="true" aria-labelledby="hs-tour-title" aria-describedby="hs-tour-detail"
     onKeyDown={e => {
