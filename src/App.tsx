@@ -1,3 +1,4 @@
+import iconMark from './photos/icon-mark-128.png';
 import { PartTransition, type PartMoment } from './PartTransition';
 import { feedbackArt } from './question-art';
 import { courseProgress } from './course-progress';
@@ -49,23 +50,7 @@ const TABS = ['train', 'study', 'progress', 'menu'] as const;
 type Tab = typeof TABS[number];
 
 function Logo({ size = 46 }: { size?: number }) {
-  const shine = React.useId();
-  return <svg className="hs-mark" width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    <defs><linearGradient id={shine} x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0" stopColor="#fff" stopOpacity=".32" />
-      <stop offset=".62" stopColor="#fff" stopOpacity="0" />
-      <stop offset="1" stopColor="#000" stopOpacity=".14" />
-    </linearGradient></defs>
-    <rect className="hs-mark-tile" width="64" height="64" rx="15" />
-    <rect width="64" height="64" rx="15" fill={`url(#${shine})`} />
-    <g transform="rotate(-40 32 32)">
-      <rect x="8" y="19" width="48" height="26" rx="13" fill="#fff" />
-      <rect className="hs-mark-pad" x="24" y="19" width="16" height="26" />
-      {[27, 33, 39].map(y => <g className="hs-mark-holes" key={y}>
-        <circle cx="29" cy={y} r="1.8" /><circle cx="35" cy={y} r="1.8" />
-      </g>)}
-    </g>
-  </svg>;
+  return <img className="hs-mark" src={iconMark} width={size} height={size} alt="" aria-hidden="true" />;
 }
 const Sun = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden><circle cx="12" cy="12" r="4.2"/>{[0,45,90,135,180,225,270,315].map(a => <line key={a} x1="12" y1="2.8" x2="12" y2="5" transform={`rotate(${a} 12 12)`}/>)}</svg>;
 const Moon = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>;
