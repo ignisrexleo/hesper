@@ -1,5 +1,11 @@
 # Hesper
 
+## 2026-12-13: US infant choking, CPR step illustration
+
+- Reuse the inspected infant CPR manikin illustration on the exact final step of US infant choking, which calls for starting CPR with compressions if the infant becomes unresponsive. The picture shows only compressions on a flat training mat, not how to move the infant, open the airway, or remove an object. Both infant arms and legs and the two adult forearms are distinct; the adult fingers wrap behind the chest, leaving the face unobstructed.
+- [American Red Cross infant choking](https://www.redcross.org/take-a-class/resources/learn-first-aid/infant-choking) and [AHA pediatric basic life support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-basic-life-support) support the indicated transition. This is not clinical sign-off. The active back-blow and chest-thrust diagrams are still held; the two-thumb CPR illustration is not a chest-thrust illustration.
+- Web tester only. No text, scoring or native package change.
+
 ## 2026-12-13: US infant CPR response-check illustration
 
 - The US web lesson now illustrates a gentle tap to the sole on its exact response-check step, using a training manikin. It does not illustrate the breathing check, the emergency call or compression technique. Source check: [American Red Cross child and baby CPR](https://www.redcross.org/take-a-class/cpr/performing-cpr/child-baby-cpr).
