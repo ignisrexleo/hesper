@@ -50,6 +50,11 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     assert.equal(feedbackArt(base.tap),undefined);
     assert.match(feedbackArt(base.sc)?.src??'',/infant-back-blows/);
    }
+   if(locale==='US'&&mod.id==='bleeding'&&base.n===8){
+    assert.match(feedbackArt(base.sc)?.src??'',/embedded-object/);
+    assert.equal(feedbackArt({...base.sc,why:base.sc.why+' Changed.'}),undefined);
+    assert.match(lessonArt(base,1)?.src??'',/wound-direct-pressure/);
+   }
    if(locale==='US'&&mod.id==='bleeding'&&base.n===9){
     const equipment=lessonArt(base,0);
     assert.match(equipment?.alt??'',/manufactured windlass tourniquet/);

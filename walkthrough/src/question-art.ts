@@ -2,6 +2,8 @@ import {webArt} from './art-web';
 import type { Q } from './cards';
 import { matchFeedbackArt, type FeedbackMatch } from './question-art-registry';
 
+const embeddedObjectArt = {...webArt("embedded-object.png"), alt: 'A first-aider kneels beside a seated casualty and presses through separate dressings on either side of an object embedded in the casualty’s forearm, without touching the object.'};
+
 const matches: readonly FeedbackMatch[] = [
   {
     stem: 'An adult becomes unresponsive without a fall or injury. They are breathing normally. What next?',
@@ -31,7 +33,13 @@ const matches: readonly FeedbackMatch[] = [
     stem: 'A large piece of glass is stuck in a bleeding wound. What should you do?',
     correct: 'Leave it in place and apply pressure either side',
     feedback: 'Do not pull an embedded object out. Press on either side while arranging emergency help.',
-    art: {...webArt("embedded-object.png"), alt: 'A first-aider kneels beside a seated casualty and presses firmly with both hands on either side of an object embedded in the casualty’s forearm wound, keeping pressure around it without touching it.'},
+    art: embeddedObjectArt,
+  },
+  {
+    stem: 'A piece of glass is embedded in a heavily bleeding wound. What should you do?',
+    correct: 'Leave it in place and apply pressure around it',
+    feedback: 'Removing the object may worsen bleeding. Apply pressure around it.',
+    art: embeddedObjectArt,
   },
   {
     stem: 'A person’s forearm is bleeding heavily. There is no first-aid kit, but someone else is there. What next?',

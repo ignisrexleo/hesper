@@ -1,5 +1,10 @@
 # Hesper
 
+## 2026-12-13: US severe bleeding, embedded-object feedback
+
+- Reuse the existing forearm illustration after the exact US embedded-glass question. The full-size check shows the two hands pressing through separate dressings, with the glass visible between them and neither hand touching it. Both people have two traceable arms and two legs; one of the kneeling helper’s feet is occluded by the body. [American Red Cross](https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external) supports pressure around the embedded object. This is not clinical sign-off.
+- Feedback only; no image before answering and no core lesson coverage or wording changes.
+
 ## 2026-12-13: US severe bleeding, application time handover
 
 - Add a device-only clock and speech pictogram on the final US tourniquet step, for telling responders when it was applied. The [Los Angeles Fire Department training page](https://lafd.org/stop-the-bleed-tourniquet) supports sharing the time. The pictogram shows no numeric time, no anatomy and no placement, tightening or removal technique. No learner wording, scoring or native changes.
