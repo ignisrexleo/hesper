@@ -48,7 +48,7 @@ export function LockedModule({mod,onBack,onUnlock,country,backLabel}:{country:st
  const style=useEnglish();
  const goals = GOALS[mod.id];
  return <div className="hs-body hs-access-body" key={mod.id}>
-   <div className="hs-access-heading"><AccessBadge/><h1 className="hs-h1">{mod.title}</h1><p className="hs-p">This module is locked.</p></div>
+   <div className="hs-access-heading"><AccessBadge/><h1 className="hs-h1">{mod.title}</h1><p className="hs-p">{mod.blurb}.</p></div>
    <section className="hs-access-panel" aria-label={englishSpelling("What you’ll practise",style)}><h2>{englishSpelling("What you’ll practise",style)}</h2><ul>{goals?.map(goal=><li key={goal}>{englishSpelling(country==='US' && mod.id==='allergy' ? goal.replace('adrenaline','epinephrine') : goal,style)}</li>)}</ul></section>
    <div className="hs-access-actions"><button className="hs-btn pri" onClick={()=>moveScreen(()=>onUnlock?.())}>See how to unlock</button><button className="hs-btn" onClick={()=>moveScreen(()=>onBack?.())}>{backLabel}</button></div>
  </div>

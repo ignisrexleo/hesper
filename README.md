@@ -2,6 +2,12 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: locked screens describe the content instead of saying "locked"
+
+- **Source commit**: (this commit) — in the limited view, an opened locked activity or module now shows a brief description of what it contains (quiz: "Ten quick first-aid questions, with a short explanation after each answer."; scenarios: "Realistic first-aid situations to practise, with the decisions you would need to make."; modules: the module's own blurb) in place of "This activity is locked." / "This module is locked." Locked badges and "See how to unlock" are unchanged; post-unlock content opens as before.
+- **Pages commit**: (paired below)
+- **Verification**: 69/69 tests; both builds clean. Visual check at 390px: locked quiz, locked module, and post-unlock Train all render as described; zero residual "is locked" copy.
+
 ## 2026-12-13 — Release: Recovery position final pose art (step 6, draft 2)
 
 - **Source commit**: (this commit) — binds the new recovery-final-pose illustration (draft 2, generated under the limb-by-limb prompt rules) to its three verbatim lesson steps (recovery "Tilt their head gently back...", seizure "When the convulsions stop...", electric "If they breathe normally...") and the exact unresponsive-breathing quiz feedback triple. Alt text rewritten to match draft 2 (free arm across the body, not out in front).

@@ -70,6 +70,7 @@ type Tab = typeof TABS[number];
 type Activity = 'scenarios' | 'quiz';
 const tabNames = {train:'Train',study:'Study',progress:'Progress',menu:'Menu'} as const;
 const activityTitles = {scenarios:'Scenario runs',quiz:'Rapid-fire quiz'} as const;
+const activityBlurbs = {scenarios:'Realistic first-aid situations to practise, with the decisions you would need to make.',quiz:'Ten quick first-aid questions, with a short explanation after each answer.'} as const;
 
 function Logo({ size = 46 }: { size?: number }) {
   return <img className="hs-mark" src={iconMark} width={size} height={size} alt="" aria-hidden="true" />;
@@ -421,7 +422,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   else if (unavailable) body=<div className="hs-body hs-access-body"><h1 className="hs-h1">{unavailable.title}</h1><p className="hs-p">This module isn’t available right now.</p><button className="hs-btn" onClick={()=>setUnavailable(null)}>Back</button></div>;
   else if (upgrade && (locked || lockedActivity)) body=<UnlockCourse country={country} onBack={()=>setUpgrade(false)} onKeep={()=>go(tab)} returnLabel={`Back to ${tabNames[tab]}`} overviewLabel={lockedActivity ? 'Back to activity overview' : 'Back to module overview'} onUnlock={onUnlockCourse} />;
   else if (freeCourse && lockedActivity) body = <div className="hs-body hs-access-body" key={lockedActivity}>
-    <div className="hs-access-heading"><AccessBadge/><h1 className="hs-h1">{activityTitles[lockedActivity]}</h1><p className="hs-p">This activity is locked.</p></div>
+    <div className="hs-access-heading"><AccessBadge/><h1 className="hs-h1">{activityTitles[lockedActivity]}</h1><p className="hs-p">{activityBlurbs[lockedActivity]}</p></div>
     <div className="hs-access-actions"><button className="hs-btn pri" onClick={()=>moveScreen(()=>setUpgrade(true))}>See how to unlock</button><button className="hs-btn" onClick={()=>moveScreen(()=>setLockedActivity(null))}>{`Back to ${tabNames[tab]}`}</button></div>
   </div>;
   else if (locked) body=<LockedModule country={country} mod={locked} backLabel={tab === 'train' && library ? 'Back to training library' : `Back to ${tabNames[tab]}`} onBack={()=>setLocked(null)} onUnlock={()=>setUpgrade(true)} />;
