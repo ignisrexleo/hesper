@@ -1,5 +1,11 @@
 # Hesper
 
+## 2026-12-13: Quiz distractor batch 7 - number tell cleared (28 items)
+
+- **What**: Third number-tell batch: 28 source edits clearing every remaining core question whose correct option was the only one carrying a digit (audit tally now: core 0 UK, 0 US; 38 altered-context variants remain, a separate class). Patterns: real service-number discriminations (NHS 111 wrong-priority on UK lanes, 999/911 delay or conditional-call variants), same-number wrong-dimension (tourniquet below the wound), typography-only conversions ("ten minutes" to "10 minutes", "an hour" to "60 minutes", "one breath" to "1 breath"), and one real threshold discrimination (tetanus 10-year clean-wound form as the wrong answer for a dirty wound). Correct options, keys, stems and feedback verbatim throughout. Lane-checked per item: NHS 111 appears only in UK branches of us? ternaries or UK-only lanes; clinical.ts shared cards use transform-safe 999 forms that render as 911 in US lanes. One length-parity fix inside the batch (gas-helpline distractor lengthened to hold the 2.0x ratchet).
+- **Source commit**: (this commit) - **Pages commit**: (paired below)
+- **Verification**: npm test 69/69 green (includes the option-length and lane guards); both builds clean.
+
 ## 2026-12-13: US choking and bleeding call illustrations
 
 - US infant choking now uses the existing emergency-call diagram on its exact call-for-help step. Held all four back-blow drafts: the heel contact, support arm or space around the airway is not consistently clear. The heel-of-hand chest-thrust step remains text-only; the UK chest-thrust illustration does not match it.
