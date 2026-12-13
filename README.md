@@ -1,5 +1,11 @@
 # Hesper
 
+## 2026-12-13: US choking and bleeding call illustrations
+
+- US infant choking now uses the existing emergency-call diagram on its exact call-for-help step. Held all four back-blow drafts: the heel contact, support arm or space around the airway is not consistently clear. The heel-of-hand chest-thrust step remains text-only; the UK chest-thrust illustration does not match it.
+- US severe bleeding now uses the emergency-call diagram and the existing direct-pressure illustration on the matching generic limb-wound step. The pressure picture shows two gloved hands stacked on one dressing, directly on the wound; the injured leg is supported on the ground. No embedded object is pictured. Reviewed against the American Red Cross life-threatening external bleeding page. This is an illustration of one branch of the step, not a picture of applying pressure over an embedded object.
+- No lesson or quiz text changed.
+
 ## 2026-12-13: US infant CPR technique artwork and quiz typography
 
 - US infant CPR: a dedicated demonstration diagram is tied to the exact two-thumb step, not to the order or cadence of CPR. Audited separately: one infant manikin on a flat backing, two arms and legs, two adult forearms and hands wrapping around the chest, side-by-side thumb pads below the nipple line. No extra hands; the wrapping fingers are partly occluded by the torso. The previous UK image did not clearly put the thumb pads below that line. The image illustrates only the two-thumb method, not the alternate one-hand option. Checked against the 2025 AHA/AAP Pediatric Basic Life Support guideline and the American Red Cross child and baby CPR page; this is not external clinical sign-off.
