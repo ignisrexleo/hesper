@@ -2,6 +2,13 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: fractures hip keep-warm panel (cold-audit pass)
+
+- **What**: New illustration for Fractures and sprains, card 52 (After a fall: possible hip fracture), step 2. The step text carries `${us?'911':'999'}`, so three bindings cover every rendered variant: "Call 999. …", "Call 911. …", and the common-edition "Call the local emergency number. …" (rest of step identical: keep them still, keep them warm with a coat or blanket, do not move the leg, nothing to eat or drink).
+- **Cold audit (separate inspection pass after generation)**: casualty (older woman, grey bun, cardigan) on her back — left arm extended at her side, right arm bent across her torso over the blanket, two legs extended and unmoved (2 arms / 2 hands / 2 legs, digits normal). Helper (man, t-shirt) kneeling on one knee at her side — left hand gripping the blanket edge at her shoulder, right hand tucking the blanket over her torso, two legs folded (2 arms / 2 hands / 2 legs). 4/4/4 total, occlusions plausible, series style and palette match. Medical check: depicts exactly the taught care — casualty unmoved in the position found, helper keeping her warm; nobody touches or moves the leg; no food or drink. PASS.
+- **Source commit**: (this commit) — **Pages commit**: (paired below)
+- **Verification**: npm test 69/69 green; both builds clean; live step screenshot in the fractures lesson (part 2, step 2) at 390px.
+
 ## 2026-12-13 — Release: quiz distractor batch 6 — number tell (17 items)
 
 - **What**: Second number-tell batch: 17 more questions gained digit-bearing distractors (NHS 111 wrong-priority on UK-only cards, ternary/template number forms on dual-lane cards, 911 delay variants and the real Poison Control number on US cards). Correct options, keys, stems, feedback verbatim. Lane-checked per item: US-only files (911/Poison Control), UK-only cards (NHS 111), common()-path cards (999 wording that transforms to 911), dual-lane templates (${number} / us? ternaries). One stale CSV row turned out already fixed in an earlier batch. Number-tell remaining: ~53 by strict scan. Clarification for the count discrepancy: the "35" figure was the audit CSV's narrow number class (clinical-parameter numbers like "20 minutes"); the strict scan of 83 was wider (any digit in the correct option, including emergency numbers and ${number} templates). The tail did not grow — the ruler changed.
