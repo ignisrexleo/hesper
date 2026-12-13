@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-13: AED illustration in US infant CPR
+
+- Reuse the existing AED power illustration on the exact final US infant CPR step. The image shows a device only, with its power control highlighted. It does not show pad placement, anatomy, CPR technique or when to interrupt compressions. The lesson text is unchanged. No native app package change.
+
 ## 2026-12-13: Context quiz typography
 
 - Converted four already-authored quantities in UK context distractors to digits, without changing the timing, rationale, answer key, or clinical action. The four cases are child CPR at school, seizures at school and at a station, and suspected stroke at home. This removes four cases where only the correct option contains a digit. The other context candidates still need review.
