@@ -2,6 +2,12 @@
 
 Hesper is a first-aid training prototype for iOS, Android and the web. It is not a store release or medically reviewed training.
 
+## 2026-12-13 — Release: Browse all training moves below Personalised for you
+
+- **Source commit**: (this commit) — the Train screen now orders hero, Scenario runs, Rapid-fire quiz, then the full Personalised for you section (list plus Add training), with the Browse all training card at the very bottom so it appears only after scrolling through the personalised picks. Card behaviour unchanged (opens the Training library).
+- **Pages commit**: (paired below)
+- **Verification**: 69/69 tests; both builds clean. Visual check at 390px: card absent above the personalised section, present at the bottom, and tapping it opens the Training library.
+
 ## 2026-12-13 — Release: unlock flow with price button and lifetime line
 
 - **Source commit**: (this commit) — locked screens now lead with an "Unlock" button (was "See how to unlock"). The unlock page's primary button shows the confirmed storefront price for the training location (£7.99 UK, $9.99 US; other countries fall back to an unpriced "Unlock all training" until their store price is configured), with "One-time purchase. Lifetime access." beneath it. The web tester marks the price as a preview: "Preview only. No payment is taken; the app store confirms the exact price for your country." Native store-localized pricing (StoreKit / Play Billing localizedPrice) is not yet wired; these are the confirmed anchor prices.
