@@ -33,7 +33,6 @@ import drowningAftercare from './art/drowning-aftercare.png';
 import shockCall from './art/shock-emergency-call.png';
 import cprRate from './art/adult-cpr-rate.png';
 import embeddedObject from './art/embedded-object.png';
-import tourniquetApply from './art/tourniquet-apply.png';
 import tourniquetHandover from './art/tourniquet-handover.png';
 import directPressure from './art/wound-direct-pressure.png';
 import shockKeepWarm from './art/shock-keep-warm.png';
@@ -73,12 +72,6 @@ const matches: readonly FeedbackMatch[] = [
     correct: 'Ask the other person to call 999 while you apply firm direct pressure with clean material if available',
     feedback: 'Call and apply firm direct pressure right away. Use clean material if there is no dressing.',
     art: {src: shockPressureCall, alt: 'A helper kneels and presses both hands firmly on a bleeding forearm wound through a dressing while a bystander behind them makes an emergency phone call.'},
-  },
-  {
-    stem: 'A leg is bleeding heavily even with firm direct pressure. Someone is on the 999 call and a tourniquet is available. What next?',
-    correct: 'Use the tourniquet above the wound and record the time',
-    feedback: 'When direct pressure does not stop life-threatening limb bleeding, use a tourniquet as soon as possible.',
-    art: {src: tourniquetApply, alt: 'A kneeling helper applies a windlass tourniquet around a seated casualty’s thigh above a bleeding shin wound, clear of the knee.'},
   },
   {
     stem: 'Bleeding has stopped after the tourniquet went on. What next?',

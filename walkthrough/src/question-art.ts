@@ -40,12 +40,6 @@ const matches: readonly FeedbackMatch[] = [
     art: {...webArt("shock-pressure-call.png"), alt: 'A helper kneels and presses both hands firmly on a bleeding forearm wound through a dressing while a bystander behind them makes an emergency phone call.'},
   },
   {
-    stem: 'A leg is bleeding heavily even with firm direct pressure. Someone is on the 999 call and a tourniquet is available. What next?',
-    correct: 'Use the tourniquet above the wound and record the time',
-    feedback: 'When direct pressure does not stop life-threatening limb bleeding, use a tourniquet as soon as possible.',
-    art: {...webArt("tourniquet-apply.png"), alt: 'A kneeling helper applies a windlass tourniquet around a seated casualty’s thigh above a bleeding shin wound, clear of the knee.'},
-  },
-  {
     stem: 'Bleeding has stopped after the tourniquet went on. What next?',
     correct: 'Leave it on and tell the ambulance crew when it went on',
     feedback: 'Only a healthcare professional should release a tourniquet.',

@@ -37,6 +37,12 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     assert.equal(feedbackArt(base.tap),undefined);
     assert.match(feedbackArt(base.sc)?.src??'',/infant-back-blows/);
    }
+   if(locale==='United Kingdom'&&mod.id==='bleeding'&&base.n===9){
+    const index=base.steps.findIndex((step:string)=>step.startsWith('For life-threatening arm or leg bleeding not controlled by direct pressure'));
+    assert.notEqual(index,-1);
+    assert.equal(lessonArt(base,index),undefined);
+    assert.equal(feedbackArt(base.sc),undefined);
+   }
    if(mod.id==='cpr-adult'&&base.n===1){
     const cabin=parts.find(p=>p.id==='adult-cpr-cabin-alert-v1')!.card;
     assert.match(lessonArt(cabin,0)?.src??'',/alert-cabin-crew/);

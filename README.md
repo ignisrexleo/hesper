@@ -1,5 +1,11 @@
 # Hesper
 
+## 2026-12-13: Remove misleading tourniquet artwork
+
+- Removed the UK tourniquet application illustration from the lesson and its matching feedback in the web tester and native source. The image placed the strap on the knee side of the pictured wound, contrary to the lesson, and the alt text misidentified the wound. The step and feedback are text-only; their wording and scoring are unchanged.
+- Held the new US infant CPR response-check draft. It showed contact too close to the toes and the far manikin arm was not clear enough to approve.
+- Only the web tester was deployed. No changes to native packages or stores.
+
 ## Public release gate: Clinical review of quiz choices
 
 The live web tester is for testing. Before public release, a clinician should review these questions with their stems, all options, scoring and feedback in each applicable edition. Check the rendered local wording, not only the source strings. The native curriculum is older and UK-based; it needs its own review rather than assuming web parity.

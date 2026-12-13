@@ -66,7 +66,6 @@ import speech from './art/c13-sc.png';
 import lowSugar from './art/no-food-drink.png';
 import embeddedObject from './art/embedded-object.png';
 import pressureDressing from './art/pressure-dressing.png';
-import tourniquetApply from './art/tourniquet-apply.png';
 import tourniquetTighten from './art/tourniquet-tighten.png';
 import tourniquetSecond from './art/tourniquet-second.png';
 import shockPressureCall from './art/shock-pressure-call.png';
@@ -90,7 +89,6 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [8,'Apply firm, direct pressure to the bleeding site. Use a dressing if you have one or clean material if you do not.',{src:directPressure,alt:'A helper presses a folded dressing directly onto a bleeding thigh wound.'}],
  [8,'If something is stuck in the wound, do not pull it out. Apply pressure either side of it.',{src:embeddedObject,alt:'A first-aider kneels beside a seated casualty and presses firmly with both hands on either side of an object embedded in the casualty\'s forearm wound, keeping pressure around it without touching it.'}],
  [8,'Once the bleeding is controlled, apply a pressure dressing. If life-threatening bleeding from an arm or leg is not controlled by direct pressure, follow the call handler and see the tourniquet guidance.',{src:pressureDressing,alt:'A first-aider wraps a roller bandage firmly around a casualty\'s forearm over a wound dressing, spiralling it to secure a pressure dressing while the casualty supports the arm.'}],
- [9,'For life-threatening arm or leg bleeding not controlled by direct pressure, use a tourniquet as soon as possible if one is available. Make sure 999 has been called and follow the call handler.',{src:tourniquetApply,alt:'A kneeling helper applies a windlass tourniquet around a seated casualty\'s thigh above a bleeding shin wound, clear of the knee.'}],
  [9,'Tighten it until bleeding stops. It may hurt. Note the time it was applied and tell the ambulance crew.',{src:tourniquetTighten,alt:'A helper kneels and tightens a windlass tourniquet on a casualty\'s upper arm while the casualty winces.'}],
  [9,'Do not loosen it. Only a healthcare professional should release it. A second tourniquet may be needed above the first.',{src:tourniquetSecond,alt:'Close view of a casualty\'s thigh with two windlass tourniquets applied one above the other on the upper leg while a helper holds the second tourniquet\'s strap.'}],
  [8,'If someone is bleeding heavily, ask a helper to call the local emergency number while you help the injured person.',{src:shockCall,alt:'A helper calls for an ambulance.'}],

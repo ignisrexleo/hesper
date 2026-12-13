@@ -144,8 +144,6 @@ import a70 from './art-web/stroke-droop-call-440.webp';
 import b70 from './art-web/stroke-droop-call-880.webp';
 import a71 from './art-web/stroke-face-440.webp';
 import b71 from './art-web/stroke-face-880.webp';
-import a72 from './art-web/tourniquet-apply-440.webp';
-import b72 from './art-web/tourniquet-apply-880.webp';
 import a73 from './art-web/tourniquet-handover-440.webp';
 import b73 from './art-web/tourniquet-handover-880.webp';
 import a74 from './art-web/tourniquet-placement-440.webp';
@@ -239,7 +237,6 @@ const images={
  "stroke-arms.png":{src:a69, high:b69},
  "stroke-droop-call.png":{src:a70, high:b70},
  "stroke-face.png":{src:a71, high:b71},
- "tourniquet-apply.png":{src:a72, high:b72},
  "tourniquet-handover.png":{src:a73, high:b73},
  "tourniquet-placement.png":{src:a74, high:b74},
  "tourniquet-second.png":{src:a75, high:b75},
