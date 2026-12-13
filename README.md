@@ -1,5 +1,10 @@
 # Hesper
 
+## 2026-12-13: US infant choking, unresponsive feedback illustration
+
+- Reuse the already-inspected two-thumb infant CPR manikin illustration after the exact US question “An infant becomes unresponsive while you are helping them.” The feedback says to start CPR with chest compressions, which is what the picture shows. The “only remove an object you can see” clause is not depicted; the image illustrates the primary action, consistent with the existing lesson binding on the same step text. This is not clinical sign-off.
+- Feedback only; no image before answering and no core lesson coverage or wording changes. The chest-thrust candidate stays unbound: at full size it shows both hands on the chest while the step prescribes the heel of one hand, and the infant reads unresponsive rather than actively choking.
+
 ## 2026-12-13: US severe bleeding, embedded-object feedback
 
 - Reuse the existing forearm illustration after the exact US embedded-glass question. The full-size check shows the two hands pressing through separate dressings, with the glass visible between them and neither hand touching it. Both people have two traceable arms and two legs; one of the kneeling helper’s feet is occluded by the body. [American Red Cross](https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external) supports pressure around the embedded object. This is not clinical sign-off.

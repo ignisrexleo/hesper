@@ -40,6 +40,9 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     assert.notEqual(thrusts,-1);
     assert.match(lessonArt(base,compressions)?.src??'',/us-infant-cpr-two-thumb/);
     assert.equal(lessonArt(base,thrusts),undefined);
+    assert.match(base.sc.q,/becomes unresponsive while you are helping/);
+    assert.match(feedbackArt(base.sc)?.src??'',/us-infant-cpr-two-thumb/);
+    assert.equal(feedbackArt({...base.sc,why:base.sc.why+' Changed.'}),undefined);
    }
    if(locale==='United Kingdom'&&mod.id==='choking-baby'&&base.n===7){
     const index=base.steps.findIndex((step:string)=>step.includes('use both thumbs to give up to 5 sharp chest thrusts'));

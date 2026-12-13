@@ -409,5 +409,11 @@ const matches: readonly FeedbackMatch[] = [
     feedback: 'Opening the airway takes priority over limiting neck movement.',
     art: {...webArt("headspine-airway.png"), alt: 'A helper kneels at the head of an unresponsive adult lying on their back and gently opens their airway, fingertips under the chin and one hand at the forehead, moving the head as little as possible.'},
   },
+  {
+    stem: 'An infant becomes unresponsive while you are helping them. What should you do?',
+    correct: 'Begin CPR with chest compressions on a firm, flat surface',
+    feedback: 'Once unresponsive, start CPR with chest compressions. Only remove an object you can see.',
+    art: {...webArt("us-infant-cpr-two-thumb.png"), alt: 'Two thumbs side by side on the centre of an infant CPR training manikin’s chest, just below the nipple line, with the remaining fingers wrapped around the chest for support.'},
+  },
 ];
 export const feedbackArt = (q: Q) => matchFeedbackArt(matches, q);
