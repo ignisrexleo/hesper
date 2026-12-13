@@ -1,5 +1,10 @@
 # Hesper
 
+## 2026-12-13: Regression check for localized quiz options
+
+- Every test run checks the UK and US web lesson and browsable-context questions through the production emergency-number and English wording transforms. The matrix crosses all current place-picker choices (and no place) with the English styles available through onboarding. That also covers changing Training location independently of onboarding.
+- The check fails on duplicate or empty rendered choices, unresolved number placeholders, or a changed answer index. It does not assess clinical correctness or require adding numbers to distractors. No learner-facing copy or deployment changes.
+
 ## 2026-12-13: US infant CPR compression rate illustration
 
 - Reuse the stopwatch pictogram on the exact US infant CPR compression-rate step. The face reads 100 to 120 a minute, matching the lesson and [AHA pediatric basic life support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-basic-life-support). The pictogram has no anatomy and depicts the rate only, not depth, hand position or breathing. No text, scoring or native changes.
