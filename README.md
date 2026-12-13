@@ -3,7 +3,7 @@
 ## 2026-12-13: Native quiz distractor parity removes unique-digit answer cues
 
 - In the native source, 27 practice questions had a correct option that was the only choice containing a digit, so the answer could be pattern-matched without reading. Each now adopts the existing Pages distractors verbatim at the same positions: stems, answer keys, correct options and feedback are untouched, and no new wording or numbers were invented. UK core unique-digit cues drop from 22 to 0 (US and unset core from 1 to 0), with no duplicate or empty options after locale rendering.
-- Exact native-to-web question parity rises from 25/49 to 47/49 UK core and from 109/114 to 114/114 UK context variants.
+- Exact native-to-web question parity rises from 25/49 to 49/49 UK core and from 109/114 to 114/114 UK context variants. The final two core gaps (heatstroke and hypothermia cards) closed the same way, each adopting the existing Pages distractor verbatim with no other text changed.
 - The 20 remaining UK context cues (for example marine VHF Channel 16 alerts and 999-cued workplace variants) are identical between native and web, so they have no safe copy fix. They stay flagged in this release gate rather than gaining a plausible emergency number; `tests/quiz-parity.test.ts` pins the flagged set so any new cue fails the suite.
 
 ## 2026-12-13: US infant choking, unresponsive feedback illustration

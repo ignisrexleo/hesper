@@ -93,3 +93,21 @@ test('native quiz unique-digit cues: core is clean in every edition, remaining U
     assert.deepEqual([...flagged].sort(),pinned.sort());
   }finally{await native.close();}
 });
+
+test('native and UK Pages keep the same existing heat and cold answers and feedback after the distractor parity fix', async()=>{
+  const {createServer}=await import('vite');
+  const root=process.cwd();
+  const native=await createServer({root,server:{middlewareMode:true,ws:false},appType:'custom',logLevel:'error'});
+  const pages=await createServer({root:`${root}/walkthrough`,server:{middlewareMode:true,ws:false},appType:'custom',logLevel:'error'});
+  try{
+    const {CLINICAL_DRAFT}=await native.ssrLoadModule('/src/clinical.ts');
+    const {regionalCards}=await pages.ssrLoadModule('/src/regional-training.ts');
+    const {practiceQuestion}=await native.ssrLoadModule('/src/practice-locale.ts');
+    const card=(CLINICAL_DRAFT as any)['heat-cold'].find((c:{n:number})=>c.n===21);
+    const web=regionalCards('heat-cold','United Kingdom').find((c:{n:number})=>c.n===21);
+    assert.deepEqual(practiceQuestion(card.tap,'United Kingdom'),web.tap);
+    assert.deepEqual(practiceQuestion(card.sc,'United Kingdom'),web.sc);
+    assert.equal(card.tap.o[card.tap.a],'Call 999 now and start cooling');
+    assert.equal(card.sc.o[card.sc.a],'Call for emergency help, shelter them and wrap them in dry layers');
+  }finally{await Promise.all([native.close(),pages.close()]);}
+});
