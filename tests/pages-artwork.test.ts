@@ -110,6 +110,10 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     assert.equal(lessonArt(base,3)?.alt,'If trained and able to give breaths: 30 compressions followed by 2 breaths.');
     assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===3?step+' Changed.':step)},3),undefined);
    }
+   if(locale==='US'&&mod.id==='cpr-adult'&&base.n===1){
+    assert.equal(lessonArt(base,1)?.alt,'Adult does not respond and is not breathing normally or only gasping: treat as cardiac arrest. Do not stop to check a pulse.');
+    assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===1?step+' Changed.':step)},1),undefined);
+   }
    if(mod.id==='cpr-adult'&&base.n===1){
     const cabin=parts.find(p=>p.id==='adult-cpr-cabin-alert-v1')!.card;
     assert.match(lessonArt(cabin,0)?.src??'',/alert-cabin-crew/);

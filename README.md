@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-14: US adult CPR, cardiac arrest recognition
+
+- Added a decision graphic to the exact US lay-rescuer recognition step. It keeps the two conditions joined, treats gasping as abnormal breathing, and repeats the instruction not to stop to check a pulse. It does not depict a breathing or pulse check. Checked against [AHA Adult Basic Life Support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support). Canonical web only; authored steps, quiz, UK and native source, and the separate walkthrough are unchanged. Clinical review remains a release gate.
+
 ## 2026-12-14: US adult CPR, compressions-only fallback
 
 - Added a conditional reminder to the exact US adult CPR fallback step. It pairs continuing chest compressions with following the dispatcher and AED prompts, without showing anatomy, altering the instructions or applying the fallback to other lessons. Checked against [AHA Adult Basic Life Support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support). Canonical web only; UK, native source, the separate walkthrough and quiz content are unchanged. Clinical review remains a release gate.
