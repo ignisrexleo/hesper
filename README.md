@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-14: US recovery position, breathing changes
+
+- Added a decision graphic to the exact US monitoring step. It keeps checking breathing as the default and only shows the turn and CPR direction when breathing stops or becomes gasping. The graphic shows no positioning or CPR technique. Checked against the [American Red Cross](https://www.redcross.org/take-a-class/resources/learn-first-aid/unresponsive-and-breathing-person) and [2024 AHA and Red Cross First Aid Guidelines](https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines). Canonical web only. Authored wording, quizzes, UK, native source and the separate walkthrough are unchanged. Clinical review remains a release gate.
+
 ## 2026-12-14: US adult CPR, cardiac arrest recognition
 
 - Added a decision graphic to the exact US lay-rescuer recognition step. It keeps the two conditions joined, treats gasping as abnormal breathing, and repeats the instruction not to stop to check a pulse. It does not depict a breathing or pulse check. Checked against [AHA Adult Basic Life Support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support). Canonical web only; authored steps, quiz, UK and native source, and the separate walkthrough are unchanged. Clinical review remains a release gate.

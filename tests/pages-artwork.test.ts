@@ -33,6 +33,10 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
    const parts=[coreCase(base),...browsablePracticeCases(base,mod.id,locale,[])];
    for(const {card} of parts){card.steps.forEach((_:string,i:number)=>visit(lessonArt(card,i)));for(const q of [card.tap,card.sc,card.x])if(q)visit(feedbackArt(q));}
    if(locale==='US'&&mod.id==='recovery'&&base.n===10){
+    const monitor=base.steps.findIndex((step:string)=>step.startsWith('Keep checking breathing.'));
+    assert.notEqual(monitor,-1);
+    assert.equal(lessonArt(base,monitor)?.alt,'Keep checking breathing. If breathing stops or they only gasp, roll them onto their back and start CPR. Follow the dispatcher.');
+    assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===monitor?step+' Changed.':step)},monitor),undefined);
     assert.match(base.steps[0],/check breathing and get emergency help/);
     assert.match(lessonArt(base,0)?.src??'',/shock-emergency-call/);
     assert.equal(lessonArt({...base,steps:[base.steps[0]+' Changed.',...base.steps.slice(1)]},0),undefined);

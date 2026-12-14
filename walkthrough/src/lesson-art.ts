@@ -1,6 +1,7 @@
 import {webArt} from './art-web';
 import type {Card} from './cards';
 import {originalUSArtStep} from './regional-training';
+import recoveryBreathing from './art/recovery-breathing-decision.svg';
 import call from './art/call-help.svg';
 import adultCprRecognition from './art/adult-cpr-recognition.svg';
 import adultCprCycle from './art/adult-cpr-cycle.svg';
@@ -17,6 +18,7 @@ const foundationsHandoverArt={...webArt("foundations-handover.png"),alt:'A first
 const infantCompressionsArt={...webArt("us-infant-cpr-two-thumb.png"),alt:"Two thumbs side by side on the centre of an infant CPR training manikin’s chest, just below the nipple line, with the remaining fingers wrapped around the chest for support."};
 const compressionRateArt={...webArt("adult-cpr-rate.png"),alt:'A stopwatch reads 100 to 120 a minute.'};
 const patterns:ReadonlyArray<[number,string,Art]>=[
+ [10,'Keep checking breathing. If breathing stops or is only gasping, roll them onto their back and start CPR. Follow the dispatcher.',{src:recoveryBreathing,alt:'Keep checking breathing. If breathing stops or they only gasp, roll them onto their back and start CPR. Follow the dispatcher.'}],
  [1,'If they do not respond and are not breathing normally or are only gasping, treat it as cardiac arrest. Do not stop to check a pulse.',{src:adultCprRecognition,alt:'Adult does not respond and is not breathing normally or only gasping: treat as cardiac arrest. Do not stop to check a pulse.'}],
  [2,'If you are not trained or cannot give breaths, keep giving chest compressions. Follow the dispatcher’s directions and the AED prompts.',{src:adultCprFallback,alt:'Not trained or unable to give breaths? Keep giving chest compressions. Follow the dispatcher and AED prompts.'}],
  [2,'If you are trained and able to give rescue breaths, give 30 compressions followed by 2 breaths. Give each breath over about 1 second, just enough for the chest to rise.',{src:adultCprCycle,alt:'If trained and able to give breaths: 30 compressions followed by 2 breaths.'}],
