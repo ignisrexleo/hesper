@@ -1,5 +1,12 @@
 # Hesper
 
+## 2026-12-14: US infant choking, chest-thrust step illustration
+
+- New generated panel (draft D of four) bound to the exact US infant choking step “If they are still choking, turn them face up with the head supported and lower than the chest. Give up to 5 quick chest thrusts on the breastbone with the heel of one hand. Never give an infant abdominal thrusts.” Web and native. Step wording, scoring and quiz content unchanged.
+- Gate 1, full-size anatomy review (separate pass after generation, every limb counted): woman two arms (right arm descends to the thrusting hand; left forearm runs under the infant with the hand cupping the back of the head, fingernails visible, fingers clear of the mouth and throat), two hands, two legs seated. Infant face up along the forearm: two arms (one across the belly, one along the side, both hands visible), two legs with both feet on her lap. Awake: eyes open, mouth closed and empty. Head supported, angled down, unmistakably lower than the chest. The thrusting hand: palm heel on the breastbone (high-centre), wrist bent back, four fingers and thumb lifted clear of the chest; one hand only touches the chest. No hover, no motion lines, no extra digits; occlusions plausible; style, line weight and people match the infant panel series.
+- Gate 2, learner-size render check at 342px and 272px before deployment: face-up orientation, head-low angle, one hand on the chest and one supporting the head all read without this audit. Drafts A and B failed anatomy (thrusting hand hovering), draft C failed placement (flat hand high near the throat).
+- Not clinical sign-off. [American Red Cross infant choking](https://www.redcross.org/take-a-class/resources/learn-first-aid/infant-choking) describes chest thrusts for an infant who is still choking after back blows.
+
 ## 2026-12-13: US infant choking back-blow panel withdrawn after mobile-size recheck
 
 - Rechecked the shipped back-blow panel at the sizes learners see (342px and 272px rendered). Three teaching points from the step did not read without the written audit: the infant’s head did not read unmistakably lower than the chest, the torso could read as turned toward the viewer rather than face down, and the jaw-supporting hand merged into the chin and neck lines. An illustration that needs its audit to explain it fails the teaching bar, so the binding is removed on web and native and the step is text-only again. Lesson wording, quiz content and the other infant choking bindings are unchanged.

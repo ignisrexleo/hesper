@@ -1,4 +1,5 @@
 import usInfantThumbs from './art/us-infant-cpr-two-thumb.png';
+import usInfantHeelThrusts from './art/us-infant-heel-thrusts.png';
 import fractureChildSling from './art/fracture-child-sling.png';
 import cprHands from './art/cpr-hands.png';
 import cprRate from './art/adult-cpr-rate.png';
@@ -110,6 +111,7 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [4,'Check it is safe. Speak to the child and gently touch them to check for a response.',{src:childCheckResponse,alt:'A child lies on their back while an adult kneels beside them, leans over and speaks to them, gently touching their shoulder to check for a response.'}],
  [4,'If they do not respond, call 999 immediately on speaker and follow the call handler.',{src:call,alt:'A phone with the speaker on.'}],
  [5,'Continue cycles of 30 compressions and 2 breaths. If you cannot give breaths, keep giving chest compressions and follow the dispatcher. Use the AED as soon as it is ready and follow its prompts.',{src:aed,alt:'An AED with the power button highlighted.'}],
+ [7,'If they are still choking, turn them face up with the head supported and lower than the chest. Give up to 5 quick chest thrusts on the breastbone with the heel of one hand. Never give an infant abdominal thrusts.',{src:usInfantHeelThrusts,alt:'A seated woman supports a choking infant face up along her forearm with the head supported and lower than the chest, while the heel of her other hand presses the breastbone with the fingers lifted clear.'}],
  [5,'Use two thumbs side by side just below the nipple line and wrap your fingers around the chest for support. If you cannot encircle the chest or reach the depth, use the heel-of-one-hand technique.',{src:usInfantThumbs,alt:'Two thumbs side by side on the centre of an infant CPR training manikin’s chest, just below the nipple line, with the remaining fingers wrapped around the chest for support.'}],
  [5,'Check it is safe. Speak to and gently touch the baby to check for a response.',{src:babyCheckResponse,alt:'A baby lies on their back on a firm surface while an adult kneels beside them, leans over and speaks to the baby, gently touching the baby’s shoulder to check for a response.'}],
  [5,'If there is no response, call 999 immediately on speaker and follow the call handler.',{src:call,alt:'A phone with the speaker on.'}],

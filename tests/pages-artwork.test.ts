@@ -39,7 +39,8 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     assert.notEqual(compressions,-1);
     assert.notEqual(thrusts,-1);
     assert.match(lessonArt(base,compressions)?.src??'',/us-infant-cpr-two-thumb/);
-    assert.equal(lessonArt(base,thrusts),undefined);
+    assert.match(lessonArt(base,thrusts)?.src??'',/us-infant-heel-thrusts/);
+    assert.equal(lessonArt({...base,steps:base.steps.map((st:string,i:number)=>i===thrusts?st+' Changed.':st)},thrusts),undefined);
     const backBlows=base.steps.findIndex((step:string)=>step.startsWith('Support the infant face down'));
     assert.notEqual(backBlows,-1);
     assert.equal(lessonArt(base,backBlows),undefined);
