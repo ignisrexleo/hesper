@@ -1,5 +1,10 @@
 # Hesper
 
+## 2026-12-14: US adult CPR, compressions and breaths sequence
+
+- Added a two-box graphic to the exact US adult CPR step for learners trained and able to give breaths. It restates the authored order and counts without depicting anatomy, hand placement or a breathing technique. The original qualification and breath timing remain in the step text. This binding applies to the canonical web lesson only; UK, native source and the older walkthrough are unchanged.
+- Checked the 30:2 sequence against [American Red Cross CPR steps](https://www.redcross.org/take-a-class/cpr/performing-cpr/cpr-steps) and the distinction between trained and untrained rescuers against [AHA Adult Basic Life Support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support). No clinical sign-off implied.
+
 ## 2026-12-14: US recovery position, getting emergency help
 
 - Bound the existing caller and ambulance illustration to the exact first US recovery-position step. It shows only the emergency call. It does not show positioning or imply that someone who is only gasping belongs in the recovery position; that decision remains in the unchanged lesson text. Canonical web only because the native lesson tree does not include the exact US step. UK, scores, quiz and the older walkthrough are unchanged.

@@ -19,6 +19,10 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
    assert.ok(art.alt.trim());
    for(const url of [art.src,art.high]){
     if(!url||url.startsWith('data:image/svg+xml,'))continue;
+    if(url.startsWith('data:image/svg+xml;base64,')){
+     assert.match(Buffer.from(url.split(',')[1]!, 'base64').toString('utf8'), /^<svg[\s>]/);
+     continue;
+    }
     assert.match(url,/^\/src\/art-web\/.+-(?:440|880)\.webp$/);
     if(local.has(url))continue;
     local.add(url);
@@ -97,6 +101,11 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     assert.notEqual(placement,-1);
     assert.equal(lessonArt(base,placement),undefined);
     assert.equal(feedbackArt(base.sc),undefined);
+   }
+   if(locale==='US'&&mod.id==='cpr-adult'&&base.n===2){
+    assert.match(base.steps[3],/If you are trained and able/);
+    assert.equal(lessonArt(base,3)?.alt,'If trained and able to give breaths: 30 compressions followed by 2 breaths.');
+    assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===3?step+' Changed.':step)},3),undefined);
    }
    if(mod.id==='cpr-adult'&&base.n===1){
     const cabin=parts.find(p=>p.id==='adult-cpr-cabin-alert-v1')!.card;

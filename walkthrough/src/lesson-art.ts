@@ -2,6 +2,7 @@ import {webArt} from './art-web';
 import type {Card} from './cards';
 import {originalUSArtStep} from './regional-training';
 import call from './art/call-help.svg';
+import adultCprCycle from './art/adult-cpr-cycle.svg';
 import aed from './art/aed-power.svg';
 import tourniquetEquipment from './art/tourniquet-equipment.svg';
 import timeHandover from './art/time-handover.svg';
@@ -14,6 +15,7 @@ const foundationsHandoverArt={...webArt("foundations-handover.png"),alt:'A first
 const infantCompressionsArt={...webArt("us-infant-cpr-two-thumb.png"),alt:"Two thumbs side by side on the centre of an infant CPR training manikin’s chest, just below the nipple line, with the remaining fingers wrapped around the chest for support."};
 const compressionRateArt={...webArt("adult-cpr-rate.png"),alt:'A stopwatch reads 100 to 120 a minute.'};
 const patterns:ReadonlyArray<[number,string,Art]>=[
+ [2,'If you are trained and able to give rescue breaths, give 30 compressions followed by 2 breaths. Give each breath over about 1 second, just enough for the chest to rise.',{src:adultCprCycle,alt:'If trained and able to give breaths: 30 compressions followed by 2 breaths.'}],
  [28,'Tell the dispatcher or arriving responders exactly where you are, what happened, what changed, and what care you gave. Give times you actually know, and say if a time is an estimate or unknown.',foundationsHandoverArt],
  [28,'Tell the call handler or arriving responders exactly where you are, what happened, what changed, and what care you gave. Give times you actually know, and say if a time is an estimate or unknown.',foundationsHandoverArt],
 

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="270" viewBox="0 0 600 270">
+  <rect x="0" y="0" width="600" height="270" rx="24" fill="#fff"/>
+  <text x="300" y="27" fill="#152d51" text-anchor="middle" font-family="system-ui,sans-serif" font-size="25" font-weight="700">If trained and able to give breaths</text>
+  <g fill="none" stroke="#152d51" stroke-width="5">
+    <rect x="20" y="38" width="250" height="182" rx="22"/>
+    <rect x="330" y="38" width="250" height="182" rx="22"/>
+    <path d="M280 128h39m-12-12 12 12-12 12" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="#152d51" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700">
+    <text x="145" y="121" font-size="76">30</text><text x="145" y="168" font-size="28">Compressions</text>
+    <text x="455" y="121" font-size="76">2</text><text x="455" y="168" font-size="28">Breaths</text>
+  </g>
+</svg>
