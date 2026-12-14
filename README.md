@@ -1,5 +1,10 @@
 # Hesper
 
+## 2026-12-13: US infant choking back-blow panel withdrawn after mobile-size recheck
+
+- Rechecked the shipped back-blow panel at the sizes learners see (342px and 272px rendered). Three teaching points from the step did not read without the written audit: the infant’s head did not read unmistakably lower than the chest, the torso could read as turned toward the viewer rather than face down, and the jaw-supporting hand merged into the chin and neck lines. An illustration that needs its audit to explain it fails the teaching bar, so the binding is removed on web and native and the step is text-only again. Lesson wording, quiz content and the other infant choking bindings are unchanged.
+- The draft stays on disk as a held candidate (not imported, not bound), alongside the other held infant panels. A future regeneration needs a composition that reads head-down and face-down at 300px: a steeper head-down angle and a clearer silhouette before any new audit.
+
 ## 2026-12-13: US infant choking, back-blow step illustration
 
 - New generated panel (draft C of three) bound to the exact US infant choking step “Support the infant face down along your forearm or thigh, with the head lower than the chest. Support the head and neck. Give up to 5 firm back blows between the shoulder blades with the heel of your hand.” Web and native. Step wording, scoring and quiz content unchanged.
