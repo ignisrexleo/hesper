@@ -33,6 +33,11 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     assert.match(lessonArt(base,2)?.src??'',/us-infant-cpr-two-thumb/);
     assert.equal(lessonArt(base,3),undefined);
    }
+   if(locale==='US'&&mod.id==='choking'&&base.n===6){
+    assert.match(base.steps[1],/call on speaker/);
+    assert.equal(lessonArt(base,1)?.alt,'A phone with the speaker on.');
+    assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===1?step+' Changed.':step)},1),undefined);
+   }
    if(locale==='US'&&mod.id==='choking-baby'&&base.n===7){
     const compressions=base.steps.findIndex((step:string)=>step.startsWith('If the infant becomes unresponsive'));
     const thrusts=base.steps.findIndex((step:string)=>step.includes('Give up to 5 quick chest thrusts'));

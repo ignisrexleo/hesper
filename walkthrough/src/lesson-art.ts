@@ -28,6 +28,7 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [3,'If another person brings an AED later, use it as soon as it arrives and follow its prompts.',{src:aed,alt:'An AED with the power button highlighted.'}],
  [3,'Make sure nobody touches the person during analysis or a shock. Restart compressions immediately after the device delivers a shock or says no shock is advised.',{...webArt("aed-stand-clear.png"),alt:'A crossed-out symbol shows hands staying off the person.'}],
  [3,'Use an AED as soon as one is available. Turn it on and follow its prompts.',{src:aed,alt:'An AED with the power button highlighted.'}],
+ [6,'If the person cannot speak, cry, breathe or cough effectively, have someone call 911. If a phone is available and you are alone, call on speaker and begin care.',{src:call,alt:'A phone with the speaker on.'}],
  [6,'If someone is choking but can cough effectively, encourage them to cough. Stay with them and watch for the cough becoming ineffective.',{...webArt("c06-sc.png"),alt:'An adult stays beside a child who is able to cough.'}],
  [13,'If known, tell the call handler when symptoms started. Stay with them and follow the call handler.',{...webArt("c13-sc.png"),alt:'A helper notes the time and calls for help.'}],
  [18,'If they cannot swallow safely or are unresponsive, give nothing by mouth. If you are a bystander without glucagon or you do not know how to use it, call 999. Follow the call handler and check whether they are breathing normally.',{...webArt("no-food-drink.png"),alt:'A symbol for no food or drink by mouth.'}],

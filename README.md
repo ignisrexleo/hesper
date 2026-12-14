@@ -1,5 +1,10 @@
 # Hesper
 
+## 2026-12-14: US adult and child choking, speakerphone graphic
+
+- The existing phone and sound-wave graphic now illustrates the exact US choking step about getting emergency help. It shows only the speakerphone cue and no rescue technique, emergency number or on-screen controls. The UK lesson and original US step wording are unchanged. This is a canonical web binding; the current native lesson tree does not contain that US step.
+- Source check: [American Red Cross adult and child choking](https://www.redcross.org/take-a-class/resources/learn-first-aid/adult-child-choking) calls for emergency help when severe signs are present; [Check, Call, Care](https://www.redcross.org/take-a-class/resources/articles/the-three-cs-of-first-aid-check-call-care) explains using speakerphone with the dispatcher. This source check is not clinical sign-off.
+
 ## 2026-12-14: Withdraw UK tourniquet placement binding under the same learner-size standard
 
 - The same tourniquet placement image fails the learner-size standard for the UK caption: at the size learners see, the wound, strap and knee cannot be clearly distinguished relative to each other, so the above-the-wound, clear-of-the-joint teaching point does not survive. The UK binding (“Place the tourniquet 5 to 7 cm above the wound, not over a joint.”) is withdrawn on web and native and the step is verified text-only live. Lesson wording unchanged. The image is held for all placement captions pending a redesign with landmark separation readable at 320px.
