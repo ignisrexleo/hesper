@@ -60,6 +60,13 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     assert.match(lessonArt(base,2)?.src??'',/us-infant-cpr-two-thumb/);
     assert.equal(lessonArt(base,3),undefined);
    }
+   if(mod.id==='poisoning'&&base.n===54){
+    if(locale==='US'){
+     assert.match(base.steps[2],/detector near sleeping areas/);
+     assert.equal(lessonArt(base,2)?.alt,'Carbon monoxide detector: keep one near sleeping areas. Test and replace it as the maker instructs.');
+     assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===2?step+' Changed.':step)},2),undefined);
+    }else assert.equal(lessonArt(base,2),undefined);
+   }
    if(locale==='US'&&mod.id==='poisoning'&&base.n===22){
     assert.match(base.steps[2],/Do not make the person vomit/);
     assert.equal(lessonArt(base,2)?.alt,'Do not make them vomit. Follow your local poison service or emergency dispatcher.');

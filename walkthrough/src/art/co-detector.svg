@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="218" viewBox="0 0 560 218">
+  <rect width="560" height="218" rx="24" fill="#fff"/>
+  <rect x="30" y="24" width="500" height="67" rx="16" fill="#152d51"/>
+  <g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round">
+    <rect x="59" y="37" width="57" height="40" rx="9"/>
+    <path d="M68 68h39"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-weight="700">
+    <text x="87" y="60" text-anchor="middle" font-size="17" fill="#fff">CO</text>
+    <text x="140" y="67" font-size="28" fill="#fff">CO detector</text>
+    <g fill="#152d51" text-anchor="middle">
+      <text x="280" y="129" font-size="30">Keep one near sleeping areas</text>
+      <text x="280" y="166" font-size="27">Test and replace it as</text>
+      <text x="280" y="197" font-size="27">the maker instructs</text>
+    </g>
+  </g>
+</svg>

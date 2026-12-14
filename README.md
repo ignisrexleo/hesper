@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-14: US carbon monoxide detector
+
+- Added an equipment reminder to the exact US carbon monoxide prevention step. It shows a generic detector, repeats the sleeping-area and manufacturer guidance, and does not show an installation position, an emergency action or a number. Checked against [CDC carbon monoxide guidance](https://www.cdc.gov/carbon-monoxide/about/). Canonical web only; lesson wording, quizzes, native source and the separate walkthrough unchanged. Clinical review remains a release gate.
+
 ## 2026-12-14: US poisoning, do not induce vomiting
 
 - Added a reminder graphic to the exact US Poisoning step. It repeats the warning not to induce vomiting and to follow the local poison service or emergency dispatcher, including when US guidance is shown outside the US. No treatment method or phone number is depicted. Checked against [Poison Control first aid](https://www.poison.org/first-aid-for-poisonings). Canonical web only; wording, quizzes, UK, native source and the separate walkthrough unchanged. Clinical review remains a release gate.
