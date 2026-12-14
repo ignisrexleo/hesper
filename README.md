@@ -1,5 +1,10 @@
 # Hesper
 
+## 2026-12-14: US child CPR, AED readiness graphic
+
+- The US child CPR AED step now uses the existing AED power illustration as an equipment cue. No child, pads, or placement appear in the graphic, so it does not imply a pad layout or teach a device-specific child-mode control. The complete authored instruction remains in text. Canonical web only: this exact US step is not in the current native lesson tree. UK lessons and quiz content are unchanged.
+- Checked the existing AED readiness cue against [American Red Cross child and baby CPR](https://www.redcross.org/take-a-class/cpr/performing-cpr/child-baby-cpr) and the recommendation to apply an AED as soon as possible against [AHA and AAP pediatric basic life support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-basic-life-support). This is not clinical sign-off.
+
 ## 2026-12-14: US adult and child choking, speakerphone graphic
 
 - The existing phone and sound-wave graphic now illustrates the exact US choking step about getting emergency help. It shows only the speakerphone cue and no rescue technique, emergency number or on-screen controls. The UK lesson and original US step wording are unchanged. This is a canonical web binding; the current native lesson tree does not contain that US step.
