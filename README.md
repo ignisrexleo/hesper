@@ -1,5 +1,10 @@
 # Hesper
 
+## 2026-12-14: US child CPR, emergency-call illustration
+
+- The exact US child CPR emergency-call step now shows the existing caller and ambulance illustration. It depicts the call alone: a phone held to the ear and an ambulance in a speech bubble. No child, rescue technique, pulse check, or emergency number is shown. The existing text covers breathing, when to call and how to get an AED. Canonical web only; the current native lesson tree lacks the exact US step. No change to wording, scoring or the older walkthrough.
+- Checked the emergency-call cue against [American Red Cross child and baby CPR](https://www.redcross.org/take-a-class/cpr/performing-cpr/child-baby-cpr), which calls for getting help and equipment when a child is unresponsive and not breathing or only gasping. No clinical sign-off implied.
+
 ## 2026-12-14: US child CPR, AED readiness graphic
 
 - The US child CPR AED step now uses the existing AED power illustration as an equipment cue. No child, pads, or placement appear in the graphic, so it does not imply a pad layout or teach a device-specific child-mode control. The complete authored instruction remains in text. Canonical web only: this exact US step is not in the current native lesson tree. UK lessons and quiz content are unchanged.

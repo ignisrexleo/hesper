@@ -29,6 +29,9 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
    const parts=[coreCase(base),...browsablePracticeCases(base,mod.id,locale,[])];
    for(const {card} of parts){card.steps.forEach((_:string,i:number)=>visit(lessonArt(card,i)));for(const q of [card.tap,card.sc,card.x])if(q)visit(feedbackArt(q));}
    if(locale==='US'&&mod.id==='cpr-child'&&base.n===4){
+    assert.match(base.steps[1],/call 911/);
+    assert.match(lessonArt(base,1)?.src??'',/shock-emergency-call/);
+    assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===1?step+' Changed.':step)},1),undefined);
     assert.match(base.steps[5],/Use child pads or child mode if available/);
     assert.equal(lessonArt(base,5)?.alt,'An AED with the power button highlighted.');
     assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===5?step+' Changed.':step)},5),undefined);
