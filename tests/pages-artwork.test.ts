@@ -75,6 +75,9 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     const index=base.steps.findIndex((step:string)=>step.startsWith('For life-threatening arm or leg bleeding not controlled by direct pressure'));
     assert.notEqual(index,-1);
     assert.equal(lessonArt(base,index),undefined);
+    const placement=base.steps.findIndex((step:string)=>step.startsWith('Place the tourniquet 5 to 7 cm'));
+    assert.notEqual(placement,-1);
+    assert.equal(lessonArt(base,placement),undefined);
     assert.equal(feedbackArt(base.sc),undefined);
    }
    if(mod.id==='cpr-adult'&&base.n===1){

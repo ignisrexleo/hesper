@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-14: Withdraw UK tourniquet placement binding under the same learner-size standard
+
+- The same tourniquet placement image fails the learner-size standard for the UK caption: at the size learners see, the wound, strap and knee cannot be clearly distinguished relative to each other, so the above-the-wound, clear-of-the-joint teaching point does not survive. The UK binding (“Place the tourniquet 5 to 7 cm above the wound, not over a joint.”) is withdrawn on web and native and the step is verified text-only live. Lesson wording unchanged. The image is held for all placement captions pending a redesign with landmark separation readable at 320px.
+
 ## 2026-12-14: Withdraw US infant breaths panel and US tourniquet placement binding after learner-size recheck
 
 - Recheck against the exact steps at learner size found both new technique panels ambiguous on their decisive details, so their US bindings are withdrawn on web and native and both steps are verified text-only live. Wording, scoring and quiz content unchanged; coverage counts drop accordingly.
