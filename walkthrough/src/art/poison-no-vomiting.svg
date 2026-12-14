@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="170" viewBox="0 0 560 170">
+  <rect width="560" height="170" rx="24" fill="#fff"/>
+  <rect x="18" y="19" width="524" height="55" rx="15" fill="#152d51"/>
+  <g font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle" fill="#152d51">
+    <text x="280" y="56" font-size="30" fill="#fff">Do not make them vomit</text>
+    <text x="280" y="115" font-size="29">Follow your local poison</text>
+    <text x="280" y="147" font-size="28">service or emergency dispatcher</text>
+  </g>
+</svg>

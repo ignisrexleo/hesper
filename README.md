@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-14: US poisoning, do not induce vomiting
+
+- Added a reminder graphic to the exact US Poisoning step. It repeats the warning not to induce vomiting and to follow the local poison service or emergency dispatcher, including when US guidance is shown outside the US. No treatment method or phone number is depicted. Checked against [Poison Control first aid](https://www.poison.org/first-aid-for-poisonings). Canonical web only; wording, quizzes, UK, native source and the separate walkthrough unchanged. Clinical review remains a release gate.
+
 ## 2026-12-14: US adult and child choking, when to substitute chest thrusts
 
 - Added a decision graphic to the exact US adult/child choking step. It explicitly substitutes chest thrusts for abdominal thrusts in the authored circumstances, keeps the cycle limits and stop conditions visible, and depicts no hand placement or technique. Checked against [American Red Cross adult and child choking guidance](https://www.redcross.org/take-a-class/resources/learn-first-aid/adult-child-choking). Canonical web only; written lesson, quizzes, UK, native source and separate walkthrough unchanged. Clinical review remains a release gate.

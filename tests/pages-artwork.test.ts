@@ -60,6 +60,11 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     assert.match(lessonArt(base,2)?.src??'',/us-infant-cpr-two-thumb/);
     assert.equal(lessonArt(base,3),undefined);
    }
+   if(locale==='US'&&mod.id==='poisoning'&&base.n===22){
+    assert.match(base.steps[2],/Do not make the person vomit/);
+    assert.equal(lessonArt(base,2)?.alt,'Do not make them vomit. Follow your local poison service or emergency dispatcher.');
+    assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===2?step+' Changed.':step)},2),undefined);
+   }
    if(locale==='US'&&mod.id==='choking'&&base.n===6){
     assert.match(base.steps[3],/visibly pregnant or you cannot reach around/);
     assert.equal(lessonArt(base,3)?.alt,'If visibly pregnant or you cannot reach around their abdomen, use chest thrusts instead of abdominal thrusts. Alternate up to 5 back blows and up to 5 thrusts until the blockage clears or they become unresponsive.');
