@@ -1,5 +1,12 @@
 # Hesper
 
+## 2026-12-14: US infant CPR, breaths step illustration
+
+- New generated panel (draft D of four) bound to the exact US infant CPR step “After the first 30 compressions, bring the head to a neutral position. Cover the infant’s mouth and nose with your mouth and give 2 breaths, about 1 second each, enough to make the chest rise.” Web and native. Step wording, scoring and quiz content unchanged.
+- Gate 1, full-size anatomy review (separate pass after generation, every limb counted): woman leans over the infant, two arms, two hands with plausible digit counts (right hand cradles the side and back of the head, thumb and four fingers with visible nails; left hand rests open and flat on the chest, no heel or stacked-hands posture so it cannot read as compressions). Infant supine on a clearly drawn firm flat table: two legs with both feet and toes, one arm visible with the far arm plausibly occluded, face up. The seal: her mouth covers the infant’s lower face over the mouth and nose together; the head is neutral, neither tilted back nor flexed; the chest reads slightly raised. No motion lines, no arrows, no text, no extra props; style, line weight and people match the infant panel series.
+- Gate 2, learner-size render check at 342px and 272px before deployment: supine infant, firm flat surface, head-neutral and the mouth-over-face seal all read without this audit; the open chest hand does not read as compressions at learner size. Drafts A and B failed on an ambiguous seal (mouth coverage of the nose not readable), draft C failed on distracting surface geometry and an incomplete visible limb count.
+- Not clinical sign-off. American Red Cross infant CPR gives 2 breaths after the first 30 compressions, each over about 1 second, enough to make the chest rise, with the head in a neutral position and the rescuer’s mouth covering the infant’s mouth and nose.
+
 ## 2026-12-14: US infant choking, chest-thrust step illustration
 
 - New generated panel (draft D of four) bound to the exact US infant choking step “If they are still choking, turn them face up with the head supported and lower than the chest. Give up to 5 quick chest thrusts on the breastbone with the heel of one hand. Never give an infant abdominal thrusts.” Web and native. Step wording, scoring and quiz content unchanged.

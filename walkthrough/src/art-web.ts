@@ -1,3 +1,5 @@
+import a87 from './art-web/us-infant-rescue-breaths-440.webp';
+import b87 from './art-web/us-infant-rescue-breaths-880.webp';
 import a86 from './art-web/us-infant-heel-thrusts-440.webp';
 import b86 from './art-web/us-infant-heel-thrusts-880.webp';
 import a84 from './art-web/us-infant-cpr-response-check-440.webp';
@@ -206,6 +208,7 @@ const images={
  "foundations-handover.png":{src:a37, high:b37},
  "fracture-support.png":{src:a38, high:b38},
  "fracture-circulation-check.png":{src:a80, high:b80},
+ "us-infant-rescue-breaths.png":{src:a87,high:b87},
  "us-infant-heel-thrusts.png":{src:a86,high:b86},
  "us-infant-cpr-response-check.png":{src:a84,high:b84},
  "us-infant-cpr-two-thumb.png":{src:a83,high:b83},
