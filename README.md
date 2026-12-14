@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-14: US electrical injury warning
+
+- Added a warning graphic to the exact opening U.S. step for electrical injury. It repeats the contact hazard and reminds the learner to call for help and describe the hazard without adding a phone number, procedure or position. Checked against [CDC electrical hazard guidance](https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html). Canonical web only; lesson copy, quizzes, native source and the separate walkthrough unchanged. Clinical review remains a release gate.
+
 ## 2026-12-14: Seizure in a child with a fever
 
 - Added a reminder graphic to the opening step shared by the UK and US editions. It preserves the stay, time, protect and clear-hazards advice and both prohibitions, without depicting a physical technique or adding timings, emergency numbers or treatment. Checked independently against [CDC seizure first aid](https://www.cdc.gov/epilepsy/first-aid-for-seizures/) and [NHS febrile seizure guidance](https://www.nhs.uk/conditions/febrile-seizures/). Canonical web only; lesson copy, quizzes, native source and the separate walkthrough unchanged. Clinical review remains a release gate.

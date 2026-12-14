@@ -60,6 +60,11 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     assert.match(lessonArt(base,2)?.src??'',/us-infant-cpr-two-thumb/);
     assert.equal(lessonArt(base,3),undefined);
    }
+   if(locale==='US'&&mod.id==='electric'&&base.n===20){
+    assert.match(base.steps[0],/still in contact with electricity/);
+    assert.equal(lessonArt(base,0)?.alt,'Still in contact with electricity? Do not touch them. Call emergency services and describe the electrical hazard.');
+    assert.equal(lessonArt({...base,steps:[base.steps[0]+' Changed.',...base.steps.slice(1)]},0),undefined);
+   }
    if(mod.id==='seizures'&&base.n===37){
     assert.match(base.steps[0],/note the start time, move hazards away/);
     assert.equal(lessonArt(base,0)?.alt,'Stay with the child and note the start time. Clear hazards and protect their head. Do not hold the child still or put anything in their mouth.');

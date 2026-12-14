@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="232" viewBox="0 0 560 232">
+  <rect width="560" height="232" rx="24" fill="#fff"/>
+  <rect x="20" y="18" width="520" height="92" rx="16" fill="#782b21"/>
+  <rect x="20" y="122" width="520" height="92" rx="16" fill="#152d51"/>
+  <g font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle" fill="#fff">
+    <text x="280" y="56" font-size="30">Still in contact with power?</text>
+    <text x="280" y="91" font-size="31">Do not touch them</text>
+    <text x="280" y="160" font-size="29">Call emergency services</text>
+    <text x="280" y="195" font-size="28">Describe the electrical hazard</text>
+  </g>
+</svg>
