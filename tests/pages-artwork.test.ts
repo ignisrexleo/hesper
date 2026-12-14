@@ -33,6 +33,9 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
    const parts=[coreCase(base),...browsablePracticeCases(base,mod.id,locale,[])];
    for(const {card} of parts){card.steps.forEach((_:string,i:number)=>visit(lessonArt(card,i)));for(const q of [card.tap,card.sc,card.x])if(q)visit(feedbackArt(q));}
    if(locale==='US'&&mod.id==='recovery'&&base.n===10){
+    assert.match(base.steps[1],/suspected injury to the head, neck or spine/);
+    assert.equal(lessonArt(base,1)?.alt,'Unresponsive and breathing normally and no suspected head, neck or spine injury: place them on their side to help keep the airway clear.');
+    assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===1?step+' Changed.':step)},1),undefined);
     const monitor=base.steps.findIndex((step:string)=>step.startsWith('Keep checking breathing.'));
     assert.notEqual(monitor,-1);
     assert.equal(lessonArt(base,monitor)?.alt,'Keep checking breathing. If breathing stops or they only gasp, roll them onto their back and start CPR. Follow the dispatcher.');

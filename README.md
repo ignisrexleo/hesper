@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-14: US recovery position, when to use side positioning
+
+- Added a decision graphic to the exact US recovery-position step. It joins all three authored conditions: unresponsive, breathing normally, and no suspected head, neck or spine injury. It does not depict the positioning technique or give an alternative instruction for injury. Checked against [2024 AHA and Red Cross First Aid Guidelines](https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines) and [American Red Cross lay guidance](https://www.redcross.org/take-a-class/resources/learn-first-aid/unresponsive-and-breathing-person). Canonical web only; wording, quizzes, UK, native source and separate walkthrough unchanged. Clinical review remains a release gate.
+
 ## 2026-12-14: US recovery position, breathing changes
 
 - Added a decision graphic to the exact US monitoring step. It keeps checking breathing as the default and only shows the turn and CPR direction when breathing stops or becomes gasping. The graphic shows no positioning or CPR technique. Checked against the [American Red Cross](https://www.redcross.org/take-a-class/resources/learn-first-aid/unresponsive-and-breathing-person) and [2024 AHA and Red Cross First Aid Guidelines](https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines). Canonical web only. Authored wording, quizzes, UK, native source and the separate walkthrough are unchanged. Clinical review remains a release gate.

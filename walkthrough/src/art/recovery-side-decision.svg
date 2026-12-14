@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="290" viewBox="0 0 560 290">
+  <rect width="560" height="290" rx="24" fill="#fff"/>
+  <g font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle" fill="#152d51">
+    <text x="280" y="42" font-size="30">Unresponsive</text>
+    <text x="280" y="80" font-size="30">AND breathing normally</text>
+    <text x="280" y="121" font-size="29">AND no suspected injury</text>
+    <text x="280" y="155" font-size="28">to head, neck or spine</text>
+    <rect x="18" y="174" width="524" height="63" rx="14" fill="#152d51"/>
+    <text x="280" y="216" font-size="32" fill="#fff">Place them on their side</text>
+    <text x="280" y="271" font-size="27">To help keep the airway clear</text>
+  </g>
+</svg>
