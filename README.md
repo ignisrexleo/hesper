@@ -1,5 +1,10 @@
 # Hesper
 
+## 2026-12-14: US recovery position, getting emergency help
+
+- Bound the existing caller and ambulance illustration to the exact first US recovery-position step. It shows only the emergency call. It does not show positioning or imply that someone who is only gasping belongs in the recovery position; that decision remains in the unchanged lesson text. Canonical web only because the native lesson tree does not include the exact US step. UK, scores, quiz and the older walkthrough are unchanged.
+- Checked the cue against [American Red Cross guidance for an unresponsive person](https://www.redcross.org/take-a-class/resources/learn-first-aid/unresponsive-and-breathing-person), which distinguishes getting emergency help from deciding whether CPR or the recovery position is appropriate. No clinical sign-off implied.
+
 ## 2026-12-14: US child CPR, emergency-call illustration
 
 - The exact US child CPR emergency-call step now shows the existing caller and ambulance illustration. It depicts the call alone: a phone held to the ear and an ambulance in a speech bubble. No child, rescue technique, pulse check, or emergency number is shown. The existing text covers breathing, when to call and how to get an AED. Canonical web only; the current native lesson tree lacks the exact US step. No change to wording, scoring or the older walkthrough.

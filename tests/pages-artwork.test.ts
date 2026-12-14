@@ -28,6 +28,11 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
   for(const locale of ['United Kingdom','US'])for(const mod of MODULES)for(const base of regionalCards(mod.id,locale)){
    const parts=[coreCase(base),...browsablePracticeCases(base,mod.id,locale,[])];
    for(const {card} of parts){card.steps.forEach((_:string,i:number)=>visit(lessonArt(card,i)));for(const q of [card.tap,card.sc,card.x])if(q)visit(feedbackArt(q));}
+   if(locale==='US'&&mod.id==='recovery'&&base.n===10){
+    assert.match(base.steps[0],/check breathing and get emergency help/);
+    assert.match(lessonArt(base,0)?.src??'',/shock-emergency-call/);
+    assert.equal(lessonArt({...base,steps:[base.steps[0]+' Changed.',...base.steps.slice(1)]},0),undefined);
+   }
    if(locale==='US'&&mod.id==='cpr-child'&&base.n===4){
     assert.match(base.steps[1],/call 911/);
     assert.match(lessonArt(base,1)?.src??'',/shock-emergency-call/);
