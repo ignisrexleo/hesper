@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-14: US adult and child choking, when to substitute chest thrusts
+
+- Added a decision graphic to the exact US adult/child choking step. It explicitly substitutes chest thrusts for abdominal thrusts in the authored circumstances, keeps the cycle limits and stop conditions visible, and depicts no hand placement or technique. Checked against [American Red Cross adult and child choking guidance](https://www.redcross.org/take-a-class/resources/learn-first-aid/adult-child-choking). Canonical web only; written lesson, quizzes, UK, native source and separate walkthrough unchanged. Clinical review remains a release gate.
+
 ## 2026-12-14: US adult and child choking, if the person becomes unresponsive
 
 - Added a decision graphic to the exact US adult/child choking step: begin CPR with compressions on a firm, flat surface, remove only a visible object when opening the airway, and never sweep blindly. No technique or anatomy depicted. Checked against [AHA Adult Basic Life Support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support) and [AHA Pediatric Basic Life Support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-basic-life-support). Canonical web only; wording, quiz, UK, native source and separate walkthrough unchanged. Clinical review remains a release gate.

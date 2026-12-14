@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="334" viewBox="0 0 560 334">
+  <rect width="560" height="334" rx="24" fill="#fff"/>
+  <g font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle" fill="#152d51">
+    <text x="280" y="35" font-size="28">Visibly pregnant OR</text>
+    <text x="280" y="67" font-size="28">can't reach around abdomen?</text>
+    <rect x="18" y="81" width="524" height="76" rx="14" fill="#152d51"/>
+    <text x="280" y="114" font-size="29" fill="#fff">Use chest thrusts</text>
+    <text x="280" y="143" font-size="26" fill="#fff">instead of abdominal thrusts</text>
+    <text x="280" y="195" font-size="27">Alternate up to 5 back blows</text>
+    <text x="280" y="225" font-size="27">and up to 5 thrusts</text>
+    <path d="M36 242h488" fill="none" stroke="#d0d8e1" stroke-width="3"/>
+    <text x="280" y="276" font-size="26">Stop the cycle if the blockage</text>
+    <text x="280" y="307" font-size="26">clears or they become unresponsive.</text>
+  </g>
+</svg>

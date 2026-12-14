@@ -1,6 +1,7 @@
 import {webArt} from './art-web';
 import type {Card} from './cards';
 import {originalUSArtStep} from './regional-training';
+import chokingThrustsChoice from './art/choking-thrusts-choice.svg';
 import chokingUnresponsive from './art/choking-unresponsive-decision.svg';
 import childCprCycle from './art/child-cpr-cycle.svg';
 import recoverySide from './art/recovery-side-decision.svg';
@@ -21,6 +22,7 @@ const foundationsHandoverArt={...webArt("foundations-handover.png"),alt:'A first
 const infantCompressionsArt={...webArt("us-infant-cpr-two-thumb.png"),alt:"Two thumbs side by side on the centre of an infant CPR training manikin’s chest, just below the nipple line, with the remaining fingers wrapped around the chest for support."};
 const compressionRateArt={...webArt("adult-cpr-rate.png"),alt:'A stopwatch reads 100 to 120 a minute.'};
 const patterns:ReadonlyArray<[number,string,Art]>=[
+ [6,'Use chest thrusts instead of abdominal thrusts if the person is visibly pregnant or you cannot reach around their abdomen. Alternate up to 5 back blows and 5 thrusts until the blockage clears or the person becomes unresponsive.',{src:chokingThrustsChoice,alt:'If visibly pregnant or you cannot reach around their abdomen, use chest thrusts instead of abdominal thrusts. Alternate up to 5 back blows and up to 5 thrusts until the blockage clears or they become unresponsive.'}],
  [6,'If they become unresponsive, start CPR with chest compressions on a firm, flat surface. Only remove an object if it is visible when you open the airway. Never sweep blindly.',{src:chokingUnresponsive,alt:'If they become unresponsive, start CPR with chest compressions on a firm, flat surface. When opening the airway, remove only a visible object. Never sweep blindly.'}],
  [4,'Keep alternating 30 compressions and 2 breaths. If you cannot give breaths, give chest compressions and follow the dispatcher’s directions.',{src:childCprCycle,alt:'Keep alternating 30 compressions, then 2 breaths. If you cannot give breaths, give chest compressions and follow the dispatcher.'}],
  [10,'If they are unresponsive but breathing normally and do not have a suspected injury to the head, neck or spine, place them on their side to help keep the airway clear.',{src:recoverySide,alt:'Unresponsive and breathing normally and no suspected head, neck or spine injury: place them on their side to help keep the airway clear.'}],
