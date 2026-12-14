@@ -1,5 +1,11 @@
 # Hesper
 
+## 2026-12-13: US infant choking, back-blow step illustration
+
+- New generated panel (draft C of three) bound to the exact US infant choking step “Support the infant face down along your forearm or thigh, with the head lower than the chest. Support the head and neck. Give up to 5 firm back blows between the shoulder blades with the heel of your hand.” Web and native. Step wording, scoring and quiz content unchanged.
+- Cold audit (separate inspection pass after the generation pass, every limb counted full-size): woman seated, two arms (left hand cradling the infant’s jaw and neck from below, fingers clear of the mouth; right hand at the upper back) and two legs, feet cropped by the frame edge. Infant prone along the forearm, two arms hanging free with visible hands clear of its mouth, two legs across her lap with both feet visible. Head unmistakably lower than the chest, face sideways, mouth open and empty. The right palm heel meets the back between the shoulder blades with fingers lifted and separated; no hovering gap and no motion lines. No extra fingers, hands or limbs; occlusions plausible; style, line weight and people match the infant panel series. Draft A failed (flat palm, placement too high toward the neck); draft B failed (striking hand hovering clear of the back).
+- Not clinical sign-off. [American Red Cross infant choking](https://www.redcross.org/take-a-class/resources/learn-first-aid/infant-choking) describes back blows with the infant face down along the forearm, head lower than the chest.
+
 ## 2026-12-13: Native quiz distractor parity removes unique-digit answer cues
 
 - In the native source, 27 practice questions had a correct option that was the only choice containing a digit, so the answer could be pattern-matched without reading. Each now adopts the existing Pages distractors verbatim at the same positions: stems, answer keys, correct options and feedback are untouched, and no new wording or numbers were invented. UK core unique-digit cues drop from 22 to 0 (US and unset core from 1 to 0), with no duplicate or empty options after locale rendering.
