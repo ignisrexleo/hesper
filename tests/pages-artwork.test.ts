@@ -31,8 +31,7 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
    if(locale==='US'&&mod.id==='cpr-baby'&&base.n===5){
     assert.match(lessonArt(base,1)?.src??'',/adult-cpr-rate/);
     assert.match(lessonArt(base,2)?.src??'',/us-infant-cpr-two-thumb/);
-    assert.match(lessonArt(base,3)?.src??'',/us-infant-rescue-breaths/);
-    assert.equal(lessonArt({...base,steps:base.steps.map((st:string,i:number)=>i===3?st+' Changed.':st)},3),undefined);
+    assert.equal(lessonArt(base,3),undefined);
    }
    if(locale==='US'&&mod.id==='choking-baby'&&base.n===7){
     const compressions=base.steps.findIndex((step:string)=>step.startsWith('If the infant becomes unresponsive'));
@@ -68,8 +67,7 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
    if(locale==='US'&&mod.id==='bleeding'&&base.n===9){
     const equipment=lessonArt(base,0);
     assert.match(equipment?.alt??'',/manufactured windlass tourniquet/);
-    assert.match(lessonArt(base,1)?.src??'',/tourniquet-placement/);
-    assert.equal(lessonArt({...base,steps:base.steps.map((st:string,i:number)=>i===1?st+' Changed.':st)},1),undefined);
+    assert.equal(lessonArt(base,1),undefined);
     assert.match(lessonArt(base,2)?.alt??'',/telling emergency responders the tourniquet application time/);
     assert.equal(lessonArt({...base,steps:[base.steps[0]+' Changed.',...base.steps.slice(1)]},0),undefined);
    }

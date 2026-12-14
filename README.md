@@ -1,5 +1,12 @@
 # Hesper
 
+## 2026-12-14: Withdraw US infant breaths panel and US tourniquet placement binding after learner-size recheck
+
+- Recheck against the exact steps at learner size found both new technique panels ambiguous on their decisive details, so their US bindings are withdrawn on web and native and both steps are verified text-only live. Wording, scoring and quiz content unchanged; coverage counts drop accordingly.
+- US infant CPR breaths step: at 342px and 272px the mouth seal cannot be distinguished as covering both the infant’s mouth AND nose versus contact with only part of the face, and even the full-size crop leaves the infant’s own nose hidden behind the seal, so inclusion of the nose is not demonstrable. The panel is held unbound (draft kept at src/art/us-infant-rescue-breaths.png).
+- US tourniquet placement step: at learner size the wound, strap and knee cannot be clearly distinguished relative to each other, so the above-the-wound, clear-of-the-joint teaching point does not survive at the size learners see. Prior review for the UK “5 to 7 cm” caption did not establish the US “2 to 3 inches” caption fits this image. The US binding is withdrawn; the UK binding is unchanged pending the same recheck there.
+- The manufactured-tourniquet equipment graphic (equipment only, no person) stays bound on the tourniquet-decision steps.
+
 ## 2026-12-14: US severe bleeding, tourniquet steps reuse reviewed art
 
 - Two US severe-bleeding gaps closed by binding artwork that already passed its anatomy review, no new generation: the tourniquet placement panel (a leg with a bleeding wound on the shin and a windlass tourniquet wrapped above the wound, clear of the knee joint) now binds the exact US step “Place the tourniquet 2 to 3 inches above the wound, between the wound and the heart. Do not place it on the wound or over a joint.” on web and native, and the manufactured windlass tourniquet equipment graphic (equipment only, no person) binds the exact US step “For life-threatening bleeding from an arm or leg that pressure does not stop, use a manufactured tourniquet if available and you know how to apply it. For a wound that cannot take a tourniquet, pack it only if you have been trained to do so and follow the dispatcher.” on web, matching the existing web-only equipment binding on the following card. The withdrawn tourniquet-apply artwork remains held and unbound.
