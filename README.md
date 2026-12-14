@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-14: US adult and child choking, if the person becomes unresponsive
+
+- Added a decision graphic to the exact US adult/child choking step: begin CPR with compressions on a firm, flat surface, remove only a visible object when opening the airway, and never sweep blindly. No technique or anatomy depicted. Checked against [AHA Adult Basic Life Support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support) and [AHA Pediatric Basic Life Support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-basic-life-support). Canonical web only; wording, quiz, UK, native source and separate walkthrough unchanged. Clinical review remains a release gate.
+
 ## 2026-12-14: US child CPR, repeating the cycle
 
 - Added a decision graphic to the exact US child CPR alternating step. It keeps 30 compressions followed by 2 breaths as the repeating sequence, separates the inability-to-give-breaths fallback, and shows no technique. Checked against [American Red Cross child and baby CPR](https://www.redcross.org/take-a-class/cpr/performing-cpr/child-baby-cpr) and [AHA Pediatric Basic Life Support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-basic-life-support). Canonical web only. Authored steps, quiz content, UK, native source and separate walkthrough unchanged. Clinical review remains a release gate.

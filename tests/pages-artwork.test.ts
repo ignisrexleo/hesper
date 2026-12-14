@@ -61,6 +61,9 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     assert.equal(lessonArt(base,3),undefined);
    }
    if(locale==='US'&&mod.id==='choking'&&base.n===6){
+    assert.match(base.steps[4],/Never sweep blindly/);
+    assert.equal(lessonArt(base,4)?.alt,'If they become unresponsive, start CPR with chest compressions on a firm, flat surface. When opening the airway, remove only a visible object. Never sweep blindly.');
+    assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===4?step+' Changed.':step)},4),undefined);
     assert.match(base.steps[1],/call on speaker/);
     assert.equal(lessonArt(base,1)?.alt,'A phone with the speaker on.');
     assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===1?step+' Changed.':step)},1),undefined);

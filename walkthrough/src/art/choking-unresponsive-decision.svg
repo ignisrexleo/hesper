@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="304" viewBox="0 0 560 304">
+  <rect width="560" height="304" rx="24" fill="#fff"/>
+  <g font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle" fill="#152d51">
+    <text x="280" y="40" font-size="30">If they become unresponsive</text>
+    <rect x="18" y="53" width="524" height="79" rx="14" fill="#152d51"/>
+    <text x="280" y="86" font-size="31" fill="#fff">Start CPR with</text>
+    <text x="280" y="118" font-size="31" fill="#fff">chest compressions</text>
+    <text x="280" y="164" font-size="26">Use a firm, flat surface</text>
+    <path d="M36 181h488" fill="none" stroke="#d0d8e1" stroke-width="3"/>
+    <text x="280" y="216" font-size="26">When opening the airway,</text>
+    <text x="280" y="248" font-size="26">remove only a visible object.</text>
+    <text x="280" y="282" font-size="27">Never sweep blindly.</text>
+  </g>
+</svg>
