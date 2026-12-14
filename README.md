@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-14: Seizure in a child with a fever
+
+- Added a reminder graphic to the opening step shared by the UK and US editions. It preserves the stay, time, protect and clear-hazards advice and both prohibitions, without depicting a physical technique or adding timings, emergency numbers or treatment. Checked independently against [CDC seizure first aid](https://www.cdc.gov/epilepsy/first-aid-for-seizures/) and [NHS febrile seizure guidance](https://www.nhs.uk/conditions/febrile-seizures/). Canonical web only; lesson copy, quizzes, native source and the separate walkthrough unchanged. Clinical review remains a release gate.
+
 ## 2026-12-14: US carbon monoxide detector
 
 - Added an equipment reminder to the exact US carbon monoxide prevention step. It shows a generic detector, repeats the sleeping-area and manufacturer guidance, and does not show an installation position, an emergency action or a number. Checked against [CDC carbon monoxide guidance](https://www.cdc.gov/carbon-monoxide/about/). Canonical web only; lesson wording, quizzes, native source and the separate walkthrough unchanged. Clinical review remains a release gate.

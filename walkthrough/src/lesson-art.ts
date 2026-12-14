@@ -1,6 +1,7 @@
 import {webArt} from './art-web';
 import type {Card} from './cards';
 import {originalUSArtStep} from './regional-training';
+import childSeizureReminder from './art/child-seizure-reminder.svg';
 import coDetector from './art/co-detector.svg';
 import poisonNoVomiting from './art/poison-no-vomiting.svg';
 import chokingThrustsChoice from './art/choking-thrusts-choice.svg';
@@ -24,6 +25,7 @@ const foundationsHandoverArt={...webArt("foundations-handover.png"),alt:'A first
 const infantCompressionsArt={...webArt("us-infant-cpr-two-thumb.png"),alt:"Two thumbs side by side on the centre of an infant CPR training manikin’s chest, just below the nipple line, with the remaining fingers wrapped around the chest for support."};
 const compressionRateArt={...webArt("adult-cpr-rate.png"),alt:'A stopwatch reads 100 to 120 a minute.'};
 const patterns:ReadonlyArray<[number,string,Art]>=[
+ [37,'A young child with a fever may suddenly stiffen, shake or stop responding. A fever does not tell you what caused the seizure. Stay with the child, note the start time, move hazards away and protect their head. Do not hold them still or put anything in their mouth.',{src:childSeizureReminder,alt:'Stay with the child and note the start time. Clear hazards and protect their head. Do not hold the child still or put anything in their mouth.'}],
  [54,'A working carbon monoxide detector near sleeping areas gives early warning. Test and replace it as the maker instructs.',{src:coDetector,alt:'Carbon monoxide detector: keep one near sleeping areas. Test and replace it as the maker instructs.'}],
  [22,'Do not make the person vomit. Follow Poison Control or the emergency dispatcher’s instructions.',{src:poisonNoVomiting,alt:'Do not make them vomit. Follow your local poison service or emergency dispatcher.'}],
  [6,'Use chest thrusts instead of abdominal thrusts if the person is visibly pregnant or you cannot reach around their abdomen. Alternate up to 5 back blows and 5 thrusts until the blockage clears or the person becomes unresponsive.',{src:chokingThrustsChoice,alt:'If visibly pregnant or you cannot reach around their abdomen, use chest thrusts instead of abdominal thrusts. Alternate up to 5 back blows and up to 5 thrusts until the blockage clears or they become unresponsive.'}],
