@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-14: US child CPR, repeating the cycle
+
+- Added a decision graphic to the exact US child CPR alternating step. It keeps 30 compressions followed by 2 breaths as the repeating sequence, separates the inability-to-give-breaths fallback, and shows no technique. Checked against [American Red Cross child and baby CPR](https://www.redcross.org/take-a-class/cpr/performing-cpr/child-baby-cpr) and [AHA Pediatric Basic Life Support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-basic-life-support). Canonical web only. Authored steps, quiz content, UK, native source and separate walkthrough unchanged. Clinical review remains a release gate.
+
 ## 2026-12-14: US recovery position, when to use side positioning
 
 - Added a decision graphic to the exact US recovery-position step. It joins all three authored conditions: unresponsive, breathing normally, and no suspected head, neck or spine injury. It does not depict the positioning technique or give an alternative instruction for injury. Checked against [2024 AHA and Red Cross First Aid Guidelines](https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines) and [American Red Cross lay guidance](https://www.redcross.org/take-a-class/resources/learn-first-aid/unresponsive-and-breathing-person). Canonical web only; wording, quizzes, UK, native source and separate walkthrough unchanged. Clinical review remains a release gate.

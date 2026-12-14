@@ -45,6 +45,9 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     assert.equal(lessonArt({...base,steps:[base.steps[0]+' Changed.',...base.steps.slice(1)]},0),undefined);
    }
    if(locale==='US'&&mod.id==='cpr-child'&&base.n===4){
+    assert.match(base.steps[4],/Keep alternating 30 compressions and 2 breaths/);
+    assert.equal(lessonArt(base,4)?.alt,'Keep alternating 30 compressions, then 2 breaths. If you cannot give breaths, give chest compressions and follow the dispatcher.');
+    assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===4?step+' Changed.':step)},4),undefined);
     assert.match(base.steps[1],/call 911/);
     assert.match(lessonArt(base,1)?.src??'',/shock-emergency-call/);
     assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===1?step+' Changed.':step)},1),undefined);
