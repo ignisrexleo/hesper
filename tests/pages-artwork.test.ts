@@ -103,6 +103,9 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     assert.equal(feedbackArt(base.sc),undefined);
    }
    if(locale==='US'&&mod.id==='cpr-adult'&&base.n===2){
+    assert.match(base.steps[4],/If you are not trained or cannot give breaths/);
+    assert.equal(lessonArt(base,4)?.alt,'Not trained or unable to give breaths? Keep giving chest compressions. Follow the dispatcher and AED prompts.');
+    assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===4?step+' Changed.':step)},4),undefined);
     assert.match(base.steps[3],/If you are trained and able/);
     assert.equal(lessonArt(base,3)?.alt,'If trained and able to give breaths: 30 compressions followed by 2 breaths.');
     assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===3?step+' Changed.':step)},3),undefined);

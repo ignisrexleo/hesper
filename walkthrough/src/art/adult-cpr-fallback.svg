@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="270" viewBox="0 0 560 270">
+  <rect width="560" height="270" rx="24" fill="#fff"/>
+  <g text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" fill="#152d51">
+    <text x="280" y="50" font-size="32">Not trained or unable</text>
+    <text x="280" y="88" font-size="32">to give breaths?</text>
+    <rect x="18" y="108" width="524" height="88" rx="16" fill="#152d51"/>
+    <text x="280" y="144" font-size="30" fill="#fff">Keep giving</text>
+    <text x="280" y="180" font-size="30" fill="#fff">chest compressions</text>
+    <text x="280" y="227" font-size="29">Follow the dispatcher</text>
+    <text x="280" y="257" font-size="29">and AED prompts</text>
+  </g>
+</svg>

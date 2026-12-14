@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-14: US adult CPR, compressions-only fallback
+
+- Added a conditional reminder to the exact US adult CPR fallback step. It pairs continuing chest compressions with following the dispatcher and AED prompts, without showing anatomy, altering the instructions or applying the fallback to other lessons. Checked against [AHA Adult Basic Life Support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support). Canonical web only; UK, native source, the separate walkthrough and quiz content are unchanged. Clinical review remains a release gate.
+
 ## 2026-12-14: US adult CPR, compressions and breaths sequence
 
 - Added a two-box graphic to the exact US adult CPR step for learners trained and able to give breaths. It restates the authored order and counts without depicting anatomy, hand placement or a breathing technique. The original qualification and breath timing remain in the step text. This binding applies to the canonical web lesson only; UK, native source and the older walkthrough are unchanged.
