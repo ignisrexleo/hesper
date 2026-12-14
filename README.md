@@ -1,5 +1,10 @@
 # Hesper
 
+## 2026-12-14: US severe bleeding, tourniquet steps reuse reviewed art
+
+- Two US severe-bleeding gaps closed by binding artwork that already passed its anatomy review, no new generation: the tourniquet placement panel (a leg with a bleeding wound on the shin and a windlass tourniquet wrapped above the wound, clear of the knee joint) now binds the exact US step “Place the tourniquet 2 to 3 inches above the wound, between the wound and the heart. Do not place it on the wound or over a joint.” on web and native, and the manufactured windlass tourniquet equipment graphic (equipment only, no person) binds the exact US step “For life-threatening bleeding from an arm or leg that pressure does not stop, use a manufactured tourniquet if available and you know how to apply it. For a wound that cannot take a tourniquet, pack it only if you have been trained to do so and follow the dispatcher.” on web, matching the existing web-only equipment binding on the following card. The withdrawn tourniquet-apply artwork remains held and unbound.
+- The placement panel’s full-size anatomy review stands from its UK binding: one leg, a wound on the shin, the tourniquet strap above the wound and clear of the knee joint, plausible digits; at learner size the above-the-wound, clear-of-the-joint placement reads without the audit. The equipment graphic carries no anatomy. Step wording, scoring and quiz content unchanged.
+
 ## 2026-12-14: US infant CPR, breaths step illustration
 
 - New generated panel (draft D of four) bound to the exact US infant CPR step “After the first 30 compressions, bring the head to a neutral position. Cover the infant’s mouth and nose with your mouth and give 2 breaths, about 1 second each, enough to make the chest rise.” Web and native. Step wording, scoring and quiz content unchanged.
