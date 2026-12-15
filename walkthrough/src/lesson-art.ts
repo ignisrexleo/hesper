@@ -1,6 +1,7 @@
 import {webArt} from './art-web';
 import type {Card} from './cards';
 import {originalUSArtStep} from './regional-training';
+import usSeizureStay from './art/us-seizure-stay.svg';
 import electricalAfterSafe from './art/electrical-after-safe.svg';
 import electricalSceneWarning from './art/electrical-scene-warning.svg';
 import electricalContactWarning from './art/electrical-contact-warning.svg';
@@ -28,6 +29,7 @@ const foundationsHandoverArt={...webArt("foundations-handover.png"),alt:'A first
 const infantCompressionsArt={...webArt("us-infant-cpr-two-thumb.png"),alt:"Two thumbs side by side on the centre of an infant CPR training manikin’s chest, just below the nipple line, with the remaining fingers wrapped around the chest for support."};
 const compressionRateArt={...webArt("adult-cpr-rate.png"),alt:'A stopwatch reads 100 to 120 a minute.'};
 const patterns:ReadonlyArray<[number,string,Art]>=[
+ [14,'Stay with the person until they are awake and aware. Tell responders how long the seizure lasted and what you saw.',{src:usSeizureStay,alt:'After a seizure, stay with the person until they are awake and aware. Tell responders the timing and what you saw.'}],
  [20,'Once it is safe, check response and breathing. If the person is not breathing normally, start CPR and use an AED if available.',{src:electricalAfterSafe,alt:'Only when safe, check response and breathing. If not breathing normally, start CPR and use an AED if available.'}],
  [20,'Turn off the power at the breaker only if you can safely do so without approaching the hazard. Stay away from fallen power lines or unknown or high-voltage sources. Keep others away until responders make the scene safe.',{src:electricalSceneWarning,alt:'Stay away from fallen power lines and unknown or high-voltage sources. Keep others away. Use the breaker only if you can do so safely without approaching the hazard.'}],
  [20,'Do not touch a person who is still in contact with electricity. Call 911 and describe the electrical hazard.',{src:electricalContactWarning,alt:'Still in contact with electricity? Do not touch them. Call emergency services and describe the electrical hazard.'}],

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="228" viewBox="0 0 560 228">
+  <rect width="560" height="228" rx="24" fill="#fff"/>
+  <rect x="20" y="18" width="520" height="70" rx="18" fill="#b94c40"/>
+  <rect x="20" y="104" width="520" height="106" rx="18" fill="#152d51"/>
+  <g font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle" fill="#fff">
+    <text x="280" y="46" font-size="30">Stay with the person</text>
+    <text x="280" y="74" font-size="24">until awake and aware</text>
+    <text x="280" y="148" font-size="28">Tell responders</text>
+    <text x="280" y="180" font-size="26">seizure timing and what you saw</text>
+  </g>
+</svg>
