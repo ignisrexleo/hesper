@@ -84,6 +84,9 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     }else assert.equal(lessonArt(base,2),undefined);
    }
    if(locale==='US'&&mod.id==='poisoning'&&base.n===22){
+    assert.match(base.steps[1],/call US Poison Control at 1-800-222-1222/);
+    assert.equal(lessonArt(base,1)?.alt,'Call US Poison Control at 1-800-222-1222 promptly, even before symptoms appear. Have the container or product name ready if you can get it safely.');
+    assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===1?step+' Changed.':step)},1),undefined);
     assert.match(base.steps[2],/Do not make the person vomit/);
     assert.equal(lessonArt(base,2)?.alt,'Do not make them vomit. Follow your local poison service or emergency dispatcher.');
     assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===2?step+' Changed.':step)},2),undefined);

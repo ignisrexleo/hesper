@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-15: US poisoning, call Poison Control promptly
+
+- Added a conceptual reminder to the exact US Poison Control step: call 1-800-222-1222 promptly, even before symptoms, with the container or product name ready. The number is the one already authored in the step; no new mechanism or procedure. Canonical web only; lesson wording, scoring, quizzes, native source and separate walkthrough unchanged. Clinical review remains a release gate.
+
 ## 2026-12-15: US seizure, stay with the person
 
 - Added a conceptual after-care reminder to the exact final US seizure step. It puts staying with the person until awake/aware above the report to responders, and adds no procedure or mechanism. Canonical web only; lesson wording, scoring, quizzes, native source and separate walkthrough unchanged. Clinical review remains a release gate.
