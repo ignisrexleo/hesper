@@ -2,6 +2,8 @@
 
 ## 2026-12-15: locale/artwork regression guard
 
+- Browser check: `tests/pages-poison-artwork-browser.mjs` uses the tester's country picker and exercises Study and Train at 320px and 390px with the US, UK, India and no location selected. It checks the full safety condition in the US lesson and SVG, checks that India and unset are text-only and the separate UK step shows no US number, and advances to the first decision. To run against a local build, use `npm run build:pages`, start `npm run preview:pages`, and run `node tests/pages-poison-artwork-browser.mjs` with `playwright-core` available (or set `HESPER_PLAYWRIGHT_MODULE` to its entry point). Set `CHROME_PATH` for a different Chrome executable, `HESPER_PAGES_URL` for a different tester URL, and `HESPER_CAPTURE_DIR` to save screenshots.
+
 - Permanent test "country-specific numbers never render in artwork when localized text removes them": any lesson or feedback artwork whose alt or visible SVG text carries a country-specific number or service (911, 999, 112, NHS 111, Poison Control/Help, 1-800-222-1222) must carry the usNumber gate; the test then checks lessonArtForDisplay across unset/IN/GB/US/FR display localization, and asserts App.tsx renders only through lessonArtForDisplay in Train, Study and review steps. Audit of existing artwork found no other token-carrying art: phone images use neutral "phone with the speaker on" alts, the no-vomiting card is location-neutral by design, and the tourniquet equipment SVG has no text. Condensed cards keep their step's safety qualifiers.
 
 ## 2026-12-15: US poisoning, call Poison Control promptly (corrected)
