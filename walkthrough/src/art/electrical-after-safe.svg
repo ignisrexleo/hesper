@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="228" viewBox="0 0 560 228">
+  <rect width="560" height="228" rx="24" fill="#fff"/>
+  <rect x="20" y="18" width="520" height="56" rx="16" fill="#782b21"/>
+  <rect x="20" y="128" width="520" height="82" rx="16" fill="#152d51"/>
+  <g font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle">
+    <text x="280" y="56" font-size="31" fill="#fff">Only when safe</text>
+    <text x="280" y="109" font-size="28" fill="#152d51">Check response and breathing</text>
+    <text x="280" y="162" font-size="28" fill="#fff">Not breathing normally?</text>
+    <text x="280" y="194" font-size="27" fill="#fff">Start CPR. Use AED if available.</text>
+  </g>
+</svg>

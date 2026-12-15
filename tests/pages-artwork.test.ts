@@ -61,6 +61,9 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     assert.equal(lessonArt(base,3),undefined);
    }
    if(locale==='US'&&mod.id==='electric'&&base.n===20){
+    assert.match(base.steps[2],/Once it is safe/);
+    assert.equal(lessonArt(base,2)?.alt,'Only when safe, check response and breathing. If not breathing normally, start CPR and use an AED if available.');
+    assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===2?step+' Changed.':step)},2),undefined);
     assert.match(base.steps[1],/without approaching the hazard/);
     assert.equal(lessonArt(base,1)?.alt,'Stay away from fallen power lines and unknown or high-voltage sources. Keep others away. Use the breaker only if you can do so safely without approaching the hazard.');
     assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===1?step+' Changed.':step)},1),undefined);

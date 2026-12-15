@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-15: US electrical injury, once the scene is safe
+
+- Added a decision reminder to the exact final US electrical injury step, with the safety condition above both the response/breathing check and abnormal-breathing action. No intervention or equipment technique is depicted. Checked the scene-safety sequence against [CDC electrical hazard guidance](https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html) and lay-rescuer recognition separately against [AHA basic life support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support). Canonical web only; lesson wording, scoring, quizzes, native source and separate walkthrough unchanged. Clinical review remains a release gate.
+
 ## 2026-12-15: US electrical scene safety
 
 - Added a graphic to the exact second US electrical injury step: stay back from fallen lines, unknown sources and high voltage; keep others away; use a breaker only if safe without approaching the hazard. No distance, phone number or technique is shown. Checked [Mayo Clinic electrical shock first aid](https://www.mayoclinic.org/first-aid/first-aid-electrical-shock/basics/art-20056695) and [Idaho Power downed-line guidance](https://www.idahopower.com/community-safety/safety/downed-power-line-safety/). Canonical web only; lesson text, quizzes, native source and separate walkthrough unchanged. Clinical review remains a release gate.
