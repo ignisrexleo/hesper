@@ -36,6 +36,7 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [20,'Do not touch a person who is still in contact with electricity. Call 911 and describe the electrical hazard.',{src:electricalContactWarning,alt:'Still in contact with electricity? Do not touch them. Call emergency services and describe the electrical hazard.'}],
  [37,'A young child with a fever may suddenly stiffen, shake or stop responding. A fever does not tell you what caused the seizure. Stay with the child, note the start time, move hazards away and protect their head. Do not hold them still or put anything in their mouth.',{src:childSeizureReminder,alt:'Stay with the child and note the start time. Clear hazards and protect their head. Do not hold the child still or put anything in their mouth.'}],
  [54,'A working carbon monoxide detector near sleeping areas gives early warning. Test and replace it as the maker instructs.',{src:coDetector,alt:'Carbon monoxide detector: keep one near sleeping areas. Test and replace it as the maker instructs.'}],
+ [22,'For other suspected poison exposures, call US Poison Control at 1-800-222-1222 promptly, even before symptoms appear. Have the container or product name ready if you can get it safely.',{src:poisonControlCall,usNumber:true,alt:'Call US Poison Control at 1-800-222-1222 promptly, even before symptoms appear. Have the container or product name ready if you can get it safely.'}],
  [22,'Do not make the person vomit. Follow Poison Control or the emergency dispatcher’s instructions.',{src:poisonNoVomiting,alt:'Do not make them vomit. Follow your local poison service or emergency dispatcher.'}],
  [6,'Use chest thrusts instead of abdominal thrusts if the person is visibly pregnant or you cannot reach around their abdomen. Alternate up to 5 back blows and 5 thrusts until the blockage clears or the person becomes unresponsive.',{src:chokingThrustsChoice,alt:'If visibly pregnant or you cannot reach around their abdomen, use chest thrusts instead of abdominal thrusts. Alternate up to 5 back blows and up to 5 thrusts until the blockage clears or they become unresponsive.'}],
  [6,'If they become unresponsive, start CPR with chest compressions on a firm, flat surface. Only remove an object if it is visible when you open the airway. Never sweep blindly.',{src:chokingUnresponsive,alt:'If they become unresponsive, start CPR with chest compressions on a firm, flat surface. When opening the airway, remove only a visible object. Never sweep blindly.'}],
@@ -188,3 +189,11 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [2,'Press down 5 to 6 cm at 100 to 120 compressions a minute. Let the chest come all the way back up each time.',compressionRateArt],
 ];
 export function lessonArt(card:Card,i:number){return patterns.find(([n,text])=>n===card.n&&(originalUSArtStep(card,i)??card.steps[i])===text)?.[2];}
+// Artwork carrying a US-only number renders only where the displayed step text
+// itself still carries that number; localized copies that intentionally
+// neutralize it (lesson-dispatch.ts) stay text-only.
+export function lessonArtForDisplay(card:Card,i:number,displayed:string){
+  const art=lessonArt(card,i);
+  if(art && 'usNumber' in art && art.usNumber && !displayed.includes('1-800-222-1222'))return undefined;
+  return art;
+}

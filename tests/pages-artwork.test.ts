@@ -11,7 +11,7 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
   const {MODULES}=await server.ssrLoadModule('/src/cards.ts');
   const {regionalCards}=await server.ssrLoadModule('/src/regional-training.ts');
   const {browsablePracticeCases,coreCase}=await server.ssrLoadModule('/src/context-catalog.ts');
-  const {lessonArt}=await server.ssrLoadModule('/src/lesson-art.ts');
+  const {lessonArt,lessonArtForDisplay}=await server.ssrLoadModule('/src/lesson-art.ts');
   const {feedbackArt}=await server.ssrLoadModule('/src/question-art.ts');
   const local=new Set<string>();
   const visit=(art:{src:string;high?:string;alt:string}|undefined)=>{
@@ -84,7 +84,11 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
     }else assert.equal(lessonArt(base,2),undefined);
    }
    if(locale==='US'&&mod.id==='poisoning'&&base.n===22){
-    assert.equal(lessonArt(base,1),undefined);
+    assert.match(base.steps[1],/call US Poison Control at 1-800-222-1222/);
+    assert.equal(lessonArt(base,1)?.alt,'Call US Poison Control at 1-800-222-1222 promptly, even before symptoms appear. Have the container or product name ready if you can get it safely.');
+    assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===1?step+' Changed.':step)},1),undefined);
+    assert.equal(lessonArtForDisplay(base,1,base.steps[1])?.alt,'Call US Poison Control at 1-800-222-1222 promptly, even before symptoms appear. Have the container or product name ready if you can get it safely.');
+    assert.equal(lessonArtForDisplay(base,1,base.steps[1].replace('US Poison Control at 1-800-222-1222','a local poison information service')),undefined);
     assert.match(base.steps[2],/Do not make the person vomit/);
     assert.equal(lessonArt(base,2)?.alt,'Do not make them vomit. Follow your local poison service or emergency dispatcher.');
     assert.equal(lessonArt({...base,steps:base.steps.map((step:string,i:number)=>i===2?step+' Changed.':step)},2),undefined);

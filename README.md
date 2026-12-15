@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-15: US poisoning, call Poison Control promptly (corrected)
+
+- Re-released the US Poison Control call graphic with both fixes from the withdrawal: the visible card now carries the step's full safety qualifier ("if you can get it safely"), and a `usNumber` gate in lesson-art.ts renders it only where the displayed step text itself still carries the US number. Localized copies that intentionally neutralize the number to "a local poison information service" (unset, India and other non-US training locations via the deterministic US-edition fallback) stay text-only. Number verified against [poison.org](https://www.poison.org/how-to-get-help-from-poison-control): 1-800-222-1222, US only, call before symptoms. Lesson wording, scoring, quizzes and decisions unchanged. Clinical review remains a release gate.
+
 ## 2026-12-15: US Poison Control graphic withdrawn
 
 - Withdrew the US Poison Control call graphic: its visible text dropped the step's safety qualifier ("if you can get it safely"), and because the tester falls back to the US edition for unset or non-UK training locations, the US number could appear on screens where the localized lesson text intentionally neutralizes it to "a local poison information service" (lesson-dispatch.ts). Lesson wording, scoring, quizzes and decisions unchanged. A corrected version must restore the full qualifier and only appear where the displayed step text itself still carries the US number.

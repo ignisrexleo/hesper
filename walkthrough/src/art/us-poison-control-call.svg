@@ -1,12 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="262" viewBox="0 0 560 262">
-  <rect width="560" height="262" rx="24" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="286" viewBox="0 0 560 286">
+  <rect width="560" height="286" rx="24" fill="#fff"/>
   <rect x="20" y="18" width="520" height="96" rx="18" fill="#152d51"/>
-  <rect x="20" y="162" width="520" height="82" rx="18" fill="#b94c40"/>
+  <rect x="20" y="158" width="520" height="110" rx="18" fill="#b94c40"/>
   <g font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle" fill="#fff">
     <text x="280" y="54" font-size="27">Call Poison Control promptly</text>
     <text x="280" y="96" font-size="34">1-800-222-1222</text>
-    <text x="280" y="146" font-size="24" fill="#152d51">even before symptoms appear</text>
-    <text x="280" y="198" font-size="25">Have the container or</text>
-    <text x="280" y="228" font-size="25">product name ready</text>
+    <text x="280" y="144" font-size="24" fill="#152d51">even before symptoms appear</text>
+    <text x="280" y="192" font-size="24">Have the container or product</text>
+    <text x="280" y="222" font-size="24">name ready if you can</text>
+    <text x="280" y="252" font-size="24">get it safely</text>
   </g>
 </svg>

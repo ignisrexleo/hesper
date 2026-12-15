@@ -5,7 +5,7 @@ import {moveScreen} from './motion';
 import { feedbackArt } from './question-art';
 import { courseProgress } from './course-progress';
 import { practiceCheckFor } from './practice-depth';
-import { lessonArt } from './lesson-art';
+import { lessonArt, lessonArtForDisplay } from './lesson-art';
 import { PartTransition, type PartMoment } from './PartTransition';
 import { ArtworkImage } from './LessonArtwork';
 import { CORE_CASE, practiceCases, type PracticeCase } from './context-catalog';
@@ -100,8 +100,8 @@ function CourseScore({percent, streak, tour=false}: {percent:number; streak:numb
  return <div className="hs-score" data-tour-target={tour ? 'score' : undefined}><b>{percent}%</b>questions completed<b>{streak}</b>day streak</div>;
 }
 
-function StudyArt({card,i,first}:{card:Card;i:number;first:boolean}){
- const art=lessonArt(card,i);return art ? <ArtworkImage art={art} priority={first && i<=1 ? 'visible' : 'lazy'}/> : null;
+function StudyArt({card,i,first,step}:{card:Card;i:number;first:boolean;step:string}){
+ const art=lessonArtForDisplay(card,i,step);return art ? <ArtworkImage art={art} priority={first && i<=1 ? 'visible' : 'lazy'}/> : null;
 }
 
 const regionCheck = (id:string,country:string) => country===COMMON ? undefined : country==='US' ? (id==='cpr-child' ? US_CHILD_CHECK : undefined) : practiceCheckFor(id);
@@ -139,7 +139,7 @@ function Session({ mod, country, trainingPlace, parts, onDone, onLeave, onResult
   if (reviewSteps) {
     const cards = [...parts.filter(p=>missedCards.includes(partKey(p))),...parts.filter(p=>!missedCards.includes(partKey(p)))];
     return <div className="hs-body" key="run-review"><h1 className="hs-h1">Review the steps</h1><p className="hs-p">{mod.title}{missedCards.length ? ' · Missed topics first' : ''}</p>
-      {cards.map((p, index)=><div key={partKey(p)} className="hs-row hs-part">{missedCards.includes(partKey(p)) && <div className="hs-missed-topic">From a question you missed</div>}<b>{wording(p.card.title)}</b><ol>{p.card.steps.map((step,i)=><li key={i}>{wording(step)}<StudyArt card={p.card} i={i} first={index===0}/></li>)}</ol></div>)}
+      {cards.map((p, index)=><div key={partKey(p)} className="hs-row hs-part">{missedCards.includes(partKey(p)) && <div className="hs-missed-topic">From a question you missed</div>}<b>{wording(p.card.title)}</b><ol>{p.card.steps.map((step,i)=><li key={i}>{wording(step)}<StudyArt card={p.card} i={i} first={index===0} step={wording(step)}/></li>)}</ol></div>)}
       <button className="hs-btn pri" onClick={()=>moveScreen(()=>setReviewSteps(false))}>Back to results</button></div>;
   }
   const item = queue[pos];
@@ -158,7 +158,7 @@ function Session({ mod, country, trainingPlace, parts, onDone, onLeave, onResult
   if(moment)return sessionView(<div className="hs-body hs-paged hs-part-transition-screen" key={pos}>{bar}<PartTransition moment={moment} onFinish={closeMoment}/></div>);
   if (item.kind === 'step') {
     const c = item.card, total = c.steps.length;
-    const art = lessonArt(c,item.i!);
+    const art = lessonArtForDisplay(c,item.i!,wording(c.steps[item.i!]));
     return sessionView(<Paged k={pos} ref={stepBody} tabIndex={-1}>
     {bar}<DraftLabel mod={mod} country={country} />
       <div className="hs-eyebrow">{wording(c.title)}</div>
@@ -469,7 +469,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   else if (tab === 'study' && studyMod) { const m = studyMod; body = <div className="hs-body" key={'study-' + m.id}>
     <h1 className="hs-h1">{m.title}</h1>
     <DraftLabel mod={m} country={country} />{!isDraft(m, country) && WHY[m.id] && <p className="hs-p">{WHY[m.id]}</p>}
-    {modulePlan(m).map(({ card:c, id }, partIndex) => <div key={`${c.n}:${id}`} className="hs-row hs-part"><p className="hs-case-setting">Part {partIndex+1}</p><b>{local(practiceText(c.title,country,trainingPlace))}</b><ol>{c.steps.map((s, i) => <li key={i}>{local(practiceText(s,country,trainingPlace))}<StudyArt card={c} i={i} first={partIndex===0}/></li>)}</ol></div>)}
+    {modulePlan(m).map(({ card:c, id }, partIndex) => <div key={`${c.n}:${id}`} className="hs-row hs-part"><p className="hs-case-setting">Part {partIndex+1}</p><b>{local(practiceText(c.title,country,trainingPlace))}</b><ol>{c.steps.map((s, i) => <li key={i}>{local(practiceText(s,country,trainingPlace))}<StudyArt card={c} i={i} first={partIndex===0} step={local(practiceText(s,country,trainingPlace))}/></li>)}</ol></div>)}
     <button className="hs-btn pri" onClick={() => moveScreen(() => { setTab('train'); startSession(m); })}>Start training</button>
     <button className="hs-btn" onClick={()=>moveScreen(()=>setStudyMod(null))}>Back to Study</button></div>; }
   else if (tab === 'study') body = <div className="hs-body hs-study-library" key="study"><h1 className="hs-h1">Study</h1><p className="hs-p">Choose a topic to read through.</p>
