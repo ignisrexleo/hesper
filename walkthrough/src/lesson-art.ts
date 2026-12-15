@@ -189,11 +189,17 @@ const patterns:ReadonlyArray<[number,string,Art]>=[
  [2,'Press down 5 to 6 cm at 100 to 120 compressions a minute. Let the chest come all the way back up each time.',compressionRateArt],
 ];
 export function lessonArt(card:Card,i:number){return patterns.find(([n,text])=>n===card.n&&(originalUSArtStep(card,i)??card.steps[i])===text)?.[2];}
-// Artwork carrying a US-only number renders only where the displayed step text
-// itself still carries that number; localized copies that intentionally
-// neutralize it (lesson-dispatch.ts) stay text-only.
+// Location-specific contact details the display layer may localize away.
+const COUNTRY_TOKENS=[/1-800-222-1222/,/\b911\b/,/\b999\b/,/\b112\b/,/\bNHS 111\b/,/\b(?:US )?Poison (?:Control|Help)\b/i,/\bNHS\b/i];
+// Artwork flagged usNumber carries location-specific contact content. It renders
+// only where the displayed step text itself still carries every such token the
+// raw step carries; localized copies that intentionally neutralize them
+// (lesson-dispatch.ts) stay text-only.
 export function lessonArtForDisplay(card:Card,i:number,displayed:string){
   const art=lessonArt(card,i);
-  if(art && 'usNumber' in art && art.usNumber && !displayed.includes('1-800-222-1222'))return undefined;
+  if(art && 'usNumber' in art && art.usNumber){
+    const step=card.steps[i]??'';
+    if(COUNTRY_TOKENS.some(rx=>rx.test(step)&&!rx.test(displayed)))return undefined;
+  }
   return art;
 }

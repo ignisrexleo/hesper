@@ -182,3 +182,49 @@ test('Pages: exact step and feedback art resolve to decodable-format web assets 
   assert(local.size>=130);
  } finally {await server.close();}
 });
+
+test('Pages: country-specific numbers never render in artwork when localized text removes them', async()=>{
+ const root=fileURLToPath(new URL('../walkthrough/',import.meta.url));
+ const server=await createServer({root,server:{middlewareMode:true},appType:'custom',logLevel:'error'});
+ try {
+  const {MODULES}=await server.ssrLoadModule('/src/cards.ts');
+  const {regionalCards}=await server.ssrLoadModule('/src/regional-training.ts');
+  const {lessonArt,lessonArtForDisplay}=await server.ssrLoadModule('/src/lesson-art.ts');
+  const {feedbackArt}=await server.ssrLoadModule('/src/question-art.ts');
+  const {practiceText}=await server.ssrLoadModule('/src/practice-locale.ts');
+  const tokens=[/1-800-222-1222/,/\b911\b/,/\b999\b/,/\b112\b/,/\bNHS 111\b/,/\b(?:US )?Poison (?:Control|Help)\b/i,/\bNHS\b/i];
+  const visibleText=(art:{src:string;alt:string})=>{
+   let text=art.alt;
+   if(art.src.startsWith('data:image/svg+xml;base64,'))text+=' '+Buffer.from(art.src.split(',')[1]!,'base64').toString('utf8').replace(/<[^>]+>/g,' ');
+   else if(art.src.startsWith('data:image/svg+xml,'))text+=' '+decodeURIComponent(art.src.split(',')[1]!).replace(/<[^>]+>/g,' ');
+   return text;
+  };
+  for(const locale of ['United Kingdom','US'])for(const mod of MODULES)for(const base of regionalCards(mod.id,locale)){
+   base.steps.forEach((step:string,i:number)=>{
+    const art=lessonArt(base,i);
+    if(!art)return;
+    const carries=tokens.some(rx=>rx.test(visibleText(art)));
+    if(carries){
+     assert.ok('usNumber' in art && (art as {usNumber?:boolean}).usNumber===true,`${mod.id} step ${i} artwork carries a country-specific number or service without the usNumber gate`);
+     for(const place of ['', 'IN', 'GB', 'US', 'FR']){
+      const displayed=practiceText(step,locale,place);
+      const gated=lessonArtForDisplay(base,i,displayed);
+      const missing=tokens.some(rx=>rx.test(step)&&!rx.test(displayed));
+      if(missing)assert.equal(gated,undefined,`${mod.id} step ${i} artwork must stay hidden for place "${place}" where the display localizes the number away`);
+      else assert.ok(gated,`${mod.id} step ${i} gated artwork should render for place "${place}"`);
+     }
+    }
+   });
+   for(const q of [base.tap,base.sc,base.x]){
+    if(!q)continue;
+    const art=feedbackArt(q);
+    if(art)assert.ok(!tokens.some(rx=>rx.test(visibleText(art))),`${mod.id} feedback artwork carries a country-specific number or service and needs a display gate before use`);
+   }
+  }
+  const app=readFileSync(root+'src/App.tsx','utf8');
+  const withoutImport=app.split('\n').filter(line=>!line.includes("from './lesson-art'")).join('\n');
+  assert.ok(!/[^\w]lessonArt\(/.test(withoutImport),'App.tsx must render through lessonArtForDisplay, never raw lessonArt (Train, Study and review steps)');
+  assert.match(app,/lessonArtForDisplay\(c,item\.i!,wording/);
+  assert.match(app,/lessonArtForDisplay\(card,i,step\)/);
+ } finally {await server.close();}
+});

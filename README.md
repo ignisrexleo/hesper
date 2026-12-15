@@ -1,5 +1,9 @@
 # Hesper
 
+## 2026-12-15: locale/artwork regression guard
+
+- Permanent test "country-specific numbers never render in artwork when localized text removes them": any lesson or feedback artwork whose alt or visible SVG text carries a country-specific number or service (911, 999, 112, NHS 111, Poison Control/Help, 1-800-222-1222) must carry the usNumber gate; the test then checks lessonArtForDisplay across unset/IN/GB/US/FR display localization, and asserts App.tsx renders only through lessonArtForDisplay in Train, Study and review steps. Audit of existing artwork found no other token-carrying art: phone images use neutral "phone with the speaker on" alts, the no-vomiting card is location-neutral by design, and the tourniquet equipment SVG has no text. Condensed cards keep their step's safety qualifiers.
+
 ## 2026-12-15: US poisoning, call Poison Control promptly (corrected)
 
 - Re-released the US Poison Control call graphic with both fixes from the withdrawal: the visible card now carries the step's full safety qualifier ("if you can get it safely"), and a `usNumber` gate in lesson-art.ts renders it only where the displayed step text itself still carries the US number. Localized copies that intentionally neutralize the number to "a local poison information service" (unset, India and other non-US training locations via the deterministic US-edition fallback) stay text-only. Number verified against [poison.org](https://www.poison.org/how-to-get-help-from-poison-control): 1-800-222-1222, US only, call before symptoms. Lesson wording, scoring, quizzes and decisions unchanged. Clinical review remains a release gate.
