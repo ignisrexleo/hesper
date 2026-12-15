@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="242" viewBox="0 0 560 242">
+  <rect width="560" height="242" rx="24" fill="#fff"/>
+  <rect x="20" y="18" width="520" height="104" rx="16" fill="#782b21"/>
+  <rect x="20" y="134" width="520" height="90" rx="16" fill="#152d51"/>
+  <g font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle" fill="#fff">
+    <text x="280" y="47" font-size="28">Fallen lines, unknown or</text>
+    <text x="280" y="76" font-size="28">high voltage: stay away</text>
+    <text x="280" y="105" font-size="26">Keep others away too</text>
+    <text x="280" y="171" font-size="26">Use the breaker only if safe</text>
+    <text x="280" y="206" font-size="27">Do not go near the hazard</text>
+  </g>
+</svg>
