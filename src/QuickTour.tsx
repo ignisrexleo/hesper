@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useRef, useState } from 'react';
 import './quick-tour.css';
 
 const STEPS = [
-  { target: 'next', title: 'Start with this lesson', detail: 'The large card picks up where you are in your training.' },
+  { target: 'next', title: 'Start with this lesson', detail: 'This card shows the next lesson on your learning path.' },
   { target: 'scenarios', title: 'Scenario runs', detail: 'Practise situations around one theme, with extra cases for your settings.' },
   { target: 'quiz', title: 'Rapid-fire quiz', detail: 'Try ten random questions to see what you remember.' },
   { target: 'lessons', title: 'Browse all lessons', detail: 'Your recommendations are above. Browse all training opens the lesson library.' },
