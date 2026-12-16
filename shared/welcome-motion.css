@@ -12,3 +12,6 @@
   .hs-app .hs-welcome-panel,.hs-app .hs-setup-screen{animation:hesper-welcome-panel 300ms cubic-bezier(.2,.74,.3,1) both}
   .hs-app .hs-tour{animation:hesper-welcome-tour 240ms ease-out both}
 }
+
+/* The heading receives reading focus; visible focus still marks every control. */
+.hs-app .hs-setup-screen h1[tabindex="-1"]:focus{outline:none}
