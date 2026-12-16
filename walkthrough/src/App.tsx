@@ -1,4 +1,4 @@
-import { WelcomeMoment, useWelcomeFlow, usePageEntrance } from '../../shared/welcome-motion';
+import { WelcomeExit, WelcomeMoment, useWelcomeFlow, usePageEntrance } from '../../shared/welcome-motion';
 import iconMark from './photos/icon-mark-128.png';
 import {Paged} from './Paged';
 import {useBoundedSelectionPill} from './nav-motion';
@@ -420,7 +420,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   const locationLink=<button className="hs-link hs-course-location-link" onClick={()=>moveScreen(openTrainingLocation)}>Update training location</button>;
   const pastModules=MODULES.flatMap(m=>[DRAFT_VERSION,US_VERSION,COMMON_VERSION].filter(v=>v!==editionVersion(country)).flatMap(v=>{const scores=Object.keys(prog).filter(k=>regionalCards(m.id,v===DRAFT_VERSION?'United Kingdom':v===US_VERSION?'US':COMMON).some(c=>['tap','sc','x'].some(q=>k===`${v}:${c.n}-${q}`||k.startsWith(`${v}:${c.n}-${q}:`)))).length;const record=stats[`${v}:${m.id}`];return scores||record?[{m,v,scores,record}]:[];}));
   let body: React.ReactNode;
-  if (welcome.moment) body = <WelcomeMoment key={welcome.moment} moment={welcome.moment} mark={<Logo size={90} />} />;
+  if (welcome.moment) body = <WelcomeMoment key={welcome.moment} moment={welcome.moment} active={welcome.active} mark={<Logo size={90} />} />;
   else if (!setupDone) body = <Setup contexts={contexts} setContexts={setContexts} places={lsPlaces} setPlaces={setLsPlaces} around={lsAround} setAround={setLsAround} place={place} setPlace={setSetupPlace} area={area} setArea={setArea} finish={welcome.arrive} skip={welcome.arrive} />;
   else if(trainingLocationOpen) body=<div className="hs-body" key="training-location"><h1 className="hs-h1">Training location</h1><p className="hs-p">Optional. Set the country where you want to learn first-aid. This won’t change your Safety lookup.</p><PlacePicker value={trainingLocation} onChange={setTrainingLocation}/><button className="hs-btn pri" disabled={!trainingLocation} onClick={()=>{setTrainingOverride(trainingLocation);setGuidance(guidanceForPlace(trainingLocation));go('train');}}>Use this location</button><button className="hs-link" onClick={()=>go('train')}>Continue without changing the location</button><button className="hs-link" onClick={()=>moveScreen(()=>setTrainingLocationOpen(false))}>Cancel</button></div>;
   else if (unavailable) body=<div className="hs-body hs-access-body"><h1 className="hs-h1">{unavailable.title}</h1><p className="hs-p">This module isn’t available right now.</p><button className="hs-btn" onClick={()=>setUnavailable(null)}>Back</button></div>;
@@ -520,5 +520,6 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
     {body}
     </div>
     {tourOpen && <QuickTour onFinish={finishTour} onStartLesson={()=>{finishTour();const first=freeCourse?PLAYABLE.find(m=>m.id===FREE_MODULE):upNext;if(first)openModule(first);}} freeCourse={freeCourse} />}
+    {welcome.outgoing && <WelcomeExit key={welcome.outgoing.moment} outgoing={welcome.outgoing} complete={welcome.finishExit} mark={<Logo size={90} />} />}
   </div></div></EnglishContext.Provider>;
 }
