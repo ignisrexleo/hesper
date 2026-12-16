@@ -7,7 +7,7 @@ export function WelcomeMoment({ moment, mark }: {moment: Moment; mark: React.Rea
     <div className="hs-welcome-panel">
       {mark}
       <div className="hs-eyebrow">{moment === 'welcome' ? 'First aid training' : 'Your training'}</div>
-      <h1 id="hs-welcome-title">{moment === 'welcome' ? 'Welcome to Hesper' : 'Ready to practise'}</h1>
+      <h1 id="hs-welcome-title">{moment === 'welcome' ? 'Welcome to Hesper' : "You're ready"}</h1>
       <p>{moment === 'welcome' ? 'Calm, practical first aid.' : 'Take a quick look around before your first lesson.'}</p>
     </div>
   </main>;
