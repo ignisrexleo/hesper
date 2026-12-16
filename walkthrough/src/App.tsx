@@ -281,7 +281,10 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   const [tourDone, setTourDone] = useLocalState('hs.quick-tour.v2', false);
   const [tab, setTab] = useState<Tab>('train');
   const [replayingTour, setReplayingTour] = useState(false);
-  const tourReturnFocus = React.useRef<HTMLButtonElement>(null);
+  const tourLesson = React.useRef<HTMLButtonElement>(null);
+  const tourReplay = React.useRef<HTMLButtonElement>(null);
+  const tourReplayScroll = React.useRef(0);
+  const tourReturn = React.useRef<'train' | 'menu' | null>(null);
   const GROUPS = ['Foundations', 'Common emergencies', 'Injuries and environment', 'Pets'];
   const [studyGroup, setStudyGroup] = useState(GROUPS[0]);
   const [studyMod, setStudyMod] = useState<Mod | null>(null);
@@ -399,10 +402,25 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   const dismissInvite = () => { setInviteOpen(false); rapidEntry.current?.focus({preventScroll:true}); };
 
   const finishTour = () => {
+    tourReturn.current = replayingTour ? 'menu' : 'train';
     if (!tourDone) setTourDone(true);
     setReplayingTour(false);
-    requestAnimationFrame(() => tourReturnFocus.current?.focus({ preventScroll: true }));
+    if (replayingTour) go('menu');
   };
+  const replayTour = () => {
+    tourReplayScroll.current = tourReplay.current?.closest('.hs-body')?.scrollTop ?? 0;
+    go('train');
+    setReplayingTour(true);
+  };
+  React.useLayoutEffect(() => {
+    const destination = tourReturn.current;
+    if (tourOpen || !destination) return;
+    tourReturn.current = null;
+    const opener = destination === 'menu' ? tourReplay.current : tourLesson.current;
+    const pane = opener?.closest('.hs-body');
+    if (pane) pane.scrollTop = destination === 'menu' ? tourReplayScroll.current : 0;
+    opener?.focus({ preventScroll: true });
+  }, [tourOpen]);
 
   const completeSession=(score:number)=>{
     if(!session)return;
@@ -458,7 +476,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   else if (tab === 'train') body = <div className="hs-body" key="train">
     {showUnlock&&<p className="hs-unlock-banner" role="status">All training unlocked — every module is now open.</p>}<div className={showUnlock?'hs-unlock-in':undefined}>
     <CourseScore percent={course.percent} streak={streak} tour />
-    {(()=>{const heroMod=freeCourse?PLAYABLE.find(m=>m.id===FREE_MODULE)!:upNext!;return <button className="hs-hero" data-tour-target="next" onClick={()=>moveScreen(()=>openModule(heroMod))}><div className="hs-eyebrow">{freeCourse?(modulePercent(heroMod)>0?local('Keep practising'):local('Start here')):Object.values(prog).some(v => v) ? 'Up next' : 'Up first'}{!freeCourse&&` · Stage ${stageOf(heroMod.id)} of 4`}{freeCourse&&' · Included'}</div><h2>{heroMod.title}</h2>{(!isDraft(heroMod, country) || SHOW_REVIEW_CHROME) && <p>{isDraft(heroMod, country) ? "Training sources" : heroMod.blurb}</p>}</button>;})()}
+    {(()=>{const heroMod=freeCourse?PLAYABLE.find(m=>m.id===FREE_MODULE)!:upNext!;return <button className="hs-hero" ref={tourLesson} data-tour-target="next" onClick={()=>moveScreen(()=>openModule(heroMod))}><div className="hs-eyebrow">{freeCourse?(modulePercent(heroMod)>0?local('Keep practising'):local('Start here')):Object.values(prog).some(v => v) ? 'Up next' : 'Up first'}{!freeCourse&&` · Stage ${stageOf(heroMod.id)} of 4`}{freeCourse&&' · Included'}</div><h2>{heroMod.title}</h2>{(!isDraft(heroMod, country) || SHOW_REVIEW_CHROME) && <p>{isDraft(heroMod, country) ? "Training sources" : heroMod.blurb}</p>}</button>;})()}
     <button className="hs-row hs-rapid-entry" data-tour-target="scenarios" onClick={()=>moveScreen(()=>openActivity('scenarios'))}><span className="t"><strong>Scenario runs</strong><small>{local('Practise realistic first-aid situations')}</small></span>{freeCourse ? <AccessBadge /> : <span className="p" aria-hidden="true">›</span>}</button>
     <button ref={rapidEntry} className="hs-row hs-rapid-entry" data-tour-target="quiz" onClick={()=>moveScreen(()=>openActivity('quiz'))}><span className="t"><strong>Rapid-fire quiz</strong><small>{local('Ten first-aid questions')}</small></span>{freeCourse ? <AccessBadge /> : <span className="p" aria-hidden="true">›</span>}</button>
     {duePrompts.length>0 ? <button className="hs-row hs-rapid-entry" onClick={()=>moveScreen(()=>setReviewRun({prompts:duePrompts,sample:false}))}><span className="t"><strong>Due review</strong><small>{duePrompts.length} {duePrompts.length===1?'question':'questions'} to recall</small></span><span className="p" aria-hidden="true">›</span></button> : inviteOpen && completedForReview.length >= 3 ? <section className="hs-row hs-review-invite" aria-label="Optional sample review"><div className="hs-review-invite-copy"><strong>Try a sample review</strong><small>Two questions from modules you've finished. No change to your progress.</small></div><div className="hs-review-invite-actions"><button type="button" className="hs-btn" onClick={()=>{setInviteOpen(false);setReviewRun({prompts:samplePrompts(),sample:true});}}>Try it</button><button type="button" className="hs-link" onClick={dismissInvite}>Not now</button></div></section> : null}
@@ -493,9 +511,9 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   else body = <div className="hs-body" key="menu">
     <div className="hs-mast" aria-label="About Hesper"><Logo size={56} /><h1 className="hs-h1" style={{ margin: '8px 0 2px' }}>Hesper</h1><p className="hs-p" style={{ margin: 0 }}>Calm in an emergency</p></div>
     <div className="hs-seg hs-regional-menu"><button aria-pressed={mtab === 'look'} onClick={() => setMtab('look')}>Theme</button><button aria-pressed={mtab === 'safety'} onClick={() => setMtab('safety')}>Safety</button></div>
+    <button type="button" className="hs-link hs-tour-menu" ref={tourReplay} onClick={replayTour}>Replay quick tour</button>
     {mtab === 'look' ? <>
     <button type="button" className="hs-row hs-haptics" role="switch" aria-label="Haptics" aria-checked={haptics===true} onClick={()=>{const next=haptics!==true;setHaptics(next);if(next)playHaptic('confirm',true);}}><span className="t">Haptics</span><span className="p" aria-hidden="true">{haptics===true?'On':'Off'}</span></button>
-    <button type="button" className="hs-link hs-tour-menu" onClick={() => moveScreen(() => { go('train'); setReplayingTour(true); })}>Replay quick tour</button>
       {FAMS.map(f => <button key={f.id} className="hs-row" aria-pressed={!amoled && fam === f.id} onClick={() => pickFam(f.id)}><span className="hs-dots3">{DOTS[f.id].map(c => <i key={c} style={{ background: c }} />)}</span><span className="t">{f.name}</span></button>)}
       <button className="hs-row" aria-pressed={amoled} onClick={pickAmoled}><span className="hs-dots3"><i style={{ background: '#1c1c1c' }} /><i style={{ background: '#fc8b78' }} /><i style={{ background: '#000' }} /></span><span className="t">Midnight</span></button>
       <button className="hs-btn" onClick={() => moveScreen(() => { setTab('train'); setLibrary(false); setAdding(true); })}>Add training</button>
@@ -514,12 +532,12 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   return <EnglishContext.Provider value={style}><div className="hs-stage" lang={style}><div className="hs-app" data-welcome={welcome.moment ?? undefined} data-session={!!session || rapid || scenarioRuns || !!reviewRun} data-fam={fam} data-mode={dark ? 'dark' : 'light'} data-amoled={amoled} data-black={amoled && black}>
     <div className="hs-tour-shell" ref={node => { motionShell.current=node; node?.toggleAttribute('inert', tourLocked); }} aria-hidden={tourLocked || undefined}>
     <div className="hs-head"><div className="hs-logo"><Logo /></div>
-      {navVisible && <nav ref={navigation.track} className="hs-nav" data-tour-target="navigation" aria-label="Main navigation"><span ref={navigation.pill} className="hs-nav-pill" aria-hidden="true" />{TABS.map(t => <button key={t} ref={t === 'train' ? tourReturnFocus : undefined} aria-current={tab === t} onClick={() => changeTab(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}</nav>}
+      {navVisible && <nav ref={navigation.track} className="hs-nav" data-tour-target="navigation" aria-label="Main navigation"><span ref={navigation.pill} className="hs-nav-pill" aria-hidden="true" />{TABS.map(t => <button key={t} aria-current={tab === t} onClick={() => changeTab(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}</nav>}
       <button className="hs-tog" onClick={toggle} aria-label={dark ? 'Switch to light' : 'Switch to dark'}>{dark ? <Sun /> : <Moon />}</button></div>
     {storageNotice && <p className="hs-storage-status" role="status">{storageNotice}</p>}
     {body}
     </div>
-    {tourOpen && <QuickTour onFinish={finishTour} onStartLesson={()=>{finishTour();const first=freeCourse?PLAYABLE.find(m=>m.id===FREE_MODULE):upNext;if(first)openModule(first);}} freeCourse={freeCourse} />}
+    {tourOpen && <QuickTour onFinish={finishTour} freeCourse={freeCourse} />}
     {welcome.outgoing && <WelcomeExit key={welcome.outgoing.moment} outgoing={welcome.outgoing} complete={welcome.finishExit} mark={<Logo size={90} />} />}
   </div></div></EnglishContext.Provider>;
 }

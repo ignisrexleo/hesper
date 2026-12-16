@@ -273,7 +273,7 @@ input.hs-btn{font-weight:400;text-align:center}
 .hs-app .hs-storage-status{flex:none;margin:0;padding:8px 16px;background:var(--s2);color:var(--ink);font:500 .75rem/1.4 system-ui,sans-serif;text-align:left}
 
 /* The mobile viewer scrolls its header over the top edge of the iframe. */
-@media(max-width:600px){.hs-hosted-walkthrough .hs-head{padding-top:36px}.hs-hosted-walkthrough .hs-tour{--hs-tour-min-top:46px}}
+@media(max-width:600px){.hs-hosted-walkthrough .hs-head{padding-top:36px}}
 
 .hs-app .hs-body{background-color:var(--bg)}
 .hs-app .hs-answer-feedback{animation:hesper-feedback-in 250ms cubic-bezier(.2,.72,.24,1) both}
