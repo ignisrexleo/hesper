@@ -36,7 +36,7 @@ for(const run of runs){
           let animations=pane.getAnimations();
           if(tour)animations=animations.concat(tour.getAnimations());
           // Child effects on the logo panel are recorded separately from the scroll pane.
-          const cover=pane.querySelector('.hs-welcome-panel');if(cover)animations=animations.concat(cover.getAnimations());
+          const cover=pane.querySelector('.hs-welcome-panel');if(cover)animations=animations.concat(cover.getAnimations({subtree:true}));
           if(animations.some(a=>a.playState==='running')&&!window.motionTrace.animated.includes(label))window.motionTrace.animated.push(label);
           if(prevTime&&animations.some(a=>a.playState==='running'))window.motionTrace.maxGap=Math.max(window.motionTrace.maxGap,time-prevTime);
           window.motionTrace.frames++;

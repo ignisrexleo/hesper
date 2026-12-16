@@ -26,20 +26,28 @@ async function trial([engine,surface,width,reduced,kind]){
    function collect(t){
     const cover=document.querySelector('.hs-body[data-welcome]'),out=document.querySelector('.hs-welcome-exit');
     const setup=document.querySelector('.hs-setup-screen'),tour=document.querySelector('.hs-tour');
-    const pos=el=>el?Math.round(el.querySelector('.hs-welcome-panel').getBoundingClientRect().top):null;
-    if(cover||out||setup||tour)rows.push({t:Math.round(t),cover:cover?.dataset.welcome,exit:out?.dataset.welcomeExit,coverTop:pos(cover),outTop:pos(out),alpha:out?+getComputedStyle(out).opacity:null,setup:setup?.dataset.setupStep,tour:!!tour,outInert:out?.inert,outHidden:out?.getAttribute('aria-hidden'),pointer:out?getComputedStyle(out).pointerEvents:null});
+    const root=document.querySelector('.hs-app')?.getBoundingClientRect().top??0;
+    const pos=el=>el?Math.round(el.querySelector('.hs-welcome-panel').getBoundingClientRect().top-root):null;
+    if(cover||out||setup||tour)rows.push({t:Math.round(t),root:Math.round(root),cover:cover?.dataset.welcome,exit:out?.dataset.welcomeExit,coverTop:pos(cover),outTop:pos(out),alpha:out?+getComputedStyle(out).opacity:null,setup:setup?.dataset.setupStep,tour:!!tour,outInert:out?.inert,outHidden:out?.getAttribute('aria-hidden'),pointer:out?getComputedStyle(out).pointerEvents:null});
     requestAnimationFrame(collect);
    }
    requestAnimationFrame(collect);
   });
   await page.goto(process.env.HESPER_PAGES_URL??`${origin}/${surface}/`);
-  await head('Welcome to Hesper').waitFor();await head('Begin training').waitFor();
+  await head('Welcome to Hesper').waitFor();
+  let pane=page.locator('.hs-body[data-welcome=welcome]');
+  assert.equal((await pane.innerText()).trim(),'Welcome to Hesper');assert.equal(await pane.locator('.hs-mark').count(),1);
+  if(output)await page.screenshot({path:`${output}/${id}-opening.png`,animations:'disabled'});
+  await head('Begin training').waitFor();
   if(kind==='location'){
    await click('Begin');await click('Skip');await head('What do you usually have?').waitFor();
    await page.locator('[data-setup-step="2"] .pri').click();await click('Skip');
    await page.getByLabel('Country or territory').fill('United States');await page.getByRole('button',{name:/^United States US$/}).click();await click('Start training');
   }else await click('Skip for now');
   await head("You're ready!").waitFor();
+  pane=page.locator('.hs-body[data-welcome=arrival]');
+  assert.equal((await pane.innerText()).trim(),"You're ready!");assert.equal(await pane.locator('.hs-mark').count(),0);
+  if(output)await page.screenshot({path:`${output}/${id}-arrival.png`,animations:'disabled'});
   await page.getByRole('dialog').waitFor();await page.locator('.hs-welcome-exit').waitFor({state:'detached'});
   const trace=await page.evaluate(()=>window.overlapTrace);
   const evidence=[];
@@ -54,7 +62,7 @@ async function trial([engine,surface,width,reduced,kind]){
     assert.ok(alpha[0]>.87&&alpha.at(-1)<.06,JSON.stringify({id,moment,alpha}));
     assert.ok(alpha.slice(1).every((v,i)=>v<=alpha[i]+.001));
     assert.ok(alpha.filter(a=>a>.18&&a<.82).length>=3);
-    evidence.push({moment,frames:edges.length,first:alpha[0],last:alpha.at(-1),startMs:edges[0].t,endMs:edges.at(-1).t,centerTopDelta:edges[0].outTop-trace[first-1].coverTop});
+    evidence.push({moment,frames:edges.length,first:alpha[0],last:alpha.at(-1),startMs:edges[0].t,endMs:edges.at(-1).t,centerTopDelta:edges[0].outTop-trace[first-1].coverTop,canvasDelta:edges[0].root-trace[first-1].root});
   }
   assert.deepEqual(errors,[]);
   if(surface==='web')await click('Skip tour'); else {for(let i=0;i<6;i++)await click('Next');await click('Finish tour');}

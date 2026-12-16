@@ -30,11 +30,11 @@ async function run(engine,renderer,width,kind){
    const visible=e=>e.getBoundingClientRect().height>0;
    const controls=[...el.querySelectorAll('button,summary')].filter(e=>visible(e)&&(!e.closest('[inert]')));
    const next=el.querySelector('.hs-btn.pri');
-   return {controls:controls.length,words:el.innerText.trim().split(/\s+/).length,overflowX:el.scrollWidth-el.clientWidth,scrollY:el.scrollHeight-el.clientHeight,continueBottom:Math.round(next.getBoundingClientRect().bottom),fold:Math.min(innerHeight,Math.round(el.getBoundingClientRect().bottom)),minimum:Math.min(...controls.filter(e=>e.matches('.hs-kit button,.hs-kit summary')).map(e=>e.getBoundingClientRect().height))};
+   return {controls:controls.length,words:(()=>{const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const tokens=[];while(walker.nextNode()){const node=walker.currentNode;if(!node.parentElement?.closest('[inert],[aria-hidden=true]'))tokens.push(node.textContent.trim());}return tokens.join(' ').trim().split(/\s+/).length;})(),overflowX:el.scrollWidth-el.clientWidth,scrollY:el.scrollHeight-el.clientHeight,continueBottom:Math.round(next.getBoundingClientRect().bottom),fold:Math.min(innerHeight,Math.round(el.getBoundingClientRect().bottom)),minimum:Math.min(...controls.filter(e=>e.matches('.hs-kit button,.hs-kit summary')).map(e=>e.getBoundingClientRect().height))};
  });
  const open=async()=>{
    await page.goto(renderer==='web'&&process.env.HESPER_PAGES_URL?process.env.HESPER_PAGES_URL:`${base}/${renderer}/`);if(kind==='full')await button('All training').tap();await button('Begin').tap();
-   if(kind==='skip'||kind==='full')await button('Skip').tap();else{
+   if(['skip','full','no-places'].includes(kind))await button('Skip').tap();else{
      for(const label of ['At home','Office or desk work',...(kind==='water'?['On or near water']:[])])if(await button(label).getAttribute('aria-pressed')!=='true')await button(label).tap();
      await button('Continue').tap();
    }
@@ -52,6 +52,22 @@ async function run(engine,renderer,width,kind){
    trials.push({id,initial,fast:1});return;
   }
   const standard=page.getByRole('button',{name:/^Standard dressing/});
+  if(kind==='no-places'){
+    await standard.tap();
+    const groups=page.getByRole('group',{name:/^Standard dressing:/});
+    const names=await groups.evaluateAll(es=>es.map(e=>e.getAttribute('aria-label')));
+    assert.equal(names.length,7);
+    const homeNo=answer('Standard dressing','At home','No');
+    await homeNo.focus();await page.keyboard.press('Space');
+    assert.equal(await homeNo.getAttribute('aria-pressed'),'true');
+    assert.equal(await homeNo.evaluate(e=>e===document.activeElement),true);
+    assert.deepEqual(await groups.evaluateAll(es=>es.map(e=>e.getAttribute('aria-label'))),names);
+    assert.equal(await button('Show other settings').count(),0);
+    await snap('after-answer');
+    await answer('Standard dressing','Other places on land','Usually').tap();
+    assert.equal(await groups.count(),7);
+    trials.push({id,initial,settingsBeforeAndAfter:names.length});return;
+  }
   if(motion){
     const observe=async(control)=>{
       const panel=await control.getAttribute('aria-controls');
@@ -107,7 +123,7 @@ async function run(engine,renderer,width,kind){
 try{
  const renderers=process.env.HESPER_PAGES_URL?['web']:['web','native'];
  if(!process.env.HESPER_MOTION_ONLY){
- for(const width of [320,390])await Promise.all(renderers.flatMap(r=>['multi','skip'].map(k=>run('chrome',r,width,k))));
+ for(const width of [320,390])await Promise.all(renderers.flatMap(r=>['multi','skip','no-places'].map(k=>run('chrome',r,width,k))));
  await Promise.all([run('chrome','web',390,'full'),run('chrome','web',390,'water'),...(!process.env.HESPER_PAGES_URL?[run('chrome','native',390,'legacy')]:[])]);
  if(engines.webkit)await Promise.all([run('webkit','web',390,'water'),...(!process.env.HESPER_PAGES_URL?[run('webkit','native',320,'legacy')]:[])]);
  }
