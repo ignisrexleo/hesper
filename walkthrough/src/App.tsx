@@ -1,3 +1,4 @@
+import { WelcomeMoment, useWelcomeFlow, usePageEntrance } from '../../shared/welcome-motion';
 import iconMark from './photos/icon-mark-128.png';
 import {Paged} from './Paged';
 import {useBoundedSelectionPill} from './nav-motion';
@@ -199,20 +200,21 @@ function Session({ mod, country, trainingPlace, parts, onDone, onLeave, onResult
 const WHY: Record<string, string> = {"cpr-adult": "Cardiac arrest is the emergency where minutes decide the outcome, and bystander CPR can double survival.", "recovery": "It keeps the airway clear for someone who is breathing but not responding.", "choking": "Back blows and thrusts clear a blocked airway before it becomes cardiac arrest.", "bleeding": "Severe bleeding can be fatal quickly and pressure is the first thing that works.", "cpr-child": "Children usually arrest from breathing problems, so breaths matter more.", "cpr-baby": "Babies need a gentler technique and the order of steps differs.", "choking-baby": "Infant choking is common and needs different back blows and chest thrusts.", "shock": "Spotting shock early gives you time to act before it worsens.", "heart-stroke": "Both are time critical, so the fast signs and a quick call matter.", "seizures": "Most seizures end alone, and knowing what not to do prevents harm.", "asthma": "Quick use of a reliever and calm support can stop an attack escalating.", "allergy": "Anaphylaxis can progress in minutes and the auto-injector needs to be used early.", "diabetic": "Low blood sugar looks like confusion and needs sugar quickly.", "fractures": "Good support limits pain and further damage until help arrives.", "head-spine": "Moving the wrong way can make a spinal injury worse.", "electric": "Your own safety comes first, so you must cut the power before you touch anyone.", "heat-cold": "Heat stroke and hypothermia both worsen fast without action.", "poisoning": "Knowing what to do and who to call matters more than guessing a cure.", "drowning": "Rescue breaths come first, and your own safety around water comes before any rescue."};
 function Setup({ contexts,setContexts, place, setPlace, area, setArea, finish, skip, places, setPlaces, around, setAround }: { contexts:Contexts;setContexts:(v:Contexts)=>void;place:string; setPlace:(c:string)=>void; area:string; setArea:(s:string)=>void; finish:()=>void; skip:()=>void; places:string[]; setPlaces:(v:string[])=>void; around:string[]; setAround:(v:string[])=>void }) {
   const [step, setStep] = useState(0);
+  const title = React.useRef<HTMLHeadingElement>(null);
+  React.useLayoutEffect(() => { title.current?.focus({preventScroll:true}); }, [step]);
   const toggle = (list: string[], set: (v: string[]) => void, x: string) => set(list.includes(x) ? list.filter(y => y !== x) : [...list, x]);
   const sel = step === 1 ? places : around;
-  const next = () => moveScreen(() => step === 4 ? finish() : setStep(step + 1));
+  const next = () => step === 4 ? finish() : setStep(step + 1);
   const titles = ['', 'Where do you spend your time?', 'What do you usually have?', 'Who is around you?', 'Where are you?'];
-  return <div className="hs-body" key={step}>
+  return <div className="hs-body hs-setup-screen" key={step} data-setup-step={step}>
     {step > 0 && <div className="hs-prog"><i style={{ width: `${step * 25}%` }} /></div>}
     {step === 0 ? <>
-      <div style={{ display: 'grid', placeItems: 'center', margin: '28px 0 8px' }}><Logo size={84} /></div>
-      <h1 className="hs-h1">Welcome to Hesper</h1>
-      <p className="hs-p">Calm, practical first-aid, shaped around your life.<br />A few quick questions to get you started</p>
+      <h1 className="hs-h1" ref={title} tabIndex={-1}>Begin training</h1>
+      <p className="hs-p">Answer a few optional questions to tailor your training, or go straight to the lessons.</p>
       <button className="hs-btn pri" onClick={next}>Begin</button>
-      <button className="hs-link hs-skip" onClick={()=>moveScreen(skip)}>Skip for now</button>
+      <button className="hs-link hs-skip" onClick={skip}>Skip for now</button>
     </> : <>
-      <h1 className="hs-h1">{titles[step]}</h1>
+      <h1 className="hs-h1" ref={title} tabIndex={-1}>{titles[step]}</h1>
       <p className="hs-p">{step === 2 ? 'Optional. Tell us what you usually have in each setting. You can leave anything as Not sure.' : step < 4 ? 'Pick any that fit. Skip if you like.' : 'Optional. Add your location to look up emergency contacts and show local lessons where available. You can skip this.'}</p>
       {step === 2 ? <ContextFields value={contexts} onChange={setContexts} /> : step < 4 ? <div className="hs-grid">{(step === 1 ? PLACES : AROUND).map(x => <button key={x} className="hs-row" aria-pressed={sel.includes(x)} onClick={() => step === 1 ? toggle(places, setPlaces, x) : toggle(around, setAround, x)}><span className="t" style={{ textAlign: 'center' }}>{<EnglishLabel id={x}/>}</span></button>)}</div> : <>
         <PlacePicker value={place} onChange={setPlace} />
@@ -220,7 +222,7 @@ function Setup({ contexts,setContexts, place, setPlace, area, setArea, finish, s
         <button className="hs-btn pri" onClick={next}>{place ? 'Start training' : 'Start training without a location'}</button>
       </>}
       {step < 4 && <button className="hs-btn pri" onClick={next}>{step === 2 || sel.length ? 'Continue' : 'Skip'}</button>}
-      <button className="hs-link" onClick={() => moveScreen(() => setStep(step - 1))}>Back</button>
+      <button className="hs-link" onClick={() => setStep(step - 1)}>Back</button>
     </>}
   </div>;
 }
@@ -271,7 +273,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   const [setupDone, setSetupDone] = useLocalState('hs.setup.v1', false);
   // One-time routing; a later Safety lookup is not evidence of a change of training course.
   React.useEffect(()=>{ if(setupDone&&!trainingCountry(guidance))setGuidance(courseChoice); },[setupDone,guidance,courseChoice]);
-  const finishSetup=()=>{setGuidance(courseChoice);setSetupDone(true);};
+  const welcome = useWelcomeFlow(setupDone, () => { setGuidance(courseChoice);setSetupDone(true); });
   const [lsPlaces, setLsPlaces] = useLocalState<string[]>('hs.places.v1', []);
   const [lsAround, setLsAround] = useLocalState<string[]>('hs.around.v1', []);
   const [adding, setAdding] = useState(false);
@@ -321,7 +323,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   const toggle = () => { cue('navigate'); if (amoled) { setAmoled(false); setMode('light'); setRemember(true); } else if (mode === 'light') { setMode('dark'); setAmoled(remember); setBlack(remember); } else { setMode('light'); } };
   const pickFam = (id: string) => { cue('navigate'); setFam(id); setAmoled(false); setRemember(false); setBlack(false); };
   const pickAmoled = () => { setMode('dark'); setAmoled(true); setBlack(false); setRemember(true); };
-  const startOver = () => { setTrainingLocationOpen(false); setGuidance(''); setOnboardingCountry(''); setTrainingOverride(''); setUnavailable(null); setLocked(null); setUpgrade(false); setScenarioRuns(false); setRapid(false); setConfirmReset(false); setProg({}); setTrainingDays(null); setReviewHistory({}); setReviewRun(null); setInviteOpen(false); setInviteState(EMPTY_INVITE); setStats({}); setLsPlaces([]); setLsAround([]); setContexts([]); setLegacyCountry(''); setSavedPlace(''); setArea(''); setSetupDone(false); setTourDone(false); setReplayingTour(false); setTab('train'); setActive(null); setSession(null); setLibrary(false); };
+  const startOver = () => { setTrainingLocationOpen(false); setGuidance(''); setOnboardingCountry(''); setTrainingOverride(''); setUnavailable(null); setLocked(null); setUpgrade(false); setScenarioRuns(false); setRapid(false); setConfirmReset(false); setProg({}); setTrainingDays(null); setReviewHistory({}); setReviewRun(null); setInviteOpen(false); setInviteState(EMPTY_INVITE); setStats({}); setLsPlaces([]); setLsAround([]); setContexts([]); setLegacyCountry(''); setSavedPlace(''); setArea(''); setSetupDone(false); welcome.reset(); setTourDone(false); setReplayingTour(false); setTab('train'); setActive(null); setSession(null); setLibrary(false); };
   const availableModules = MODULES.filter(m => supportedModule(m.id, country));
   const PLAYABLE = availableModules.filter(m => canOpen(m.id, appAccess));
   const { course, byModule } = courseProgress(PLAYABLE, m => moduleAnswerKeys(editionVersion(country),modulePlan(m)), prog);
@@ -377,7 +379,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
     if(session){if(t!==sessionTabTarget)moveScreen(()=>setSessionTabTarget(t));return;}
     if (t !== tab || active || adding || library || studyMod || locked || lockedActivity || upgrade || unavailable || trainingLocationOpen || confirmReset) go(t);
   };
-  const trainHome = setupDone && tab === 'train' && !session && !active && !adding && !library && !rapid && !scenarioRuns && !reviewRun && !locked && !lockedActivity && !upgrade && !unavailable && !trainingLocationOpen && !!country;
+  const trainHome = setupDone && !welcome.moment && tab === 'train' && !session && !active && !adding && !library && !rapid && !scenarioRuns && !reviewRun && !locked && !lockedActivity && !upgrade && !unavailable && !trainingLocationOpen && !!country;
   const tourOpen = trainHome && (!tourDone || replayingTour);
   const tourLocked = tourOpen;
   const completedForReview = PLAYABLE.filter(m => (stats[statsKey(m,country)]?.runs ?? 0) > 0 && reviewPrompts.some(p=>p.moduleId===m.id));
@@ -418,7 +420,8 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
   const locationLink=<button className="hs-link hs-course-location-link" onClick={()=>moveScreen(openTrainingLocation)}>Update training location</button>;
   const pastModules=MODULES.flatMap(m=>[DRAFT_VERSION,US_VERSION,COMMON_VERSION].filter(v=>v!==editionVersion(country)).flatMap(v=>{const scores=Object.keys(prog).filter(k=>regionalCards(m.id,v===DRAFT_VERSION?'United Kingdom':v===US_VERSION?'US':COMMON).some(c=>['tap','sc','x'].some(q=>k===`${v}:${c.n}-${q}`||k.startsWith(`${v}:${c.n}-${q}:`)))).length;const record=stats[`${v}:${m.id}`];return scores||record?[{m,v,scores,record}]:[];}));
   let body: React.ReactNode;
-  if (!setupDone) body = <Setup contexts={contexts} setContexts={setContexts} places={lsPlaces} setPlaces={setLsPlaces} around={lsAround} setAround={setLsAround} place={place} setPlace={setSetupPlace} area={area} setArea={setArea} finish={finishSetup} skip={finishSetup} />;
+  if (welcome.moment) body = <WelcomeMoment key={welcome.moment} moment={welcome.moment} mark={<Logo size={90} />} />;
+  else if (!setupDone) body = <Setup contexts={contexts} setContexts={setContexts} places={lsPlaces} setPlaces={setLsPlaces} around={lsAround} setAround={setLsAround} place={place} setPlace={setSetupPlace} area={area} setArea={setArea} finish={welcome.arrive} skip={welcome.arrive} />;
   else if(trainingLocationOpen) body=<div className="hs-body" key="training-location"><h1 className="hs-h1">Training location</h1><p className="hs-p">Optional. Set the country where you want to learn first-aid. This won’t change your Safety lookup.</p><PlacePicker value={trainingLocation} onChange={setTrainingLocation}/><button className="hs-btn pri" disabled={!trainingLocation} onClick={()=>{setTrainingOverride(trainingLocation);setGuidance(guidanceForPlace(trainingLocation));go('train');}}>Use this location</button><button className="hs-link" onClick={()=>go('train')}>Continue without changing the location</button><button className="hs-link" onClick={()=>moveScreen(()=>setTrainingLocationOpen(false))}>Cancel</button></div>;
   else if (unavailable) body=<div className="hs-body hs-access-body"><h1 className="hs-h1">{unavailable.title}</h1><p className="hs-p">This module isn’t available right now.</p><button className="hs-btn" onClick={()=>setUnavailable(null)}>Back</button></div>;
   else if (upgrade && (locked || lockedActivity)) body=<UnlockCourse country={country} onBack={()=>setUpgrade(false)} onKeep={()=>go(tab)} returnLabel={`Back to ${tabNames[tab]}`} overviewLabel={lockedActivity ? 'Back to activity overview' : 'Back to module overview'} onUnlock={onUnlockCourse} />;
@@ -506,8 +509,10 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
 
   const navVisible = setupDone && !rapid && !scenarioRuns && !reviewRun;
   const navigation = useBoundedSelectionPill(TABS.indexOf(tab), navVisible, true);
-  return <EnglishContext.Provider value={style}><div className="hs-stage" lang={style}><div className="hs-app" data-session={!!session || rapid || scenarioRuns || !!reviewRun} data-fam={fam} data-mode={dark ? 'dark' : 'light'} data-amoled={amoled} data-black={amoled && black}>
-    <div className="hs-tour-shell" ref={node => { node?.toggleAttribute('inert', tourLocked); }} aria-hidden={tourLocked || undefined}>
+  const route = React.isValidElement(body) ? String(body.key ?? (typeof body.type === 'function' ? body.type.name : tab)) : tab;
+  const motionShell = usePageEntrance(`${tab}:${route}`, tourLocked);
+  return <EnglishContext.Provider value={style}><div className="hs-stage" lang={style}><div className="hs-app" data-welcome={welcome.moment ?? undefined} data-session={!!session || rapid || scenarioRuns || !!reviewRun} data-fam={fam} data-mode={dark ? 'dark' : 'light'} data-amoled={amoled} data-black={amoled && black}>
+    <div className="hs-tour-shell" ref={node => { motionShell.current=node; node?.toggleAttribute('inert', tourLocked); }} aria-hidden={tourLocked || undefined}>
     <div className="hs-head"><div className="hs-logo"><Logo /></div>
       {navVisible && <nav ref={navigation.track} className="hs-nav" data-tour-target="navigation" aria-label="Main navigation"><span ref={navigation.pill} className="hs-nav-pill" aria-hidden="true" />{TABS.map(t => <button key={t} ref={t === 'train' ? tourReturnFocus : undefined} aria-current={tab === t} onClick={() => changeTab(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}</nav>}
       <button className="hs-tog" onClick={toggle} aria-label={dark ? 'Switch to light' : 'Switch to dark'}>{dark ? <Sun /> : <Moon />}</button></div>
