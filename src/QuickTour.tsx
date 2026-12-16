@@ -102,7 +102,7 @@ export function QuickTour({ onFinish, demo = false }: { onFinish: () => void; de
   }, [index, position, panning]);
 
   const b = position?.box;
-  const detail = demo && (step.target === 'scenarios' || step.target === 'quiz') ? `${step.detail} Locked in this preview.` : step.detail;
+  const detail = demo && (step.target === 'scenarios' || step.target === 'quiz') ? `${step.detail} Included with the full course.` : step.detail;
 
   return <div className="hs-tour" ref={overlay} data-panning={panning} role="dialog" aria-modal="true" aria-labelledby="hs-tour-title" aria-describedby="hs-tour-detail"
     onKeyDown={e => {

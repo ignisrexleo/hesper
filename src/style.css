@@ -26,7 +26,7 @@
 .hs-nav button,.hs-tog{font:inherit;font-family:system-ui,sans-serif;font-size:14px;color:var(--mut);background:none;border:0;flex:1;padding:11px 0;border-radius:14px;cursor:pointer;transition:all .25s}
 .hs-nav button[aria-current=true]{color:var(--onacc);font-weight:700}
 .hs-tog{flex:none;width:46px;height:46px;border:1px solid var(--line);border-radius:23px;display:grid;place-items:center;background:var(--s1);color:var(--ink);padding:0}
-.hs-body{flex:1;overflow-y:auto;padding:8px 16px 24px;animation:hsin .3s ease}
+.hs-body{flex:1;overflow-y:auto;padding:8px 16px 24px}
 .hs-body.hs-paged{overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 @keyframes hsin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 .hs-score{font-family:system-ui,sans-serif;color:var(--mut);font-size:14px;margin:10px 0 14px}.hs-score b{font-family:'Fraunces',Georgia,serif;font-size:22px;color:var(--ink);margin:0 4px 0 12px}
@@ -94,8 +94,6 @@ input.hs-btn{font-weight:400;text-align:center}
 .hs-nav button[aria-current=true]{font-weight:600}
 .hs-app[data-mode=light] .hs-nav button[aria-current=true]{color:var(--ink);font-weight:700}
 .hs-tog svg *{stroke:var(--ink)}
-.hs-body{animation:hs-in .35s ease}
-@keyframes hs-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hs-body{animation:none}.hs-app *{transition:none!important}}
 
 .hs-app{font-weight:450}
