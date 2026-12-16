@@ -1,4 +1,4 @@
-import { WelcomeMoment, useWelcomeFlow, usePageEntrance } from '../shared/welcome-motion';
+import { WelcomeExit, WelcomeMoment, useWelcomeFlow, usePageEntrance } from '../shared/welcome-motion';
 import iconMark from './photos/icon-mark-128.png';
 import {Paged} from './Paged';
 import { PartTransition, type PartMoment } from './PartTransition';
@@ -345,7 +345,7 @@ export function App() {
   };
 
   let body: React.ReactNode;
-  if (welcome.moment) body = <WelcomeMoment key={welcome.moment} moment={welcome.moment} mark={<Logo size={90} />} />;
+  if (welcome.moment) body = <WelcomeMoment key={welcome.moment} moment={welcome.moment} active={welcome.active} mark={<Logo size={90} />} />;
   else if (!setupDone) body = <Setup contexts={contexts} setContexts={setContexts} places={lsPlaces} setPlaces={setLsPlaces} around={lsAround} setAround={setLsAround} place={place} setPlace={setPlace} area={area} setArea={setArea} finish={welcome.arrive} skip={welcome.arrive} />;
   else if (upgrade) body=<div className="hs-body"><h1 className="hs-h1">All training</h1><p className="hs-p">The full course includes every lesson and practice mode.</p><button className="hs-btn pri" onClick={()=>setUpgrade(false)}>Back</button></div>;
   else if (reviewRun) body = <ReviewSession prompts={reviewRun.prompts} sample={reviewRun.sample} onAnswer={(key,correct)=>setReviewHistory(recordDelayedAnswer(reviewHistory,key,correct,Date.now()))} onExit={()=>setReviewRun(null)} cue={value=>cue(value==='continue'?'confirm':value)} />;
@@ -428,5 +428,6 @@ export function App() {
     {SHOW_REVIEW_CHROME && <div className="hs-note">Private prototype. Lesson content and illustrations have not been clinically reviewed. In an emergency, call the local emergency number.</div>}
     </div>
     {tourOpen && <QuickTour onFinish={finishTour} demo={appAccess !== 'subscriber'} />}
+    {welcome.outgoing && <WelcomeExit key={welcome.outgoing.moment} outgoing={welcome.outgoing} complete={welcome.finishExit} mark={<Logo size={90} />} />}
   </div></div>;
 }
