@@ -1,0 +1,76 @@
+name: ios-purchase-simulator
+
+# Isolated StoreKit local-environment test for the native lifetime unlock.
+# Uses a local .storekit configuration only.
+
+on:
+  push:
+    branches: [test/ios-purchase-simulator]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-purchase-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  storekit:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Apply the isolated simulator test patch
+        run: git apply --index --check ios-purchase-simulator.patch && git apply --index ios-purchase-simulator.patch
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Toolchain diagnostics
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes
+
+      - name: Install JS dependencies
+        run: npm ci
+
+      - name: Web unit tests
+        run: npm test
+
+      - name: Build web bundle
+        run: npm run build
+
+      - name: Sync Capacitor iOS
+        run: npx --no-install cap sync ios
+
+      - name: Build app and verify product wiring
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/DerivedData \
+            CODE_SIGNING_ALLOWED=NO HESPER_LIFETIME_PRODUCT_ID=hesper.local.lifetime build
+          VALUE=$(/usr/libexec/PlistBuddy -c 'Print :HesperLifetimeProductId' \
+            ios/DerivedData/Build/Products/Debug-iphonesimulator/App.app/Info.plist)
+          echo "HesperLifetimeProductId in built app: $VALUE"
+          test "$VALUE" = "hesper.local.lifetime"
+
+      - name: Select iPhone simulator
+        run: python3 .github/workflows/select-simulator.py
+
+      - name: Run StoreKit local-environment tests
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -destination "$SIM_DEST" -derivedDataPath ios/DerivedData \
+            CODE_SIGNING_ALLOWED=NO HESPER_LIFETIME_PRODUCT_ID=hesper.local.lifetime \
+            -parallel-testing-enabled NO -resultBundlePath ios/TestResults test
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: storekit-test-results
+          path: ios/TestResults.xcresult
+          if-no-files-found: ignore
