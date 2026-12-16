@@ -1,0 +1,1165 @@
+diff --git a/.github/workflows/select-simulator.py b/.github/workflows/select-simulator.py
+new file mode 100644
+index 0000000..e836e11
+--- /dev/null
++++ b/.github/workflows/select-simulator.py
+@@ -0,0 +1,36 @@
++"""Pick an available iPhone simulator and write SIM_DEST to GITHUB_ENV.
++
++Prefers an iOS 26.2 runtime: a reported Apple issue (FB22237318) leaves
++StoreKit configuration files unapplied on iOS 26.4/26.5 simulators under
++xcodebuild test. Falls back to the newest available iOS runtime.
++"""
++import json
++import os
++import re
++import subprocess
++import sys
++
++data = json.loads(subprocess.check_output(
++    ["xcrun", "simctl", "list", "devices", "available", "-j"]))
++
++candidates = []
++for runtime, devices in data["devices"].items():
++    match = re.search(r"iOS-(\d+)-(\d+)", runtime)
++    if not match:
++        continue
++    version = (int(match.group(1)), int(match.group(2)))
++    dotted = f"{version[0]}.{version[1]}"
++    for device in devices:
++        if "iPhone" not in device.get("name", ""):
++            continue
++        candidates.append((version, dotted, device["name"], device["udid"]))
++
++if not candidates:
++    sys.exit("No available iPhone simulator found")
++
++preferred = [c for c in candidates if c[0] == (26, 2)]
++pool = preferred if preferred else candidates
++version, dotted, name, udid = max(pool, key=lambda c: c[0])
++print(f"Using {name} ({udid}), iOS {dotted}")
++with open(os.environ["GITHUB_ENV"], "a") as env:
++    env.write(f"SIM_DEST=platform=iOS Simulator,id={udid}\n")
+diff --git a/README.md b/README.md
+index ee8bfad..6aadf69 100644
+--- a/README.md
++++ b/README.md
+@@ -185,6 +185,13 @@
+ - [American Red Cross infant choking](https://www.redcross.org/take-a-class/resources/learn-first-aid/infant-choking) and [AHA pediatric basic life support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-basic-life-support) support the indicated transition. This is not clinical sign-off. The active back-blow and chest-thrust diagrams are still held; the two-thumb CPR illustration is not a chest-thrust illustration.
+ - Web tester only. No text, scoring or native package change.
+ 
++## Native lifetime unlock development (not released)
++
++- Isolated from the web tester. Preserve the existing native free module list. One store-verified non-consumable unlocks the entire native catalog, independent of training location or backup data.
++- Native price comes from that store, unchanged. If the store cannot return a price, do not offer purchase. Restore is explicit; cancel, pending, failed verification and unavailable products never grant access.
++- iOS uses StoreKit 2 and a build-time `HesperLifetimeProductId` in Info.plist. Do not set this in a release build until the correct App Store Connect product is confirmed. Android is disabled until a Google Play purchase verifier is connected. See [native purchase test plan](docs/native-purchase.md).
++- No live product, pricing tier, console, or package changed.
++
+ ## 2026-12-13: US infant CPR response-check illustration
+ 
+ - The US web lesson now illustrates a gentle tap to the sole on its exact response-check step, using a training manikin. It does not illustrate the breathing check, the emergency call or compression technique. Source check: [American Red Cross child and baby CPR](https://www.redcross.org/take-a-class/cpr/performing-cpr/child-baby-cpr).
+diff --git a/docs/native-purchase.md b/docs/native-purchase.md
+new file mode 100644
+index 0000000..53c8987
+--- /dev/null
++++ b/docs/native-purchase.md
+@@ -0,0 +1,37 @@
++# Native lifetime unlock release checklist
++
++## Contract
++
++- App Store: one non-consumable. Set `HESPER_LIFETIME_PRODUCT_ID` only for a build pointed at the intended StoreKit test product or confirmed App Store Connect product. The repository intentionally has no live product identifier. Confirm final iOS bundle ID; the checked-in app ID is `local.hesper.prototype`.
++- Play Store: one non-consumable one-time product and one intended buy option per storefront, not a subscription and never consumed. Confirm final Android application ID, Play product/option, and how to verify and acknowledge purchases. Recommended: an approved backend or a managed billing service with Google Play Developer API access. Do not ship a local toggle granting paid access. Android has no bridge yet and cannot buy in this branch.
++- Show Apple's `Product.displayPrice` or the selected Play buy option's `formattedPrice` unchanged. Use no market table, guessed conversion, IP, training country, device language or custom currency formatter. Remove the buy button if the store cannot confirm availability or price. If a newly fetched price differs, ask the learner to review it before starting checkout. The store sheet remains the final confirmation.
++- Treat verified current ownership as the sole input to paid access. Opening a paywall or store sheet, a pending order, or a failed or cancelled order is not a grant. Profile exports never carry entitlement. Refunds and revocations remove verified access on refresh. Never send tokens or receipts through the UI bridge. Ordinary training remains available if the store is unavailable.
++- Don't imply Apple purchases restore through Google Play or vice versa. Cross-platform entitlement is a separate product/identity decision; the current app does not have a shared buyer account.
++
++## Verification before enabling paid builds
++
++1. In Xcode, create a local StoreKit configuration with one non-consumable and run the source on a compatible simulator, before changing any console settings. Use the matching build setting in the test configuration. Compile and check cold-start plugin registration, the system purchase sheet, immediate entitlement, and return to training. No tester or web checkout should change.
++2. Verify label/currency using separate sandbox storefronts, including one with a price that contains spacing or a non-dollar currency. Switch only the Hesper training location and confirm the price and paid access do not change. Check missing product, offline cold start and offline reopen after ownership, restriction, cancellation, price changes, pending approval (including completion after restart and denial), duplicate taps, restore after reinstall, refund/revocation and store account changes.
++3. Once authorized, use App Store Connect sandbox/TestFlight and a Google Play internal test with license testers for the final IDs. For Android, query supported current purchases after reconnect/foreground, securely verify package/product/purchase token and PURCHASED state before granting, and acknowledge successful non-consumables without consuming. Check a delayed-payment test and revocation. Verify the full course in each paid packaged app. Curriculum parity and clinical review are separate release gates.
++4. Confirm regional prices and rollout scope with the app owner before console changes. Existing tester anchor amounts do not constitute verified storefront prices. Do not assume tiers match between stores or that either product exists.
++
++Platform references: [Apple product loading](https://developer.apple.com/documentation/storekit/fetching-product-information-from-the-app-store), [StoreKit signed transactions](https://developer.apple.com/documentation/storekit/transaction.md), [Apple explicit restore sync](https://developer.apple.com/documentation/storekit/appstore/sync().md), [Google Play Billing](https://developer.android.com/google/play/billing/integrate), [Google Play buy options](https://developer.android.com/google/play/billing/one-time-product-multi-purchase-options-offers).
++
++## Compile locally, then test with local StoreKit
++
++1. Use Xcode on a Mac with an iOS simulator runtime and Node 22 or later. On the isolated branch, run `scripts/build-ios-simulator.sh`. This compiles the Swift bridge and the app without signing or an App Store account. It does not verify a purchase. The explicit `--local-storekit` option sets the sample product in the build command only; do not run that option for distribution.
++2. Open `ios/App/App.xcodeproj`. In Xcode, create a **local** StoreKit Configuration file (leave App Store Connect sync off), then add a Non-Consumable with identifier `hesper.local.lifetime`. Under App target Build Settings, set the user-defined `HESPER_LIFETIME_PRODUCT_ID` for **Debug only** to match. In Edit Scheme > Run > Options, select the local configuration. Use a local check-out or throw away these Xcode test-setting edits after testing. Leave Release unset.
++3. Launch the scheme on the simulator. Skip onboarding, open Menu > Unlock all training, and check that checkout uses the local simulated store. Capture first launch, product lookup, store sheet, confirmed purchase, and a locked module opening. Use Xcode's transaction manager or StoreKit Test to cover pending approval and revocation. Test cold start with no product setting separately. A local simulated purchase does not establish live App Store prices, accounts, or real restore; defer those claims to Apple sandbox and then verified storefront configuration.
++4. Local Mac remains preferred for interactive checks. Run the automated local StoreKit scenarios from this public test branch (`test/ios-purchase-simulator`) on a free GitHub-hosted macOS runner; the repository is public, so standard runner use there is free. The branch installs `.github/workflows/ios-purchase-test.yml`, which compiles the app unsigned, verifies the built Info.plist carries the local test product only because the build command sets it, and runs the `AppTests` suite against `HesperTest.storekit` on an iOS simulator. That covers product lookup, localized price, purchase, cancellation, price-change guard semantics, restore sync, storefront switch and refund revocation. No App Store Connect, sandbox account, real purchase, or store listing is involved. A green run is local-environment proof only: live prices, real accounts and true restore remain sandbox/TestFlight gates, and a compile-only result is not a purchase test. Keep `HESPER_LIFETIME_PRODUCT_ID` unset for Release.
++
++Apple directions: [local StoreKit configuration](https://developer.apple.com/documentation/xcode/setting-up-storekit-testing-in-xcode.md), [automated StoreKit tests](https://developer.apple.com/documentation/storekittest/sktestsession.md). CI references: [macOS runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners), [manual workflows](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow), [billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
++
++## Android verification decision
++
++**Recommend evaluating a managed adapter for Android first.** Hesper is a Capacitor app without a purchase backend or a shared customer account. RevenueCat is a candidate: its Capacitor SDK supports Play and one-time non-consumables with a compatible, pinned SDK version. Use its verified active entitlement and the current Play-formatted product price rather than its template paywall; retain the native iOS StoreKit implementation. Validate purchase and restore on the same Play account, pending payment returning no access, refunds, cache/offline behavior, and Android non-consumables never being consumed. Confirm current Capacitor 8/Gradle/Billing dependency compatibility, exact handling of multiple eligible buy options, and supported restore-transfer rules before accepting the adapter. Do not assume anonymous IDs provide cross-platform restore.
++
++Tradeoffs: lower build and maintenance burden, but a new SDK/service sees purchase data and receives a Play service account credential with scoped Play permissions. Review privacy disclosure and data retention; verify service pricing for lifetime purchases and anticipated revenue. No agreement with a vendor has been made.
++
++**First-party alternative:** Apple can still remain native, while Android uses Play Billing and a dedicated verifier. The backend holds credentials, checks package/product/purchase token and completed purchase state against the Android Publisher API, stores a minimal idempotent ledger, acknowledges without consuming, and reconciles delayed payment, refunds and revocations. Real-time notifications prompt a re-query, not entitlement by themselves. This avoids sending purchase data and keys to a billing vendor but adds infrastructure, key rotation, monitoring, API changes and support burdens. Keep purchase tokens out of backups and never store a Play service private key in the app. A local-only grant is not the release design.
++
++References: [RevenueCat Capacitor](https://www.revenuecat.com/docs/getting-started/installation/capacitor), [non-consumables](https://www.revenuecat.com/docs/platform-resources/non-subscriptions), [Play credentials](https://www.revenuecat.com/docs/service-credentials/creating-play-service-credentials), [restore](https://www.revenuecat.com/docs/getting-started/restoring-purchases.md), [service pricing](https://www.revenuecat.com/pricing/), [Google secure billing](https://developer.android.com/google/play/billing/security), and [Play notifications](https://developer.android.com/google/play/billing/rtdn-reference).
+diff --git a/ios/App/App.xcodeproj/project.pbxproj b/ios/App/App.xcodeproj/project.pbxproj
+index 610119c..e1e2805 100644
+--- a/ios/App/App.xcodeproj/project.pbxproj
++++ b/ios/App/App.xcodeproj/project.pbxproj
+@@ -17,6 +17,9 @@
+ 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
+ 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
+ 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
++		91A6CAEEBD6F2A43D9CC1FF7 /* HesperCourseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91A6CAEEBD6F2A43D9CC1FF8 /* HesperCourseStore.swift */; };
++		C10DE511E57A11E57000000E /* HesperStoreKitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10DE511E57A11E570000008 /* HesperStoreKitTests.swift */; };
++		C10DE511E57A11E57000000F /* HesperTest.storekit in Resources */ = {isa = PBXBuildFile; fileRef = C10DE511E57A11E570000009 /* HesperTest.storekit */; };
+ /* End PBXBuildFile section */
+ 
+ /* Begin PBXFileReference section */
+@@ -31,7 +34,11 @@
+ 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+ 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
+ 		9582B6822FE993A50072D4E8 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
++		91A6CAEEBD6F2A43D9CC1FF8 /* HesperCourseStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HesperCourseStore.swift; sourceTree = "<group>"; };
+ 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
++		C10DE511E57A11E570000008 /* HesperStoreKitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HesperStoreKitTests.swift; sourceTree = "<group>"; };
++		C10DE511E57A11E570000009 /* HesperTest.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = HesperTest.storekit; sourceTree = "<group>"; };
++		C10DE511E57A11E57000000A /* AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+ /* End PBXFileReference section */
+ 
+ /* Begin PBXFrameworksBuildPhase section */
+@@ -43,6 +50,13 @@
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 		};
++		C10DE511E57A11E570000006 /* Frameworks */ = {
++			isa = PBXFrameworksBuildPhase;
++			buildActionMask = 2147483647;
++			files = (
++			);
++			runOnlyForDeploymentPostprocessing = 0;
++		};
+ /* End PBXFrameworksBuildPhase section */
+ 
+ /* Begin PBXGroup section */
+@@ -51,6 +65,7 @@
+ 			children = (
+ 				958DCC722DB07C7200EA8C5F /* debug.xcconfig */,
+ 				504EC3061FED79650016851F /* App */,
++				C10DE511E57A11E57000000D /* AppTests */,
+ 				504EC3051FED79650016851F /* Products */,
+ 			);
+ 			sourceTree = "<group>";
+@@ -59,14 +74,25 @@
+ 			isa = PBXGroup;
+ 			children = (
+ 				504EC3041FED79650016851F /* App.app */,
++				C10DE511E57A11E57000000A /* AppTests.xctest */,
+ 			);
+ 			name = Products;
+ 			sourceTree = "<group>";
+ 		};
++		C10DE511E57A11E57000000D /* AppTests */ = {
++			isa = PBXGroup;
++			children = (
++				C10DE511E57A11E570000008 /* HesperStoreKitTests.swift */,
++				C10DE511E57A11E570000009 /* HesperTest.storekit */,
++			);
++			path = AppTests;
++			sourceTree = "<group>";
++		};
+ 		504EC3061FED79650016851F /* App */ = {
+ 			isa = PBXGroup;
+ 			children = (
+ 				9582B6822FE993A50072D4E8 /* SceneDelegate.swift */,
++				91A6CAEEBD6F2A43D9CC1FF8 /* HesperCourseStore.swift */,
+ 				B702A4820204000000000001 /* PrivacyInfo.xcprivacy */,
+ 				50379B222058CBB4000EE86E /* capacitor.config.json */,
+ 				504EC3071FED79650016851F /* AppDelegate.swift */,
+@@ -103,6 +129,24 @@
+ 			productReference = 504EC3041FED79650016851F /* App.app */;
+ 			productType = "com.apple.product-type.application";
+ 		};
++		C10DE511E57A11E570000001 /* AppTests */ = {
++			isa = PBXNativeTarget;
++			buildConfigurationList = C10DE511E57A11E570000004 /* Build configuration list for PBXNativeTarget "AppTests" */;
++			buildPhases = (
++				C10DE511E57A11E570000005 /* Sources */,
++				C10DE511E57A11E570000006 /* Frameworks */,
++				C10DE511E57A11E570000007 /* Resources */,
++			);
++			buildRules = (
++			);
++			dependencies = (
++				C10DE511E57A11E57000000C /* PBXTargetDependency */,
++			);
++			name = AppTests;
++			productName = AppTests;
++			productReference = C10DE511E57A11E57000000A /* AppTests.xctest */;
++			productType = "com.apple.product-type.bundle.unit-test";
++		};
+ /* End PBXNativeTarget section */
+ 
+ /* Begin PBXProject section */
+@@ -117,6 +161,10 @@
+ 						LastSwiftMigration = 1100;
+ 						ProvisioningStyle = Automatic;
+ 					};
++					C10DE511E57A11E570000001 = {
++						CreatedOnToolsVersion = 15.0;
++						TestTargetID = 504EC3031FED79650016851F;
++					};
+ 				};
+ 			};
+ 			buildConfigurationList = 504EC2FF1FED79650016851F /* Build configuration list for PBXProject "App" */;
+@@ -136,11 +184,20 @@
+ 			projectRoot = "";
+ 			targets = (
+ 				504EC3031FED79650016851F /* App */,
++				C10DE511E57A11E570000001 /* AppTests */,
+ 			);
+-		};
++					};
+ /* End PBXProject section */
+ 
+ /* Begin PBXResourcesBuildPhase section */
++		C10DE511E57A11E570000007 /* Resources */ = {
++			isa = PBXResourcesBuildPhase;
++			buildActionMask = 2147483647;
++			files = (
++				C10DE511E57A11E57000000F /* HesperTest.storekit in Resources */,
++			);
++			runOnlyForDeploymentPostprocessing = 0;
++		};
+ 		504EC3021FED79650016851F /* Resources */ = {
+ 			isa = PBXResourcesBuildPhase;
+ 			buildActionMask = 2147483647;
+@@ -158,17 +215,36 @@
+ /* End PBXResourcesBuildPhase section */
+ 
+ /* Begin PBXSourcesBuildPhase section */
++		C10DE511E57A11E570000005 /* Sources */ = {
++			isa = PBXSourcesBuildPhase;
++			buildActionMask = 2147483647;
++			files = (
++				C10DE511E57A11E57000000E /* HesperStoreKitTests.swift in Sources */,
++			);
++			runOnlyForDeploymentPostprocessing = 0;
++		};
+ 		504EC3001FED79650016851F /* Sources */ = {
+ 			isa = PBXSourcesBuildPhase;
+ 			buildActionMask = 2147483647;
+ 			files = (
+ 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
+ 				9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */,
++				91A6CAEEBD6F2A43D9CC1FF7 /* HesperCourseStore.swift in Sources */,
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 		};
+ /* End PBXSourcesBuildPhase section */
+ 
++/* Begin PBXContainerItemProxy section */
++		C10DE511E57A11E57000000B /* PBXContainerItemProxy */ = {
++			isa = PBXContainerItemProxy;
++			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
++			proxyType = 1;
++			remoteGlobalIDString = 504EC3031FED79650016851F;
++			remoteInfo = App;
++		};
++/* End PBXContainerItemProxy section */
++
+ /* Begin PBXVariantGroup section */
+ 		504EC30B1FED79650016851F /* Main.storyboard */ = {
+ 			isa = PBXVariantGroup;
+@@ -188,6 +264,14 @@
+ 		};
+ /* End PBXVariantGroup section */
+ 
++/* Begin PBXTargetDependency section */
++		C10DE511E57A11E57000000C /* PBXTargetDependency */ = {
++			isa = PBXTargetDependency;
++			target = 504EC3031FED79650016851F /* App */;
++			targetProxy = C10DE511E57A11E57000000B /* PBXContainerItemProxy */;
++		};
++/* End PBXTargetDependency section */
++
+ /* Begin XCBuildConfiguration section */
+ 		504EC3141FED79650016851F /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+@@ -342,6 +426,63 @@
+ 			};
+ 			name = Release;
+ 		};
++		C10DE511E57A11E570000002 /* Debug */ = {
++			isa = XCBuildConfiguration;
++			buildSettings = {
++				BUNDLE_LOADER = "$(TEST_HOST)";
++				CLANG_ENABLE_MODULES = YES;
++				CODE_SIGN_STYLE = Automatic;
++				CURRENT_PROJECT_VERSION = 1;
++				DEBUG_INFORMATION_FORMAT = dwarf;
++				GENERATE_INFOPLIST_FILE = YES;
++				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
++				LD_RUNPATH_SEARCH_PATHS = (
++					"$(inherited)",
++					"@executable_path/Frameworks",
++					"@loader_path/Frameworks",
++				);
++				MARKETING_VERSION = 1.0;
++				PRODUCT_BUNDLE_IDENTIFIER = local.hesper.prototype.tests;
++				PRODUCT_NAME = "$(TARGET_NAME)";
++				SDKROOT = iphoneos;
++				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
++				SWIFT_EMIT_LOC_STRINGS = NO;
++				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
++				SWIFT_VERSION = 5.0;
++				TARGETED_DEVICE_FAMILY = "1,2";
++				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/App";
++			};
++			name = Debug;
++		};
++		C10DE511E57A11E570000003 /* Release */ = {
++			isa = XCBuildConfiguration;
++			buildSettings = {
++				BUNDLE_LOADER = "$(TEST_HOST)";
++				CLANG_ENABLE_MODULES = YES;
++				CODE_SIGN_STYLE = Automatic;
++				COPY_PHASE_STRIP = NO;
++				CURRENT_PROJECT_VERSION = 1;
++				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
++				GENERATE_INFOPLIST_FILE = YES;
++				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
++				LD_RUNPATH_SEARCH_PATHS = (
++					"$(inherited)",
++					"@executable_path/Frameworks",
++					"@loader_path/Frameworks",
++				);
++				MARKETING_VERSION = 1.0;
++				PRODUCT_BUNDLE_IDENTIFIER = local.hesper.prototype.tests;
++				PRODUCT_NAME = "$(TARGET_NAME)";
++				SDKROOT = iphoneos;
++				SWIFT_COMPILATION_MODE = wholemodule;
++				SWIFT_EMIT_LOC_STRINGS = NO;
++				SWIFT_OPTIMIZATION_LEVEL = "-O";
++				SWIFT_VERSION = 5.0;
++				TARGETED_DEVICE_FAMILY = "1,2";
++				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/App";
++			};
++			name = Release;
++		};
+ /* End XCBuildConfiguration section */
+ 
+ /* Begin XCConfigurationList section */
+@@ -363,6 +504,15 @@
+ 			defaultConfigurationIsVisible = 0;
+ 			defaultConfigurationName = Release;
+ 		};
++		C10DE511E57A11E570000004 /* Build configuration list for PBXNativeTarget "AppTests" */ = {
++			isa = XCConfigurationList;
++			buildConfigurations = (
++				C10DE511E57A11E570000002 /* Debug */,
++				C10DE511E57A11E570000003 /* Release */,
++			);
++			defaultConfigurationIsVisible = 0;
++			defaultConfigurationName = Release;
++		};
+ /* End XCConfigurationList section */
+ 
+ /* Begin XCLocalSwiftPackageReference section */
+diff --git a/ios/App/App.xcodeproj/xcshareddata/xcschemes/App.xcscheme b/ios/App/App.xcodeproj/xcshareddata/xcschemes/App.xcscheme
+new file mode 100644
+index 0000000..7cde57b
+--- /dev/null
++++ b/ios/App/App.xcodeproj/xcshareddata/xcschemes/App.xcscheme
+@@ -0,0 +1,103 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<Scheme
++   LastUpgradeVersion = "1540"
++   version = "1.7">
++   <BuildAction
++      parallelizeBuildables = "YES"
++      buildImplicitDependencies = "YES">
++      <BuildActionEntries>
++         <BuildActionEntry
++            buildForTesting = "YES"
++            buildForRunning = "YES"
++            buildForProfiling = "YES"
++            buildForArchiving = "YES"
++            buildForAnalyzing = "YES">
++            <BuildableReference
++               BuildableIdentifier = "primary"
++               BlueprintIdentifier = "504EC3031FED79650016851F"
++               BuildableName = "App.app"
++               BlueprintName = "App"
++               ReferencedContainer = "container:App.xcodeproj">
++            </BuildableReference>
++         </BuildActionEntry>
++         <BuildActionEntry
++            buildForTesting = "YES"
++            buildForRunning = "NO"
++            buildForProfiling = "NO"
++            buildForArchiving = "NO"
++            buildForAnalyzing = "NO">
++            <BuildableReference
++               BuildableIdentifier = "primary"
++               BlueprintIdentifier = "C10DE511E57A11E570000001"
++               BuildableName = "AppTests.xctest"
++               BlueprintName = "AppTests"
++               ReferencedContainer = "container:App.xcodeproj">
++            </BuildableReference>
++         </BuildActionEntry>
++      </BuildActionEntries>
++   </BuildAction>
++   <TestAction
++      buildConfiguration = "Debug"
++      selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
++      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
++      shouldUseLaunchSchemeArgsEnv = "YES">
++      <Testables>
++         <TestableReference
++            skipped = "NO"
++            parallelizable = "NO">
++            <BuildableReference
++               BuildableIdentifier = "primary"
++               BlueprintIdentifier = "C10DE511E57A11E570000001"
++               BuildableName = "AppTests.xctest"
++               BlueprintName = "AppTests"
++               ReferencedContainer = "container:App.xcodeproj">
++            </BuildableReference>
++         </TestableReference>
++      </Testables>
++   </TestAction>
++   <LaunchAction
++      buildConfiguration = "Debug"
++      selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
++      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
++      launchStyle = "0"
++      useCustomWorkingDirectory = "NO"
++      ignoresPersistentStateOnLaunch = "NO"
++      debugDocumentVersioning = "YES"
++      debugServiceExtension = "internal"
++      allowLocationSimulation = "YES">
++      <BuildableProductRunnable
++         runnableDebuggingMode = "0">
++         <BuildableReference
++            BuildableIdentifier = "primary"
++            BlueprintIdentifier = "504EC3031FED79650016851F"
++            BuildableName = "App.app"
++            BlueprintName = "App"
++            ReferencedContainer = "container:App.xcodeproj">
++         </BuildableReference>
++      </BuildableProductRunnable>
++   </LaunchAction>
++   <ProfileAction
++      buildConfiguration = "Release"
++      shouldUseLaunchSchemeArgsEnv = "YES"
++      savedToolIdentifier = ""
++      useCustomWorkingDirectory = "NO"
++      debugDocumentVersioning = "YES">
++      <BuildableProductRunnable
++         runnableDebuggingMode = "0">
++         <BuildableReference
++            BuildableIdentifier = "primary"
++            BlueprintIdentifier = "504EC3031FED79650016851F"
++            BuildableName = "App.app"
++            BlueprintName = "App"
++            ReferencedContainer = "container:App.xcodeproj">
++         </BuildableReference>
++      </BuildableProductRunnable>
++   </ProfileAction>
++   <AnalyzeAction
++      buildConfiguration = "Debug">
++   </AnalyzeAction>
++   <ArchiveAction
++      buildConfiguration = "Release"
++      revealArchiveInOrganizer = "YES">
++   </ArchiveAction>
++</Scheme>
+diff --git a/ios/App/App/HesperCourseStore.swift b/ios/App/App/HesperCourseStore.swift
+new file mode 100644
+index 0000000..fda7cc7
+--- /dev/null
++++ b/ios/App/App/HesperCourseStore.swift
+@@ -0,0 +1,135 @@
++import Capacitor
++import StoreKit
++
++final class HesperBridgeViewController: CAPBridgeViewController {
++    override func capacitorDidLoad() {
++        guard !HesperCourseStore.configuredProductID.isEmpty else { return }
++        bridge?.registerPluginInstance(HesperCourseStore())
++    }
++}
++
++@objc(HesperCourseStore)
++public final class HesperCourseStore: CAPPlugin, CAPBridgedPlugin {
++    public let identifier = "HesperCourseStore"
++    public let jsName = "HesperCourseStore"
++    public let pluginMethods: [CAPPluginMethod] = [
++        CAPPluginMethod(name: "snapshot", returnType: CAPPluginReturnPromise),
++        CAPPluginMethod(name: "purchase", returnType: CAPPluginReturnPromise),
++        CAPPluginMethod(name: "restore", returnType: CAPPluginReturnPromise)
++    ]
++
++    fileprivate static let configuredProductID: String = {
++        let value = (Bundle.main.object(forInfoDictionaryKey: "HesperLifetimeProductId") as? String ?? "")
++            .trimmingCharacters(in: .whitespacesAndNewlines)
++        return value.hasPrefix("$(") ? "" : value
++    }()
++    private var productID: String { Self.configuredProductID }
++    private var observation: Task<Void, Never>?
++    @MainActor private var storeSheetActive = false
++
++    public override func load() {
++        guard !productID.isEmpty else { return }
++        let id = productID
++        observation = Task { @MainActor [weak self] in
++            for await result in Transaction.updates {
++                guard let self else { break }
++                guard case .verified(let transaction) = result,
++                      transaction.productID == id, transaction.productType == .nonConsumable else { continue }
++                // The signed transaction is durably available through currentEntitlements.
++                await transaction.finish()
++                self.notifyListeners("storeChanged", data: [:])
++            }
++        }
++    }
++
++    deinit { observation?.cancel() }
++
++    @MainActor private func ownership() async -> String {
++        guard !productID.isEmpty else { return "unknown" }
++        var unverifiedMatch = false
++        for await entry in Transaction.currentEntitlements {
++            switch entry {
++            case .verified(let transaction):
++                if transaction.productID == productID, transaction.productType == .nonConsumable,
++                   transaction.revocationDate == nil { return "owned" }
++            case .unverified(let transaction, _):
++                if transaction.productID == productID { unverifiedMatch = true }
++            }
++        }
++        return unverifiedMatch ? "unknown" : "not-owned"
++    }
++
++    @MainActor private func loadProduct() async throws -> Product? {
++        guard !productID.isEmpty else { return nil }
++        return try await Product.products(for: [productID]).first { $0.id == productID && $0.type == .nonConsumable }
++    }
++
++    @MainActor private func storeSnapshot() async -> [String: String] {
++        let state = await ownership()
++        if state == "not-owned", let product = try? await loadProduct() {
++            return ["ownership": state, "price": product.displayPrice]
++        }
++        return ["ownership": state]
++    }
++
++    @objc public func snapshot(_ call: CAPPluginCall) {
++        Task { @MainActor in call.resolve(await storeSnapshot()) }
++    }
++
++    @objc public func restore(_ call: CAPPluginCall) {
++        Task { @MainActor in
++            guard !productID.isEmpty, !storeSheetActive else { call.reject("Store unavailable"); return }
++            storeSheetActive = true
++            defer { storeSheetActive = false }
++            do {
++                try await AppStore.sync()
++                let state = await storeSnapshot()
++                let outcome = state["ownership"] == "owned" ? "restored" : state["ownership"] == "not-owned" ? "not-owned" : "failed"
++                call.resolve(["outcome": outcome, "snapshot": state])
++            } catch {
++                call.resolve(["outcome": "failed", "snapshot": ["ownership": "unknown"]])
++            }
++        }
++    }
++
++    @objc public func purchase(_ call: CAPPluginCall) {
++        Task { @MainActor in
++            guard !productID.isEmpty, !storeSheetActive, let shown = call.getString("displayedPrice") else {
++                call.reject("Store unavailable"); return
++            }
++            storeSheetActive = true
++            defer { storeSheetActive = false }
++            let state = await ownership()
++            if state == "owned" {
++                call.resolve(["outcome": "restored", "snapshot": ["ownership": "owned"]]); return
++            }
++            guard state == "not-owned" else {
++                call.resolve(["outcome": "failed", "snapshot": ["ownership": "unknown"]]); return
++            }
++            do {
++                guard let product = try await loadProduct() else {
++                    call.resolve(["outcome": "failed", "snapshot": ["ownership": "not-owned"]]); return
++                }
++                guard product.displayPrice == shown else {
++                    call.resolve(["outcome": "price-changed", "snapshot": ["ownership": "not-owned", "price": product.displayPrice]]); return
++                }
++                switch try await product.purchase() {
++                case .success(.verified(let transaction)) where
++                    transaction.productID == productID && transaction.productType == .nonConsumable && transaction.revocationDate == nil:
++                    await transaction.finish()
++                    call.resolve(["outcome": "purchased", "snapshot": ["ownership": "owned"]])
++                case .pending:
++                    call.resolve(["outcome": "pending", "snapshot": await storeSnapshot()])
++                case .userCancelled:
++                    call.resolve(["outcome": "cancelled", "snapshot": await storeSnapshot()])
++                case .success:
++                    call.resolve(["outcome": "failed", "snapshot": ["ownership": "unknown"]])
++                @unknown default:
++                    call.resolve(["outcome": "failed", "snapshot": ["ownership": "unknown"]])
++                }
++            } catch {
++                call.resolve(["outcome": "failed", "snapshot": ["ownership": "unknown"]])
++            }
++        }
++    }
++}
+diff --git a/ios/App/App/Info.plist b/ios/App/App/Info.plist
+index aade711..dfa3ced 100644
+--- a/ios/App/App/Info.plist
++++ b/ios/App/App/Info.plist
+@@ -22,6 +22,8 @@
+ 	<string>$(MARKETING_VERSION)</string>
+ 	<key>CFBundleVersion</key>
+ 	<string>$(CURRENT_PROJECT_VERSION)</string>
++	<key>HesperLifetimeProductId</key>
++	<string>$(HESPER_LIFETIME_PRODUCT_ID)</string>
+ 	<key>LSRequiresIPhoneOS</key>
+ 	<true/>
+ 	<key>UIApplicationSceneManifest</key>
+diff --git a/ios/App/App/SceneDelegate.swift b/ios/App/App/SceneDelegate.swift
+index f352e1e..0270d6d 100644
+--- a/ios/App/App/SceneDelegate.swift
++++ b/ios/App/App/SceneDelegate.swift
+@@ -8,7 +8,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+         guard let windowScene = scene as? UIWindowScene else { return }
+ 
+         window = UIWindow(windowScene: windowScene)
+-        window?.rootViewController = CAPBridgeViewController()
++        window?.rootViewController = HesperBridgeViewController()
+         window?.makeKeyAndVisible()
+ 
+         SceneDelegateProxy.shared.scene(scene, willConnectTo: session, options: connectionOptions)
+diff --git a/ios/App/AppTests/HesperStoreKitTests.swift b/ios/App/AppTests/HesperStoreKitTests.swift
+new file mode 100644
+index 0000000..736939c
+--- /dev/null
++++ b/ios/App/AppTests/HesperStoreKitTests.swift
+@@ -0,0 +1,155 @@
++import StoreKit
++import StoreKitTest
++import XCTest
++
++// Local StoreKit environment tests for the native lifetime unlock.
++// These run against HesperTest.storekit in this test bundle. No App Store
++// servers, sandbox accounts, or real purchases are involved.
++@MainActor
++final class HesperStoreKitTests: XCTestCase {
++    private let productID = "hesper.local.lifetime"
++    private func testSession() throws -> SKTestSession {
++        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "HesperTest", withExtension: "storekit"))
++        let session = try SKTestSession(contentsOf: url)
++        session.resetToDefaultState()
++        session.disableDialogs = true
++        session.clearTransactions()
++        return session
++    }
++
++    func testLocalStorefrontProvidesProduct() async throws {
++        let session = try testSession()
++        defer { session.resetToDefaultState(); session.clearTransactions() }
++        let product = try await loadLocalProduct()
++        XCTAssertEqual(product.id, productID)
++        XCTAssertEqual(product.type, .nonConsumable)
++        XCTAssertEqual(product.displayPrice, "$9.99")
++        XCTAssertFalse(product.displayName.isEmpty)
++        let observed = await isOwned()
++        XCTAssertFalse(observed, "Fresh test environment must start unowned")
++    }
++
++    func testVerifiedPurchaseGrantsEntitlement() async throws {
++        let session = try testSession()
++        defer { session.resetToDefaultState(); session.clearTransactions() }
++        let product = try await loadLocalProduct()
++        try await buy(product)
++        let observed = await waitForOwnership(true)
++        XCTAssertTrue(observed, "Verified purchase did not grant ownership")
++    }
++
++    func testCancellationGrantsNothing() async throws {
++        let session = try testSession()
++        defer { session.resetToDefaultState(); session.clearTransactions() }
++        let product = try await loadLocalProduct()
++        session.failTransactionsEnabled = true
++        session.failureError = .paymentCancelled
++        do {
++            let result = try await product.purchase()
++            if case .userCancelled = result {
++                // expected
++            } else {
++                XCTFail("Expected a cancelled purchase, got \(result)")
++            }
++        } catch {
++            // Some StoreKit versions surface paymentCancelled as a thrown error.
++            guard (error as? SKError)?.code == .paymentCancelled else { throw error }
++        }
++        let observed = await isOwned()
++        XCTAssertFalse(observed, "Cancelled purchase must not grant ownership")
++    }
++
++    func testBridgePriceGuardDistinguishesStalePrice() async throws {
++        let session = try testSession()
++        defer { session.resetToDefaultState(); session.clearTransactions() }
++        // HesperCourseStore compares Product.displayPrice with the price it
++        // showed before opening the sheet, and refuses checkout on a mismatch.
++        // Pin the string semantics that guard relies on.
++        let product = try await loadLocalProduct()
++        XCTAssertEqual(product.displayPrice, "$9.99")
++        XCTAssertNotEqual(product.displayPrice, "£9.99")
++        XCTAssertNotEqual(product.displayPrice, "9.99")
++    }
++
++    func testRestoreSyncKeepsVerifiedOwnership() async throws {
++        let session = try testSession()
++        defer { session.resetToDefaultState(); session.clearTransactions() }
++        let product = try await loadLocalProduct()
++        try await buy(product)
++        try await AppStore.sync()
++        let observed = await isOwned()
++        XCTAssertTrue(observed, "Ownership missing after AppStore.sync()")
++    }
++
++    func testStorefrontChangeKeepsOwnershipAndUpdatesPrice() async throws {
++        let session = try testSession()
++        defer { session.resetToDefaultState(); session.clearTransactions() }
++        let product = try await loadLocalProduct()
++        try await buy(product)
++        session.storefront = "GBR"
++        let reloaded = try await loadLocalProduct()
++        XCTAssertEqual(reloaded.displayPrice, "£9.99")
++        let observed = await isOwned()
++        XCTAssertTrue(observed, "Storefront change must not revoke ownership")
++    }
++
++    func testRefundRevokesVerifiedOwnership() async throws {
++        let session = try testSession()
++        defer { session.resetToDefaultState(); session.clearTransactions() }
++        try await session.buyProduct(productIdentifier: productID)
++        let observed = await waitForOwnership(true)
++        XCTAssertTrue(observed, "Test purchase did not grant ownership")
++        guard let transaction = session.allTransactions().first(where: { $0.productIdentifier == productID }) else {
++            return XCTFail("No test transaction recorded for refund")
++        }
++        try session.refundTransaction(identifier: transaction.identifier)
++        let revoked = await waitForOwnership(false)
++        XCTAssertTrue(revoked, "Refund did not revoke ownership")
++    }
++
++    // MARK: helpers
++
++    private func loadLocalProduct() async throws -> Product {
++        let product = try await Product.products(for: [productID]).first { $0.id == productID }
++        return try XCTUnwrap(product, "Local StoreKit configuration did not provide \(productID)")
++    }
++
++    private func buy(_ product: Product) async throws {
++        let result = try await product.purchase()
++        guard case .success(let verification) = result else {
++            return XCTFail("Purchase did not succeed: \(result)")
++        }
++        switch verification {
++        case .verified(let transaction):
++            XCTAssertEqual(transaction.productID, productID)
++            XCTAssertEqual(transaction.productType, .nonConsumable)
++            XCTAssertNil(transaction.revocationDate)
++            await transaction.finish()
++        case .unverified:
++            XCTFail("Transaction failed StoreKit verification")
++        }
++    }
++
++    // The same ownership rule the bridge uses: a verified, unrevoked,
++    // non-consumable transaction for the configured product.
++    private func isOwned() async -> Bool {
++        for await entry in Transaction.currentEntitlements {
++            guard case .verified(let transaction) = entry else { continue }
++            if transaction.productID == productID,
++               transaction.productType == .nonConsumable,
++               transaction.revocationDate == nil {
++                return true
++            }
++        }
++        return false
++    }
++
++    private func waitForOwnership(_ expected: Bool, timeout: TimeInterval = 10) async -> Bool {
++        let deadline = Date().addingTimeInterval(timeout)
++        while Date() < deadline {
++            if await isOwned() == expected { return true }
++            try? await Task.sleep(nanoseconds: 200_000_000)
++        }
++        return false
++    }
++}
+diff --git a/ios/App/AppTests/HesperTest.storekit b/ios/App/AppTests/HesperTest.storekit
+new file mode 100644
+index 0000000..4a14d6a
+--- /dev/null
++++ b/ios/App/AppTests/HesperTest.storekit
+@@ -0,0 +1,34 @@
++{
++  "identifier" : "7A11E57A",
++  "nonRenewingSubscriptions" : [
++
++  ],
++  "products" : [
++    {
++      "displayPrice" : "9.99",
++      "familyShareable" : false,
++      "internalID" : "2F4A9C01",
++      "localizations" : [
++        {
++          "description" : "One-time test unlock of the full course. Local StoreKit testing only; not a live product.",
++          "displayName" : "Hesper Lifetime (local test)",
++          "locale" : "en_US"
++        }
++      ],
++      "productID" : "hesper.local.lifetime",
++      "referenceName" : "Hesper Lifetime Local Test",
++      "type" : "NonConsumable"
++    }
++  ],
++  "settings" : {
++    "_locale" : "en_US",
++    "_storefront" : "USA"
++  },
++  "subscriptionGroups" : [
++
++  ],
++  "version" : {
++    "major" : 4,
++    "minor" : 0
++  }
++}
+diff --git a/scripts/build-ios-simulator.sh b/scripts/build-ios-simulator.sh
+new file mode 100755
+index 0000000..e730367
+--- /dev/null
++++ b/scripts/build-ios-simulator.sh
+@@ -0,0 +1,23 @@
++#!/usr/bin/env bash
++# Compile the isolated native app for the simulator without signing or stores.
++set -euo pipefail
++cd "$(dirname "${BASH_SOURCE[0]}")/.."
++if ! command -v xcodebuild >/dev/stdout || ! command -v xcrun >/dev/stdout; then
++  printf '%s\n' 'This compile check needs a Mac with full Xcode and an installed iOS simulator runtime.' >&2
++  exit 2
++fi
++if [[ "${1:-}" != "" && "${1:-}" != '--local-storekit' ]] || [[ "$#" -gt 1 ]]; then
++  printf '%s\n' 'Usage: scripts/build-ios-simulator.sh [--local-storekit]' >&2
++  exit 2
++fi
++args=()
++if [[ "${1:-}" == '--local-storekit' ]]; then
++  args+=(HESPER_LIFETIME_PRODUCT_ID=hesper.local.lifetime)
++fi
++xcodebuild -version
++npm ci
++npm run build
++npx --no-install cap sync ios
++xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
++  -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/DerivedData \
++  CODE_SIGNING_ALLOWED=NO "${args[@]}" build
+diff --git a/src/App.tsx b/src/App.tsx
+index 59c4849..5f1e66b 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -14,7 +14,8 @@ import { AnswerFeedback } from './AnswerFeedback';
+ import { practiceText, practiceQuestion } from './practice-locale';
+ import React, { useMemo, useState } from 'react';
+ import { useLocalState } from './on-device';
+-import { appAccess,canOpen } from './access';
++import { canOpen, type Access } from './access';
++import { CoursePurchase, useCoursePurchase } from './course-purchase';
+ import { Transfer } from './Transfer';
+ import {recommendModule} from './ordering';
+ import { PlacePicker } from './PlacePicker';
+@@ -222,6 +223,8 @@ const STAGES: string[][] = [['cpr-adult', 'recovery', 'choking', 'bleeding'], ['
+ const stageOf = (id: string) => STAGES.findIndex(s => s.includes(id)) + 1;
+ 
+ export function App() {
++  const purchase = useCoursePurchase();
++  const appAccess:Access = purchase.snapshot.ownership === 'owned' ? 'full' : 'demo';
+   const [haptics,setHaptics] = useLocalState(deviceKeys.haptics,true);
+   const cue = (type:HapticCue) => playHaptic(type,haptics === true);
+   const [fam, setFam] = useLocalState('hs.fam.v2', 'navy');
+@@ -275,7 +278,7 @@ export function App() {
+       setSession({ mod, scenarioRun: run });
+     } else setSession({ mod });
+   };
+-  const playVariant = (mod:Mod,variant:PracticeCase) => { cue('confirm'); setTab('train'); setActive(null); setSession({mod,variant}); };
++  const playVariant = (mod:Mod,variant:PracticeCase) => { if (!canOpen(mod.id,appAccess)) { setUpgrade(true); return; } cue('confirm'); setTab('train'); setActive(null); setSession({mod,variant}); };
+   const openModule = (mod: Mod) => {
+     if (!canOpen(mod.id,appAccess)) { setUpgrade(true); return; }
+     if (cardsOf(mod, country).length === 1 && availableCases(mod).length === 0) { startSession(mod, true); return; }
+@@ -288,6 +291,14 @@ export function App() {
+   const pickFam = (id: string) => { cue('navigate'); setFam(id); setAmoled(false); setRemember(false); setBlack(false); };
+   const pickAmoled = () => { setMode('dark'); setAmoled(true); setBlack(false); setRemember(true); };
+   const startOver = () => { setScenarioRuns(false); setRapid(false); setConfirmReset(false); setProg({}); setReviewHistory({}); setReviewRun(null); setInviteOpen(false); setInviteState(EMPTY_INVITE); setStats({}); setScenarioVisits({}); setLsPlaces([]); setLsAround([]); setContexts([]); setLegacyCountry(''); setSavedPlace(''); setArea(''); setSetupDone(false); setTourDone(false); setReplayingTour(false); setTab('train'); setActive(null); setSession(null); setLibrary(false); };
++  React.useEffect(() => {
++    if (appAccess === 'full') return;
++    setScenarioRuns(false); setRapid(false);
++    setReviewRun(run => run?.prompts.some(p => !canOpen(p.moduleId,appAccess)) ? null : run);
++    setSession(run => run && !canOpen(run.mod.id,appAccess) ? null : run);
++    setActive(mod => mod && !canOpen(mod.id,appAccess) ? null : mod);
++    setStudyMod(mod => mod && !canOpen(mod.id,appAccess) ? null : mod);
++  }, [appAccess]);
+   const PLAYABLE = MODULES.filter(m=>canOpen(m.id,appAccess));
+   const { course, byModule } = courseProgress(PLAYABLE, m => decisionsOf(m, country), prog);
+   const modulePercent = (m: Mod) => byModule.get(m.id)?.percent ?? 0;
+@@ -343,7 +354,7 @@ export function App() {
+ 
+   let body: React.ReactNode;
+   if (!setupDone) body = <Setup contexts={contexts} setContexts={setContexts} places={lsPlaces} setPlaces={setLsPlaces} around={lsAround} setAround={setLsAround} place={place} setPlace={setPlace} area={area} setArea={setArea} finish={() => setSetupDone(true)} skip={() => setSetupDone(true)} />;
+-  else if (upgrade) body=<div className="hs-body"><h1 className="hs-h1">All training</h1><p className="hs-p">This preview includes adult CPR and choking. The remaining lessons and practice modes are part of the complete course. Purchases are not enabled in this build.</p><button className="hs-btn pri" onClick={()=>setUpgrade(false)}>Back</button></div>;
++  else if (upgrade) body = <CoursePurchase state={purchase} onBack={() => setUpgrade(false)} />;
+   else if (reviewRun) body = <ReviewSession prompts={reviewRun.prompts} sample={reviewRun.sample} onAnswer={(key,correct)=>setReviewHistory(recordDelayedAnswer(reviewHistory,key,correct,Date.now()))} onExit={()=>setReviewRun(null)} cue={value=>cue(value==='continue'?'confirm':value)} />;
+   else if (scenarioRuns) body = <ScenarioRuns onExposure={onExposure} contexts={contexts} tags={lsPlaces} cue={cue} country={country} onLeave={() => setScenarioRuns(false)} />;
+   else if (rapid) body = <RapidFire onExposure={onExposure} contexts={contexts} tags={lsPlaces} cue={cue} country={country} onLeave={() => setRapid(false)} />;
+@@ -371,8 +382,8 @@ export function App() {
+   else if (tab === 'train') body = <div className="hs-body" key="train">
+     <CourseScore percent={course.percent} streak={streak} tour />
+     <button className="hs-hero" data-tour-target="next" onClick={() => openModule(upNext)}><div className="hs-eyebrow">{Object.values(prog).some(v => v) ? 'Up next' : 'Up first'} · Stage {stageOf(upNext.id)} of 4</div><h2>{upNext.title}</h2>{(!isDraft(upNext, country) || SHOW_REVIEW_CHROME) && <p>{isDraft(upNext, country) ? "UK training preview" : upNext.blurb}</p>}</button>
+-    <button className="hs-row hs-rapid-entry" data-tour-target="scenarios" onClick={() => appAccess === 'subscriber' ? setScenarioRuns(true) : setUpgrade(true)}><span className="t"><strong>Scenario runs</strong><small>Themed situations, with extra cases for your settings</small></span><span className="p" aria-hidden="true">›</span></button>
+-    <button ref={rapidEntry} className="hs-row hs-rapid-entry" data-tour-target="quiz" onClick={() => appAccess === 'subscriber' ? setRapid(true) : setUpgrade(true)}><span className="t"><strong>Rapid-fire quiz</strong><small>Ten random questions across first-aid</small></span><span className="p" aria-hidden="true">›</span></button>
++    <button className="hs-row hs-rapid-entry" data-tour-target="scenarios" onClick={() => appAccess === 'full' ? setScenarioRuns(true) : setUpgrade(true)}><span className="t"><strong>Scenario runs</strong><small>Themed situations, with extra cases for your settings</small></span><span className="p" aria-hidden="true">›</span></button>
++    <button ref={rapidEntry} className="hs-row hs-rapid-entry" data-tour-target="quiz" onClick={() => appAccess === 'full' ? setRapid(true) : setUpgrade(true)}><span className="t"><strong>Rapid-fire quiz</strong><small>Ten random questions across first-aid</small></span><span className="p" aria-hidden="true">›</span></button>
+     {duePrompts.length>0 ? <button className="hs-row hs-rapid-entry" onClick={()=>setReviewRun({prompts:duePrompts,sample:false})}><span className="t"><strong>Due review</strong><small>{duePrompts.length} {duePrompts.length===1?'question':'questions'} to recall</small></span><span className="p" aria-hidden="true">›</span></button> : inviteOpen && completedForReview.length >= 3 ? <section className="hs-row hs-review-invite" aria-label="Optional sample review"><div className="hs-review-invite-copy"><strong>Try a sample review</strong><small>Two questions from modules you've finished. No change to your progress.</small></div><div className="hs-review-invite-actions"><button type="button" className="hs-btn" onClick={()=>{setInviteOpen(false);setReviewRun({prompts:samplePrompts(),sample:true});}}>Try it</button><button type="button" className="hs-link" onClick={dismissInvite}>Not now</button></div></section> : null}
+     <div className="hs-eyebrow">For you</div>
+     {forYou.length === 0 && (lsPlaces.length || lsAround.length) > 0 && <p className="hs-p">No recommendations for those choices yet. Start with the essentials or browse the library.</p>}
+@@ -401,6 +412,7 @@ export function App() {
+     <div className="hs-seg"><button aria-pressed={mtab === 'look'} onClick={() => setMtab('look')}>Theme</button><button aria-pressed={mtab === 'safety'} onClick={() => setMtab('safety')}>Safety</button></div>
+     <button type="button" className="hs-row hs-haptics" role="switch" aria-label="Haptics" aria-checked={haptics===true} onClick={()=>{const next=haptics!==true;setHaptics(next);if(next)playHaptic('confirm',true);}}><span className="t">Haptics</span><span className="p" aria-hidden="true">{haptics===true?'On':'Off'}</span></button>
+     <button type="button" className="hs-link hs-tour-menu" onClick={() => { go('train'); setReplayingTour(true); }}>Replay quick tour</button>
++    {appAccess !== 'full' && <button className="hs-btn" onClick={() => setUpgrade(true)}>Unlock all training</button>}
+     {mtab === 'look' ? <>
+       {FAMS.map(f => <button key={f.id} className="hs-row" aria-pressed={!amoled && fam === f.id} onClick={() => pickFam(f.id)}><span className="hs-dots3">{DOTS[f.id].map(c => <i key={c} style={{ background: c }} />)}</span><span className="t">{f.name}</span></button>)}
+       <button className="hs-row" aria-pressed={amoled} onClick={pickAmoled}><span className="hs-dots3"><i style={{ background: '#1c1c1c' }} /><i style={{ background: '#fc8b78' }} /><i style={{ background: '#000' }} /></span><span className="t">Midnight</span></button>
+@@ -421,6 +433,6 @@ export function App() {
+     {body}
+     {SHOW_REVIEW_CHROME && <div className="hs-note">Private prototype. Lesson content and illustrations have not been clinically reviewed. In an emergency, call the local emergency number.</div>}
+     </div>
+-    {tourOpen && <QuickTour onFinish={finishTour} demo={appAccess !== 'subscriber'} />}
++    {tourOpen && <QuickTour onFinish={finishTour} demo={appAccess !== 'full'} />}
+   </div></div>;
+ }
+diff --git a/src/access.ts b/src/access.ts
+index eebb629..8dd4249 100644
+--- a/src/access.ts
++++ b/src/access.ts
+@@ -1,5 +1,3 @@
+ export const DEMO_MODULES = ['cpr-adult','choking'] as const;
+-export type Access = 'demo' | 'subscriber';
+-export const canOpen = (id:string,access:Access)=>access==='subscriber'||(DEMO_MODULES as readonly string[]).includes(id);
+-// A real app must obtain this from a native, store-verified entitlement. Never load it from a backup.
+-export const appAccess:Access = 'demo';
++export type Access = 'demo' | 'full';
++export const canOpen = (id:string,access:Access)=>access==='full'||(DEMO_MODULES as readonly string[]).includes(id);
+diff --git a/src/course-purchase.tsx b/src/course-purchase.tsx
+new file mode 100644
+index 0000000..7ae08d9
+--- /dev/null
++++ b/src/course-purchase.tsx
+@@ -0,0 +1,95 @@
++import React, { useCallback, useEffect, useRef, useState } from 'react';
++import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core';
++import { purchaseLabel, purchaseNotice, reconcileStore, UNKNOWN_STORE, type StoreReply, type StoreSnapshot } from './purchase-state';
++
++interface NativeCourseStore {
++  snapshot(): Promise<StoreSnapshot>;
++  purchase(options: { displayedPrice: string }): Promise<StoreReply>;
++  restore(): Promise<StoreReply>;
++  addListener(event: 'storeChanged', listener: () => void): Promise<PluginListenerHandle>;
++}
++const store = registerPlugin<NativeCourseStore>('HesperCourseStore');
++const available = Capacitor.isNativePlatform() && Capacitor.isPluginAvailable('HesperCourseStore');
++
++export function useCoursePurchase() {
++  const [snapshot, setSnapshot] = useState(UNKNOWN_STORE);
++  const [busy, setBusy] = useState<'price' | 'buy' | 'restore' | null>(null);
++  const [notice, setNotice] = useState('');
++  const [pending, setPending] = useState(false);
++  const working = useRef(false);
++  const needsRefresh = useRef(false);
++  const current = useRef(UNKNOWN_STORE);
++  const publish = useCallback((next: StoreSnapshot) => {
++    const merged = reconcileStore(current.current, next);
++    current.current = merged;
++    setSnapshot(merged);
++    if (merged.ownership === 'owned') setPending(false);
++    return merged;
++  }, []);
++  const refresh = useCallback(async function checkPrice() {
++    if (!available) return;
++    if (working.current) { needsRefresh.current = true; return; }
++    working.current = true;
++    setBusy('price');
++    try { publish(await store.snapshot()); }
++    catch { publish(UNKNOWN_STORE); }
++    finally {
++      working.current = false;
++      setBusy(null);
++      if (needsRefresh.current) { needsRefresh.current = false; void checkPrice(); }
++    }
++  }, [publish]);
++  useEffect(() => {
++    if (!available) return;
++    const onWake = () => { if (document.visibilityState === 'visible') void refresh(); };
++    const subscription = store.addListener('storeChanged', () => void refresh());
++    void subscription.catch(() => {});
++    window.addEventListener('focus', onWake);
++    document.addEventListener('visibilitychange', onWake);
++    void refresh();
++    return () => {
++      window.removeEventListener('focus', onWake);
++      document.removeEventListener('visibilitychange', onWake);
++      void subscription.then(handle => handle.remove()).catch(() => {});
++    };
++  }, [refresh]);
++  async function act(mode: 'buy' | 'restore') {
++    if (!available || working.current) return;
++    const price = current.current.price;
++    if (mode === 'buy' && (!purchaseLabel(current.current) || !price || pending)) return;
++    working.current = true;
++    setBusy(mode);
++    setNotice('');
++    try {
++      const reply = await (mode === 'buy' ? store.purchase({ displayedPrice: price! }) : store.restore());
++      const merged = publish(reply.snapshot);
++      setNotice(purchaseNotice(reply.outcome, merged.ownership));
++      if (reply.outcome === 'pending' && merged.ownership !== 'owned') setPending(true);
++    } catch {
++      setNotice(purchaseNotice('failed', publish(UNKNOWN_STORE).ownership));
++    } finally {
++      working.current = false;
++      setBusy(null);
++      if (needsRefresh.current) { needsRefresh.current = false; void refresh(); }
++    }
++  }
++  return { snapshot, busy, notice, pending, available, refresh, act };
++}
++
++export function CoursePurchase({ state, onBack }: { state: ReturnType<typeof useCoursePurchase>; onBack: () => void }) {
++  const label = purchaseLabel(state.snapshot);
++  const owned = state.snapshot.ownership === 'owned';
++  return <div className="hs-body hs-purchase">
++    <h1 className="hs-h1">{owned ? 'All training unlocked' : 'Unlock all training'}</h1>
++    <p className="hs-p">Every lesson, scenario and quiz in Hesper.</p>
++    {!owned && <>
++      {label && !state.pending && <button className="hs-btn pri" disabled={!!state.busy} onClick={() => void state.act('buy')}>{label}</button>}
++      <p className="hs-p">One-time purchase. Lifetime access.</p>
++      {!label && !state.busy && <p className="hs-p">The store price is unavailable.</p>}
++      {!label && state.available && <button className="hs-btn" disabled={!!state.busy} onClick={() => void state.refresh()}>Check store price</button>}
++      {state.available && <button className="hs-btn" disabled={!!state.busy} onClick={() => void state.act('restore')}>Restore purchase</button>}
++      <p className="hs-p" role="status">{state.busy === 'price' ? 'Checking store price…' : state.busy === 'buy' ? 'Waiting for the store…' : state.busy === 'restore' ? 'Checking your purchase…' : state.notice || (state.pending ? purchaseNotice('pending', state.snapshot.ownership) : '')}</p>
++    </>}
++    <button className="hs-btn" onClick={onBack}>{owned ? 'Continue' : 'Back'}</button>
++  </div>;
++}
+diff --git a/src/purchase-state.ts b/src/purchase-state.ts
+new file mode 100644
+index 0000000..bbefd76
+--- /dev/null
++++ b/src/purchase-state.ts
+@@ -0,0 +1,31 @@
++export type StoreSnapshot = { ownership: 'owned' | 'not-owned' | 'unknown'; price?: string };
++export type StoreOutcome = 'purchased' | 'pending' | 'cancelled' | 'price-changed' | 'restored' | 'not-owned' | 'failed';
++export type StoreReply = { outcome: StoreOutcome; snapshot: StoreSnapshot };
++export const UNKNOWN_STORE: StoreSnapshot = { ownership: 'unknown' };
++
++// A failed refresh must not turn an unavailable price into a buy button, or
++// revoke established access just because the store could not be reached.
++export function reconcileStore(previous: StoreSnapshot, next: StoreSnapshot): StoreSnapshot {
++  const ownership = next?.ownership;
++  if (ownership === 'owned') return { ownership };
++  if (ownership !== 'not-owned') return { ownership: previous.ownership === 'owned' ? 'owned' : 'unknown' };
++  const price = typeof next.price === 'string' && next.price.trim() ? next.price : undefined;
++  return { ownership, price };
++}
++
++export function purchaseLabel(snapshot: StoreSnapshot): string | undefined {
++  return snapshot.ownership === 'not-owned' && snapshot.price ? `Unlock for ${snapshot.price}` : undefined;
++}
++
++export function purchaseNotice(outcome: StoreOutcome, ownership: StoreSnapshot['ownership']): string {
++  if (ownership === 'owned') return 'All training unlocked.';
++  switch (outcome) {
++    case 'cancelled': return 'Purchase cancelled.';
++    case 'pending': return 'Your purchase is pending. Training unlocks once the store confirms it.';
++    case 'price-changed': return 'The price changed. Check the new price before buying.';
++    case 'not-owned': return 'No purchase found for this store account.';
++    case 'failed':
++    case 'restored':
++    case 'purchased': return 'The store couldn’t confirm the purchase. If you already paid, try Restore purchase.';
++  }
++}
+diff --git a/src/style.css b/src/style.css
+index e18094a..d1ada11 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -285,3 +285,4 @@ input.hs-btn{font-weight:400;text-align:center}
+ @media(prefers-reduced-motion:no-preference){
+ .hs-swap>.hs-body.hs-paged.hs-swap-out{animation:hs-swap-out .16s ease-out both}
+ }
++.hs-purchase .hs-btn:disabled{opacity:.6;cursor:default}
+diff --git a/tests/profile.test.ts b/tests/profile.test.ts
+index 401fac8..ae8cc0c 100644
+--- a/tests/profile.test.ts
++++ b/tests/profile.test.ts
+@@ -9,5 +9,5 @@ test('unknown fields and unsupported schema cannot be restored',()=>{assert.thro
+ test('unrelated input never exports, and a backup does not carry entitlement',()=>{const store=storage();store.setItem('app-receipt','private');assert.equal(makeSnapshot(store).profile['app-receipt'],undefined);});
+ test('encrypted migration round trips with random salt and IV; plaintext is absent',async()=>{const [a,b]=await Promise.all([encryptProfile(sample,pass),encryptProfile(sample,pass)]);assert.notDeepEqual(a,b);assert(!new TextDecoder().decode(a).includes('Babies'));assert.deepEqual(await decryptProfile(a.buffer,pass),sample);});
+ test('a wrong passphrase or a modified file fails closed',async()=>{const e=await encryptProfile(sample,pass);await assert.rejects(()=>decryptProfile(e.buffer,'incorrect sample passphrase'));e[e.length-1]^=1;await assert.rejects(()=>decryptProfile(e.buffer,pass));});
+-test('only two listed demo modules are unlocked by design; subscribers can open full training',()=>{assert(canOpen('cpr-adult','demo'));assert(canOpen('choking','demo'));assert(!canOpen('drowning','demo'));assert(canOpen('drowning','subscriber'));});
++test('only two listed demo modules are unlocked by design; full access opens all training',()=>{assert(canOpen('cpr-adult','demo'));assert(canOpen('choking','demo'));assert(!canOpen('drowning','demo'));assert(canOpen('drowning','full'));});
+ test('haptics off survives a backup, and legacy snapshots remain valid',()=>{const store=storage();replaceProfile(store,{...sample,profile:{...sample.profile,[deviceKeys.haptics]:false}});assert.equal(makeSnapshot(store).profile[deviceKeys.haptics],false);assert.throws(()=>parseSnapshot({...sample,profile:{...sample.profile,[deviceKeys.haptics]:'false'}}));assert.doesNotThrow(()=>parseSnapshot(sample));});
+diff --git a/tests/purchase-state.test.ts b/tests/purchase-state.test.ts
+new file mode 100644
+index 0000000..d509a17
+--- /dev/null
++++ b/tests/purchase-state.test.ts
+@@ -0,0 +1,33 @@
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { purchaseLabel, purchaseNotice, reconcileStore, UNKNOWN_STORE } from '../src/purchase-state.ts';
++
++test('store prices are displayed verbatim without a training country input', () => {
++  for (const price of ['£7.99', '¥1,500', '7,99\u00a0€', 'R$\u00a039,90']) {
++    const snapshot = reconcileStore(UNKNOWN_STORE, { ownership: 'not-owned', price });
++    assert.equal(purchaseLabel(snapshot), `Unlock for ${price}`);
++  }
++});
++
++test('missing price or uncertain ownership never produces a buy button', () => {
++  for (const ownership of ['owned','not-owned','unknown'] as const) {
++    assert.equal(purchaseLabel(reconcileStore(UNKNOWN_STORE, { ownership, price: ' ' })), undefined);
++  }
++  const previous = { ownership: 'not-owned', price: '£7.99' } as const;
++  assert.equal(purchaseLabel(reconcileStore(previous, UNKNOWN_STORE)), undefined);
++  assert.equal(purchaseLabel(reconcileStore(UNKNOWN_STORE, { ownership: 'unknown', price: '£7.99' })), undefined);
++});
++
++test('store uncertainty does not revoke a confirmed in-session entitlement, but definitive not-owned does', () => {
++  const owned = reconcileStore(UNKNOWN_STORE, { ownership: 'owned', price: '£7.99' });
++  assert.deepEqual(owned, { ownership: 'owned' });
++  assert.deepEqual(reconcileStore(owned, UNKNOWN_STORE), owned);
++  assert.deepEqual(reconcileStore(owned, { ownership: 'not-owned' }), { ownership: 'not-owned', price: undefined });
++});
++
++test('buy or restore status alone does not report an unlock', () => {
++  for (const outcome of ['purchased', 'restored', 'cancelled', 'pending', 'failed', 'price-changed', 'not-owned'] as const) {
++    assert.notEqual(purchaseNotice(outcome, 'not-owned'), 'All training unlocked.');
++  }
++  assert.equal(purchaseNotice('purchased', 'owned'), 'All training unlocked.');
++});
