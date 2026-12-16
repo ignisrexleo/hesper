@@ -35,7 +35,9 @@ export function EquipmentCheck({value,onChange,places}:{value:TrainingContexts;o
  const [open,setOpen]=useState<string|null>(null);
  const [more,setMore]=useState(false);
  const [helpOpen,setHelpOpen]=useState(false);
- const preferred=new Set([...places.flatMap(suggested),...value.map(v=>v.environment)]);
+ // Opening a new screen may re-rank suggestions, but saving in place must not hide other settings.
+ const [priorEnvironments]=useState(()=>value.map(v=>v.environment));
+ const preferred=new Set([...places.flatMap(suggested),...priorEnvironments]);
  const update=(item:Item,environment:Environment,answer:Evidence)=>{
    const current=value.find(c=>c.environment===environment);
    if ((answerFor(current,item)??'unknown')===answer) return;

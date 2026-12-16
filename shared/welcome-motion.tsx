@@ -2,15 +2,18 @@ import React from 'react';
 import './welcome-motion.css';
 
 type Moment = 'welcome' | 'arrival';
-type Outgoing = { moment: Moment; top: number; height: number; scrollTop: number };
+type Outgoing = { moment: Moment; top: number; left: number; width: number };
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function MomentContent({moment,mark,titleId}:{moment:Moment;mark:React.ReactNode;titleId?:string}) {
-  return <div className="hs-welcome-panel">
-    {mark}
-    <div className="hs-eyebrow">{moment === 'welcome' ? 'First aid training' : 'Your training'}</div>
-    <h1 id={titleId}>{moment === 'welcome' ? 'Welcome to Hesper' : "You're ready!"}</h1>
-    <p>{moment === 'welcome' ? 'Calm, practical first aid.' : 'Take a quick look around before your first lesson.'}</p>
-  </div>;
+  return moment==='welcome'
+    ? <div className="hs-welcome-panel hs-welcome-opening">
+        <div className="hs-welcome-mark" aria-hidden="true">{mark}</div>
+        <h1 id={titleId}>Welcome to Hesper</h1>
+      </div>
+    : <div className="hs-welcome-panel hs-welcome-arrived">
+        <span className="hs-ready-line" aria-hidden="true" />
+        <h1 id={titleId}>You're ready!</h1>
+      </div>;
 }
 export function WelcomeMoment({moment,mark,active}:{moment:Moment;mark:React.ReactNode;active?:React.Ref<HTMLDivElement>}) {
   return <div ref={active} role="main" className="hs-body hs-welcome" data-welcome={moment} aria-labelledby="hs-welcome-title">
@@ -20,10 +23,8 @@ export function WelcomeMoment({moment,mark,active}:{moment:Moment;mark:React.Rea
 
 // The outgoing layer is only paint. The next interactive screen is already mounted.
 export function WelcomeExit({outgoing,mark,complete}:{outgoing:Outgoing;mark:React.ReactNode;complete:()=>void}) {
-  const panel=React.useRef<HTMLDivElement>(null);
-  React.useLayoutEffect(() => { if(panel.current)panel.current.scrollTop=outgoing.scrollTop; },[outgoing]);
   return <div className="hs-welcome-exit" inert aria-hidden="true" data-welcome-exit={outgoing.moment} onAnimationEnd={event=>{if(event.target===event.currentTarget)complete();}}>
-    <div ref={panel} className="hs-welcome" style={{top:outgoing.top,height:outgoing.height}}>
+    <div className="hs-welcome-exit-position" style={{top:outgoing.top,left:outgoing.left,width:outgoing.width}}>
       <MomentContent moment={outgoing.moment} mark={mark}/>
     </div>
   </div>;
@@ -44,9 +45,10 @@ export function useWelcomeFlow(setupDone: boolean, enter: () => void) {
       if (document.visibilityState === 'visible') timer = setTimeout(() => {
         const live=active.current;
         const root=live?.closest('.hs-app');
-        if(live&&root&&!reduced()){
-          const box=live.getBoundingClientRect();
-          setOutgoing({moment,top:box.top-root.getBoundingClientRect().top,height:box.height,scrollTop:live.scrollTop});
+        const panel=live?.querySelector('.hs-welcome-panel');
+        if(panel&&root&&!reduced()){
+          const box=panel.getBoundingClientRect(), origin=root.getBoundingClientRect();
+          setOutgoing({moment,top:box.top-origin.top,left:box.left-origin.left,width:box.width});
         }
         if (moment === 'arrival') finish.current();
         setMoment(null);
