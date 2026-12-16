@@ -15,8 +15,8 @@ export function moveScreen(update:()=>void, kind:'screen'|'tour'='screen') {
   flushSync(update);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches || document.visibilityState!=='visible')return;
   const target=document.querySelector<HTMLElement>(selector);
-  if(!target?.animate || (kind==='screen' && target.closest('[inert]')))return;
-  const offset=kind==='tour'?8:Math.max(14,Math.min(18,carried+5));
+  if(!target?.animate || (kind==='screen' && (target.closest('[inert]') || target.getAnimations().some(a=>a.id==='hesper-route'))))return;
+  const offset=kind==='tour'?8:Math.max(6,Math.min(10,carried+3));
   const next=target.animate([
     {transform:`translateY(${offset}px)`},
     {transform:'translateY(0)'},
