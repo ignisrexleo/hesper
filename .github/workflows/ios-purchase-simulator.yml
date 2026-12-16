@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   storekit:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +33,7 @@ jobs:
 
       - name: Toolchain diagnostics
         run: |
+          sudo xcode-select --switch /Applications/Xcode_26.2.app/Contents/Developer
           xcodebuild -version
           xcrun simctl list runtimes
 
