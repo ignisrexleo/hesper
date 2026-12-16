@@ -10,7 +10,7 @@ import { lessonArt, lessonArtForDisplay } from './lesson-art';
 import { PartTransition, type PartMoment } from './PartTransition';
 import { ArtworkImage } from './LessonArtwork';
 import { CORE_CASE, practiceCases, type PracticeCase } from './context-catalog';
-import { ContextFields, TrainingContexts } from './TrainingContexts';
+import { EquipmentCheck,EquipmentSettings,hasEquipmentDetails } from '../../shared/EquipmentCheck';
 import type { TrainingContexts as Contexts } from './training-context';
 import { playHaptic, type HapticCue } from './haptics';
 import { deviceKeys } from './device-profile';
@@ -215,13 +215,13 @@ function Setup({ contexts,setContexts, place, setPlace, area, setArea, finish, s
       <button className="hs-link hs-skip" onClick={skip}>Skip for now</button>
     </> : <>
       <h1 className="hs-h1" ref={title} tabIndex={-1}>{titles[step]}</h1>
-      <p className="hs-p">{step === 2 ? 'Optional. Tell us what you usually have in each setting. You can leave anything as Not sure.' : step < 4 ? 'Pick any that fit. Skip if you like.' : 'Optional. Add your location to look up emergency contacts and show local lessons where available. You can skip this.'}</p>
-      {step === 2 ? <ContextFields value={contexts} onChange={setContexts} /> : step < 4 ? <div className="hs-grid">{(step === 1 ? PLACES : AROUND).map(x => <button key={x} className="hs-row" aria-pressed={sel.includes(x)} onClick={() => step === 1 ? toggle(places, setPlaces, x) : toggle(around, setAround, x)}><span className="t" style={{ textAlign: 'center' }}>{<EnglishLabel id={x}/>}</span></button>)}</div> : <>
+      {step !== 2 && <p className="hs-p">{step < 4 ? 'Pick any that fit. Skip if you like.' : 'Optional. Add your location to look up emergency contacts and show local lessons where available. You can skip this.'}</p>}
+      {step === 2 ? <EquipmentCheck value={contexts} onChange={setContexts} places={places} /> : step < 4 ? <div className="hs-grid">{(step === 1 ? PLACES : AROUND).map(x => <button key={x} className="hs-row" aria-pressed={sel.includes(x)} onClick={() => step === 1 ? toggle(places, setPlaces, x) : toggle(around, setAround, x)}><span className="t" style={{ textAlign: 'center' }}>{<EnglishLabel id={x}/>}</span></button>)}</div> : <>
         <PlacePicker value={place} onChange={setPlace} />
         {place && <EmergencyPanel code={place} area={area} setArea={setArea} clear={()=>setPlace('')}/>}
         <button className="hs-btn pri" onClick={next}>{place ? 'Start training' : 'Start training without a location'}</button>
       </>}
-      {step < 4 && <button className="hs-btn pri" onClick={next}>{step === 2 || sel.length ? 'Continue' : 'Skip'}</button>}
+      {step < 4 && <button className="hs-btn pri" onClick={next}>{(step === 2 ? hasEquipmentDetails(contexts) : sel.length > 0) ? 'Continue' : 'Skip'}</button>}
       <button className="hs-link" onClick={() => setStep(step - 1)}>Back</button>
     </>}
   </div>;
@@ -440,7 +440,7 @@ export function App({access:appAccess=defaultAccess,unlockReveal=false,onUnlockC
     <div className="hs-grid">{PLACES.map(x => <button key={x} className="hs-row" aria-pressed={lsPlaces.includes(x)} onClick={() => tg(lsPlaces, setLsPlaces, x)}><span className="t" style={{ textAlign: 'center' }}>{<EnglishLabel id={x}/>}</span></button>)}</div>
     <div className="hs-eyebrow">Who is around you</div>
     <div className="hs-grid">{AROUND.map(x => <button key={x} className="hs-row" aria-pressed={lsAround.includes(x)} onClick={() => tg(lsAround, setLsAround, x)}><span className="t" style={{ textAlign: 'center' }}>{<EnglishLabel id={x}/>}</span></button>)}</div>
-    <TrainingContexts value={contexts} onChange={setContexts} />
+    <EquipmentSettings value={contexts} onChange={setContexts} places={lsPlaces} />
     <button className="hs-btn pri" style={{ marginTop: 14 }} onClick={()=>moveScreen(()=>setAdding(false))}>Done</button></div>; }
   else if (tab === 'train' && active) body = <div className="hs-body" key={active.id}>
     <h1 className="hs-h1">{active.title}</h1>{(!isDraft(active, country) || SHOW_REVIEW_CHROME) && <p className="hs-p">{isDraft(active, country) ? "Training sources" : active.blurb}</p>}<DraftLabel mod={active} country={country} />{!isDraft(active, country) && WHY[active.id] && <><div className="hs-eyebrow">Why it matters</div><p className="hs-p">{WHY[active.id]}</p></>}

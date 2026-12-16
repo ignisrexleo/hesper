@@ -5,7 +5,7 @@ import {useEnglish} from './EnglishLanguage';
 import {englishSpelling} from './us-language';
 
 const STEPS = [
-  { target: 'next', title: 'Your next lesson', detail: 'Open the large card to start the lesson recommended for you.' },
+  { target: 'next', title: 'Your next lesson', detail: 'This card shows the next lesson on your learning path.' },
   { target: 'scenarios', title: 'Scenario runs', detail: 'Work through realistic situations grouped by theme. Decide what you would do in each one.' },
   { target: 'quiz', title: 'Rapid-fire quiz', detail: 'Answer quick questions from your available lessons to see what you remember.' },
   { target: 'lessons', title: 'Browse all training', detail: 'Find a topic in the library and open it to practise.' },
