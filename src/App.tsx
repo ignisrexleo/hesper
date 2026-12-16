@@ -28,7 +28,7 @@ import { personaliseDecision, Profile, priority, profileWithContexts, reasonFor 
 import { orderReviewCards, questionFor, rotateQuestion, scenarioPilot, sessionPlan, nextTrainingPartIndex, shuffled } from './session-plan';
 import { RapidFire } from './RapidFire';
 import { ScenarioRuns } from './ScenarioRuns';
-import { QuickTour } from './QuickTour';
+import { QuickTour } from '../shared/QuickTour';
 import { ReviewSession, type ReviewPrompt } from './ReviewSession';
 import type { Exposure } from './retention';
 import { EMPTY_INVITE, REVIEW_INVITE_KEY, considerReviewInvite, validReviewInvite } from './review-invite';
@@ -257,7 +257,10 @@ export function App() {
   const [tourDone, setTourDone] = useLocalState('hs.quick-tour.v2', false);
   const [tab, setTab] = useState<Tab>('train');
   const [replayingTour, setReplayingTour] = useState(false);
-  const tourReturnFocus = React.useRef<HTMLButtonElement>(null);
+  const tourLesson = React.useRef<HTMLButtonElement>(null);
+  const tourReplay = React.useRef<HTMLButtonElement>(null);
+  const tourReplayScroll = React.useRef(0);
+  const tourReturn = React.useRef<'train' | 'menu' | null>(null);
   const GROUPS = ['Foundations', 'Common emergencies', 'Injuries and environment'];
   const [studyGroup, setStudyGroup] = useState(GROUPS[0]);
   const [studyMod, setStudyMod] = useState<Mod | null>(null);
@@ -339,10 +342,25 @@ export function App() {
   const dismissInvite = () => { setInviteOpen(false); rapidEntry.current?.focus({preventScroll:true}); };
 
   const finishTour = () => {
+    tourReturn.current = replayingTour ? 'menu' : 'train';
     if (!tourDone) setTourDone(true);
     setReplayingTour(false);
-    requestAnimationFrame(() => tourReturnFocus.current?.focus({ preventScroll: true }));
+    if (replayingTour) go('menu');
   };
+  const replayTour = () => {
+    tourReplayScroll.current = tourReplay.current?.closest('.hs-body')?.scrollTop ?? 0;
+    go('train');
+    setReplayingTour(true);
+  };
+  React.useLayoutEffect(() => {
+    const destination = tourReturn.current;
+    if (tourOpen || !destination) return;
+    tourReturn.current = null;
+    const opener = destination === 'menu' ? tourReplay.current : tourLesson.current;
+    const pane = opener?.closest('.hs-body');
+    if (pane) pane.scrollTop = destination === 'menu' ? tourReplayScroll.current : 0;
+    opener?.focus({ preventScroll: true });
+  }, [tourOpen]);
 
   let body: React.ReactNode;
   if (welcome.moment) body = <WelcomeMoment key={welcome.moment} moment={welcome.moment} active={welcome.active} mark={<Logo size={90} />} />;
@@ -374,9 +392,9 @@ export function App() {
     <button className="hs-btn" onClick={()=>setLibrary(false)}>Back to Train</button></div>;
   else if (tab === 'train') body = <div className="hs-body" key="train">
     <CourseScore percent={course.percent} streak={streak} tour />
-    <button className="hs-hero" data-tour-target="next" onClick={() => openModule(upNext)}><div className="hs-eyebrow">{Object.values(prog).some(v => v) ? 'Up next' : 'Up first'} · Stage {stageOf(upNext.id)} of 4</div><h2>{upNext.title}</h2>{(!isDraft(upNext, country) || SHOW_REVIEW_CHROME) && <p>{isDraft(upNext, country) ? "UK training preview" : upNext.blurb}</p>}</button>
-    <button className="hs-row hs-rapid-entry" data-tour-target="scenarios" onClick={() => appAccess === 'subscriber' ? setScenarioRuns(true) : setUpgrade(true)}><span className="t"><strong>Scenario runs</strong><small>Themed situations, with extra cases for your settings</small></span><span className="p" aria-hidden="true">›</span></button>
-    <button ref={rapidEntry} className="hs-row hs-rapid-entry" data-tour-target="quiz" onClick={() => appAccess === 'subscriber' ? setRapid(true) : setUpgrade(true)}><span className="t"><strong>Rapid-fire quiz</strong><small>Ten random questions across first-aid</small></span><span className="p" aria-hidden="true">›</span></button>
+    <button className="hs-hero" ref={tourLesson} data-tour-target="next" onClick={() => openModule(upNext)}><div className="hs-eyebrow">{Object.values(prog).some(v => v) ? 'Up next' : 'Up first'} · Stage {stageOf(upNext.id)} of 4</div><h2>{upNext.title}</h2>{(!isDraft(upNext, country) || SHOW_REVIEW_CHROME) && <p>{isDraft(upNext, country) ? "UK training preview" : upNext.blurb}</p>}</button>
+    <button className="hs-row hs-rapid-entry" data-tour-target="scenarios" onClick={() => appAccess === 'subscriber' ? setScenarioRuns(true) : setUpgrade(true)}><span className="t"><strong>Scenario runs</strong><small>{appAccess === 'subscriber' ? 'Themed situations, with extra cases for your settings' : 'Included in the full course'}</small></span><span className="p" aria-hidden="true">›</span></button>
+    <button ref={rapidEntry} className="hs-row hs-rapid-entry" data-tour-target="quiz" onClick={() => appAccess === 'subscriber' ? setRapid(true) : setUpgrade(true)}><span className="t"><strong>Rapid-fire quiz</strong><small>{appAccess === 'subscriber' ? 'Ten random questions across first-aid' : 'Included in the full course'}</small></span><span className="p" aria-hidden="true">›</span></button>
     {duePrompts.length>0 ? <button className="hs-row hs-rapid-entry" onClick={()=>setReviewRun({prompts:duePrompts,sample:false})}><span className="t"><strong>Due review</strong><small>{duePrompts.length} {duePrompts.length===1?'question':'questions'} to recall</small></span><span className="p" aria-hidden="true">›</span></button> : inviteOpen && completedForReview.length >= 3 ? <section className="hs-row hs-review-invite" aria-label="Optional sample review"><div className="hs-review-invite-copy"><strong>Try a sample review</strong><small>Two questions from modules you've finished. No change to your progress.</small></div><div className="hs-review-invite-actions"><button type="button" className="hs-btn" onClick={()=>{setInviteOpen(false);setReviewRun({prompts:samplePrompts(),sample:true});}}>Try it</button><button type="button" className="hs-link" onClick={dismissInvite}>Not now</button></div></section> : null}
     <div className="hs-eyebrow">For you</div>
     {forYou.length === 0 && (lsPlaces.length || lsAround.length) > 0 && <p className="hs-p">No recommendations for those choices yet. Start with the essentials or browse the library.</p>}
@@ -404,7 +422,7 @@ export function App() {
     <div className="hs-mast"><Logo size={56} /><h1 className="hs-h1" style={{ margin: '8px 0 2px' }}>Hesper</h1><p className="hs-p" style={{ margin: 0 }}>Calm in an emergency</p></div>
     <div className="hs-seg"><button aria-pressed={mtab === 'look'} onClick={() => setMtab('look')}>Theme</button><button aria-pressed={mtab === 'safety'} onClick={() => setMtab('safety')}>Safety</button></div>
     <button type="button" className="hs-row hs-haptics" role="switch" aria-label="Haptics" aria-checked={haptics===true} onClick={()=>{const next=haptics!==true;setHaptics(next);if(next)playHaptic('confirm',true);}}><span className="t">Haptics</span><span className="p" aria-hidden="true">{haptics===true?'On':'Off'}</span></button>
-    <button type="button" className="hs-link hs-tour-menu" onClick={() => { go('train'); setReplayingTour(true); }}>Replay quick tour</button>
+    <button type="button" className="hs-link hs-tour-menu" ref={tourReplay} onClick={replayTour}>Replay quick tour</button>
     {mtab === 'look' ? <>
       {FAMS.map(f => <button key={f.id} className="hs-row" aria-pressed={!amoled && fam === f.id} onClick={() => pickFam(f.id)}><span className="hs-dots3">{DOTS[f.id].map(c => <i key={c} style={{ background: c }} />)}</span><span className="t">{f.name}</span></button>)}
       <button className="hs-row" aria-pressed={amoled} onClick={pickAmoled}><span className="hs-dots3"><i style={{ background: '#1c1c1c' }} /><i style={{ background: '#fc8b78' }} /><i style={{ background: '#000' }} /></span><span className="t">Midnight</span></button>
@@ -422,12 +440,12 @@ export function App() {
   return <div className="hs-stage"><div className="hs-app" data-welcome={welcome.moment ?? undefined} data-session={!!session || rapid || scenarioRuns || !!reviewRun} data-fam={fam} data-mode={dark ? 'dark' : 'light'} data-amoled={amoled} data-black={amoled && black}>
     <div className="hs-tour-shell" ref={node => { motionShell.current=node; node?.toggleAttribute('inert', tourLocked); }} aria-hidden={tourLocked || undefined}>
     <div className="hs-head"><div className="hs-logo"><Logo /></div>
-      {setupDone && !session && !rapid && !scenarioRuns && !reviewRun && <nav className="hs-nav" data-tour-target="navigation" aria-label="Main navigation" style={{ '--active-tab': TABS.indexOf(tab) } as React.CSSProperties}><span className="hs-nav-pill" aria-hidden="true" />{TABS.map(t => <button key={t} ref={t === 'train' ? tourReturnFocus : undefined} aria-current={tab === t} onClick={() => go(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}</nav>}
+      {setupDone && !session && !rapid && !scenarioRuns && !reviewRun && <nav className="hs-nav" data-tour-target="navigation" aria-label="Main navigation" style={{ '--active-tab': TABS.indexOf(tab) } as React.CSSProperties}><span className="hs-nav-pill" aria-hidden="true" />{TABS.map(t => <button key={t} aria-current={tab === t} onClick={() => go(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}</nav>}
       <button className="hs-tog" onClick={toggle} aria-label={dark ? 'Switch to light' : 'Switch to dark'}>{dark ? <Sun /> : <Moon />}</button></div>
     {body}
     {SHOW_REVIEW_CHROME && <div className="hs-note">Private prototype. Lesson content and illustrations have not been clinically reviewed. In an emergency, call the local emergency number.</div>}
     </div>
-    {tourOpen && <QuickTour onFinish={finishTour} demo={appAccess !== 'subscriber'} />}
+    {tourOpen && <QuickTour onFinish={finishTour} limited={appAccess !== 'subscriber'} />}
     {welcome.outgoing && <WelcomeExit key={welcome.outgoing.moment} outgoing={welcome.outgoing} complete={welcome.finishExit} mark={<Logo size={90} />} />}
   </div></div>;
 }
