@@ -643,10 +643,10 @@ index f352e1e..0270d6d 100644
          SceneDelegateProxy.shared.scene(scene, willConnectTo: session, options: connectionOptions)
 diff --git a/ios/App/AppTests/HesperStoreKitTests.swift b/ios/App/AppTests/HesperStoreKitTests.swift
 new file mode 100644
-index 0000000..736939c
+index 0000000..6dffca0
 --- /dev/null
 +++ b/ios/App/AppTests/HesperStoreKitTests.swift
-@@ -0,0 +1,155 @@
+@@ -0,0 +1,148 @@
 +import StoreKit
 +import StoreKitTest
 +import XCTest
@@ -691,18 +691,11 @@ index 0000000..736939c
 +        let session = try testSession()
 +        defer { session.resetToDefaultState(); session.clearTransactions() }
 +        let product = try await loadLocalProduct()
-+        session.failTransactionsEnabled = true
-+        session.failureError = .paymentCancelled
-+        do {
-+            let result = try await product.purchase()
-+            if case .userCancelled = result {
-+                // expected
-+            } else {
-+                XCTFail("Expected a cancelled purchase, got \(result)")
-+            }
-+        } catch {
-+            // Some StoreKit versions surface paymentCancelled as a thrown error.
-+            guard (error as? SKError)?.code == .paymentCancelled else { throw error }
++        guard #available(iOS 17.0, *) else { throw XCTSkip("Requires the StoreKit 2 cancellation simulator") }
++        try await session.setSimulatedError(.generic(.userCancelled), forAPI: .purchase)
++        let result = try await product.purchase()
++        guard case .userCancelled = result else {
++            return XCTFail("Expected StoreKit 2 user cancellation, got \(result)")
 +        }
 +        let observed = await isOwned()
 +        XCTAssertFalse(observed, "Cancelled purchase must not grant ownership")
