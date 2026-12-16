@@ -15,3 +15,11 @@
 
 /* The heading receives reading focus; visible focus still marks every control. */
 .hs-app .hs-setup-screen h1[tabindex="-1"]:focus{outline:none}
+
+/* Paint the exact departing cover above the live next screen, without trapping focus or taps. */
+.hs-app .hs-welcome-exit{position:absolute;inset:0;z-index:90;background:var(--bg);pointer-events:none;overflow:hidden;animation:hesper-welcome-exit 300ms cubic-bezier(.34,.1,.3,1) both}
+.hs-app .hs-welcome-exit .hs-welcome{position:absolute;left:0;right:0;overflow:hidden;margin:0}
+.hs-app .hs-welcome-exit .hs-welcome-panel{animation:hesper-welcome-exit-content 300ms linear both}
+@keyframes hesper-welcome-exit{0%,32%{opacity:1}100%{opacity:0}}
+@keyframes hesper-welcome-exit-content{0%{opacity:1}44%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.hs-app .hs-welcome-exit{display:none;animation:none}}
