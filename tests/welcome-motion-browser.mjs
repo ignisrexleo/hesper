@@ -58,7 +58,7 @@ for(const run of runs){
       await page.getByRole('button',{name:/^United States US$/}).click(); await snap('03-country');
       await click('Start training');
     }else await click('Skip for now');
-    await head('Ready to practise');
+    await head("You're ready");
     assert.equal(await page.getByRole('navigation',{name:'Main navigation'}).count(),0);
     assert.equal(await page.getByRole('dialog').count(),0);
     await page.waitForTimeout(360); await snap('04-arrival');
