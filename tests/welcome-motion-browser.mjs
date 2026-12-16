@@ -52,7 +52,7 @@ for(const run of runs){
     await head('Begin training'); await page.waitForTimeout(330); await snap('02-entry');
     if(run.selected){
       await click('Begin'); await head('Where do you spend your time?'); await click('Skip');
-      await head('What do you usually have?'); await click('Continue');
+      await head('What do you usually have?'); await click('Skip');
       await head('Who is around you?'); await click('Skip'); await head('Where are you?');
       await page.getByLabel('Country or territory').fill('United States');
       await page.getByRole('button',{name:/^United States US$/}).click(); await snap('03-country');
