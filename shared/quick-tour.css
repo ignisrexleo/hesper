@@ -1,0 +1,33 @@
+.hs-tour-shell{display:flex;flex:1;flex-direction:column;min-height:0}
+.hs-tour-shell[inert]{pointer-events:none;user-select:none}
+.hs-tour-shell[inert] .hs-body{overflow:hidden;animation:none}
+.hs-tour{position:absolute;inset:0;z-index:15;overscroll-behavior:contain}
+.hs-tour-shade{position:absolute;inset:0;background:rgba(11,22,36,.71);pointer-events:none}
+.hs-app .hs-tour-ring{position:absolute;pointer-events:none;border:2px solid var(--acc);box-shadow:0 0 0 1100px rgba(11,22,36,.71)!important;visibility:hidden}
+.hs-app .hs-tour-card{position:absolute;display:flex;flex-direction:column;left:13px;right:13px;width:auto;max-width:364px;margin:0 auto;padding:13px 13px 10px;border:2px solid var(--acc);border-radius:21px;background:var(--s1);color:var(--ink);text-align:left}
+.hs-tour-meta{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font:650 11px/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.hs-tour-progress{display:flex;gap:4px;margin:7px 0 9px;flex-shrink:0}
+.hs-tour-progress i{flex:1 1 0;height:3px;background:var(--line);border-radius:2px}
+.hs-tour-progress i[data-seen=true]{background:var(--acc2)}
+.hs-tour-progress i[data-current=true]{background:var(--acc)}
+.hs-tour-card h2{font:600 23px/1.1 'Fraunces',Georgia,serif;margin:0;padding:0;color:var(--ink)}
+.hs-tour-card h2:focus{outline:none}
+.hs-tour-card p{font:450 14px/1.4 system-ui,sans-serif;margin:6px 0 8px;color:var(--mut)}
+.hs-tour-controls{display:flex;justify-content:flex-end;gap:2px;flex-shrink:0}
+.hs-tour-controls button{min-height:44px;min-width:44px;border-radius:12px;padding:5px 7px;font:650 13.5px/1.15 system-ui,sans-serif;cursor:pointer}
+.hs-tour-back{border:1px solid transparent;background:none;color:var(--ink)}
+.hs-tour-next{border:1px solid var(--acc2);background:var(--acc2);color:var(--s1)}
+.hs-tour-next span{display:inline-block;margin-left:5px}
+.hs-tour-controls button:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+.hs-tour-menu.hs-link{margin:9px auto 12px;min-height:44px;padding:0 12px}
+.hs-tour-status{font:400 12px/1.35 system-ui,sans-serif;color:var(--mut);margin:0 0 10px}
+
+/* We scroll real Train content programmatically behind the inert layer. */
+.hs-app:has(.hs-tour) .hs-tour-shell .hs-body{padding-bottom:240px;overflow-anchor:none}
+.hs-app:has(.hs-tour) .hs-tour-shell .hs-body{scroll-behavior:auto}
+.hs-tour[data-spotlight=true] .hs-tour-ring{visibility:visible}
+.hs-tour[data-spotlight=true] .hs-tour-shade{visibility:hidden}
+.hs-tour[data-closing=true]{touch-action:none}
+.hs-tour-copy{overflow:auto;overscroll-behavior:contain}
+.hs-tour-controls .hs-tour-skip{margin-right:auto;padding-inline:4px}
+@media (max-width:600px){.hs-app:has(.hs-tour){max-height:calc(100dvh - 16px)}}
